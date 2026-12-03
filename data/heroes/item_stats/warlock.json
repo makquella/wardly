@@ -4,57 +4,57 @@
  "position": "support",
  "lane_role": null,
  "since_patch": "7.41",
- "generated": "2026-11-07",
+ "generated": "2026-12-03",
  "source": "OpenDota Explorer: league games with parsed gold timelines",
- "games": 486,
- "win": 46.1,
+ "games": 520,
+ "win": 46.2,
  "tempo_line": {},
  "tempo_win_target": null,
  "usual_build": [
   {
    "item": "ward_dispenser",
-   "share": 0.978,
+   "share": 0.979,
    "minute": 3.3
   },
   {
    "item": "magic_wand",
-   "share": 0.835,
-   "minute": 4.4
+   "share": 0.842,
+   "minute": 4.8
   },
   {
    "item": "ring_of_basilius",
-   "share": 0.996,
-   "minute": 6.8
+   "share": 0.988,
+   "minute": 6.9
   },
   {
    "item": "arcane_boots",
-   "share": 0.996,
-   "minute": 10.7
+   "share": 0.979,
+   "minute": 10.8
   },
   {
    "item": "pavise",
-   "share": 0.219,
-   "minute": 19.1
+   "share": 0.25,
+   "minute": 19.0
   },
   {
    "item": "glimmer_cape",
-   "share": 0.768,
+   "share": 0.738,
    "minute": 19.3
   },
   {
    "item": "solar_crest",
-   "share": 0.214,
-   "minute": 22.3
+   "share": 0.246,
+   "minute": 22.4
   },
   {
    "item": "aghanims_shard",
-   "share": 0.473,
+   "share": 0.446,
    "minute": 22.9
   },
   {
    "item": "ghost",
-   "share": 0.241,
-   "minute": 24.9
+   "share": 0.237,
+   "minute": 25.0
   },
   {
    "item": "staff_of_wizardry",
@@ -62,34 +62,34 @@
    "minute": 26.3
   },
   {
-   "item": "force_staff",
-   "share": 0.223,
-   "minute": 26.8
-  },
-  {
    "item": "point_booster",
-   "share": 0.366,
+   "share": 0.358,
    "minute": 26.9
   },
   {
+   "item": "force_staff",
+   "share": 0.233,
+   "minute": 27.1
+  },
+  {
    "item": "ogre_axe",
-   "share": 0.353,
-   "minute": 27.8
+   "share": 0.346,
+   "minute": 28.0
   },
   {
    "item": "blade_of_alacrity",
-   "share": 0.286,
-   "minute": 30.6
+   "share": 0.283,
+   "minute": 30.8
   },
   {
    "item": "ultimate_scepter",
-   "share": 0.21,
-   "minute": 32.4
+   "share": 0.212,
+   "minute": 32.5
   }
  ],
  "tempo_build": [],
  "skills": {
-  "games": 486,
+  "games": 520,
   "orders": [
    {
     "order": [
@@ -97,16 +97,16 @@
      "warlock_fatal_bonds",
      "warlock_upheaval"
     ],
-    "games": 274,
-    "win": 56.9
+    "games": 297,
+    "win": 56.6
    },
    {
     "order": [
      "warlock_shadow_word",
      "warlock_fatal_bonds"
     ],
-    "games": 97,
-    "win": 19.6
+    "games": 106,
+    "win": 19.8
    },
    {
     "order": [
@@ -114,8 +114,8 @@
      "warlock_shadow_word",
      "warlock_upheaval"
     ],
-    "games": 38,
-    "win": 60.5
+    "games": 39,
+    "win": 61.5
    },
    {
     "order": [
@@ -138,13 +138,13 @@
   "openings": [
    {
     "name": "warlock_fatal_bonds",
-    "games": 262,
-    "win": 50.4
+    "games": 278,
+    "win": 50.0
    },
    {
     "name": "warlock_shadow_word",
-    "games": 220,
-    "win": 41.4
+    "games": 238,
+    "win": 42.0
    },
    {
     "name": "warlock_upheaval",
@@ -156,48 +156,48 @@
    "10": [
     {
      "name": "special_bonus_unique_warlock_5",
-     "label": "Fatal Bonds Damage",
-     "picked": 425,
-     "games": 471,
-     "win": 48.0
+     "label": "+4% Fatal Bonds Damage",
+     "picked": 449,
+     "games": 461,
+     "win": 47.7
     },
     {
-     "name": "special_bonus_unique_warlock_upheaval_aoe",
-     "label": "Upheaval Radius",
-     "picked": 46,
-     "games": 471,
-     "win": 43.5
+     "name": "special_bonus_unique_warlock_7",
+     "label": "Shadow Word Increases Movespeed by 8%",
+     "picked": 12,
+     "games": 461,
+     "win": 66.7
     }
    ],
    "15": [
     {
      "name": "special_bonus_unique_warlock_10",
-     "label": "Upheaval Attack Speed per second on Allies",
-     "picked": 243,
-     "games": 281,
+     "label": "+8 Upheaval Attack Speed per second on Allies",
+     "picked": 261,
+     "games": 264,
      "win": 61.7
     },
     {
-     "name": "special_bonus_unique_warlock_7",
-     "label": "Shadow Word AoE",
-     "picked": 38,
-     "games": 281,
-     "win": 63.2
+     "name": "special_bonus_unique_warlock_shadow_word_damage",
+     "label": "+15 Shadow Word Damage/Heal",
+     "picked": 3,
+     "games": 264,
+     "win": 33.3
     }
    ],
    "20": [
     {
      "name": "special_bonus_unique_warlock_1",
-     "label": "Damage Resistance for Chaotic Offering Golems",
-     "picked": 28,
-     "games": 45,
-     "win": 75.0
+     "label": "25% Damage Resistance for Chaotic Offering Golems",
+     "picked": 37,
+     "games": 54,
+     "win": 73.0
     },
     {
      "name": "special_bonus_unique_warlock_3",
-     "label": "Upheaval Damage",
+     "label": "+50 Upheaval Damage",
      "picked": 17,
-     "games": 45,
+     "games": 54,
      "win": 70.6
     }
    ],
@@ -205,16 +205,16 @@
     {
      "name": "special_bonus_unique_warlock_4",
      "label": "Summons a Golem on death",
-     "picked": 3,
-     "games": 4,
-     "win": 66.7
+     "picked": 5,
+     "games": 7,
+     "win": 60.0
     },
     {
      "name": "special_bonus_unique_warlock_fatal_bonds_count",
-     "label": "Fatal Bonds Targets",
-     "picked": 1,
-     "games": 4,
-     "win": 0.0
+     "label": "+5 Fatal Bonds Targets",
+     "picked": 2,
+     "games": 7,
+     "win": 50.0
     }
    ]
   },
@@ -222,1200 +222,1240 @@
  },
  "counters": {
   "evasion": {
-   "games": 39,
-   "win": 41.0,
+   "games": 47,
+   "win": 42.6,
    "items": [
     {
-     "item": "ghost",
-     "share": 0.385,
-     "elsewhere": 0.21,
-     "lift": 1.83,
-     "win_with": 40.0,
-     "win_without": 41.7
-    },
-    {
-     "item": "ultimate_scepter",
-     "share": 0.256,
-     "elsewhere": 0.148,
-     "lift": 1.74,
-     "win_with": 60.0,
-     "win_without": 34.5
-    },
-    {
-     "item": "blade_of_alacrity",
-     "share": 0.333,
-     "elsewhere": 0.195,
-     "lift": 1.71,
-     "win_with": 69.2,
-     "win_without": 26.9
-    },
-    {
      "item": "pavise",
-     "share": 0.333,
-     "elsewhere": 0.217,
-     "lift": 1.54,
-     "win_with": 30.8,
-     "win_without": 46.2
+     "share": 0.404,
+     "elsewhere": 0.241,
+     "lift": 1.68,
+     "win_with": 36.8,
+     "win_without": 46.4
     },
     {
      "item": "solar_crest",
-     "share": 0.308,
-     "elsewhere": 0.204,
-     "lift": 1.51,
-     "win_with": 33.3,
-     "win_without": 44.4
+     "share": 0.383,
+     "elsewhere": 0.228,
+     "lift": 1.68,
+     "win_with": 38.9,
+     "win_without": 44.8
+    },
+    {
+     "item": "ghost",
+     "share": 0.34,
+     "elsewhere": 0.203,
+     "lift": 1.68,
+     "win_with": 43.8,
+     "win_without": 41.9
+    },
+    {
+     "item": "ultimate_scepter",
+     "share": 0.234,
+     "elsewhere": 0.148,
+     "lift": 1.58,
+     "win_with": 63.6,
+     "win_without": 36.1
+    },
+    {
+     "item": "blade_of_alacrity",
+     "share": 0.298,
+     "elsewhere": 0.195,
+     "lift": 1.53,
+     "win_with": 71.4,
+     "win_without": 30.3
+    },
+    {
+     "item": "great_famango",
+     "share": 0.106,
+     "elsewhere": 0.085,
+     "lift": 1.26,
+     "win_with": 80.0,
+     "win_without": 38.1
     },
     {
      "item": "ogre_axe",
-     "share": 0.359,
-     "elsewhere": 0.264,
-     "lift": 1.36,
-     "win_with": 71.4,
-     "win_without": 24.0
+     "share": 0.319,
+     "elsewhere": 0.26,
+     "lift": 1.23,
+     "win_with": 73.3,
+     "win_without": 28.1
     },
     {
      "item": "staff_of_wizardry",
-     "share": 0.538,
-     "elsewhere": 0.456,
+     "share": 0.532,
+     "elsewhere": 0.452,
      "lift": 1.18,
-     "win_with": 52.4,
-     "win_without": 27.8
+     "win_with": 56.0,
+     "win_without": 27.3
+    },
+    {
+     "item": "force_staff",
+     "share": 0.213,
+     "elsewhere": 0.19,
+     "lift": 1.12,
+     "win_with": 40.0,
+     "win_without": 43.2
     },
     {
      "item": "magic_wand",
-     "share": 0.897,
-     "elsewhere": 0.801,
-     "lift": 1.12,
-     "win_with": 37.1,
-     "win_without": 75.0
-    },
-    {
-     "item": "point_booster",
-     "share": 0.282,
-     "elsewhere": 0.275,
-     "lift": 1.03,
-     "win_with": 63.6,
-     "win_without": 32.1
+     "share": 0.872,
+     "elsewhere": 0.805,
+     "lift": 1.08,
+     "win_with": 41.5,
+     "win_without": 50.0
     },
     {
      "item": "ring_of_basilius",
      "share": 1.0,
-     "elsewhere": 0.991,
-     "lift": 1.01,
-     "win_with": 41.0,
+     "elsewhere": 0.985,
+     "lift": 1.02,
+     "win_with": 42.6,
      "win_without": null
     },
     {
      "item": "ward_dispenser",
-     "share": 0.974,
-     "elsewhere": 0.973,
+     "share": 0.979,
+     "elsewhere": 0.975,
      "lift": 1.0,
-     "win_with": 42.1,
-     "win_without": 0.0
-    },
-    {
-     "item": "arcane_boots",
-     "share": 0.974,
-     "elsewhere": 0.991,
-     "lift": 0.98,
-     "win_with": 42.1,
+     "win_with": 43.5,
      "win_without": 0.0
     }
    ]
   },
   "evasion_break": {
-   "games": 1,
+   "games": 2,
    "win": 100.0,
    "items": [
     {
+     "item": "diadem",
+     "share": 0.5,
+     "elsewhere": 0.0,
+     "lift": null,
+     "win_with": 100.0,
+     "win_without": 100.0
+    },
+    {
+     "item": "bloodslinger",
+     "share": 0.5,
+     "elsewhere": 0.023,
+     "lift": 21.58,
+     "win_with": 100.0,
+     "win_without": 100.0
+    },
+    {
+     "item": "pers",
+     "share": 0.5,
+     "elsewhere": 0.029,
+     "lift": 17.27,
+     "win_with": 100.0,
+     "win_without": 100.0
+    },
+    {
+     "item": "force_staff",
+     "share": 0.5,
+     "elsewhere": 0.191,
+     "lift": 2.62,
+     "win_with": 100.0,
+     "win_without": 100.0
+    },
+    {
      "item": "ghost",
+     "share": 0.5,
+     "elsewhere": 0.214,
+     "lift": 2.33,
+     "win_with": 100.0,
+     "win_without": 100.0
+    },
+    {
+     "item": "aghanims_shard",
+     "share": 0.5,
+     "elsewhere": 0.398,
+     "lift": 1.26,
+     "win_with": 100.0,
+     "win_without": 100.0
+    },
+    {
+     "item": "magic_wand",
      "share": 1.0,
-     "elsewhere": 0.223,
-     "lift": 4.49,
+     "elsewhere": 0.811,
+     "lift": 1.23,
      "win_with": 100.0,
      "win_without": null
     },
     {
-     "item": "aghanims_shard",
+     "item": "staff_of_wizardry",
+     "share": 0.5,
+     "elsewhere": 0.459,
+     "lift": 1.09,
+     "win_with": 100.0,
+     "win_without": 100.0
+    },
+    {
+     "item": "ward_dispenser",
      "share": 1.0,
-     "elsewhere": 0.419,
-     "lift": 2.39,
+     "elsewhere": 0.975,
+     "lift": 1.03,
+     "win_with": 100.0,
+     "win_without": null
+    },
+    {
+     "item": "arcane_boots",
+     "share": 1.0,
+     "elsewhere": 0.979,
+     "lift": 1.02,
+     "win_with": 100.0,
+     "win_without": null
+    },
+    {
+     "item": "ring_of_basilius",
+     "share": 1.0,
+     "elsewhere": 0.986,
+     "lift": 1.01,
      "win_with": 100.0,
      "win_without": null
     },
     {
      "item": "glimmer_cape",
-     "share": 1.0,
-     "elsewhere": 0.715,
-     "lift": 1.4,
+     "share": 0.5,
+     "elsewhere": 0.683,
+     "lift": 0.73,
      "win_with": 100.0,
-     "win_without": null
+     "win_without": 100.0
+    }
+   ]
+  },
+  "illusions": {
+   "games": 46,
+   "win": 52.2,
+   "items": [
+    {
+     "item": "aether_lens",
+     "share": 0.174,
+     "elsewhere": 0.044,
+     "lift": 3.93,
+     "win_with": 87.5,
+     "win_without": 44.7
+    },
+    {
+     "item": "blink",
+     "share": 0.13,
+     "elsewhere": 0.049,
+     "lift": 2.69,
+     "win_with": 83.3,
+     "win_without": 47.5
+    },
+    {
+     "item": "aghanims_shard",
+     "share": 0.5,
+     "elsewhere": 0.388,
+     "lift": 1.29,
+     "win_with": 65.2,
+     "win_without": 39.1
+    },
+    {
+     "item": "ultimate_scepter",
+     "share": 0.174,
+     "elsewhere": 0.154,
+     "lift": 1.13,
+     "win_with": 75.0,
+     "win_without": 47.4
+    },
+    {
+     "item": "glimmer_cape",
+     "share": 0.739,
+     "elsewhere": 0.677,
+     "lift": 1.09,
+     "win_with": 58.8,
+     "win_without": 33.3
+    },
+    {
+     "item": "ogre_axe",
+     "share": 0.283,
+     "elsewhere": 0.264,
+     "lift": 1.07,
+     "win_with": 76.9,
+     "win_without": 42.4
     },
     {
      "item": "magic_wand",
-     "share": 1.0,
+     "share": 0.848,
      "elsewhere": 0.808,
-     "lift": 1.24,
-     "win_with": 100.0,
-     "win_without": null
+     "lift": 1.05,
+     "win_with": 53.8,
+     "win_without": 42.9
+    },
+    {
+     "item": "point_booster",
+     "share": 0.283,
+     "elsewhere": 0.268,
+     "lift": 1.05,
+     "win_with": 84.6,
+     "win_without": 39.4
+    },
+    {
+     "item": "staff_of_wizardry",
+     "share": 0.478,
+     "elsewhere": 0.458,
+     "lift": 1.04,
+     "win_with": 72.7,
+     "win_without": 33.3
     },
     {
      "item": "ward_dispenser",
      "share": 1.0,
      "elsewhere": 0.973,
      "lift": 1.03,
-     "win_with": 100.0,
-     "win_without": null
-    },
-    {
-     "item": "ring_of_basilius",
-     "share": 1.0,
-     "elsewhere": 0.992,
-     "lift": 1.01,
-     "win_with": 100.0,
+     "win_with": 52.2,
      "win_without": null
     },
     {
      "item": "arcane_boots",
-     "share": 1.0,
-     "elsewhere": 0.99,
-     "lift": 1.01,
-     "win_with": 100.0,
-     "win_without": null
-    }
-   ]
-  },
-  "illusions": {
-   "games": 41,
-   "win": 48.8,
-   "items": [
-    {
-     "item": "aether_lens",
-     "share": 0.146,
-     "elsewhere": 0.047,
-     "lift": 3.1,
-     "win_with": 83.3,
-     "win_without": 42.9
-    },
-    {
-     "item": "aghanims_shard",
-     "share": 0.561,
-     "elsewhere": 0.407,
-     "lift": 1.38,
-     "win_with": 65.2,
-     "win_without": 27.8
-    },
-    {
-     "item": "ultimate_scepter",
-     "share": 0.195,
-     "elsewhere": 0.153,
-     "lift": 1.28,
-     "win_with": 75.0,
-     "win_without": 42.4
-    },
-    {
-     "item": "ogre_axe",
-     "share": 0.317,
-     "elsewhere": 0.267,
-     "lift": 1.19,
-     "win_with": 76.9,
-     "win_without": 35.7
-    },
-    {
-     "item": "point_booster",
-     "share": 0.317,
-     "elsewhere": 0.272,
-     "lift": 1.17,
-     "win_with": 84.6,
-     "win_without": 32.1
-    },
-    {
-     "item": "glimmer_cape",
-     "share": 0.78,
-     "elsewhere": 0.71,
-     "lift": 1.1,
-     "win_with": 56.2,
-     "win_without": 22.2
-    },
-    {
-     "item": "blade_of_alacrity",
-     "share": 0.22,
-     "elsewhere": 0.204,
-     "lift": 1.07,
-     "win_with": 77.8,
-     "win_without": 40.6
-    },
-    {
-     "item": "staff_of_wizardry",
-     "share": 0.488,
-     "elsewhere": 0.461,
-     "lift": 1.06,
-     "win_with": 70.0,
-     "win_without": 28.6
-    },
-    {
-     "item": "magic_wand",
-     "share": 0.854,
-     "elsewhere": 0.804,
-     "lift": 1.06,
-     "win_with": 48.6,
-     "win_without": 50.0
-    },
-    {
-     "item": "ward_dispenser",
-     "share": 1.0,
-     "elsewhere": 0.971,
-     "lift": 1.03,
-     "win_with": 48.8,
-     "win_without": null
+     "share": 0.978,
+     "elsewhere": 0.979,
+     "lift": 1.0,
+     "win_with": 51.1,
+     "win_without": 100.0
     },
     {
      "item": "ring_of_basilius",
-     "share": 1.0,
-     "elsewhere": 0.991,
-     "lift": 1.01,
-     "win_with": 48.8,
-     "win_without": null
-    },
-    {
-     "item": "arcane_boots",
-     "share": 1.0,
-     "elsewhere": 0.989,
-     "lift": 1.01,
-     "win_with": 48.8,
-     "win_without": null
+     "share": 0.978,
+     "elsewhere": 0.987,
+     "lift": 0.99,
+     "win_with": 51.1,
+     "win_without": 100.0
     }
    ]
   },
   "invisibility": {
-   "games": 114,
-   "win": 45.6,
+   "games": 123,
+   "win": 44.7,
    "items": [
     {
      "item": "ghost",
-     "share": 0.351,
-     "elsewhere": 0.185,
-     "lift": 1.89,
-     "win_with": 57.5,
-     "win_without": 39.2
+     "share": 0.333,
+     "elsewhere": 0.179,
+     "lift": 1.86,
+     "win_with": 58.5,
+     "win_without": 37.8
     },
     {
      "item": "headdress",
-     "share": 0.123,
-     "elsewhere": 0.083,
-     "lift": 1.47,
-     "win_with": 42.9,
-     "win_without": 46.0
+     "share": 0.122,
+     "elsewhere": 0.078,
+     "lift": 1.56,
+     "win_with": 46.7,
+     "win_without": 44.4
     },
     {
      "item": "pavise",
-     "share": 0.263,
-     "elsewhere": 0.215,
-     "lift": 1.22,
-     "win_with": 40.0,
-     "win_without": 47.6
-    },
-    {
-     "item": "solar_crest",
-     "share": 0.237,
-     "elsewhere": 0.204,
-     "lift": 1.16,
-     "win_with": 44.4,
+     "share": 0.293,
+     "elsewhere": 0.244,
+     "lift": 1.2,
+     "win_with": 41.7,
      "win_without": 46.0
     },
     {
-     "item": "force_staff",
-     "share": 0.202,
-     "elsewhere": 0.183,
-     "lift": 1.1,
-     "win_with": 52.2,
-     "win_without": 44.0
-    },
-    {
-     "item": "glimmer_cape",
-     "share": 0.737,
-     "elsewhere": 0.71,
-     "lift": 1.04,
-     "win_with": 47.6,
-     "win_without": 40.0
+     "item": "solar_crest",
+     "share": 0.268,
+     "elsewhere": 0.234,
+     "lift": 1.15,
+     "win_with": 45.5,
+     "win_without": 44.4
     },
     {
      "item": "ward_dispenser",
      "share": 1.0,
-     "elsewhere": 0.965,
-     "lift": 1.04,
-     "win_with": 45.6,
-     "win_without": null
-    },
-    {
-     "item": "ring_of_basilius",
-     "share": 1.0,
-     "elsewhere": 0.989,
-     "lift": 1.01,
-     "win_with": 45.6,
-     "win_without": null
-    },
-    {
-     "item": "arcane_boots",
-     "share": 1.0,
-     "elsewhere": 0.987,
-     "lift": 1.01,
-     "win_with": 45.6,
+     "elsewhere": 0.967,
+     "lift": 1.03,
+     "win_with": 44.7,
      "win_without": null
     },
     {
      "item": "magic_wand",
-     "share": 0.816,
+     "share": 0.829,
      "elsewhere": 0.806,
-     "lift": 1.01,
-     "win_with": 45.2,
+     "lift": 1.03,
+     "win_with": 44.1,
      "win_without": 47.6
     },
     {
+     "item": "glimmer_cape",
+     "share": 0.691,
+     "elsewhere": 0.68,
+     "lift": 1.02,
+     "win_with": 47.1,
+     "win_without": 39.5
+    },
+    {
+     "item": "arcane_boots",
+     "share": 0.992,
+     "elsewhere": 0.975,
+     "lift": 1.02,
+     "win_with": 44.3,
+     "win_without": 100.0
+    },
+    {
+     "item": "ring_of_basilius",
+     "share": 0.992,
+     "elsewhere": 0.985,
+     "lift": 1.01,
+     "win_with": 44.3,
+     "win_without": 100.0
+    },
+    {
+     "item": "force_staff",
+     "share": 0.187,
+     "elsewhere": 0.194,
+     "lift": 0.96,
+     "win_with": 52.2,
+     "win_without": 43.0
+    },
+    {
      "item": "staff_of_wizardry",
-     "share": 0.421,
-     "elsewhere": 0.476,
-     "lift": 0.88,
-     "win_with": 54.2,
-     "win_without": 39.4
+     "share": 0.398,
+     "elsewhere": 0.479,
+     "lift": 0.83,
+     "win_with": 55.1,
+     "win_without": 37.8
     },
     {
      "item": "aghanims_shard",
-     "share": 0.351,
-     "elsewhere": 0.441,
-     "lift": 0.8,
+     "share": 0.325,
+     "elsewhere": 0.421,
+     "lift": 0.77,
      "win_with": 47.5,
-     "win_without": 44.6
+     "win_without": 43.4
     }
    ]
   },
   "healing": {
-   "games": 60,
-   "win": 41.7,
+   "games": 63,
+   "win": 42.9,
    "items": [
     {
      "item": "great_famango",
-     "share": 0.117,
-     "elsewhere": 0.073,
-     "lift": 1.6,
-     "win_with": 57.1,
-     "win_without": 39.6
-    },
-    {
-     "item": "solar_crest",
-     "share": 0.283,
-     "elsewhere": 0.202,
-     "lift": 1.4,
-     "win_with": 47.1,
-     "win_without": 39.5
+     "share": 0.127,
+     "elsewhere": 0.081,
+     "lift": 1.57,
+     "win_with": 50.0,
+     "win_without": 41.8
     },
     {
      "item": "blade_of_alacrity",
-     "share": 0.267,
-     "elsewhere": 0.197,
-     "lift": 1.35,
-     "win_with": 56.2,
-     "win_without": 36.4
-    },
-    {
-     "item": "pavise",
-     "share": 0.283,
-     "elsewhere": 0.218,
-     "lift": 1.3,
-     "win_with": 47.1,
-     "win_without": 39.5
+     "share": 0.27,
+     "elsewhere": 0.195,
+     "lift": 1.39,
+     "win_with": 58.8,
+     "win_without": 37.0
     },
     {
      "item": "ogre_axe",
      "share": 0.317,
-     "elsewhere": 0.265,
-     "lift": 1.19,
-     "win_with": 47.4,
-     "win_without": 39.0
+     "elsewhere": 0.258,
+     "lift": 1.23,
+     "win_with": 50.0,
+     "win_without": 39.5
+    },
+    {
+     "item": "solar_crest",
+     "share": 0.286,
+     "elsewhere": 0.236,
+     "lift": 1.21,
+     "win_with": 50.0,
+     "win_without": 40.0
+    },
+    {
+     "item": "pavise",
+     "share": 0.286,
+     "elsewhere": 0.252,
+     "lift": 1.14,
+     "win_with": 50.0,
+     "win_without": 40.0
     },
     {
      "item": "ultimate_scepter",
-     "share": 0.167,
-     "elsewhere": 0.155,
-     "lift": 1.08,
-     "win_with": 60.0,
-     "win_without": 38.0
+     "share": 0.175,
+     "elsewhere": 0.153,
+     "lift": 1.14,
+     "win_with": 63.6,
+     "win_without": 38.5
     },
     {
      "item": "ghost",
-     "share": 0.233,
-     "elsewhere": 0.223,
+     "share": 0.238,
+     "elsewhere": 0.212,
+     "lift": 1.12,
+     "win_with": 40.0,
+     "win_without": 43.8
+    },
+    {
+     "item": "glimmer_cape",
+     "share": 0.714,
+     "elsewhere": 0.678,
      "lift": 1.05,
-     "win_with": 35.7,
-     "win_without": 43.5
+     "win_with": 44.4,
+     "win_without": 38.9
     },
     {
      "item": "ring_of_basilius",
      "share": 1.0,
-     "elsewhere": 0.991,
-     "lift": 1.01,
-     "win_with": 41.7,
-     "win_without": null
-    },
-    {
-     "item": "arcane_boots",
-     "share": 1.0,
-     "elsewhere": 0.988,
-     "lift": 1.01,
-     "win_with": 41.7,
+     "elsewhere": 0.985,
+     "lift": 1.02,
+     "win_with": 42.9,
      "win_without": null
     },
     {
      "item": "ward_dispenser",
-     "share": 0.983,
-     "elsewhere": 0.972,
+     "share": 0.984,
+     "elsewhere": 0.974,
      "lift": 1.01,
-     "win_with": 42.4,
+     "win_with": 43.5,
      "win_without": 0.0
     },
     {
-     "item": "glimmer_cape",
-     "share": 0.717,
-     "elsewhere": 0.716,
-     "lift": 1.0,
-     "win_with": 44.2,
-     "win_without": 35.3
+     "item": "arcane_boots",
+     "share": 0.984,
+     "elsewhere": 0.978,
+     "lift": 1.01,
+     "win_with": 41.9,
+     "win_without": 100.0
     },
     {
      "item": "magic_wand",
-     "share": 0.75,
-     "elsewhere": 0.817,
-     "lift": 0.92,
-     "win_with": 46.7,
+     "share": 0.762,
+     "elsewhere": 0.818,
+     "lift": 0.93,
+     "win_with": 47.9,
      "win_without": 26.7
     }
    ]
   },
   "escape": {
-   "games": 174,
-   "win": 42.5,
+   "games": 183,
+   "win": 41.5,
    "items": [
     {
      "item": "pavise",
-     "share": 0.339,
-     "elsewhere": 0.163,
-     "lift": 2.07,
-     "win_with": 44.1,
-     "win_without": 41.7
+     "share": 0.35,
+     "elsewhere": 0.205,
+     "lift": 1.71,
+     "win_with": 42.2,
+     "win_without": 41.2
     },
     {
      "item": "solar_crest",
-     "share": 0.316,
-     "elsewhere": 0.154,
-     "lift": 2.05,
-     "win_with": 47.3,
-     "win_without": 40.3
+     "share": 0.328,
+     "elsewhere": 0.196,
+     "lift": 1.67,
+     "win_with": 45.0,
+     "win_without": 39.8
     },
     {
      "item": "great_famango",
-     "share": 0.103,
-     "elsewhere": 0.064,
-     "lift": 1.61,
-     "win_with": 61.1,
-     "win_without": 40.4
+     "share": 0.109,
+     "elsewhere": 0.074,
+     "lift": 1.47,
+     "win_with": 55.0,
+     "win_without": 39.9
     },
     {
      "item": "headdress",
-     "share": 0.109,
-     "elsewhere": 0.083,
-     "lift": 1.31,
+     "share": 0.104,
+     "elsewhere": 0.08,
+     "lift": 1.3,
      "win_with": 68.4,
-     "win_without": 39.4
-    },
-    {
-     "item": "magic_wand",
-     "share": 0.816,
-     "elsewhere": 0.804,
-     "lift": 1.01,
-     "win_with": 45.8,
-     "win_without": 28.1
+     "win_without": 38.4
     },
     {
      "item": "arcane_boots",
      "share": 0.989,
-     "elsewhere": 0.99,
-     "lift": 1.0,
-     "win_with": 43.0,
+     "elsewhere": 0.973,
+     "lift": 1.02,
+     "win_with": 42.0,
      "win_without": 0.0
     },
     {
+     "item": "magic_wand",
+     "share": 0.814,
+     "elsewhere": 0.81,
+     "lift": 1.01,
+     "win_with": 44.3,
+     "win_without": 29.4
+    },
+    {
      "item": "ward_dispenser",
-     "share": 0.971,
-     "elsewhere": 0.974,
+     "share": 0.973,
+     "elsewhere": 0.976,
      "lift": 1.0,
-     "win_with": 43.8,
+     "win_with": 42.7,
      "win_without": 0.0
     },
     {
      "item": "ring_of_basilius",
      "share": 0.989,
-     "elsewhere": 0.994,
-     "lift": 0.99,
-     "win_with": 43.0,
+     "elsewhere": 0.985,
+     "lift": 1.0,
+     "win_with": 42.0,
      "win_without": 0.0
     },
     {
      "item": "glimmer_cape",
-     "share": 0.644,
-     "elsewhere": 0.756,
-     "lift": 0.85,
-     "win_with": 48.2,
-     "win_without": 32.3
+     "share": 0.628,
+     "elsewhere": 0.712,
+     "lift": 0.88,
+     "win_with": 47.8,
+     "win_without": 30.9
     },
     {
      "item": "staff_of_wizardry",
-     "share": 0.414,
+     "share": 0.404,
      "elsewhere": 0.49,
-     "lift": 0.84,
+     "lift": 0.83,
      "win_with": 48.6,
-     "win_without": 38.2
+     "win_without": 36.7
     },
     {
      "item": "blade_of_alacrity",
-     "share": 0.178,
-     "elsewhere": 0.221,
-     "lift": 0.81,
-     "win_with": 61.3,
-     "win_without": 38.5
+     "share": 0.175,
+     "elsewhere": 0.22,
+     "lift": 0.8,
+     "win_with": 62.5,
+     "win_without": 37.1
     },
     {
      "item": "ghost",
-     "share": 0.195,
-     "elsewhere": 0.24,
-     "lift": 0.81,
+     "share": 0.186,
+     "elsewhere": 0.231,
+     "lift": 0.8,
      "win_with": 44.1,
-     "win_without": 42.1
+     "win_without": 40.9
     }
    ]
   },
   "break": {
-   "games": 45,
-   "win": 51.1,
+   "games": 46,
+   "win": 52.2,
    "items": [
     {
-     "item": "solar_crest",
-     "share": 0.333,
-     "elsewhere": 0.2,
-     "lift": 1.67,
+     "item": "ghost",
+     "share": 0.326,
+     "elsewhere": 0.205,
+     "lift": 1.59,
      "win_with": 46.7,
+     "win_without": 54.8
+    },
+    {
+     "item": "solar_crest",
+     "share": 0.348,
+     "elsewhere": 0.232,
+     "lift": 1.5,
+     "win_with": 50.0,
      "win_without": 53.3
     },
     {
      "item": "pavise",
-     "share": 0.333,
-     "elsewhere": 0.215,
-     "lift": 1.55,
-     "win_with": 46.7,
+     "share": 0.348,
+     "elsewhere": 0.247,
+     "lift": 1.41,
+     "win_with": 50.0,
      "win_without": 53.3
     },
     {
-     "item": "ghost",
-     "share": 0.311,
-     "elsewhere": 0.215,
-     "lift": 1.44,
-     "win_with": 42.9,
-     "win_without": 54.8
-    },
-    {
      "item": "force_staff",
-     "share": 0.222,
-     "elsewhere": 0.184,
-     "lift": 1.21,
+     "share": 0.217,
+     "elsewhere": 0.19,
+     "lift": 1.14,
      "win_with": 50.0,
-     "win_without": 51.4
+     "win_without": 52.8
     },
     {
      "item": "blade_of_alacrity",
-     "share": 0.222,
-     "elsewhere": 0.204,
-     "lift": 1.09,
+     "share": 0.217,
+     "elsewhere": 0.203,
+     "lift": 1.07,
      "win_with": 70.0,
-     "win_without": 45.7
+     "win_without": 47.2
     },
     {
      "item": "ogre_axe",
-     "share": 0.289,
-     "elsewhere": 0.27,
+     "share": 0.283,
+     "elsewhere": 0.264,
      "lift": 1.07,
      "win_with": 61.5,
-     "win_without": 46.9
+     "win_without": 48.5
     },
     {
      "item": "magic_wand",
-     "share": 0.822,
-     "elsewhere": 0.807,
+     "share": 0.826,
+     "elsewhere": 0.81,
      "lift": 1.02,
-     "win_with": 51.4,
+     "win_with": 52.6,
      "win_without": 50.0
     },
     {
      "item": "ring_of_basilius",
      "share": 1.0,
-     "elsewhere": 0.991,
+     "elsewhere": 0.985,
      "lift": 1.01,
-     "win_with": 51.1,
+     "win_with": 52.2,
      "win_without": null
-    },
-    {
-     "item": "staff_of_wizardry",
-     "share": 0.467,
-     "elsewhere": 0.463,
-     "lift": 1.01,
-     "win_with": 61.9,
-     "win_without": 41.7
     },
     {
      "item": "arcane_boots",
-     "share": 1.0,
-     "elsewhere": 0.989,
-     "lift": 1.01,
+     "share": 0.978,
+     "elsewhere": 0.979,
+     "lift": 1.0,
      "win_with": 51.1,
-     "win_without": null
+     "win_without": 100.0
+    },
+    {
+     "item": "staff_of_wizardry",
+     "share": 0.457,
+     "elsewhere": 0.46,
+     "lift": 0.99,
+     "win_with": 61.9,
+     "win_without": 44.0
     },
     {
      "item": "aghanims_shard",
-     "share": 0.4,
-     "elsewhere": 0.422,
-     "lift": 0.95,
+     "share": 0.391,
+     "elsewhere": 0.399,
+     "lift": 0.98,
      "win_with": 72.2,
-     "win_without": 37.0
+     "win_without": 39.3
     },
     {
      "item": "ward_dispenser",
-     "share": 0.933,
-     "elsewhere": 0.977,
+     "share": 0.935,
+     "elsewhere": 0.979,
      "lift": 0.95,
-     "win_with": 52.4,
+     "win_with": 53.5,
      "win_without": 33.3
     }
    ]
   },
   "jumpers": {
-   "games": 63,
-   "win": 57.1,
+   "games": 68,
+   "win": 55.9,
    "items": [
     {
      "item": "aghanims_shard",
-     "share": 0.556,
-     "elsewhere": 0.4,
-     "lift": 1.39,
-     "win_with": 65.7,
-     "win_without": 46.4
+     "share": 0.529,
+     "elsewhere": 0.378,
+     "lift": 1.4,
+     "win_with": 63.9,
+     "win_without": 46.9
     },
     {
      "item": "staff_of_wizardry",
-     "share": 0.524,
-     "elsewhere": 0.454,
-     "lift": 1.15,
-     "win_with": 60.6,
-     "win_without": 53.3
-    },
-    {
-     "item": "glimmer_cape",
-     "share": 0.794,
-     "elsewhere": 0.704,
-     "lift": 1.13,
-     "win_with": 60.0,
-     "win_without": 46.2
-    },
-    {
-     "item": "point_booster",
-     "share": 0.302,
-     "elsewhere": 0.272,
-     "lift": 1.11,
-     "win_with": 73.7,
+     "share": 0.529,
+     "elsewhere": 0.449,
+     "lift": 1.18,
+     "win_with": 61.1,
      "win_without": 50.0
     },
     {
-     "item": "ghost",
-     "share": 0.238,
-     "elsewhere": 0.222,
-     "lift": 1.07,
-     "win_with": 86.7,
-     "win_without": 47.9
+     "item": "point_booster",
+     "share": 0.309,
+     "elsewhere": 0.263,
+     "lift": 1.17,
+     "win_with": 71.4,
+     "win_without": 48.9
     },
     {
-     "item": "solar_crest",
-     "share": 0.222,
-     "elsewhere": 0.21,
-     "lift": 1.06,
-     "win_with": 50.0,
-     "win_without": 59.2
+     "item": "blade_of_alacrity",
+     "share": 0.221,
+     "elsewhere": 0.201,
+     "lift": 1.1,
+     "win_with": 73.3,
+     "win_without": 50.9
+    },
+    {
+     "item": "glimmer_cape",
+     "share": 0.735,
+     "elsewhere": 0.675,
+     "lift": 1.09,
+     "win_with": 60.0,
+     "win_without": 44.4
     },
     {
      "item": "magic_wand",
-     "share": 0.841,
-     "elsewhere": 0.804,
-     "lift": 1.05,
-     "win_with": 60.4,
+     "share": 0.853,
+     "elsewhere": 0.805,
+     "lift": 1.06,
+     "win_with": 58.6,
      "win_without": 40.0
+    },
+    {
+     "item": "solar_crest",
+     "share": 0.25,
+     "elsewhere": 0.241,
+     "lift": 1.04,
+     "win_with": 47.1,
+     "win_without": 58.8
+    },
+    {
+     "item": "ghost",
+     "share": 0.221,
+     "elsewhere": 0.215,
+     "lift": 1.03,
+     "win_with": 86.7,
+     "win_without": 47.2
     },
     {
      "item": "ring_of_basilius",
      "share": 1.0,
-     "elsewhere": 0.991,
-     "lift": 1.01,
-     "win_with": 57.1,
+     "elsewhere": 0.985,
+     "lift": 1.02,
+     "win_with": 55.9,
      "win_without": null
     },
     {
      "item": "arcane_boots",
      "share": 1.0,
-     "elsewhere": 0.988,
-     "lift": 1.01,
-     "win_with": 57.1,
+     "elsewhere": 0.976,
+     "lift": 1.02,
+     "win_with": 55.9,
      "win_without": null
     },
     {
-     "item": "blade_of_alacrity",
-     "share": 0.206,
-     "elsewhere": 0.206,
-     "lift": 1.0,
-     "win_with": 76.9,
-     "win_without": 52.0
-    },
-    {
      "item": "ward_dispenser",
-     "share": 0.968,
-     "elsewhere": 0.974,
+     "share": 0.971,
+     "elsewhere": 0.976,
      "lift": 0.99,
-     "win_with": 57.4,
+     "win_with": 56.1,
      "win_without": 50.0
     },
     {
      "item": "pavise",
-     "share": 0.222,
-     "elsewhere": 0.227,
-     "lift": 0.98,
-     "win_with": 50.0,
-     "win_without": 59.2
+     "share": 0.25,
+     "elsewhere": 0.257,
+     "lift": 0.97,
+     "win_with": 47.1,
+     "win_without": 58.8
     }
    ]
   },
   "targeted_jumpers": {
-   "games": 57,
-   "win": 59.6,
+   "games": 59,
+   "win": 59.3,
    "items": [
     {
      "item": "aghanims_shard",
-     "share": 0.596,
-     "elsewhere": 0.396,
-     "lift": 1.51,
-     "win_with": 67.6,
-     "win_without": 47.8
+     "share": 0.593,
+     "elsewhere": 0.373,
+     "lift": 1.59,
+     "win_with": 65.7,
+     "win_without": 50.0
     },
     {
      "item": "point_booster",
-     "share": 0.333,
-     "elsewhere": 0.268,
-     "lift": 1.24,
-     "win_with": 73.7,
-     "win_without": 52.6
+     "share": 0.339,
+     "elsewhere": 0.26,
+     "lift": 1.3,
+     "win_with": 70.0,
+     "win_without": 53.8
     },
     {
      "item": "staff_of_wizardry",
-     "share": 0.544,
-     "elsewhere": 0.452,
-     "lift": 1.2,
-     "win_with": 61.3,
+     "share": 0.559,
+     "elsewhere": 0.447,
+     "lift": 1.25,
+     "win_with": 60.6,
      "win_without": 57.7
     },
     {
-     "item": "glimmer_cape",
-     "share": 0.807,
-     "elsewhere": 0.704,
-     "lift": 1.15,
-     "win_with": 60.9,
-     "win_without": 54.5
+     "item": "blade_of_alacrity",
+     "share": 0.237,
+     "elsewhere": 0.2,
+     "lift": 1.19,
+     "win_with": 71.4,
+     "win_without": 55.6
     },
     {
-     "item": "blade_of_alacrity",
-     "share": 0.228,
-     "elsewhere": 0.203,
-     "lift": 1.12,
-     "win_with": 76.9,
-     "win_without": 54.5
+     "item": "glimmer_cape",
+     "share": 0.78,
+     "elsewhere": 0.67,
+     "lift": 1.16,
+     "win_with": 60.9,
+     "win_without": 53.8
     },
     {
      "item": "magic_wand",
-     "share": 0.86,
-     "elsewhere": 0.802,
+     "share": 0.864,
+     "elsewhere": 0.805,
      "lift": 1.07,
-     "win_with": 63.3,
+     "win_with": 62.7,
      "win_without": 37.5
     },
     {
      "item": "ghost",
-     "share": 0.228,
-     "elsewhere": 0.224,
-     "lift": 1.02,
+     "share": 0.22,
+     "elsewhere": 0.215,
+     "lift": 1.03,
      "win_with": 84.6,
-     "win_without": 52.3
+     "win_without": 52.2
     },
     {
-     "item": "ultimate_scepter",
-     "share": 0.158,
-     "elsewhere": 0.156,
-     "lift": 1.01,
-     "win_with": 77.8,
-     "win_without": 56.2
+     "item": "ogre_axe",
+     "share": 0.271,
+     "elsewhere": 0.265,
+     "lift": 1.02,
+     "win_with": 75.0,
+     "win_without": 53.5
     },
     {
      "item": "ring_of_basilius",
      "share": 1.0,
-     "elsewhere": 0.991,
-     "lift": 1.01,
-     "win_with": 59.6,
+     "elsewhere": 0.985,
+     "lift": 1.02,
+     "win_with": 59.3,
      "win_without": null
     },
     {
      "item": "arcane_boots",
      "share": 1.0,
-     "elsewhere": 0.988,
-     "lift": 1.01,
-     "win_with": 59.6,
+     "elsewhere": 0.976,
+     "lift": 1.02,
+     "win_with": 59.3,
      "win_without": null
     },
     {
      "item": "ward_dispenser",
-     "share": 0.982,
-     "elsewhere": 0.972,
+     "share": 0.983,
+     "elsewhere": 0.974,
      "lift": 1.01,
-     "win_with": 58.9,
+     "win_with": 58.6,
      "win_without": 100.0
     },
     {
-     "item": "solar_crest",
-     "share": 0.211,
-     "elsewhere": 0.212,
-     "lift": 0.99,
-     "win_with": 58.3,
-     "win_without": 60.0
+     "item": "ultimate_scepter",
+     "share": 0.153,
+     "elsewhere": 0.156,
+     "lift": 0.98,
+     "win_with": 77.8,
+     "win_without": 56.0
     }
    ]
   },
   "illusion_clearers": {
-   "games": 274,
-   "win": 44.5,
+   "games": 285,
+   "win": 44.6,
    "items": [
     {
      "item": "aghanims_shard",
-     "share": 0.464,
-     "elsewhere": 0.363,
-     "lift": 1.28,
-     "win_with": 48.8,
-     "win_without": 40.8
-    },
-    {
-     "item": "glimmer_cape",
-     "share": 0.745,
-     "elsewhere": 0.679,
-     "lift": 1.1,
-     "win_with": 46.6,
-     "win_without": 38.6
+     "share": 0.449,
+     "elsewhere": 0.336,
+     "lift": 1.34,
+     "win_with": 48.4,
+     "win_without": 41.4
     },
     {
      "item": "ogre_axe",
-     "share": 0.281,
-     "elsewhere": 0.259,
-     "lift": 1.08,
-     "win_with": 53.2,
-     "win_without": 41.1
+     "share": 0.284,
+     "elsewhere": 0.243,
+     "lift": 1.17,
+     "win_with": 53.1,
+     "win_without": 41.2
+    },
+    {
+     "item": "glimmer_cape",
+     "share": 0.726,
+     "elsewhere": 0.63,
+     "lift": 1.15,
+     "win_with": 46.9,
+     "win_without": 38.5
     },
     {
      "item": "staff_of_wizardry",
-     "share": 0.471,
-     "elsewhere": 0.453,
-     "lift": 1.04,
-     "win_with": 54.3,
-     "win_without": 35.9
-    },
-    {
-     "item": "arcane_boots",
-     "share": 0.989,
-     "elsewhere": 0.991,
-     "lift": 1.0,
-     "win_with": 44.6,
-     "win_without": 33.3
+     "share": 0.47,
+     "elsewhere": 0.447,
+     "lift": 1.05,
+     "win_with": 54.5,
+     "win_without": 35.8
     },
     {
      "item": "magic_wand",
-     "share": 0.81,
-     "elsewhere": 0.807,
-     "lift": 1.0,
-     "win_with": 47.7,
-     "win_without": 30.8
+     "share": 0.814,
+     "elsewhere": 0.809,
+     "lift": 1.01,
+     "win_with": 47.4,
+     "win_without": 32.1
     },
     {
      "item": "ring_of_basilius",
-     "share": 0.989,
-     "elsewhere": 0.995,
+     "share": 0.982,
+     "elsewhere": 0.991,
      "lift": 0.99,
      "win_with": 44.6,
-     "win_without": 33.3
+     "win_without": 40.0
+    },
+    {
+     "item": "arcane_boots",
+     "share": 0.975,
+     "elsewhere": 0.983,
+     "lift": 0.99,
+     "win_with": 44.6,
+     "win_without": 42.9
+    },
+    {
+     "item": "point_booster",
+     "share": 0.267,
+     "elsewhere": 0.272,
+     "lift": 0.98,
+     "win_with": 52.6,
+     "win_without": 41.6
     },
     {
      "item": "ward_dispenser",
-     "share": 0.96,
+     "share": 0.961,
      "elsewhere": 0.991,
      "lift": 0.97,
      "win_with": 44.9,
      "win_without": 36.4
     },
     {
-     "item": "point_booster",
-     "share": 0.263,
-     "elsewhere": 0.292,
-     "lift": 0.9,
-     "win_with": 52.8,
-     "win_without": 41.6
-    },
-    {
      "item": "blade_of_alacrity",
-     "share": 0.193,
-     "elsewhere": 0.222,
-     "lift": 0.87,
-     "win_with": 54.7,
+     "share": 0.2,
+     "elsewhere": 0.209,
+     "lift": 0.96,
+     "win_with": 54.4,
      "win_without": 42.1
     },
     {
-     "item": "force_staff",
-     "share": 0.175,
-     "elsewhere": 0.203,
-     "lift": 0.86,
-     "win_with": 54.2,
-     "win_without": 42.5
+     "item": "ultimate_scepter",
+     "share": 0.147,
+     "elsewhere": 0.166,
+     "lift": 0.89,
+     "win_with": 50.0,
+     "win_without": 43.6
     },
     {
-     "item": "solar_crest",
-     "share": 0.193,
-     "elsewhere": 0.236,
-     "lift": 0.82,
-     "win_with": 52.8,
-     "win_without": 42.5
+     "item": "force_staff",
+     "share": 0.172,
+     "elsewhere": 0.217,
+     "lift": 0.79,
+     "win_with": 55.1,
+     "win_without": 42.4
     }
    ]
   },
   "magic_lineup": {
-   "games": 37,
-   "win": 40.5,
+   "games": 38,
+   "win": 42.1,
    "items": [
     {
      "item": "point_booster",
-     "share": 0.351,
-     "elsewhere": 0.269,
-     "lift": 1.3,
-     "win_with": 53.8,
+     "share": 0.368,
+     "elsewhere": 0.261,
+     "lift": 1.41,
+     "win_with": 57.1,
      "win_without": 33.3
     },
     {
      "item": "ultimate_scepter",
-     "share": 0.189,
-     "elsewhere": 0.154,
-     "lift": 1.23,
-     "win_with": 42.9,
+     "share": 0.211,
+     "elsewhere": 0.151,
+     "lift": 1.39,
+     "win_with": 50.0,
      "win_without": 40.0
     },
     {
-     "item": "headdress",
-     "share": 0.108,
-     "elsewhere": 0.091,
-     "lift": 1.18,
-     "win_with": 50.0,
-     "win_without": 39.4
-    },
-    {
      "item": "glimmer_cape",
-     "share": 0.811,
-     "elsewhere": 0.708,
-     "lift": 1.14,
-     "win_with": 40.0,
+     "share": 0.816,
+     "elsewhere": 0.672,
+     "lift": 1.21,
+     "win_with": 41.9,
      "win_without": 42.9
     },
     {
-     "item": "ghost",
-     "share": 0.243,
-     "elsewhere": 0.223,
-     "lift": 1.09,
-     "win_with": 44.4,
-     "win_without": 39.3
-    },
-    {
-     "item": "magic_wand",
-     "share": 0.865,
-     "elsewhere": 0.804,
-     "lift": 1.08,
-     "win_with": 46.9,
-     "win_without": 0.0
+     "item": "headdress",
+     "share": 0.105,
+     "elsewhere": 0.087,
+     "lift": 1.21,
+     "win_with": 50.0,
+     "win_without": 41.2
     },
     {
      "item": "blade_of_alacrity",
-     "share": 0.216,
-     "elsewhere": 0.205,
-     "lift": 1.06,
-     "win_with": 37.5,
+     "share": 0.237,
+     "elsewhere": 0.201,
+     "lift": 1.18,
+     "win_with": 44.4,
      "win_without": 41.4
     },
     {
-     "item": "aghanims_shard",
-     "share": 0.432,
-     "elsewhere": 0.419,
-     "lift": 1.03,
-     "win_with": 43.8,
-     "win_without": 38.1
+     "item": "ghost",
+     "share": 0.237,
+     "elsewhere": 0.214,
+     "lift": 1.11,
+     "win_with": 44.4,
+     "win_without": 41.4
     },
     {
-     "item": "ring_of_basilius",
-     "share": 1.0,
-     "elsewhere": 0.991,
-     "lift": 1.01,
-     "win_with": 40.5,
-     "win_without": null
+     "item": "ogre_axe",
+     "share": 0.289,
+     "elsewhere": 0.263,
+     "lift": 1.1,
+     "win_with": 45.5,
+     "win_without": 40.7
+    },
+    {
+     "item": "magic_wand",
+     "share": 0.868,
+     "elsewhere": 0.807,
+     "lift": 1.08,
+     "win_with": 48.5,
+     "win_without": 0.0
+    },
+    {
+     "item": "aghanims_shard",
+     "share": 0.421,
+     "elsewhere": 0.396,
+     "lift": 1.06,
+     "win_with": 43.8,
+     "win_without": 40.9
     },
     {
      "item": "arcane_boots",
      "share": 1.0,
-     "elsewhere": 0.989,
+     "elsewhere": 0.977,
+     "lift": 1.02,
+     "win_with": 42.1,
+     "win_without": null
+    },
+    {
+     "item": "ring_of_basilius",
+     "share": 1.0,
+     "elsewhere": 0.985,
      "lift": 1.01,
-     "win_with": 40.5,
+     "win_with": 42.1,
      "win_without": null
     },
     {
      "item": "ward_dispenser",
-     "share": 0.973,
-     "elsewhere": 0.973,
+     "share": 0.974,
+     "elsewhere": 0.975,
      "lift": 1.0,
-     "win_with": 41.7,
+     "win_with": 43.2,
      "win_without": 0.0
-    },
-    {
-     "item": "ogre_axe",
-     "share": 0.27,
-     "elsewhere": 0.272,
-     "lift": 0.99,
-     "win_with": 40.0,
-     "win_without": 40.7
     }
    ]
   },
   "physical_lineup": {
-   "games": 13,
-   "win": 61.5,
+   "games": 15,
+   "win": 60.0,
    "items": [
     {
      "item": "soul_ring",
-     "share": 0.154,
+     "share": 0.133,
      "elsewhere": 0.0,
      "lift": null,
+     "win_with": 50.0,
+     "win_without": 61.5
+    },
+    {
+     "item": "headdress",
+     "share": 0.267,
+     "elsewhere": 0.083,
+     "lift": 3.21,
      "win_with": 50.0,
      "win_without": 63.6
     },
     {
      "item": "aether_lens",
-     "share": 0.154,
+     "share": 0.133,
      "elsewhere": 0.053,
-     "lift": 2.91,
+     "lift": 2.49,
      "win_with": 100.0,
-     "win_without": 54.5
-    },
-    {
-     "item": "headdress",
-     "share": 0.231,
-     "elsewhere": 0.089,
-     "lift": 2.6,
-     "win_with": 33.3,
-     "win_without": 70.0
+     "win_without": 53.8
     },
     {
      "item": "mekansm",
-     "share": 0.154,
-     "elsewhere": 0.063,
-     "lift": 2.43,
+     "share": 0.133,
+     "elsewhere": 0.059,
+     "lift": 2.24,
      "win_with": 50.0,
-     "win_without": 63.6
+     "win_without": 61.5
     },
     {
      "item": "ghost",
-     "share": 0.385,
-     "elsewhere": 0.22,
-     "lift": 1.75,
-     "win_with": 60.0,
-     "win_without": 62.5
+     "share": 0.4,
+     "elsewhere": 0.21,
+     "lift": 1.91,
+     "win_with": 66.7,
+     "win_without": 55.6
     },
     {
      "item": "aghanims_shard",
-     "share": 0.692,
-     "elsewhere": 0.412,
-     "lift": 1.68,
+     "share": 0.6,
+     "elsewhere": 0.392,
+     "lift": 1.53,
      "win_with": 66.7,
      "win_without": 50.0
     },
     {
-     "item": "blade_of_alacrity",
-     "share": 0.231,
-     "elsewhere": 0.205,
-     "lift": 1.13,
-     "win_with": 66.7,
-     "win_without": 60.0
-    },
-    {
-     "item": "glimmer_cape",
-     "share": 0.769,
-     "elsewhere": 0.715,
-     "lift": 1.08,
-     "win_with": 70.0,
-     "win_without": 33.3
+     "item": "ward_dispenser",
+     "share": 1.0,
+     "elsewhere": 0.974,
+     "lift": 1.03,
+     "win_with": 60.0,
+     "win_without": null
     },
     {
      "item": "magic_wand",
-     "share": 0.846,
-     "elsewhere": 0.808,
-     "lift": 1.05,
-     "win_with": 54.5,
-     "win_without": 100.0
+     "share": 0.8,
+     "elsewhere": 0.812,
+     "lift": 0.99,
+     "win_with": 58.3,
+     "win_without": 66.7
     },
     {
-     "item": "ward_dispenser",
-     "share": 1.0,
-     "elsewhere": 0.973,
-     "lift": 1.03,
-     "win_with": 61.5,
-     "win_without": null
+     "item": "blade_of_alacrity",
+     "share": 0.2,
+     "elsewhere": 0.204,
+     "lift": 0.98,
+     "win_with": 66.7,
+     "win_without": 58.3
     },
     {
-     "item": "ring_of_basilius",
-     "share": 1.0,
-     "elsewhere": 0.992,
-     "lift": 1.01,
-     "win_with": 61.5,
-     "win_without": null
+     "item": "glimmer_cape",
+     "share": 0.667,
+     "elsewhere": 0.683,
+     "lift": 0.98,
+     "win_with": 70.0,
+     "win_without": 40.0
     },
     {
      "item": "arcane_boots",
-     "share": 1.0,
-     "elsewhere": 0.989,
-     "lift": 1.01,
-     "win_with": 61.5,
-     "win_without": null
+     "share": 0.933,
+     "elsewhere": 0.98,
+     "lift": 0.95,
+     "win_with": 57.1,
+     "win_without": 100.0
+    },
+    {
+     "item": "ring_of_basilius",
+     "share": 0.933,
+     "elsewhere": 0.988,
+     "lift": 0.94,
+     "win_with": 57.1,
+     "win_without": 100.0
     }
    ]
   }
  },
  "candidates": [
   {
-   "group": "escape",
-   "games": 174,
-   "item": "solar_crest",
-   "share": 0.316,
-   "elsewhere": 0.154,
-   "lift": 2.05,
-   "win_with": 47.3,
-   "win_without": 40.3
+   "group": "illusions",
+   "games": 46,
+   "item": "aether_lens",
+   "share": 0.174,
+   "elsewhere": 0.044,
+   "lift": 3.93,
+   "win_with": 87.5,
+   "win_without": 44.7
   }
  ]
 }
