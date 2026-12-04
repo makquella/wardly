@@ -4,7 +4,7 @@
  "position": "support",
  "lane_role": null,
  "since_patch": "7.41",
- "generated": "2026-11-07",
+ "generated": "2026-12-03",
  "source": "OpenDota Explorer: league games with parsed gold timelines",
  "games": 602,
  "win": 48.2,
@@ -137,14 +137,14 @@
    "10": [
     {
      "name": "special_bonus_unique_ogre_magi_4",
-     "label": "Ignite Burn Damage",
+     "label": "+10 Ignite Burn Damage",
      "picked": 453,
      "games": 591,
      "win": 47.7
     },
     {
      "name": "special_bonus_unique_ogre_magi_dumb_luck_mana",
-     "label": "/ Dumb Luck Mana/Mana Regen Per Strength",
+     "label": "+3/0.01 Dumb Luck Mana/Mana Regen Per Strength",
      "picked": 138,
      "games": 591,
      "win": 52.9
@@ -153,7 +153,7 @@
    "15": [
     {
      "name": "special_bonus_unique_ogre_magi",
-     "label": "/ Bloodlust / Self Attack Speed",
+     "label": "+20/35 Bloodlust / Self Attack Speed",
      "picked": 278,
      "games": 325,
      "win": 66.2
@@ -168,31 +168,24 @@
    ],
    "20": [
     {
-     "name": "special_bonus_strength_30",
-     "label": "+30 Strength",
-     "picked": 38,
-     "games": 60,
-     "win": 76.3
-    },
-    {
      "name": "special_bonus_unique_ogre_magi_2",
-     "label": "Fireblast Damage",
-     "picked": 22,
-     "games": 60,
-     "win": 72.7
+     "label": "+125 Fireblast Damage",
+     "picked": 23,
+     "games": 23,
+     "win": 73.9
     }
    ],
    "25": [
     {
      "name": "special_bonus_unique_ogre_magi_multicast_chance",
-     "label": "Multicast Chance",
+     "label": "+10% Multicast Chance",
      "picked": 7,
      "games": 8,
      "win": 85.7
     },
     {
      "name": "special_bonus_unique_ogre_magi_3",
-     "label": "special_bonus_unique_ogre_magi_3",
+     "label": "17% Fireblast chance on attack",
      "picked": 1,
      "games": 8,
      "win": 100.0
@@ -647,20 +640,20 @@
      "win_without": 45.3
     },
     {
-     "item": "ogre_axe",
-     "share": 0.108,
-     "elsewhere": 0.09,
-     "lift": 1.2,
-     "win_with": 72.7,
-     "win_without": 47.3
-    },
-    {
      "item": "aether_lens",
      "share": 0.363,
      "elsewhere": 0.302,
      "lift": 1.2,
      "win_with": 54.1,
      "win_without": 47.7
+    },
+    {
+     "item": "ogre_axe",
+     "share": 0.108,
+     "elsewhere": 0.09,
+     "lift": 1.2,
+     "win_with": 72.7,
+     "win_without": 47.3
     },
     {
      "item": "solar_crest",
@@ -695,20 +688,20 @@
      "win_without": 100.0
     },
     {
-     "item": "pavise",
-     "share": 0.235,
-     "elsewhere": 0.23,
-     "lift": 1.02,
-     "win_with": 58.3,
-     "win_without": 47.4
-    },
-    {
      "item": "ward_dispenser",
      "share": 0.922,
      "elsewhere": 0.904,
      "lift": 1.02,
      "win_with": 51.1,
      "win_without": 37.5
+    },
+    {
+     "item": "pavise",
+     "share": 0.235,
+     "elsewhere": 0.23,
+     "lift": 1.02,
+     "win_with": 58.3,
+     "win_without": 47.4
     }
    ]
   },
@@ -859,14 +852,6 @@
      "win_without": 33.3
     },
     {
-     "item": "soul_ring",
-     "share": 0.1,
-     "elsewhere": 0.103,
-     "lift": 0.97,
-     "win_with": 60.0,
-     "win_without": 55.6
-    },
-    {
      "item": "solar_crest",
      "share": 0.2,
      "elsewhere": 0.207,
@@ -881,6 +866,14 @@
      "lift": 0.97,
      "win_with": 54.3,
      "win_without": 75.0
+    },
+    {
+     "item": "soul_ring",
+     "share": 0.1,
+     "elsewhere": 0.103,
+     "lift": 0.97,
+     "win_with": 60.0,
+     "win_without": 55.6
     },
     {
      "item": "pavise",
@@ -993,20 +986,20 @@
      "win_without": 51.5
     },
     {
-     "item": "magic_wand",
-     "share": 0.545,
-     "elsewhere": 0.507,
-     "lift": 1.08,
-     "win_with": 53.7,
-     "win_without": 51.1
-    },
-    {
      "item": "staff_of_wizardry",
      "share": 0.232,
      "elsewhere": 0.215,
      "lift": 1.08,
      "win_with": 69.6,
      "win_without": 47.4
+    },
+    {
+     "item": "magic_wand",
+     "share": 0.545,
+     "elsewhere": 0.507,
+     "lift": 1.08,
+     "win_with": 53.7,
+     "win_without": 51.1
     },
     {
      "item": "ward_dispenser",
@@ -1103,20 +1096,20 @@
      "win_without": 51.8
     },
     {
-     "item": "magic_wand",
-     "share": 0.535,
-     "elsewhere": 0.51,
-     "lift": 1.05,
-     "win_with": 54.3,
-     "win_without": 50.0
-    },
-    {
      "item": "aether_lens",
      "share": 0.326,
      "elsewhere": 0.31,
      "lift": 1.05,
      "win_with": 53.6,
      "win_without": 51.7
+    },
+    {
+     "item": "magic_wand",
+     "share": 0.535,
+     "elsewhere": 0.51,
+     "lift": 1.05,
+     "win_with": 54.3,
+     "win_without": 50.0
     }
    ]
   },
@@ -1197,20 +1190,20 @@
      "win_without": 43.6
     },
     {
-     "item": "headdress",
-     "share": 0.11,
-     "elsewhere": 0.136,
-     "lift": 0.81,
-     "win_with": 61.9,
-     "win_without": 44.5
-    },
-    {
      "item": "hand_of_midas",
      "share": 0.239,
      "elsewhere": 0.294,
      "lift": 0.81,
      "win_with": 59.3,
      "win_without": 42.4
+    },
+    {
+     "item": "headdress",
+     "share": 0.11,
+     "elsewhere": 0.136,
+     "lift": 0.81,
+     "win_with": 61.9,
+     "win_without": 44.5
     },
     {
      "item": "staff_of_wizardry",

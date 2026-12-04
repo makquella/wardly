@@ -4,7 +4,7 @@
  "position": "mid",
  "lane_role": 2,
  "since_patch": "7.41",
- "generated": "2026-10-20",
+ "generated": "2026-12-03",
  "source": "OpenDota Explorer: league games with parsed gold timelines",
  "games": 674,
  "win": 45.5,
@@ -245,47 +245,40 @@
   "talents": {
    "10": [
     {
-     "name": "special_bonus_unique_nevermore_4",
-     "label": "Feast of Souls Attack Speed",
-     "picked": 377,
-     "games": 674,
-     "win": 49.3
+     "name": "special_bonus_unique_nevermore_7",
+     "label": "+30 Shadowraze Stack Damage",
+     "picked": 306,
+     "games": 383,
+     "win": 41.2
     },
     {
-     "name": "special_bonus_unique_nevermore_7",
-     "label": "Shadowraze Stack Damage",
-     "picked": 297,
-     "games": 674,
-     "win": 40.7
+     "name": "special_bonus_unique_nevermore_frenzy_max_collection_count",
+     "label": "+2 Feast of Souls Souls Collected Per Hero",
+     "picked": 77,
+     "games": 383,
+     "win": 44.2
     }
    ],
    "15": [
     {
      "name": "special_bonus_unique_nevermore_3",
-     "label": "Presence Armor Reduction",
-     "picked": 395,
-     "games": 658,
-     "win": 49.4
-    },
-    {
-     "name": "special_bonus_unique_nevermore_frenzy_max_collection_count",
-     "label": "Feast of Souls Souls Collected Per Hero",
-     "picked": 263,
-     "games": 658,
-     "win": 41.4
+     "label": "+1/2% Presence Armor/Resist Reduction",
+     "picked": 403,
+     "games": 403,
+     "win": 49.6
     }
    ],
    "20": [
     {
      "name": "special_bonus_unique_nevermore_1",
-     "label": "Necromastery Max Souls",
+     "label": "+5 Necromastery Max Souls",
      "picked": 427,
      "games": 503,
      "win": 57.8
     },
     {
      "name": "special_bonus_unique_nevermore_6",
-     "label": "Requiem Fear per line",
+     "label": "+0.5s Requiem Fear and Slow Duration",
      "picked": 76,
      "games": 503,
      "win": 50.0
@@ -301,13 +294,14 @@
     },
     {
      "name": "special_bonus_unique_nevermore_frenzy_castspeed",
-     "label": "Feast of Souls Grants Cast Speed",
+     "label": "Feast of Souls Grants +30% Cast Speed",
      "picked": 12,
      "games": 116,
      "win": 75.0
     }
    ]
-  }
+  },
+  "since_patch": "7.41"
  },
  "counters": {
   "evasion": {
@@ -363,20 +357,20 @@
      "win_without": 41.7
     },
     {
-     "item": "refresher",
-     "share": 0.109,
-     "elsewhere": 0.086,
-     "lift": 1.26,
-     "win_with": 60.0,
-     "win_without": 43.9
-    },
-    {
      "item": "invis_sword",
      "share": 0.261,
      "elsewhere": 0.207,
      "lift": 1.26,
      "win_with": 50.0,
      "win_without": 44.1
+    },
+    {
+     "item": "refresher",
+     "share": 0.109,
+     "elsewhere": 0.086,
+     "lift": 1.26,
+     "win_with": 60.0,
+     "win_without": 43.9
     },
     {
      "item": "mask_of_madness",
@@ -497,20 +491,20 @@
      "win_without": 36.4
     },
     {
-     "item": "force_staff",
-     "share": 0.214,
-     "elsewhere": 0.173,
-     "lift": 1.24,
-     "win_with": 33.3,
-     "win_without": 36.4
-    },
-    {
      "item": "manta",
      "share": 0.143,
      "elsewhere": 0.115,
      "lift": 1.24,
      "win_with": 0.0,
      "win_without": 41.7
+    },
+    {
+     "item": "force_staff",
+     "share": 0.214,
+     "elsewhere": 0.173,
+     "lift": 1.24,
+     "win_with": 33.3,
+     "win_without": 36.4
     }
    ]
   },
@@ -567,20 +561,20 @@
      "win_without": 50.0
     },
     {
-     "item": "wraith_band",
-     "share": 0.194,
-     "elsewhere": 0.181,
-     "lift": 1.07,
-     "win_with": 41.7,
-     "win_without": 54.0
-    },
-    {
      "item": "lesser_crit",
      "share": 0.403,
      "elsewhere": 0.377,
      "lift": 1.07,
      "win_with": 64.0,
      "win_without": 43.2
+    },
+    {
+     "item": "wraith_band",
+     "share": 0.194,
+     "elsewhere": 0.181,
+     "lift": 1.07,
+     "win_with": 41.7,
+     "win_without": 54.0
     },
     {
      "item": "black_king_bar",
@@ -701,12 +695,12 @@
      "win_without": 48.6
     },
     {
-     "item": "hydras_breath",
-     "share": 0.117,
-     "elsewhere": 0.117,
+     "item": "dragon_lance",
+     "share": 0.489,
+     "elsewhere": 0.488,
      "lift": 1.0,
-     "win_with": 81.8,
-     "win_without": 44.6
+     "win_with": 57.6,
+     "win_without": 40.6
     },
     {
      "item": "magic_wand",
@@ -803,20 +797,20 @@
      "win_without": 44.8
     },
     {
-     "item": "magic_wand",
-     "share": 0.624,
-     "elsewhere": 0.619,
-     "lift": 1.01,
-     "win_with": 46.6,
-     "win_without": 40.9
-    },
-    {
      "item": "power_treads",
      "share": 0.897,
      "elsewhere": 0.885,
      "lift": 1.01,
      "win_with": 44.8,
      "win_without": 41.7
+    },
+    {
+     "item": "magic_wand",
+     "share": 0.624,
+     "elsewhere": 0.619,
+     "lift": 1.01,
+     "win_with": 46.6,
+     "win_without": 40.9
     }
    ]
   },
@@ -873,20 +867,20 @@
      "win_without": 47.5
     },
     {
-     "item": "invis_sword",
-     "share": 0.228,
-     "elsewhere": 0.204,
-     "lift": 1.12,
-     "win_with": 56.8,
-     "win_without": 47.7
-    },
-    {
      "item": "yasha_and_kaya",
      "share": 0.528,
      "elsewhere": 0.472,
      "lift": 1.12,
      "win_with": 49.0,
      "win_without": 50.5
+    },
+    {
+     "item": "invis_sword",
+     "share": 0.228,
+     "elsewhere": 0.204,
+     "lift": 1.12,
+     "win_with": 56.8,
+     "win_without": 47.7
     },
     {
      "item": "kaya",
@@ -1077,20 +1071,20 @@
      "win_without": 47.6
     },
     {
-     "item": "magic_wand",
-     "share": 0.653,
-     "elsewhere": 0.613,
-     "lift": 1.06,
-     "win_with": 44.2,
-     "win_without": 46.3
-    },
-    {
      "item": "specialists_array",
      "share": 0.153,
      "elsewhere": 0.144,
      "lift": 1.06,
      "win_with": 72.2,
      "win_without": 40.0
+    },
+    {
+     "item": "magic_wand",
+     "share": 0.653,
+     "elsewhere": 0.613,
+     "lift": 1.06,
+     "win_with": 44.2,
+     "win_without": 46.3
     },
     {
      "item": "lesser_crit",
@@ -1123,6 +1117,108 @@
      "lift": 0.94,
      "win_with": 83.3,
      "win_without": 31.8
+    }
+   ]
+  },
+  "targeted_jumpers": {
+   "games": 96,
+   "win": 42.7,
+   "items": [
+    {
+     "item": "butterfly",
+     "share": 0.312,
+     "elsewhere": 0.206,
+     "lift": 1.52,
+     "win_with": 60.0,
+     "win_without": 34.8
+    },
+    {
+     "item": "hydras_breath",
+     "share": 0.156,
+     "elsewhere": 0.111,
+     "lift": 1.41,
+     "win_with": 73.3,
+     "win_without": 37.0
+    },
+    {
+     "item": "mask_of_madness",
+     "share": 0.562,
+     "elsewhere": 0.445,
+     "lift": 1.27,
+     "win_with": 50.0,
+     "win_without": 33.3
+    },
+    {
+     "item": "dragon_lance",
+     "share": 0.573,
+     "elsewhere": 0.474,
+     "lift": 1.21,
+     "win_with": 49.1,
+     "win_without": 34.1
+    },
+    {
+     "item": "specialists_array",
+     "share": 0.167,
+     "elsewhere": 0.142,
+     "lift": 1.17,
+     "win_with": 68.8,
+     "win_without": 37.5
+    },
+    {
+     "item": "force_staff",
+     "share": 0.188,
+     "elsewhere": 0.171,
+     "lift": 1.09,
+     "win_with": 50.0,
+     "win_without": 41.0
+    },
+    {
+     "item": "lesser_crit",
+     "share": 0.396,
+     "elsewhere": 0.377,
+     "lift": 1.05,
+     "win_with": 57.9,
+     "win_without": 32.8
+    },
+    {
+     "item": "hurricane_pike",
+     "share": 0.167,
+     "elsewhere": 0.168,
+     "lift": 0.99,
+     "win_with": 50.0,
+     "win_without": 41.2
+    },
+    {
+     "item": "power_treads",
+     "share": 0.865,
+     "elsewhere": 0.891,
+     "lift": 0.97,
+     "win_with": 44.6,
+     "win_without": 30.8
+    },
+    {
+     "item": "magic_wand",
+     "share": 0.594,
+     "elsewhere": 0.625,
+     "lift": 0.95,
+     "win_with": 40.4,
+     "win_without": 46.2
+    },
+    {
+     "item": "greater_crit",
+     "share": 0.25,
+     "elsewhere": 0.272,
+     "lift": 0.92,
+     "win_with": 79.2,
+     "win_without": 30.6
+    },
+    {
+     "item": "wraith_band",
+     "share": 0.167,
+     "elsewhere": 0.185,
+     "lift": 0.9,
+     "win_with": 43.8,
+     "win_without": 42.5
     }
    ]
   },
@@ -1327,6 +1423,108 @@
      "lift": 0.96,
      "win_with": 34.8,
      "win_without": 44.4
+    }
+   ]
+  },
+  "physical_lineup": {
+   "games": 33,
+   "win": 39.4,
+   "items": [
+    {
+     "item": "falcon_blade",
+     "share": 0.394,
+     "elsewhere": 0.084,
+     "lift": 4.68,
+     "win_with": 38.5,
+     "win_without": 40.0
+    },
+    {
+     "item": "wraith_band",
+     "share": 0.515,
+     "elsewhere": 0.165,
+     "lift": 3.12,
+     "win_with": 35.3,
+     "win_without": 43.8
+    },
+    {
+     "item": "manta",
+     "share": 0.212,
+     "elsewhere": 0.111,
+     "lift": 1.92,
+     "win_with": 28.6,
+     "win_without": 42.3
+    },
+    {
+     "item": "hurricane_pike",
+     "share": 0.303,
+     "elsewhere": 0.161,
+     "lift": 1.89,
+     "win_with": 40.0,
+     "win_without": 39.1
+    },
+    {
+     "item": "force_staff",
+     "share": 0.303,
+     "elsewhere": 0.167,
+     "lift": 1.82,
+     "win_with": 40.0,
+     "win_without": 39.1
+    },
+    {
+     "item": "aghanims_shard",
+     "share": 0.152,
+     "elsewhere": 0.094,
+     "lift": 1.62,
+     "win_with": 20.0,
+     "win_without": 42.9
+    },
+    {
+     "item": "mask_of_madness",
+     "share": 0.697,
+     "elsewhere": 0.449,
+     "lift": 1.55,
+     "win_with": 43.5,
+     "win_without": 30.0
+    },
+    {
+     "item": "butterfly",
+     "share": 0.303,
+     "elsewhere": 0.217,
+     "lift": 1.4,
+     "win_with": 50.0,
+     "win_without": 34.8
+    },
+    {
+     "item": "dragon_lance",
+     "share": 0.667,
+     "elsewhere": 0.479,
+     "lift": 1.39,
+     "win_with": 36.4,
+     "win_without": 45.5
+    },
+    {
+     "item": "lesser_crit",
+     "share": 0.515,
+     "elsewhere": 0.373,
+     "lift": 1.38,
+     "win_with": 47.1,
+     "win_without": 31.2
+    },
+    {
+     "item": "silver_edge",
+     "share": 0.212,
+     "elsewhere": 0.158,
+     "lift": 1.35,
+     "win_with": 57.1,
+     "win_without": 34.6
+    },
+    {
+     "item": "specialists_array",
+     "share": 0.182,
+     "elsewhere": 0.144,
+     "lift": 1.27,
+     "win_with": 33.3,
+     "win_without": 40.7
     }
    ]
   }
