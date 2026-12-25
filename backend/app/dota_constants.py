@@ -139,6 +139,7 @@ HEROES: dict[int, tuple[str, str]] = {
     137: ("Primal Beast", "npc_dota_hero_primal_beast"),
     138: ("Muerta", "npc_dota_hero_muerta"),
     145: ("Kez", "npc_dota_hero_kez"),
+    150: ("Bex & Bogg", "npc_dota_hero_bex"),
     155: ("Largo", "npc_dota_hero_largo"),
 }
 

@@ -19,7 +19,7 @@ APP = (
     "profile",
     "profile-friends",
 )
-OVERLAY = ("lowhp", "plan", "tp", "spend", "timer", "farm")
+OVERLAY = ("lowhp", "plan", "tp", "spend", "ward", "farm")
 CARDS = ("map", "build", "chart")
 
 

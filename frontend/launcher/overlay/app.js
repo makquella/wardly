@@ -4,19 +4,26 @@ const priorityEl = document.querySelector("#priority");
 const statusRow = document.querySelector("#status-row");
 const actionEl = document.querySelector("#action");
 const reasonEl = document.querySelector("#reason");
-const stripEl = document.querySelector("#timer-strip");
+const alsoEl = document.querySelector("#also");
 const itemsEl = document.querySelector("#items-row");
 const mapEl = document.querySelector("#hint-map");
 const mapArtEl = document.querySelector("#hint-map-art");
-const mapTargetEl = mapEl?.querySelector(".mk-target");
-const mapPlayerEl = mapEl?.querySelector(".mk-player");
+const mapMarksEl = document.querySelector("#hint-map-marks");
+const panelEl = document.querySelector("#info-panel");
+const infoRowEl = document.querySelector("#info-row");
+const infoItemEl = document.querySelector("#info-item");
+const infoItemArtEl = document.querySelector("#info-item-art");
+const infoItemNameEl = document.querySelector("#info-item-name");
+const infoItemNoteEl = document.querySelector("#info-item-note");
+const infoCreepsEl = document.querySelector("#info-creeps");
+const infoCreepsCountEl = document.querySelector("#info-creeps-count");
+const infoCreepsDiffEl = document.querySelector("#info-creeps-diff");
+const infoCreepsWordEl = document.querySelector("#info-creeps-word");
+const stripEl = document.querySelector("#timer-strip");
 
 // Short card texts in the system language; advice itself comes from the backend.
 const OVERLAY_TEXT = {
   en: {
-    urgent: "Urgent",
-    tip: "Tip",
-    coach: "Coach",
     demo: "Demo",
     waitingBackend: "Starting the coach…",
     backendStopped: "The coach is stopped: open Wardly to start it.",
@@ -34,18 +41,18 @@ const OVERLAY_TEXT = {
     noUrgent: "No urgent advice.",
     noAction: "No urgent advice",
     plan: "Plan for this game",
-    map: "Map",
     itemMinute: (m) => `usually by minute ${m}`,
+    itemGold: (gold) => `${gold} gold to go`,
+    itemReady: "all parts bought",
+    creeps: (usual) => `last hits, pace ${usual}`,
+    creepsEven: "on pace",
+    then: (title) => `Next: ${title}`,
     hintIn: (seconds) => (seconds > 0 ? `in ${seconds} s` : "now"),
     hintSoon: (title) => `Soon: ${title}`,
-    sample: "Example",
     sampleAction: "Leave the wave now and reset HP before rejoining.",
     sampleReason: "Drag the card where you like, then press “Done” or Ctrl+Alt+L."
   },
   uk: {
-    urgent: "Терміново",
-    tip: "Порада",
-    coach: "Тренер",
     demo: "Демо",
     waitingBackend: "Запускаємо тренера…",
     backendStopped: "Тренера зупинено: відкрийте Wardly, щоб запустити.",
@@ -63,11 +70,14 @@ const OVERLAY_TEXT = {
     noUrgent: "Термінових порад немає.",
     noAction: "Термінових порад немає",
     plan: "План на гру",
-    map: "Мапа",
     itemMinute: (m) => `зазвичай до ${m}-ї хвилини`,
+    itemGold: (gold) => `лишилося ${gold} золота`,
+    itemReady: "усі частини куплено",
+    creeps: (usual) => `кріпи, норма ${usual}`,
+    creepsEven: "за графіком",
+    then: (title) => `Далі: ${title}`,
     hintIn: (seconds) => (seconds > 0 ? `через ${seconds} с` : "зараз"),
     hintSoon: (title) => `Скоро: ${title}`,
-    sample: "Приклад",
     sampleAction: "Ідіть із хвилі зараз і відновіть HP, перш ніж повернутися.",
     sampleReason: "Перетягніть картку, куди зручно, і натисніть «Готово» або Ctrl+Alt+L."
   }
@@ -92,8 +102,11 @@ let config = {
   voice: "off",
   voiceVolume: 1,
   timers: true,
+  item: true,
+  creeps: true,
   compact: false,
-  map: true
+  map: true,
+  opacity: 1
 };
 let pollTimer = null;
 let hideTimer = null;
@@ -104,6 +117,7 @@ let lastSpokenKey = "";
 // Which card a poll shows and how long a held one stays (card-hold.js).
 const { adviceModeOf, cardKeys } = window.OverlayCardHold;
 const cardHold = window.OverlayCardHold.createCardHold({ holdMs: (mode, data) => holdMs(mode, data) });
+const { panelView, waitingHint, hintSeconds, otherTimers, shorterText } = window.OverlayInfoPanel;
 const speaker = window.OverlayVoice && window.speechSynthesis
   ? window.OverlayVoice.createSpeaker({
       synth: window.speechSynthesis,
@@ -160,6 +174,7 @@ function applyConfig(nextConfig) {
   document.body.classList.toggle("locked", Boolean(nextConfig.locked));
   document.body.classList.toggle("unlocked", !nextConfig.locked);
   document.body.classList.toggle("debug-hidden", nextConfig.debugVisible === false);
+  document.body.style.setProperty("--card-opacity", String(Number(nextConfig.opacity) || 1));
 }
 
 function startPolling() {
@@ -172,14 +187,14 @@ async function poll() {
   // Muted or no answer: no fresh timers, so none are shown (a chip left from the
   // last answer would count down from a frozen value).
   if (Date.now() < mutedUntil) {
-    renderStrip([]);
+    renderPanel(null);
     showStatus(tr("mutedFor", secondsUntil(mutedUntil)));
     return;
   }
 
   const result = await window.overlayApi.fetchRecommendation();
   if (!result.ok) {
-    renderStrip([]);
+    renderPanel(null);
     showStatus(config.backendStatus === "stopped" ? tr("backendStopped") : tr("waitingBackend"));
     return;
   }
@@ -214,7 +229,8 @@ function renderOverlay(data) {
   dropWithdrawnAdvice(data.withdrawn_advice);
   renderItems([]);
   renderMarker(null);
-  renderStrip(data.post_game && data.post_game.main ? [] : data.timer_strip);
+  renderAlso(null);
+  renderPanel(data.post_game && data.post_game.main ? null : data);
   // The score screen after a match: the summary of its review, nothing else.
   if (data.post_game && data.post_game.main) {
     showPostGame(data);
@@ -324,34 +340,68 @@ function itemCell(item) {
   const badge = document.createElement("small");
   badge.className = "item-min";
   badge.textContent = minute !== null ? `${minute}′` : `×${count}`;
-  cell.title = minute !== null ? `${item.name || item.key} · ${tr("itemMinute", minute)}` : item.name || item.key;
+  cell.title = minute !== null ? `${item.name || item.key}, ${tr("itemMinute", minute)}` : item.name || item.key;
   cell.append(picture, badge);
   return cell;
 }
 
-// The strip under the card: «Rune 0:50 · Stack 0:12 · Roshan 3:10», counting down.
-function renderStrip(items) {
-  const list = config.timers === false || !Array.isArray(items) ? [] : items.filter((item) => item && item.label);
-  stripEl.classList.toggle("hidden", !list.length);
-  stripEl.replaceChildren(
-    ...list.map((item) => {
-      const row = document.createElement("li");
-      row.className = `timer-chip timer-${item.kind || "event"}`;
-      row.dataset.soon = String(Number(item.in_seconds) <= 20);
-      const label = document.createElement("span");
-      label.textContent = item.label;
-      const time = document.createElement("span");
-      time.className = "timer-time";
-      time.textContent = countdown(item.in_seconds);
-      row.append(label, time);
-      return row;
-    })
-  );
+// The panel under the card: the next item, the last hits, the next events. The
+// place of each row is fixed, only its numbers change between polls.
+let panelTimers = [];
+let panelShown = false;
+let itemArtKey = "";
+function renderPanel(data) {
+  const view = panelView(data, config, tr);
+  // The death screen names the item to buy itself: only the timers stay.
+  if (data?.death_screen) {
+    view.item = null;
+    view.creeps = null;
+  }
+  infoRowEl.classList.toggle("hidden", !view.item && !view.creeps);
+  infoItemEl.classList.toggle("hidden", !view.item);
+  if (view.item) {
+    if (itemArtKey !== view.item.key && window.DotaIcons) {
+      itemArtKey = view.item.key;
+      infoItemArtEl.replaceChildren(window.DotaIcons.itemPicture(document, view.item.key, "lg", view.item.name));
+    }
+    infoItemNameEl.textContent = view.item.name;
+    infoItemNoteEl.textContent = view.item.note;
+  }
+  infoCreepsEl.classList.toggle("hidden", !view.creeps);
+  if (view.creeps) {
+    infoCreepsCountEl.textContent = view.creeps.count;
+    infoCreepsDiffEl.textContent = view.creeps.diff;
+    infoCreepsDiffEl.className = `creeps-${view.creeps.state}`;
+    infoCreepsWordEl.textContent = view.creeps.word;
+  }
+  renderTimers(view.timers);
 }
 
-function countdown(seconds) {
-  const value = Math.max(0, Math.round(Number(seconds) || 0));
-  return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
+function renderTimers(timers) {
+  panelTimers = timers;
+  stripEl.classList.toggle("hidden", !timers.length);
+  stripEl.replaceChildren(...timers.map(timerCell));
+  panelShown = timers.length > 0 || !infoRowEl.classList.contains("hidden");
+  panelEl.classList.toggle("hidden", !panelShown);
+}
+
+function timerCell(timer) {
+  const cell = document.createElement("li");
+  cell.className = `timer timer-${timer.kind}`;
+  cell.dataset.soon = String(timer.soon);
+  const label = document.createElement("span");
+  label.textContent = timer.label;
+  const left = document.createElement("b");
+  left.textContent = timer.left;
+  cell.append(label, left);
+  return cell;
+}
+
+// Behind an advice card: the map hint that would show without it.
+function renderAlso(hint) {
+  const waiting = waitingHint(hint, panelTimers);
+  alsoEl.classList.toggle("hidden", !waiting);
+  alsoEl.textContent = waiting ? tr("then", hintText(waiting)) : "";
 }
 
 // A new card slides in (a short fade); the same card refreshed stays still.
@@ -391,17 +441,15 @@ function renderAdvice(data, options = { refreshTimer: true }) {
   const adviceMode = adviceModeOf(data);
   const { key, speechKey } = cardKeys(data);
 
-  shell.className = [
-    "overlay-shell",
-    adviceMode === "urgent" ? "urgent" : "coaching",
-    priorityClassName(recommendation.priority)
-  ].filter(Boolean).join(" ");
-  labelEl.textContent = labelText(adviceMode, data);
-  // The corner carries the map timing when there is one; «medium priority»
-  // only repeated the label on the left («Порада» / «Терміново») and its colour.
-  priorityEl.textContent = currentHint ? hintShort(currentHint) : "";
-  actionEl.textContent = recommendation.action || tr("noAction");
-  reasonEl.textContent = recommendation.reason || "";
+  // Urgent advice is the only red card; the words say the rest, so a card has no
+  // «Tip» or «Urgent» over it.
+  shell.className = `overlay-shell ${adviceMode === "urgent" ? "urgent" : "tip"}`;
+  labelEl.textContent = demoLabel(data);
+  priorityEl.textContent = "";
+  actionEl.textContent = keepUnits(recommendation.action || tr("noAction"));
+  reasonEl.textContent = keepUnits(recommendation.reason);
+  // Urgent: one thing to do, nothing else on the card.
+  renderAlso(adviceMode === "urgent" ? null : currentHint);
   renderStatusRow(data);
   reveal();
   markCard(`advice|${key}`);
@@ -433,10 +481,9 @@ const spokenPlans = new Set();
 function showPostGame(data) {
   clearTimeout(hideTimer);
   const card = data.post_game;
-  // A win gets the green dot; a loss keeps the neutral one (no alarm after the game).
-  shell.className = `overlay-shell plan post-game${card.win === true ? " priority-safe" : ""}`;
+  shell.className = "overlay-shell plan post-game";
   labelEl.textContent = card.title;
-  const top = [card.hero, card.result, card.score_text].filter(Boolean).join(" · ");
+  const top = [card.hero, card.result, card.score_text].filter(Boolean).join(", ");
   if (card.hero && window.DotaIcons?.hero(card.hero)) {
     const name = document.createElement("span");
     name.textContent = top;
@@ -457,11 +504,12 @@ function showDeathScreen(data) {
   clearTimeout(hideTimer);
   const card = data.death_screen;
   const [first, ...rest] = card.lines;
-  shell.className = "overlay-shell plan death-screen coaching";
+  shell.className = "overlay-shell plan death-screen";
   labelEl.textContent = card.title;
   priorityEl.textContent = "";
   actionEl.textContent = first;
-  reasonEl.textContent = rest.join("\n");
+  // Each line is a sentence of its own.
+  reasonEl.textContent = rest.map((line) => line.replace(/([\p{L}\d%])$/u, "$1.")).join("\n");
   // The item to buy, as its icon (0.51).
   renderItems(card.items);
   renderStatusRow(data);
@@ -489,11 +537,11 @@ function showDeathScreen(data) {
 function showPlan(data) {
   clearTimeout(hideTimer);
   const [first, ...rest] = data.game_plan.lines;
-  shell.className = "overlay-shell plan coaching";
+  shell.className = "overlay-shell plan";
   labelEl.textContent = data.game_plan.title || tr("plan");
   const heroName = data.game_plan.hero || "";
-  // "Juggernaut · 6–4": the player's record on the hero, when there is one.
-  const heroLabel = data.game_plan.record ? `${heroName} · ${data.game_plan.record}` : heroName;
+  // "Juggernaut, 6–4": the player's record on the hero, when there is one.
+  const heroLabel = [heroName, data.game_plan.record].filter(Boolean).join(", ");
   if (heroName && window.DotaIcons?.hero(heroName)) {
     const name = document.createElement("span");
     name.textContent = heroLabel;
@@ -528,15 +576,21 @@ function showPlan(data) {
   }
 }
 
-function hintShort(hint) {
-  const when = Number.isFinite(hint.in_seconds) ? ` · ${tr("hintIn", Math.max(0, hint.in_seconds))}` : "";
-  return `${hint.title}${when}`;
+// A number stays on one line with its unit («9 с», «180 золота»).
+function keepUnits(text) {
+  return String(text || "").replace(/(\d) (?=\p{L})/gu, "$1\u00a0");
+}
+
+// «Power rune in 18 s»: the hint in one line.
+function hintText(hint) {
+  const seconds = hintSeconds(hint);
+  return seconds === null ? hint.title : `${hint.title} ${tr("hintIn", seconds)}`;
 }
 
 function showSample(data) {
   clearTimeout(hideTimer);
-  shell.className = "overlay-shell coaching priority-medium sample";
-  labelEl.textContent = tr("sample");
+  shell.className = "overlay-shell tip sample";
+  labelEl.textContent = "";
   priorityEl.textContent = "";
   actionEl.textContent = tr("sampleAction");
   reasonEl.textContent = tr("sampleReason");
@@ -547,7 +601,7 @@ function showSample(data) {
 
 // While no advice is on the card, the map hint takes it (not while waiting for data).
 // The event a timer card is about («power_rune@360» → power_rune): its colour
-// on the card's stripe and on the map, the same as its chip in the strip.
+// on the small map, the same as in the panel.
 function timerEvent(hint) {
   const id = hint?.kind === "timer" ? String(hint.id || "").split("@")[0] : "";
   return /^[a-z_]+$/.test(id) ? id : "";
@@ -556,18 +610,28 @@ function timerEvent(hint) {
 function showHint(hint, data) {
   clearTimeout(hideTimer);
   const event = timerEvent(hint);
-  shell.className = `overlay-shell hint coaching${event ? ` event-${event}` : ""}`;
-  labelEl.textContent = hint.label || tr("map");
-  priorityEl.textContent = Number.isFinite(hint.in_seconds) ? tr("hintIn", Math.max(0, hint.in_seconds)) : "";
-  actionEl.textContent = hint.title;
-  // A skill tip: the ability's own icon before its name, as Dota draws it.
-  if (hint.icon && window.DotaIcons) {
+  shell.className = `overlay-shell tip hint${event ? ` event-${event}` : ""}`;
+  labelEl.textContent = "";
+  priorityEl.textContent = "";
+  renderTimers(otherTimers(panelTimers, event));
+  actionEl.textContent = keepUnits(hint.title);
+  const seconds = hintSeconds(hint);
+  if (seconds !== null) {
+    const when = document.createElement("span");
+    when.className = "when";
+    when.textContent = ` ${tr("hintIn", seconds)}`;
+    actionEl.append(when);
+  }
+  // A skill tip: the ability's own icon before its name, as Dota draws it (the
+  // pros' order under it already has that icon).
+  const ordered = Array.isArray(hint.order) && hint.order.length > 0;
+  if (hint.icon && !ordered && window.DotaIcons) {
     const icon = window.DotaIcons.abilityPicture(document, hint.icon, "sm", hint.ability?.name || "");
     icon.classList.add("action-icon");
     actionEl.prepend(icon);
   }
-  reasonEl.textContent = hint.hint || "";
-  if (Array.isArray(hint.order) && hint.order.length) {
+  reasonEl.textContent = keepUnits(hint.hint);
+  if (ordered) {
     renderOrder(hint.order, hint.icon);
   } else {
     renderItems(hint.items);
@@ -593,22 +657,31 @@ function renderMarker(marker) {
     mapArtEl.addEventListener("error", () => mapArtEl.classList.add("hidden"), { once: true });
     mapArtEl.setAttribute("src", window.OverlayMapMarker.MAP_SRC);
   }
-  mapTargetEl.className = `mk mk-target mk-${layout.kind}`;
-  mapTargetEl.style.left = layout.target.left;
-  mapTargetEl.style.top = layout.target.top;
-  for (const old of mapEl.querySelectorAll(".mk-other")) old.remove();
-  for (const spot of layout.others) {
-    const dot = document.createElement("i");
-    dot.className = `mk mk-other mk-${layout.kind}`;
-    dot.style.left = spot.left;
-    dot.style.top = spot.top;
-    mapTargetEl.before(dot);
+  mapArtEl.style.width = `${layout.art.size}%`;
+  mapArtEl.style.left = `${layout.art.left}%`;
+  mapArtEl.style.top = `${layout.art.top}%`;
+  const marks = layout.others.map((spot) => mark(`mk mk-other mk-${layout.kind}`, spot, 5));
+  if (layout.way) {
+    const way = document.createElementNS(SVG_NS, "path");
+    way.setAttribute("class", `mk-way mk-${layout.kind}`);
+    way.setAttribute("d", `M${layout.player.x} ${layout.player.y}L${layout.way.x} ${layout.way.y}`);
+    marks.unshift(way);
   }
-  mapPlayerEl.classList.toggle("hidden", !layout.player);
+  marks.push(mark(`mk mk-target mk-${layout.kind}`, layout.target, 8));
   if (layout.player) {
-    mapPlayerEl.style.left = layout.player.left;
-    mapPlayerEl.style.top = layout.player.top;
+    marks.push(mark("mk mk-player", layout.player, 6));
   }
+  mapMarksEl.replaceChildren(...marks);
+}
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+function mark(className, spot, radius) {
+  const dot = document.createElementNS(SVG_NS, "circle");
+  dot.setAttribute("class", className);
+  dot.setAttribute("cx", spot.x);
+  dot.setAttribute("cy", spot.y);
+  dot.setAttribute("r", radius);
+  return dot;
 }
 
 // The pros' skill order as icons with arrows between them; the one to level
@@ -655,6 +728,8 @@ function speakHint(hint) {
   }
 }
 
+// Statuses the player has to know about, panel or not.
+const NOTICE_STATUSES = new Set(["waiting_for_gsi", "stale_gsi", "invalid_state", "unsupported_hero"]);
 const NO_HINT_STATUSES = new Set(["waiting_for_gsi", "stale_gsi", "invalid_state"]);
 
 function showStatus(message, data = {}) {
@@ -663,8 +738,14 @@ function showStatus(message, data = {}) {
     return;
   }
   clearTimeout(hideTimer);
+  // Nothing to advise and the panel is up: the panel already shows that Wardly
+  // sees the game, so «no urgent advice» does not take a card of its own.
+  if (panelShown && !NOTICE_STATUSES.has(data.status)) {
+    shell.classList.add("hidden");
+    return;
+  }
   shell.className = "overlay-shell status";
-  labelEl.textContent = statusLabel(data);
+  labelEl.textContent = demoLabel(data);
   priorityEl.textContent = "";
   actionEl.textContent = message;
   reasonEl.textContent = "";
@@ -674,6 +755,12 @@ function showStatus(message, data = {}) {
 
 function reveal() {
   shell.classList.remove("hidden");
+  // Too long for its lines: whole sentences go from the end, never half of one.
+  while (reasonEl.scrollHeight > reasonEl.clientHeight + 1) {
+    const shorter = shorterText(reasonEl.textContent);
+    if (shorter === null) break;
+    reasonEl.textContent = shorter;
+  }
 }
 
 // How long a card stays after the backend's window: the auto-hide time, or
@@ -769,32 +856,9 @@ function secondsUntil(timestamp) {
   return Math.max(0, Math.ceil((timestamp - Date.now()) / 1000));
 }
 
-// Card title: what kind of card this is. Source and mode moved to the
-// debug line (Ctrl+Alt+D) to keep the card quiet during a game.
-function labelText(adviceMode, data) {
-  const kind = adviceMode === "urgent" ? tr("urgent") : tr("tip");
-  return data.demo_mode ? `${kind} · ${tr("demo")}` : kind;
-}
-
-function statusLabel(data) {
-  return data.demo_mode ? `${tr("coach")} · ${tr("demo")}` : tr("coach");
-}
-
-function priorityClassName(priority) {
-  const value = String(priority || "").toLowerCase();
-  if (value === "high" || value === "urgent") {
-    return "priority-high";
-  }
-  if (value === "medium") {
-    return "priority-medium";
-  }
-  if (value === "low") {
-    return "priority-low";
-  }
-  if (value === "safe") {
-    return "priority-safe";
-  }
-  return "";
+// A demo replay says so on every card.
+function demoLabel(data) {
+  return data.demo_mode ? tr("demo") : "";
 }
 
 function minuteLabel(minute) {

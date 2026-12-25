@@ -4,140 +4,140 @@
   "position": "carry",
   "lane_role": 1,
   "window_days": 365,
-  "generated": "2026-11-08",
+  "generated": "2026-12-25",
   "source": "OpenDota Explorer: league games with parsed lanes, last 365 days",
-  "lanes": 1059,
+  "lanes": 976,
   "baseline": {
-    "won": 436,
-    "even": 455,
-    "lost": 168
+    "won": 414,
+    "even": 413,
+    "lost": 149
   },
   "opponents": [
     {
       "hero": "Hoodwink",
       "hero_id": 123,
-      "lanes": 101,
-      "won": 32,
-      "even": 48,
-      "lost": 21,
-      "gold_diff": 160
+      "lanes": 97,
+      "won": 31,
+      "even": 47,
+      "lost": 19,
+      "gold_diff": 173
     },
     {
       "hero": "Rubick",
       "hero_id": 86,
-      "lanes": 85,
-      "won": 36,
-      "even": 32,
-      "lost": 17,
-      "gold_diff": 455
+      "lanes": 79,
+      "won": 35,
+      "even": 29,
+      "lost": 15,
+      "gold_diff": 522
     },
     {
       "hero": "Tidehunter",
       "hero_id": 29,
-      "lanes": 80,
+      "lanes": 76,
       "won": 37,
-      "even": 37,
+      "even": 33,
       "lost": 6,
-      "gold_diff": 813
+      "gold_diff": 849
     },
     {
       "hero": "Axe",
       "hero_id": 2,
-      "lanes": 77,
-      "won": 34,
+      "lanes": 74,
+      "won": 32,
       "even": 28,
-      "lost": 15,
-      "gold_diff": 493
+      "lost": 14,
+      "gold_diff": 501
     },
     {
       "hero": "Underlord",
       "hero_id": 108,
-      "lanes": 62,
-      "won": 29,
+      "lanes": 60,
+      "won": 27,
       "even": 25,
       "lost": 8,
-      "gold_diff": 540
-    },
-    {
-      "hero": "Lion",
-      "hero_id": 26,
-      "lanes": 61,
-      "won": 22,
-      "even": 28,
-      "lost": 11,
-      "gold_diff": 334
-    },
-    {
-      "hero": "Centaur Warrunner",
-      "hero_id": 96,
-      "lanes": 59,
-      "won": 23,
-      "even": 33,
-      "lost": 3,
-      "gold_diff": 553
-    },
-    {
-      "hero": "Dawnbreaker",
-      "hero_id": 135,
-      "lanes": 58,
-      "won": 25,
-      "even": 23,
-      "lost": 10,
-      "gold_diff": 401
+      "gold_diff": 523
     },
     {
       "hero": "Doom",
       "hero_id": 69,
-      "lanes": 57,
-      "won": 27,
-      "even": 24,
-      "lost": 6,
-      "gold_diff": 669
-    },
-    {
-      "hero": "Snapfire",
-      "hero_id": 128,
-      "lanes": 56,
-      "won": 22,
-      "even": 27,
-      "lost": 7,
-      "gold_diff": 392
-    },
-    {
-      "hero": "Timbersaw",
-      "hero_id": 98,
-      "lanes": 56,
+      "lanes": 59,
       "won": 28,
-      "even": 23,
-      "lost": 5,
-      "gold_diff": 669
+      "even": 25,
+      "lost": 6,
+      "gold_diff": 682
+    },
+    {
+      "hero": "Lion",
+      "hero_id": 26,
+      "lanes": 58,
+      "won": 20,
+      "even": 27,
+      "lost": 11,
+      "gold_diff": 300
+    },
+    {
+      "hero": "Dawnbreaker",
+      "hero_id": 135,
+      "lanes": 56,
+      "won": 25,
+      "even": 22,
+      "lost": 9,
+      "gold_diff": 431
+    },
+    {
+      "hero": "Centaur Warrunner",
+      "hero_id": 96,
+      "lanes": 53,
+      "won": 22,
+      "even": 28,
+      "lost": 3,
+      "gold_diff": 567
     },
     {
       "hero": "Mars",
       "hero_id": 129,
-      "lanes": 53,
-      "won": 26,
+      "lanes": 49,
+      "won": 24,
       "even": 15,
-      "lost": 12,
-      "gold_diff": 468
-    },
-    {
-      "hero": "Bristleback",
-      "hero_id": 99,
-      "lanes": 50,
-      "won": 22,
-      "even": 22,
-      "lost": 6,
-      "gold_diff": 715
+      "lost": 10,
+      "gold_diff": 561
     },
     {
       "hero": "Windranger",
       "hero_id": 21,
-      "lanes": 50,
-      "won": 19,
-      "even": 25,
+      "lanes": 49,
+      "won": 20,
+      "even": 24,
+      "lost": 5,
+      "gold_diff": 605
+    },
+    {
+      "hero": "Bristleback",
+      "hero_id": 99,
+      "lanes": 46,
+      "won": 20,
+      "even": 20,
       "lost": 6,
-      "gold_diff": 536
+      "gold_diff": 686
+    },
+    {
+      "hero": "Snapfire",
+      "hero_id": 128,
+      "lanes": 46,
+      "won": 20,
+      "even": 22,
+      "lost": 4,
+      "gold_diff": 571
+    },
+    {
+      "hero": "Timbersaw",
+      "hero_id": 98,
+      "lanes": 45,
+      "won": 23,
+      "even": 17,
+      "lost": 5,
+      "gold_diff": 699
     },
     {
       "hero": "Largo",
@@ -149,31 +149,13 @@
       "gold_diff": 386
     },
     {
-      "hero": "Pudge",
-      "hero_id": 14,
-      "lanes": 43,
-      "won": 14,
-      "even": 19,
-      "lost": 10,
-      "gold_diff": 95
-    },
-    {
       "hero": "Slardar",
       "hero_id": 28,
-      "lanes": 43,
-      "won": 20,
-      "even": 19,
-      "lost": 4,
-      "gold_diff": 657
-    },
-    {
-      "hero": "Dark Willow",
-      "hero_id": 119,
-      "lanes": 42,
-      "won": 22,
+      "lanes": 41,
+      "won": 19,
       "even": 18,
-      "lost": 2,
-      "gold_diff": 855
+      "lost": 4,
+      "gold_diff": 658
     },
     {
       "hero": "Techies",
@@ -185,40 +167,58 @@
       "gold_diff": 600
     },
     {
-      "hero": "Shadow Demon",
-      "hero_id": 79,
-      "lanes": 38,
-      "won": 16,
-      "even": 17,
-      "lost": 5,
-      "gold_diff": 356
+      "hero": "Dark Willow",
+      "hero_id": 119,
+      "lanes": 36,
+      "won": 20,
+      "even": 14,
+      "lost": 2,
+      "gold_diff": 907
+    },
+    {
+      "hero": "Pudge",
+      "hero_id": 14,
+      "lanes": 34,
+      "won": 11,
+      "even": 15,
+      "lost": 8,
+      "gold_diff": 174
     },
     {
       "hero": "Beastmaster",
       "hero_id": 38,
-      "lanes": 35,
-      "won": 11,
-      "even": 19,
-      "lost": 5,
-      "gold_diff": 216
+      "lanes": 33,
+      "won": 12,
+      "even": 17,
+      "lost": 4,
+      "gold_diff": 293
+    },
+    {
+      "hero": "Shadow Demon",
+      "hero_id": 79,
+      "lanes": 33,
+      "won": 14,
+      "even": 15,
+      "lost": 4,
+      "gold_diff": 396
     },
     {
       "hero": "Skywrath Mage",
       "hero_id": 101,
-      "lanes": 35,
-      "won": 5,
-      "even": 20,
+      "lanes": 32,
+      "won": 3,
+      "even": 19,
       "lost": 10,
-      "gold_diff": -204
+      "gold_diff": -321
     },
     {
       "hero": "Spirit Breaker",
       "hero_id": 71,
-      "lanes": 35,
+      "lanes": 31,
       "won": 8,
-      "even": 19,
-      "lost": 8,
-      "gold_diff": 234
+      "even": 16,
+      "lost": 7,
+      "gold_diff": 322
     },
     {
       "hero": "Tusk",
@@ -232,38 +232,29 @@
     {
       "hero": "Clockwerk",
       "hero_id": 51,
-      "lanes": 26,
+      "lanes": 24,
       "won": 12,
-      "even": 10,
-      "lost": 4,
-      "gold_diff": 596
+      "even": 9,
+      "lost": 3,
+      "gold_diff": 674
     },
     {
       "hero": "Lycan",
       "hero_id": 77,
-      "lanes": 25,
-      "won": 13,
-      "even": 11,
+      "lanes": 23,
+      "won": 12,
+      "even": 10,
       "lost": 1,
-      "gold_diff": 871
+      "gold_diff": 918
     },
     {
       "hero": "Dark Seer",
       "hero_id": 55,
-      "lanes": 23,
+      "lanes": 22,
       "won": 10,
-      "even": 12,
+      "even": 11,
       "lost": 1,
-      "gold_diff": 644
-    },
-    {
-      "hero": "Ringmaster",
-      "hero_id": 131,
-      "lanes": 23,
-      "won": 4,
-      "even": 16,
-      "lost": 3,
-      "gold_diff": 33
+      "gold_diff": 667
     },
     {
       "hero": "Razor",
@@ -275,49 +266,31 @@
       "gold_diff": 281
     },
     {
-      "hero": "Keeper of the Light",
-      "hero_id": 90,
-      "lanes": 21,
-      "won": 10,
-      "even": 9,
-      "lost": 2,
-      "gold_diff": 656
-    },
-    {
-      "hero": "Pangolier",
-      "hero_id": 120,
-      "lanes": 21,
-      "won": 9,
-      "even": 11,
-      "lost": 1,
-      "gold_diff": 647
-    },
-    {
       "hero": "Grimstroke",
       "hero_id": 121,
-      "lanes": 20,
-      "won": 8,
+      "lanes": 21,
+      "won": 9,
       "even": 9,
       "lost": 3,
-      "gold_diff": 596
+      "gold_diff": 655
     },
     {
-      "hero": "Undying",
-      "hero_id": 85,
+      "hero": "Keeper of the Light",
+      "hero_id": 90,
       "lanes": 20,
-      "won": 5,
+      "won": 10,
       "even": 8,
-      "lost": 7,
-      "gold_diff": -158
+      "lost": 2,
+      "gold_diff": 714
     },
     {
-      "hero": "Primal Beast",
-      "hero_id": 137,
-      "lanes": 19,
-      "won": 11,
-      "even": 8,
-      "lost": 0,
-      "gold_diff": 705
+      "hero": "Ringmaster",
+      "hero_id": 131,
+      "lanes": 20,
+      "won": 4,
+      "even": 13,
+      "lost": 3,
+      "gold_diff": 17
     },
     {
       "hero": "Phoenix",
@@ -329,22 +302,13 @@
       "gold_diff": 431
     },
     {
-      "hero": "Enigma",
-      "hero_id": 33,
-      "lanes": 17,
-      "won": 5,
-      "even": 9,
-      "lost": 3,
-      "gold_diff": 246
-    },
-    {
-      "hero": "Nyx Assassin",
-      "hero_id": 88,
-      "lanes": 17,
-      "won": 11,
-      "even": 5,
-      "lost": 1,
-      "gold_diff": 742
+      "hero": "Primal Beast",
+      "hero_id": 137,
+      "lanes": 18,
+      "won": 10,
+      "even": 8,
+      "lost": 0,
+      "gold_diff": 696
     },
     {
       "hero": "Shadow Shaman",
@@ -374,6 +338,15 @@
       "gold_diff": 1280
     },
     {
+      "hero": "Enigma",
+      "hero_id": 33,
+      "lanes": 16,
+      "won": 5,
+      "even": 8,
+      "lost": 3,
+      "gold_diff": 239
+    },
+    {
       "hero": "Legion Commander",
       "hero_id": 104,
       "lanes": 16,
@@ -381,6 +354,33 @@
       "even": 5,
       "lost": 4,
       "gold_diff": 545
+    },
+    {
+      "hero": "Undying",
+      "hero_id": 85,
+      "lanes": 16,
+      "won": 5,
+      "even": 6,
+      "lost": 5,
+      "gold_diff": 12
+    },
+    {
+      "hero": "Nyx Assassin",
+      "hero_id": 88,
+      "lanes": 15,
+      "won": 9,
+      "even": 5,
+      "lost": 1,
+      "gold_diff": 723
+    },
+    {
+      "hero": "Pangolier",
+      "hero_id": 120,
+      "lanes": 15,
+      "won": 8,
+      "even": 7,
+      "lost": 0,
+      "gold_diff": 960
     }
   ]
 }

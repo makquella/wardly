@@ -8,7 +8,7 @@
       name="description"
       content="Безкоштовний тренер для Dota 2: підказки поверх гри й голосом під час матчу, після гри — розбір із мапою, збіркою й порівнянням із гравцем твого рангу."
     />
-    <meta name="theme-color" content="#0c0d0f" />
+    <meta name="theme-color" content="#f5ede5" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Wardly — тренер з Dota 2 просто в грі" />
     <meta
@@ -20,15 +20,15 @@
     <link rel="alternate" hreflang="en" href="https://luhovyimvp.dev/en/" />
     <link rel="alternate" hreflang="x-default" href="https://luhovyimvp.dev/" />
     <meta property="og:url" content="https://luhovyimvp.dev/" />
-    <meta property="og:image" content="https://luhovyimvp.dev/assets/og.jpg?v=7" />
+    <meta property="og:image" content="https://luhovyimvp.dev/assets/og.jpg?v=8" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/icon.png" />
-    <link rel="preload" href="assets/fonts/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=28" />
+    <link rel="preload" href="assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css?v=29" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -90,29 +90,21 @@
     </header>
 
     <main id="main">
-      <!-- Hero: the promise on the left, the real app on the right. -->
+      <!-- Hero: the promise, then one match with the real overlay cards by minute. -->
       <section class="hero">
-        <div class="wrap hero-grid">
-          <div class="hero-copy">
-            <p class="badge">
-              <svg class="i" aria-hidden="true"><use href="#i-shield" /></svg>
-              <span data-i18n="badge">Лише офіційна інтеграція Valve — без ризику для акаунта</span>
-            </p>
-            <h1>
-              <span data-i18n="h1a">Менше смертей.</span>
-              <span data-i18n="h1b">Більше фарму.</span>
-              <span class="accent" data-i18n="h1c">У кожній грі.</span>
-            </h1>
-            <p class="lead" data-i18n-html="lead">
-              Тренер дивиться матч разом із тобою й підказує <strong>у потрібний момент</strong> — на екрані й голосом.
-              Після гри — чесний розбір: куди пішов фарм, чому загинув і що робив гравець твого рангу.
-            </p>
-            <div class="cta-row">
-              <a class="btn btn-primary btn-lg js-download" href="https://github.com/makquella/wardly/releases/latest">
-                <svg class="i" aria-hidden="true"><use href="#i-windows" /></svg>
-                <span data-i18n="ctaDownload">Завантажити для Windows</span>
-              </a>
-            </div>
+        <div class="wrap hero-top">
+          <h1>
+            <span data-i18n="h1a">Менше смертей.</span>
+            <span data-i18n="h1b">Більше фарму.</span>
+            <span data-i18n="h1c">У кожній грі.</span>
+          </h1>
+          <div class="hero-side">
+            <p class="lead" data-i18n="lead">Тренер дивиться матч разом із тобою й каже, що зробити зараз: на екрані й голосом. Після гри показує, куди пішов фарм і чому ти загинув.</p>
+            <a class="btn btn-primary btn-lg js-download" href="https://github.com/makquella/wardly/releases/latest">
+              <svg class="i" aria-hidden="true"><use href="#i-windows" /></svg>
+              <span data-i18n="ctaDownload">Завантажити для Windows</span>
+            </a>
+            <p class="hero-facts"><span data-i18n="metaFree">Безкоштовно.</span> <span class="js-release-meta" data-i18n="metaWin">Windows 10 і 11</span></p>
             <p class="linux-dl">
               <span data-i18n="linuxLabel">Linux (x86_64):</span>
               <a data-os="linux" href="https://github.com/makquella/wardly/releases/latest">AppImage</a>
@@ -120,16 +112,103 @@
               <a data-os="linux-deb" href="https://github.com/makquella/wardly/releases/latest">deb</a>
               <a href="https://github.com/makquella/wardly/blob/main/docs/PACKAGING_LINUX.md" rel="noopener" data-i18n="linuxHelp">як встановити</a>
             </p>
-            <ul class="meta-row">
-              <li data-i18n="metaFree">Безкоштовно</li>
-              <li><a href="https://github.com/makquella/wardly" rel="noopener" data-i18n="metaOpen">Відкритий код</a></li>
-              <li class="js-release-meta" data-i18n="metaWin">Windows 10 і 11</li>
-              <li><a href="code-signing.html" data-i18n="metaSigning">Code signing policy</a></li>
-            </ul>
-            <p class="scan-note js-vt" hidden>
-              <svg class="i" aria-hidden="true"><use href="#i-shield" /></svg>
-              <a href="https://www.virustotal.com/" rel="noopener" data-i18n="metaVt">Перевірка VirusTotal</a>
-            </p>
+          </div>
+        </div>
+        <div class="wrap match" id="ingame">
+          <h2 class="visually-hidden" data-i18n="ingameTitle">Підказки просто в грі</h2>
+          <div class="match-stage" aria-live="polite">
+            <figure class="moment" id="moment-plan">
+              <img class="moment-frame" src="assets/game/plan.webp" alt="" width="1484" height="835" loading="lazy" />
+              <img class="moment-card" src="assets/overlay/uk/plan.webp?v=29" data-ov="plan" alt="План на гру на оверлеї" data-i18n-alt="planAlt" loading="lazy" />
+            </figure>
+            <figure class="moment is-on" id="moment-lowhp">
+              <img class="moment-frame" src="assets/game/lowhp.webp" alt="" width="1484" height="835" />
+              <img class="moment-card" src="assets/overlay/uk/lowhp.webp?v=29" data-ov="lowhp" alt="Термінова порада: вийти з хвилі й відновити HP" data-i18n-alt="lowhpAlt" />
+            </figure>
+            <figure class="moment" id="moment-farm">
+              <img class="moment-frame" src="assets/game/farm.webp" alt="" width="1484" height="835" loading="lazy" />
+              <img class="moment-card" src="assets/overlay/uk/farm.webp?v=29" data-ov="farm" alt="Порада надолужити фарм із темпом добивань" data-i18n-alt="farmAlt" loading="lazy" />
+            </figure>
+            <figure class="moment" id="moment-ward">
+              <img class="moment-frame" src="assets/game/ward.webp" alt="" width="1484" height="835" loading="lazy" />
+              <img class="moment-card" src="assets/overlay/uk/ward.webp?v=29" data-ov="ward" alt="Порада поставити вард біля лігва Рошана" data-i18n-alt="timerAlt" loading="lazy" />
+            </figure>
+            <figure class="moment" id="moment-tp">
+              <img class="moment-frame" src="assets/game/tp.webp" alt="" width="1484" height="835" loading="lazy" />
+              <img class="moment-card" src="assets/overlay/uk/tp.webp?v=29" data-ov="tp" alt="Нагадування купити сувій телепортації" data-i18n-alt="tpAlt" loading="lazy" />
+            </figure>
+            <figure class="moment" id="moment-spend">
+              <img class="moment-frame" src="assets/game/spend.webp" alt="" width="1484" height="835" loading="lazy" />
+              <img class="moment-card" src="assets/overlay/uk/spend.webp?v=29" data-ov="spend" alt="Порада витратити золото, поки герой мертвий" data-i18n-alt="spendAlt" loading="lazy" />
+            </figure>
+          </div>
+          <ol class="ticks">
+            <li class="tick">
+              <button class="tick-pick" type="button" data-moment="plan" aria-pressed="false"><span class="tick-time">−0:40</span> <span class="tick-name" data-i18n="planTitle">План на гру</span></button>
+              <p data-i18n="planText">Від піку до 1:30: скільки добивань потрібно до 10:00, ключовий предмет і твоя часта помилка.</p>
+            </li>
+            <li class="tick is-on">
+              <button class="tick-pick" type="button" data-moment="lowhp" aria-pressed="true"><span class="tick-time">12:34</span> <span class="tick-name" data-i18n="lowhpTitle">Мало HP</span></button>
+              <p data-i18n="lowhpText">Термінова підказка одразу, поки ще можна піти. Решта з паузами, щоб не відволікати.</p>
+            </li>
+            <li class="tick">
+              <button class="tick-pick" type="button" data-moment="farm" aria-pressed="false"><span class="tick-time">18:01</span> <span class="tick-name" data-i18n="farmTitle">Мало фарму</span></button>
+              <p data-i18n="farmText">З цифрами: скільки добивань у тебе й який темп добрий на цій хвилині.</p>
+            </li>
+            <li class="tick">
+              <button class="tick-pick" type="button" data-moment="ward" aria-pressed="false"><span class="tick-time">21:03</span> <span class="tick-name" data-i18n="timerTitle">Варди й таймери</span></button>
+              <p data-i18n="timerText">Куди поставити вард саме зараз. А за 20 секунд нагадає про руни, лотоси й Торментора.</p>
+            </li>
+            <li class="tick">
+              <button class="tick-pick" type="button" data-moment="tp" aria-pressed="false"><span class="tick-time">23:11</span> <span class="tick-name" data-i18n="tpTitle">Немає ТП</span></button>
+              <p data-i18n="tpText">Після 10-ї хвилини нагадає, якщо сувою немає понад хвилину: без нього не встигнути ні в бійку, ні до вежі.</p>
+            </li>
+            <li class="tick">
+              <button class="tick-pick" type="button" data-moment="spend" aria-pressed="false"><span class="tick-time">27:01</span> <span class="tick-name" data-i18n="spendTitle">Золото після смерті</span></button>
+              <p data-i18n="spendText">Загинув із зайвим золотом, одразу купи частини наступного предмета. Після 30-ї хвилини залишить на байбек.</p>
+            </li>
+          </ol>
+          <div class="match-foot">
+            <p data-i18n="voiceNote">Поради можна слухати голосом Windows. Їх чути навіть у повноекранному режимі, де картки не видно.</p>
+            <a class="heroes-strip" href="heroes.html">
+              <span class="faces" aria-hidden="true"><img src="assets/heroes/juggernaut.webp" alt="" width="256" height="144" loading="lazy" /><img src="assets/heroes/queenofpain.webp" alt="" width="256" height="144" loading="lazy" /><img src="assets/heroes/axe.webp" alt="" width="256" height="144" loading="lazy" /><img src="assets/heroes/crystal_maiden.webp" alt="" width="256" height="144" loading="lazy" /></span>
+              <span class="strip-link" data-i18n="stripTitle">Повні підказки для 64 героїв</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works: three steps, then what Valve and Windows say about it. -->
+      <section class="section" id="how">
+        <div class="wrap">
+          <header class="section-head">
+            <h2 data-i18n="howTitle">Встановив і граєш</h2>
+            <p class="sub" data-i18n="howSub">Жодних акаунтів і налаштувань. Застосунок сам підключається до Доти.</p>
+          </header>
+          <ol class="steps steps-numbered">
+            <li class="step">
+              <div class="step-shot crop-home"><img src="assets/app/uk/home.jpg?v=29" data-img="home" alt="Застосунок бачить матч: Juggernaut, 18:54" loading="lazy" width="1600" height="1000" data-i18n-alt="step1Alt" /></div>
+              <p data-i18n="step1">Запусти Доту. Тренер побачить матч сам через офіційну інтеграцію Valve.</p>
+            </li>
+            <li class="step">
+              <div class="step-shot crop-game"><img src="assets/game/ingame-uk.jpg?v=29" data-game="ingame" alt="План на гру поверх справжнього матчу Dota 2" loading="lazy" width="1600" height="900" data-i18n-alt="step2Alt" /></div>
+              <p data-i18n="step2">Грай. Коротка підказка з'явиться поверх гри, коли вона потрібна.</p>
+            </li>
+            <li class="step">
+              <div class="step-shot crop-review"><img src="assets/app/uk/review.jpg?v=29" data-img="review" alt="Розбір матчу" loading="lazy" width="1600" height="1000" data-i18n-alt="step3Alt" /></div>
+              <p data-i18n="step3">Після матчу відкрий розбір: оцінка, помилки й що робити в наступній грі.</p>
+            </li>
+          </ol>
+          <div class="trust">
+            <div>
+              <h3 data-i18n="badge">Без ризику для акаунта</h3>
+              <p data-i18n="trustText">Лише офіційна інтеграція Valve: застосунок не читає пам'ять гри й не керує героєм.</p>
+              <ul class="meta-row">
+                <li><a href="https://github.com/makquella/wardly" rel="noopener" data-i18n="metaOpen">Відкритий код</a></li>
+                <li class="js-vt" hidden><a href="https://www.virustotal.com/" rel="noopener" data-i18n="metaVt">Перевірка VirusTotal</a></li>
+                <li><a href="code-signing.html" data-i18n="metaSigning">Code signing policy</a></li>
+              </ul>
+            </div>
             <details class="install-help" id="install">
               <summary>
                 <svg class="i" aria-hidden="true"><use href="#i-shield" /></svg>
@@ -163,137 +242,52 @@
               </div>
             </details>
           </div>
-
-          <div class="hero-stage" aria-hidden="true">
-            <figure class="win win-back win-game"><img src="assets/game/ingame-uk.jpg?v=22" data-game="ingame" alt="" width="1600" height="900" /></figure>
-            <figure class="win win-front"><img src="assets/app/uk/review-ai.jpg?v=22" data-img="review-ai" alt="" width="1600" height="1000" /></figure>
-            <img class="hero-card" src="assets/overlay/uk/lowhp.webp?v=22" data-ov="lowhp" alt="" width="756" />
-          </div>
         </div>
       </section>
 
-      <!-- In game: the real overlay cards. -->
-      <section class="section section-alt" id="ingame">
+      <!-- After the match: the review, on the app's own dark ground. -->
+      <section class="section dark" id="review">
         <div class="wrap">
           <header class="section-head">
-            <h2 data-i18n="ingameTitle">Підказки просто в грі</h2>
-            <p class="sub" data-i18n="ingameSub">Дота складна. Тренер каже, що зробити зараз.</p>
+            <h2 data-i18n="reviewTitle">Після матчу видно, де ти втратив гру</h2>
+            <p class="sub" data-i18n="reviewText">Кожен матч записується сам і доповнюється даними OpenDota. Правила рахують усе за цифрами, а ШІ-тренер пояснює матч простими словами. Кожне число в тексті звірено з даними.</p>
           </header>
-          <div class="tiles">
-            <article class="tile">
-              <div class="tile-art" style="--bg: url(assets/game/fight.jpg)"><img src="assets/overlay/uk/lowhp.webp?v=22" data-ov="lowhp" alt="" loading="lazy" data-i18n-alt="lowhpAlt" /></div>
-              <h3 data-i18n="lowhpTitle">Мало HP</h3>
-              <p data-i18n="lowhpText">Термінова підказка одразу, поки ще можна піти. Решта — з паузами, щоб не відволікати.</p>
-            </article>
-            <article class="tile">
-              <div class="tile-art" style="--bg: url(assets/game/base.jpg)"><img src="assets/overlay/uk/plan.webp?v=22" data-ov="plan" alt="" loading="lazy" data-i18n-alt="planAlt" /></div>
-              <h3 data-i18n="planTitle">План на гру</h3>
-              <p data-i18n="planText">Від піку до 1:30: скільки добивань потрібно до 10:00, ключовий предмет і твоя часта помилка.</p>
-            </article>
-            <article class="tile">
-              <div class="tile-art" style="--bg: url(assets/game/forest.jpg)"><img src="assets/overlay/uk/farm.webp?v=22" data-ov="farm" alt="" loading="lazy" data-i18n-alt="farmAlt" /></div>
-              <h3 data-i18n="farmTitle">Відставання за фармом</h3>
-              <p data-i18n="farmText">З цифрами: скільки добивань у тебе й який темп добрий на цій хвилині.</p>
-            </article>
-            <article class="tile">
-              <div class="tile-art" style="--bg: url(assets/game/hook.jpg)"><img src="assets/overlay/uk/tp.webp?v=22" data-ov="tp" alt="" loading="lazy" data-i18n-alt="tpAlt" /></div>
-              <h3 data-i18n="tpTitle">Сувій телепортації</h3>
-              <p data-i18n="tpText">Після 10-ї хвилини нагадає, якщо ТП немає понад хвилину: без нього не встигнути ні в бійку, ні до вежі.</p>
-            </article>
-            <article class="tile">
-              <div class="tile-art" style="--bg: url(assets/game/dark.jpg)"><img src="assets/overlay/uk/spend.webp?v=22" data-ov="spend" alt="" loading="lazy" data-i18n-alt="spendAlt" /></div>
-              <h3 data-i18n="spendTitle">Золото після смерті</h3>
-              <p data-i18n="spendText">Загинув із зайвим золотом — одразу купи частини наступного предмета. Після 30-ї хвилини залишить на байбек.</p>
-            </article>
-            <article class="tile">
-              <div class="tile-art" style="--bg: url(assets/game/chrono.jpg)"><img src="assets/overlay/uk/timer.webp?v=22" data-ov="timer" alt="" loading="lazy" data-i18n-alt="timerAlt" /></div>
-              <h3 data-i18n="timerTitle">Таймери мапи</h3>
-              <p data-i18n="timerText">За 20 секунд: руни, святилища, лотоси, Торментор. Саппортові — стаки й варди. Роль тренер зрозуміє за лінією сам.</p>
-            </article>
-          </div>
-          <p class="note">
-            <svg class="i" aria-hidden="true"><use href="#i-volume" /></svg>
-            <span data-i18n="voiceNote">Поради можна слухати голосом Windows — їх чути навіть у повноекранному режимі, де картки не видно.</span>
-          </p>
-          <a class="heroes-strip" href="heroes.html">
-            <span class="faces" aria-hidden="true"><img src="assets/heroes/juggernaut.webp" alt="" width="256" height="144" loading="lazy" /><img src="assets/heroes/queenofpain.webp" alt="" width="256" height="144" loading="lazy" /><img src="assets/heroes/axe.webp" alt="" width="256" height="144" loading="lazy" /><img src="assets/heroes/phantom_assassin.webp" alt="" width="256" height="144" loading="lazy" /><img src="assets/heroes/storm_spirit.webp" alt="" width="256" height="144" loading="lazy" /><img src="assets/heroes/legion_commander.webp" alt="" width="256" height="144" loading="lazy" /></span>
-            <span class="strip-text"><b data-i18n="stripTitle">Повні підказки для 64 героїв</b> <span data-i18n="stripText">— керрі, мідерів, хардлайнерів і саппортів. На інших — виживання й таймери мапи.</span></span>
-            <span class="strip-link"><span data-i18n="stripLink">Усі герої</span> <span aria-hidden="true">→</span></span>
-          </a>
-        </div>
-      </section>
-
-      <!-- How it works: three real screens. -->
-      <section class="section section-alt" id="how">
-        <div class="wrap">
-          <header class="section-head">
-            <h2 data-i18n="howTitle">Встановив — і граєш</h2>
-            <p class="sub" data-i18n="howSub">Жодних акаунтів і налаштувань. Застосунок сам підключається до Доти.</p>
-          </header>
-          <div class="steps">
+          <figure class="win crop-ai"><img src="assets/app/uk/review-ai.jpg?v=29" data-img="review-ai" alt="Розбір матчу з поясненням ШІ-тренера" data-i18n-alt="reviewAlt" loading="lazy" width="1600" height="1000" /></figure>
+          <ol class="ticks ticks-review">
+            <li class="tick is-on">
+              <span class="tick-time">4:00</span>
+              <h3 class="tick-name" data-i18n="r1Title">Перша смерть від Shadow Fiend</h3>
+              <p data-i18n="r1Text">Лінія стала небезпечною, добивання просіли.</p>
+            </li>
+            <li class="tick is-on">
+              <span class="tick-time">15:00</span>
+              <h3 class="tick-name" data-i18n="r2Title">Фарм зупинився</h3>
+              <p data-i18n="r2Text">До 22:00 золото майже не росло, а вороги забрали центр мапи.</p>
+            </li>
+            <li class="tick is-on">
+              <span class="tick-time">26:00</span>
+              <h3 class="tick-name" data-i18n="r3Title">Maelstrom запізнився на 6 хвилин</h3>
+              <p data-i18n="r3Text">З таким таймінгом герой виграє 40 % ігор замість 50 %.</p>
+            </li>
+          </ol>
+          <ul class="facts">
+            <li data-i18n="c5">Одна помилка у фокусі й рахунок, чи вдається її уникати</li>
+            <li data-i18n="c6">«Запитати тренера» — своє запитання про матч</li>
+            <li data-i18n="c7">Порівняння з другом за його відкритими матчами</li>
+            <li data-i18n="c8">Розбір можна надіслати другові посиланням, без Steam ID і ніка</li>
+          </ul>
+          <div class="steps shots">
             <figure class="step">
-              <div class="step-shot"><img src="assets/app/uk/home.jpg?v=22" data-img="home" alt="" loading="lazy" data-i18n-alt="step1Alt" /></div>
-              <figcaption data-i18n="step1">Запусти Доту — тренер побачить матч сам через офіційну інтеграцію Valve</figcaption>
+              <div class="step-shot step-crop"><img src="assets/shots/uk/map.jpg?v=29" data-shot="map" alt="Мапа матчу зі смертями й шляхом героя" loading="lazy" data-i18n-alt="mapAlt" /></div>
+              <figcaption data-i18n="mapCap">Мапа матчу: де ходив і де гинув.</figcaption>
             </figure>
             <figure class="step">
-              <div class="step-shot step-game"><img src="assets/game/ingame-uk.jpg?v=22" data-game="ingame" alt="" loading="lazy" data-i18n-alt="step2Alt" /></div>
-              <figcaption data-i18n="step2">Грай: коротка підказка з'явиться поверх гри, коли вона потрібна</figcaption>
+              <div class="step-shot step-crop"><img src="assets/shots/uk/build.jpg?v=29" data-shot="build" alt="Таймінги предметів із відсотком перемог" loading="lazy" data-i18n-alt="buildAlt" /></div>
+              <figcaption data-i18n="buildCap">Відсоток перемог за часом покупки кожного предмета.</figcaption>
             </figure>
             <figure class="step">
-              <div class="step-shot"><img src="assets/app/uk/review.jpg?v=22" data-img="review" alt="" loading="lazy" data-i18n-alt="step3Alt" /></div>
-              <figcaption data-i18n="step3">Після матчу відкрий розбір: оцінка, помилки й що робити в наступній грі</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- After the match: the review. -->
-      <section class="section" id="review">
-        <div class="wrap split">
-          <div class="split-stage" aria-hidden="true">
-            <figure class="win win-a"><img src="assets/app/uk/review.jpg?v=22" data-img="review" alt="" loading="lazy" width="1600" height="1000" /></figure>
-            <figure class="win win-b"><img src="assets/app/uk/progress-ai.jpg?v=22" data-img="progress-ai" alt="" loading="lazy" width="1600" height="1000" /></figure>
-          </div>
-          <div class="split-copy">
-            <h2 data-i18n="reviewTitle">Персональний тренер після матчу</h2>
-            <p class="sub" data-i18n="reviewSub">Ти граєш краще, ніж здається. Розбір покаже, де втрачаєш.</p>
-            <p class="body" data-i18n="reviewText">
-              Кожен твій матч записується сам і доповнюється даними OpenDota. Правила рахують усе за цифрами,
-              а ШІ-тренер пояснює матч простими словами — кожне число в тексті звірено з даними.
-            </p>
-            <ul class="checks">
-              <li><svg class="i" aria-hidden="true"><use href="#i-target" /></svg><span data-i18n="c1">Оцінка матчу: лінія, фарм, виживання, бійки, предмети</span></li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-map" /></svg><span data-i18n="c2">Мапа на мінімапі Доти: шлях героя, місця смертей і варди</span></li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-coins" /></svg><span data-i18n="c3">Збірка й таймінги проти статистики OpenDota</span></li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-swords" /></svg><span data-i18n="c4">Ти проти гравця твого рангу в тій самій ролі</span></li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span data-i18n="c5">Одна помилка у фокусі — і рахунок, чи вдається її уникати</span></li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-graduation" /></svg><span data-i18n="c6">«Запитати тренера» — своє запитання про матч</span></li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-swords" /></svg><span data-i18n="c7">Порівняння з другом за його відкритими матчами</span></li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span data-i18n="c8">Розбір можна надіслати другові посиланням — без Steam ID і ніка</span></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- Inside the review: three real cards. -->
-      <section class="section section-alt">
-        <div class="wrap">
-          <header class="section-head">
-            <h2 data-i18n="insideTitle">Усе видно за цифрами</h2>
-            <p class="sub" data-i18n="insideSub">Не «грай краще», а де саме й наскільки.</p>
-          </header>
-          <div class="steps">
-            <figure class="step">
-              <div class="step-shot step-crop"><img src="assets/shots/uk/map.jpg?v=22" data-shot="map" alt="" loading="lazy" data-i18n-alt="mapAlt" /></div>
-              <figcaption data-i18n="mapCap">Мапа матчу: де ходив і де гинув. Часто гинеш на половині ворога — це потрапить у розбір</figcaption>
-            </figure>
-            <figure class="step">
-              <div class="step-shot step-crop"><img src="assets/shots/uk/build.jpg?v=22" data-shot="build" alt="" loading="lazy" data-i18n-alt="buildAlt" /></div>
-              <figcaption data-i18n="buildCap">Збірка: відсоток перемог за часом покупки кожного предмета й збірка про-гравців</figcaption>
-            </figure>
-            <figure class="step">
-              <div class="step-shot step-crop fit"><img src="assets/shots/uk/chart.jpg?v=22" data-shot="chart" alt="" loading="lazy" data-i18n-alt="chartAlt" /></div>
-              <figcaption data-i18n="chartCap">Добивання, золото й досвід за хвилинами проти доброго темпу, зі смертями на графіку</figcaption>
+              <div class="step-shot step-crop"><img src="assets/shots/uk/chart.jpg?v=29" data-shot="chart" alt="Добивання за хвилинами проти доброго темпу" loading="lazy" data-i18n-alt="chartAlt" /></div>
+              <figcaption data-i18n="chartCap">Добивання за хвилинами проти доброго темпу.</figcaption>
             </figure>
           </div>
         </div>
@@ -301,28 +295,24 @@
 
       <!-- Profile: rating, level, achievements, looks and friends. -->
       <section class="section" id="profile">
-        <div class="wrap split split-rev">
+        <div class="wrap split">
           <div class="split-copy">
             <h2 data-i18n="profileTitle">Профіль, яким не соромно хвалитися</h2>
-            <p class="sub" data-i18n="profileSub">Кожна гра з тренером рухає тебе вперед — і це видно.</p>
-            <ul class="checks">
-              <li><svg class="i" aria-hidden="true"><use href="#i-target" /></svg><span data-i18n="p1">Графік рейтингу, як на FACEIT: кожна рейтингова гра рухає його</span></li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-graduation" /></svg><span data-i18n="p2">Рівень і нагороди зі щаблями від бронзи до легенди за ігри з Wardly</span></li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-coins" /></svg><span data-i18n="p3">Іскри за матчі й перемоги — за них рамки аватара, банери, колір ніка й титули</span></li>
-              <li><svg class="i" aria-hidden="true"><use href="#i-swords" /></svg><span data-i18n="p4">Друзі за кодом: спільний рейтинг із рівнем, медаллю й оформленням кожного</span></li>
+            <ul class="facts facts-one">
+            <li data-i18n="p1">Графік рейтингу, як на FACEIT: кожна рейтингова гра рухає його</li>
+            <li data-i18n="p2">Рівень і нагороди зі щаблями від бронзи до легенди за ігри з Wardly</li>
+            <li data-i18n="p3">Іскри за матчі й перемоги — за них рамки аватара, банери, колір ніка й титули</li>
+            <li data-i18n="p4">Друзі за кодом: спільний рейтинг із рівнем, медаллю й оформленням кожного</li>
             </ul>
           </div>
-          <div class="split-stage" aria-hidden="true">
-            <figure class="win win-a"><img src="assets/app/uk/profile-friends.jpg?v=22" data-img="profile-friends" alt="" loading="lazy" width="1600" height="1000" /></figure>
-            <figure class="win win-b"><img src="assets/app/uk/profile.jpg?v=22" data-img="profile" alt="" loading="lazy" width="1600" height="1000" /></figure>
-          </div>
+          <figure class="win crop-profile"><img src="assets/app/uk/profile.jpg?v=29" data-img="profile" alt="Профіль гравця: рейтинг, рівень і нагороди" data-i18n-alt="profileAlt" loading="lazy" width="1600" height="1000" /></figure>
         </div>
       </section>
 
       <!-- FAQ -->
       <section class="section" id="faq">
-        <div class="wrap narrow">
-          <header class="section-head">
+        <div class="wrap faq-grid">
+          <header>
             <h2 data-i18n="faqTitle">Часті запитання</h2>
           </header>
           <div class="faq">
@@ -359,9 +349,9 @@
       </section>
 
       <!-- Final CTA -->
-      <section class="final">
+      <section class="final dark">
         <div class="wrap final-inner">
-          <h2 data-i18n-html="finalTitle">Наступна гра — <span class="accent">уже з тренером</span></h2>
+          <h2 data-i18n="finalTitle">Наступна гра вже з тренером</h2>
           <p data-i18n="finalText">Дві хвилини на встановлення. Далі застосунок усе зробить сам і оновиться без тебе.</p>
           <a class="btn btn-primary btn-lg js-download" href="https://github.com/makquella/wardly/releases/latest">
             <svg class="i" aria-hidden="true"><use href="#i-windows" /></svg>
@@ -400,19 +390,11 @@
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
         <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z" fill="currentColor" stroke="none" /></symbol>
-        <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol>
-        <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" /></symbol>
-        <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></symbol>
-        <symbol id="i-graduation" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
-        <symbol id="i-swords" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" /><line x1="13" x2="19" y1="19" y2="13" /><line x1="16" x2="20" y1="16" y2="20" /><line x1="19" x2="21" y1="21" y2="19" /><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" /><line x1="5" x2="9" y1="14" y2="18" /><line x1="7" x2="4" y1="17" y2="20" /><line x1="3" x2="5" y1="19" y2="21" /></symbol>
-        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></symbol>
         <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
-        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></symbol>
-        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
       </defs>
     </svg>
 
-    <script src="i18n-en.js?v=28" defer></script>
-    <script src="app.js?v=28" defer></script>
+    <script src="i18n-en.js?v=29" defer></script>
+    <script src="app.js?v=29" defer></script>
   </body>
 </html>

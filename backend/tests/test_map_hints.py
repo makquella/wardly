@@ -521,7 +521,7 @@ def test_the_timer_strip_shows_the_next_events_of_the_position():
 
     support = timer_strip(5 * 60 + 10, "support", "uk")
     assert [(row["label"], row["in_seconds"]) for row in support] == [
-        ("Руна", 50),
+        ("Руна сили", 50),
         ("Лотос", 50),
         ("Мудрість", 110),
     ]

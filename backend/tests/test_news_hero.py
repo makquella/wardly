@@ -78,7 +78,7 @@ def test_the_hero_of_the_week_uses_the_meta_post_of_its_week(tmp_path, monkeypat
     assert "Герой тижня: Spectre" in page and "Керрі, що фармить." in page
     # Spectre has a plan: the numbers that win on him, not the generic thresholds.
     assert "Що виграє на цьому герої" in page and "Прокачка:" in page
-    assert "лігові матчі патча" in page and "Відходь, коли HP" not in page
+    assert "лігові матчі з патча" in page and "Відходь, коли HP" not in page
     assert 'href="../heroes/spectre.html"' in page
     # Without a plan the page keeps the hero page's thresholds and pace.
     plain = news_hero.post_main(entry, {**fact, "insights": None}, "uk", "../", "../", set())
@@ -93,7 +93,7 @@ def test_the_hero_of_the_week_uses_the_meta_post_of_its_week(tmp_path, monkeypat
     assert news_hero.slug(entry) == "2026-10-15-hero-spectre"
     item = news_hero.list_item(entry, fact, "uk", "", {"spectre"})
     assert 'href="news/2026-10-15-hero-spectre.html"' in item
-    assert "Керрі · 55,0 % перемог" in item and "assets/heroes/spectre.webp" in item
+    assert "Керрі, 55,0 % перемог" in item and "assets/heroes/spectre.webp" in item
 
 
 def test_the_news_list_takes_the_heroes_between_the_other_posts():

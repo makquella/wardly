@@ -116,15 +116,23 @@ def test_the_hero_caption_uses_the_site_numbers():
     assert "52,6 %" in caption and "/heroes/juggernaut.html?ref=tg" in caption
     # Juggernaut has a plan: the clearest counter record opens, the rest follows once.
     hook = caption.split("\n")[2]
-    assert "Monkey King Bar" in hook and "62 %" in hook and "47 %" in hook
-    assert caption.count("Monkey King Bar") == 2  # the opening line only, not a bullet too
+    # The numbers come from the stats files, which every refresh rewrites.
+    best = max(
+        (c for c in facts["insights"]["counters"] if c["record"]),
+        key=lambda c: c["record"]["with"] - c["record"]["without"],
+    )
+    assert best["item"] in hook
+    assert (
+        f"{best['record']['with']:.0f} %" in hook and f"{best['record']['without']:.0f} %" in hook
+    )
+    assert caption.count(best["item"]) == 2  # the opening line only, not a bullet too
     assert "• Прокачка: <b>" in caption and "нетворсу на" in caption
-    assert "лігові матчі патча" in caption and "Відходьте, коли HP" not in caption
+    assert "лігові матчі з патча" in caption and "Відходьте, коли HP" not in caption
     assert "Керрі — керрі" not in caption
     assert "&#x27;" not in caption  # Telegram needs only <, > and & escaped
     page = cards.hero_card(hero, facts, None, Path("/nonexistent"), "2026-10-29")
     assert "Juggernaut" in page and "Що виграє на цьому герої" in page
-    assert '<p class="hook">' in page and "Monkey King Bar" in page
+    assert '<p class="hook">' in page and best["item"] in page
     # A hero without a plan keeps the hero page's thresholds.
     plain = {**facts, "insights": None}
     caption = cards.hero_caption(hero, plain, None)
@@ -246,9 +254,11 @@ def test_hero_insights_show_only_what_the_plan_and_its_stats_hold():
         "317 ігор",
     ]
     found = hero_insights.facts("Phantom Lancer", "carry")
-    assert found["games"] == 317 and found["patch"] == "7.41"
+    plan, stats = hero_insights.load("Phantom Lancer", "carry")
+    assert found["games"] == stats["games"] and found["patch"] == plan["patch"]
     assert found["skills"]["order"][0] == "Spirit Lance"
-    assert found["tempo"]["net_worth"] == 15400 and found["tempo"]["minute"] == 25
+    minute, net_worth = plan["tempo"]["net_worth"][0]
+    assert found["tempo"]["net_worth"] == net_worth and found["tempo"]["minute"] == minute
     # Only counters with a clear record get numbers; one item and one enemy kind each.
     for counter in found["counters"]:
         record = counter["record"]
@@ -259,6 +269,7 @@ def test_hero_insights_show_only_what_the_plan_and_its_stats_hold():
     assert hero_insights.facts("Phantom Lancer", "support") is None
     # A support's plan has no tempo line: its post shows the skills and counters.
     support = hero_insights.facts("Hoodwink", "support")
-    assert support["games"] == 1816 and "tempo" not in support
-    assert {c["item"] for c in support["counters"]} == {"Spirit Vessel", "Rod of Atos"}
+    stats = hero_insights.load("Hoodwink", "support")[1]
+    assert support["games"] == stats["games"] and "tempo" not in support
+    assert support["counters"]
     assert [kind for kind, _t, _s in hero_insights.rows(support, "uk")][0] == "skills"

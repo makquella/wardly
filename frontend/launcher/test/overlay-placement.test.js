@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 
-const { MARGIN, anchorArea, isReachable, physicalRectToDip, presetBounds } = require("../overlay-placement");
+const { MARGIN, anchorArea, customOrigin, isReachable, physicalRectToDip, presetBounds } = require("../overlay-placement");
 
 const SIZE = { width: 420, height: 140 };
 const PRIMARY = { id: 1, bounds: { x: 0, y: 0, width: 1920, height: 1080 }, workArea: { x: 0, y: 0, width: 1920, height: 1040 } };
@@ -75,4 +75,15 @@ test("X11 pixels become DIP by the display scale factor (Linux has no screenToDi
   });
   assert.equal(physicalRectToDip(null, [hidpi]), null);
   assert.deepEqual(physicalRectToDip(rect, []), rect);
+});
+
+test("a card placed by hand keeps its bottom edge when the window grows", () => {
+  const size = { width: 420, height: 300 };
+  // Saved before 0.68: no height, the window was 212 px.
+  assert.deepEqual(customOrigin({ x: 40, y: 500 }, size), { x: 40, y: 412 });
+  // The large card: both windows scale by 1.25.
+  assert.deepEqual(customOrigin({ x: 40, y: 500 }, { width: 525, height: 375 }), { x: 40, y: 390 });
+  // Saved since: the height is known.
+  assert.deepEqual(customOrigin({ x: 40, y: 412, height: 300 }, size), { x: 40, y: 412 });
+  assert.deepEqual(customOrigin(null, size), { x: 0, y: -88 });
 });

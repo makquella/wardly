@@ -26,9 +26,7 @@ import json
 import os
 import sys
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -36,37 +34,17 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from hero_item_stats import RateLimited, _get, generated  # noqa: E402
 
 EXPLORER = "https://api.opendota.com/api/explorer?sql="
-USER_AGENT = "Wardly lane matchups"
 STATS_DIR = ROOT / "data" / "heroes" / "item_stats"
 OUT_DIR = ROOT / "data" / "heroes" / "lane_matchups"
-TIMEOUT = 150
-RETRIES = (5, 20, 60)
 PAUSE = 2  # seconds between Explorer queries (a shared free service)
 LANE_ROLE = {"carry": 1, "mid": 2, "offlane": 3}
 WINDOW_DAYS = 365
 SOURCE = f"OpenDota Explorer: league games with parsed lanes, last {WINDOW_DAYS} days"
-
-
-def _get(url: str) -> Any:
-    for pause in (*RETRIES, None):
-        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        try:
-            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:  # noqa: S310
-                answer = json.loads(response.read())
-        except (urllib.error.URLError, TimeoutError, ValueError) as error:
-            if pause is None:
-                raise SystemExit(f"OpenDota: {error}") from None
-            time.sleep(pause)
-            continue
-        if isinstance(answer, dict) and answer.get("err"):
-            if pause is None or "timeout" not in str(answer["err"]).lower():
-                raise SystemExit(f"OpenDota Explorer: {answer['err']}")
-            time.sleep(pause)
-            continue
-        return answer
-    raise SystemExit("OpenDota: no answer")
 
 
 def explorer(sql: str) -> list[dict]:
@@ -251,10 +229,18 @@ def main() -> int:
             parser.error(f"{args.hero!r} is not a core hero with an item_stats file")
     elif not args.all:
         parser.error("name a hero or pass --all")
+    # The oldest file first: a run cut short by the request limit goes on next time.
+    heroes.sort(key=lambda hero: generated(OUT_DIR / f"{hero[0]}.json"))
     failed = []
-    for key, _, stats in heroes:
+    for position, (key, _, stats) in enumerate(heroes):
         try:
             data = hero_matchups(stats)
+        except RateLimited:
+            if len(heroes) == 1:
+                raise
+            # No request will pass: keep the rest as they are.
+            failed.extend(hero[0] for hero in heroes[position:])
+            break
         except (SystemExit, ValueError, KeyError, TypeError) as error:
             if len(heroes) == 1 and isinstance(error, SystemExit):
                 raise

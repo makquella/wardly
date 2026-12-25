@@ -147,6 +147,31 @@
     "speak": true,
     "minor": false
    }
+  },
+  "ward": {
+   "status": "no_advice",
+   "decision_point": "NO_ADVICE",
+   "recommendation": null,
+   "hero": "Lion",
+   "gsi_connected": true,
+   "current_mode": "live_gsi",
+   "live_role": {
+    "role": "support",
+    "source": "lane",
+    "lane": "safe"
+   },
+   "map_hint": {
+    "kind": "tip",
+    "id": "ward_bag@1260",
+    "at": null,
+    "at_label": null,
+    "in_seconds": null,
+    "title": "Поставте вард",
+    "hint": "Рошан уже може з'явитися: поставте його біля лігва — ворог не забере його непомітно.",
+    "speak": false
+   },
+   "clock_time": 1263,
+   "game_time_seconds": 1263
   }
  },
  "en": {
@@ -297,6 +322,31 @@
     "speak": true,
     "minor": false
    }
+  },
+  "ward": {
+   "status": "no_advice",
+   "decision_point": "NO_ADVICE",
+   "recommendation": null,
+   "hero": "Lion",
+   "gsi_connected": true,
+   "current_mode": "live_gsi",
+   "live_role": {
+    "role": "support",
+    "source": "lane",
+    "lane": "safe"
+   },
+   "map_hint": {
+    "kind": "tip",
+    "id": "ward_bag@1260",
+    "at": null,
+    "at_label": null,
+    "in_seconds": null,
+    "title": "Place your observer ward",
+    "hint": "Roshan can be up now: put it by the Roshan pit so the enemy cannot take it unseen.",
+    "speak": false
+   },
+   "clock_time": 1263,
+   "game_time_seconds": 1263
   }
  }
 }

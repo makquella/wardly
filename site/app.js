@@ -6,10 +6,10 @@
   const LANG_KEY = "dac.lang";
   const API = "https://api.luhovyimvp.dev";
   // Bump with every reshoot of the pictures (scripts/site-shots) and in index.html.
-  const SHOTS_VERSION = "22";
+  const SHOTS_VERSION = "29";
 
   const EN = Object.assign({}, window.WARDLY_EN || {}, {
-    version: (v, mb) => `Version ${v} · Windows 10 and 11 · ${mb} MB`
+    version: (v, mb) => `Version ${v}, Windows 10 and 11, ${mb}\u00a0MB`
   });
   const UK = {};
 
@@ -241,7 +241,7 @@
       return;
     }
     const mb = Math.round(release.size / 1024 / 1024);
-    const text = lang === "en" ? EN.version(release.version, mb) : `Версія ${release.version} · Windows 10 і 11 · ${mb} МБ`;
+    const text = lang === "en" ? EN.version(release.version, mb) : `Версія ${release.version}, Windows 10 і 11, ${mb}\u00a0МБ`;
     document.querySelectorAll(".js-release-meta").forEach((el) => (el.textContent = text));
     // The installer's VirusTotal report: shown only when the release notes carry
     // the report link for this very installer (the SHA-256 GitHub keeps for the
@@ -349,22 +349,27 @@
     });
   }
 
-  const revealed = document.querySelectorAll(".section-head, .tile, .step, .split-copy, .split-stage, .mode, .heroes, .final-inner");
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("shown");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px" }
-    );
-    revealed.forEach((el) => {
-      el.classList.add("reveal");
-      observer.observe(el);
+  // --- one match by minute ----------------------------------------------------------
+  // A minute under the frame shows its moment. The other frames wait for the first
+  // sign of interest, so the page opens with one.
+
+  const ticks = document.querySelector(".ticks");
+  if (ticks) {
+    const loadFrames = () => document.querySelectorAll('.moment img[loading="lazy"]').forEach((img) => (img.loading = "eager"));
+    for (const type of ["pointerenter", "touchstart", "focusin"]) {
+      ticks.addEventListener(type, loadFrames, { once: true, passive: true });
+    }
+    ticks.addEventListener("click", (event) => {
+      const picked = event.target.closest("[data-moment]");
+      if (!picked) return;
+      loadFrames();
+      ticks.querySelectorAll("[data-moment]").forEach((button) => {
+        const on = button === picked;
+        button.setAttribute("aria-pressed", String(on));
+        button.closest(".tick").classList.toggle("is-on", on);
+        document.getElementById(`moment-${button.dataset.moment}`).classList.toggle("is-on", on);
+      });
+      picked.closest(".tick").scrollIntoView({ block: "nearest", inline: "nearest" });
     });
   }
 

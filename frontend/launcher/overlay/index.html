@@ -11,32 +11,46 @@
   </head>
   <body class="locked">
     <main id="overlay-root" class="overlay-root">
-      <section id="overlay-shell" class="overlay-shell status" aria-live="polite">
-        <div class="top-row">
-          <span class="dot" aria-hidden="true"></span>
-          <span id="label" class="label">Coach</span>
-          <span id="priority" class="priority"></span>
+      <section id="overlay-shell" class="overlay-shell status hidden" aria-live="polite">
+        <div class="card-text">
+          <div class="top-row">
+            <span id="label" class="label"></span>
+            <span id="priority" class="priority"></span>
+          </div>
+          <div id="status-row" class="status-row hidden"></div>
+          <p id="action" class="action"></p>
+          <!-- Item icons: the build on the plan card, the usual start on the empty-bag card. -->
+          <div id="items-row" class="items-row hidden" aria-hidden="true"></div>
+          <p id="reason" class="reason"></p>
+          <!-- The map hint that waits behind an advice card. -->
+          <p id="also" class="also hidden"></p>
         </div>
-        <div id="status-row" class="status-row hidden"></div>
-        <p id="action" class="action"></p>
-        <!-- Item icons: the build on the plan card, the usual start on the empty-bag card. -->
-        <div id="items-row" class="items-row hidden" aria-hidden="true"></div>
-        <p id="reason" class="reason"></p>
-        <!-- Where the card points on a small map, with the player's own dot (map-marker.js). -->
+        <!-- The piece of the minimap the card points at, with the player's own dot (map-marker.js). -->
         <div id="hint-map" class="hint-map hidden" aria-hidden="true">
-          <img id="hint-map-art" alt="">
-          <i class="mk mk-target"></i>
-          <i class="mk mk-player"></i>
+          <div class="hint-map-piece">
+            <img id="hint-map-art" alt="">
+            <svg id="hint-map-marks" viewBox="0 0 100 100"></svg>
+          </div>
         </div>
       </section>
-      <!-- The next events for the player's position (runes, stacks, Roshan, Aegis). -->
-      <ul id="timer-strip" class="timer-strip hidden" aria-label="Timers"></ul>
+      <!-- Facts under the card: the next item, the last hits against the pace, the next events. -->
+      <section id="info-panel" class="info-panel hidden">
+        <div id="info-row" class="info-row hidden">
+          <div id="info-item" class="info-item hidden">
+            <span id="info-item-art"></span>
+            <p><b id="info-item-name"></b><span id="info-item-note"></span></p>
+          </div>
+          <p id="info-creeps" class="info-creeps hidden"><b><span id="info-creeps-count"></span> <em id="info-creeps-diff"></em></b><span id="info-creeps-word"></span></p>
+        </div>
+        <ul id="timer-strip" class="timer-strip hidden" aria-label="Timers"></ul>
+      </section>
     </main>
     <script src="../renderer/dota-data.js"></script>
     <script src="../renderer/dota-icons.js"></script>
     <script src="./voice.js"></script>
     <script src="./card-hold.js"></script>
     <script src="./map-marker.js"></script>
+    <script src="./info-panel.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

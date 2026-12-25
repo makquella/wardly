@@ -75,9 +75,9 @@ def post_main(
     images = images or set()
     tiles = "\n".join(
         [
-            news._tile("swords", t["tiles"]["heroes"], "", str(len(post["heroes"])), ""),
-            news._tile("trophy", t["tiles"]["games"], "", e(_number(post["games"], lang)), ""),
-            news._tile("flame", t["tiles"]["patch"], "", "7.41f", "Valve"),
+            news._tile(t["tiles"]["heroes"], "", str(len(post["heroes"])), ""),
+            news._tile(t["tiles"]["games"], "", e(_number(post["games"], lang)), ""),
+            news._tile(t["tiles"]["patch"], "", "7.41f", "Valve"),
         ]
     )
     cards = "\n".join(
@@ -104,7 +104,7 @@ def post_main(
     return f"""    <main id="main">
       <section class="page-head">
         <div class="wrap">
-          <p class="mode-tag"><a href="{home}news.html">{e(nt["list_title"])}</a> · <time datetime="{post["date"]}">{e(news.long_date(post["date"], lang))}</time></p>
+          <p class="mode-tag"><a href="{home}news.html">{e(nt["list_title"])}</a>, <time datetime="{post["date"]}">{e(news.long_date(post["date"], lang))}</time></p>
           <h1>{e(t["title"])}</h1>
           <p class="lead">{e(t["lead"])}</p>
           <div class="news-tiles">

@@ -34,10 +34,10 @@ TEXT = {
         "fight": "У бійці: {fight}.",
         "pace": "До 10:00 — {pace} добивань.",
         "hero_page": "Усе про героя",
-        "list_note": "{role} · {win} перемог",
+        "list_note": "{role}, {win} перемог",
         "list_note_plain": "{role}",
         "source": "Джерело цифр: OpenDota, публічні матчі за {period}.",
-        "share_text": "Скиньте героя тижня тіммейту, який на ньому грає.",
+        "share_text": "Скинь героя тижня тіммейту, який на ньому грає.",
     },
     "en": {
         "title": "Hero of the week: {hero}",
@@ -53,7 +53,7 @@ TEXT = {
         "fight": "In a fight: {fight}.",
         "pace": "By 10:00 — {pace} last hits.",
         "hero_page": "All about the hero",
-        "list_note": "{role} · {win} win rate",
+        "list_note": "{role}, {win} win rate",
         "list_note_plain": "{role}",
         "source": "Numbers: OpenDota, public matches of {period}.",
         "share_text": "Send the hero of the week to a teammate who plays them.",
@@ -144,15 +144,11 @@ def post_main(
     hero = entry["hero"]
     row = {"name": hero["name"], "key": hero["key"]}
     picture = news._picture(row, up, images or set(), "lg")
-    tiles = [news._tile("swords", t["tile_role"], picture, e(hero["name"]), fact["role"])]
+    tiles = [news._tile(t["tile_role"], picture, e(hero["name"]), fact["role"])]
     if entry["stats"]:
         tiles += [
-            news._tile(
-                "trophy", t["tile_win"], "", e(news.percent(entry["stats"]["win"], lang)), ""
-            ),
-            news._tile(
-                "flame", t["tile_pick"], "", e(news.percent(entry["stats"]["pick"], lang)), ""
-            ),
+            news._tile(t["tile_win"], "", e(news.percent(entry["stats"]["win"], lang)), ""),
+            news._tile(t["tile_pick"], "", e(news.percent(entry["stats"]["pick"], lang)), ""),
         ]
     found = fact["insights"]
     if found:
@@ -177,7 +173,7 @@ def post_main(
             f'              <p class="mode-note news-hint">{e(hint)}</p>',
             news._patch_notes(notes),
             f'              <div class="cta-row"><a class="btn btn-outline btn-lg" '
-            f'href="{home}heroes/{hero["slug"]}.html">{e(t["hero_page"])} →</a></div>',
+            f'href="{home}heroes/{hero["slug"]}.html">{e(t["hero_page"])}</a></div>',
         ],
     )
     source = (
@@ -191,7 +187,7 @@ def post_main(
     return f"""    <main id="main">
       <section class="page-head">
         <div class="wrap">
-          <p class="mode-tag"><a href="{home}news.html">{e(nt["list_title"])}</a> · <time datetime="{entry["date"]}">{e(news.long_date(entry["date"], lang))}</time></p>
+          <p class="mode-tag"><a href="{home}news.html">{e(nt["list_title"])}</a>, <time datetime="{entry["date"]}">{e(news.long_date(entry["date"], lang))}</time></p>
           <h1>{e(title(entry, lang))}</h1>
           <p class="lead">{e(lead(entry, fact, lang))}</p>
           <div class="news-tiles">

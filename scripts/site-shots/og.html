@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- The link preview (site/assets/og.jpg, 1200×630): open it from the repository
+     root over HTTP at 1200×630 and save the page as a JPEG (see README.md). -->
+<html lang="uk">
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="/site/styles.css" />
+  <style>
+    body { width: 1200px; height: 630px; overflow: hidden; display: grid; grid-template-columns: 520px 1fr; }
+    .side { display: flex; flex-direction: column; justify-content: space-between; padding: 56px 0 52px 60px; }
+    .brand-mark { border-radius: 10px; padding: 4px; }
+    .brand-name { font-size: 32px; }
+    h1 { font-size: 58px; white-space: nowrap; }
+    .side p { max-width: 15em; color: var(--muted); font-size: 27px; line-height: 1.35; }
+    .shot { position: relative; margin: 44px -80px 44px 40px; border-radius: 16px; overflow: hidden; }
+    .shot .moment-frame { object-position: 34% 50%; }
+    .shot .moment-card { top: 28px; left: 28px; width: 520px; }
+  </style>
+  <body>
+    <div class="side">
+      <div class="brand"><img class="brand-mark" src="/site/assets/logo-mark.png" width="52" height="52" alt="" /><span class="brand-name">Wardly</span></div>
+      <h1><span>Менше смертей.</span><span>Більше фарму.</span></h1>
+      <p>Безкоштовний тренер із Dota&nbsp;2 просто в грі</p>
+    </div>
+    <div class="shot">
+      <img class="moment-frame" src="/site/assets/game/lowhp.webp" alt="" />
+      <img class="moment-card" src="/site/assets/overlay/uk/lowhp.webp" alt="" />
+    </div>
+  </body>
+</html>

@@ -303,12 +303,51 @@
                 <button type="button" role="radio" data-size="large"><span data-i18n="sizeLarge">Large</span></button>
               </div>
             </div>
+            <div class="setting" data-search="прозорість прозора видимість картки opacity transparent see through">
+              <span class="setting-text">
+                <span class="setting-title" id="opacity-title" data-i18n="overlayOpacity">Opacity</span>
+                <span class="setting-hint" data-i18n="overlayOpacityHint">Lower it to see more of the game behind the card</span>
+              </span>
+              <div class="segmented" role="radiogroup" id="opacity-group" aria-labelledby="opacity-title">
+                <button type="button" role="radio" data-opacity="1"><span>100%</span></button>
+                <button type="button" role="radio" data-opacity="0.85"><span>85%</span></button>
+                <button type="button" role="radio" data-opacity="0.7"><span>70%</span></button>
+              </div>
+            </div>
             <label class="setting" data-search="коротко короткі компактна compact short brief">
               <span class="setting-text">
                 <span class="setting-title" data-i18n="overlayCompact">Short advice</span>
                 <span class="setting-hint" data-i18n="overlayCompactHint">Only what to do, without the reason: less to read during a fight</span>
               </span>
               <input id="overlay-compact" type="checkbox" class="switch" role="switch" />
+            </label>
+            <label class="setting" data-search="мінікарта мала мапа руна табір карта minimap small map rune camp">
+              <span class="setting-text">
+                <span class="setting-title" data-i18n="overlayMap">Small map on cards</span>
+                <span class="setting-hint" data-i18n="overlayMapHint">Where to go and where you are, on a piece of the minimap at the card's right</span>
+              </span>
+              <input id="overlay-map" type="checkbox" class="switch" role="switch" />
+            </label>
+            <label class="setting" data-search="таймери смуга рошан аегіс руни timer strip roshan aegis runes">
+              <span class="setting-text">
+                <span class="setting-title" data-i18n="overlayTimers">Timers</span>
+                <span class="setting-hint" data-i18n="overlayTimersHint">Under the card: how long until the next runes, stacks, Roshan and Aegis for your role</span>
+              </span>
+              <input id="overlay-timers" type="checkbox" class="switch" role="switch" />
+            </label>
+            <label class="setting" data-search="наступний предмет збірка айтем час next item build timing">
+              <span class="setting-text">
+                <span class="setting-title" data-i18n="overlayItem">Next item</span>
+                <span class="setting-hint" data-i18n="overlayItemHint">Under the card: the next item of your build and the minute it is usually ready</span>
+              </span>
+              <input id="overlay-item" type="checkbox" class="switch" role="switch" />
+            </label>
+            <label class="setting" data-search="крипи кріпи добивання ластхіти фарм темп creeps last hits farm pace">
+              <span class="setting-text">
+                <span class="setting-title" data-i18n="overlayCreeps">Last hits</span>
+                <span class="setting-hint" data-i18n="overlayCreepsHint">Under the card: your last hits and how far you are from a good pace for your role</span>
+              </span>
+              <input id="overlay-creeps" type="checkbox" class="switch" role="switch" />
             </label>
             <details class="explain hotkeys" data-search="гарячі клавіші поєднання клавіатура hotkeys shortcuts keyboard keys">
               <summary><i data-icon="circle-help"></i><span data-i18n="hotkeysTitle">Hotkeys</span></summary>
@@ -385,20 +424,6 @@
                 <span class="setting-hint" data-i18n="mapHintsHint">Runes, shrines, Tormentor, stacks and wards 20 s ahead, on the card</span>
               </span>
               <input id="map-hints" type="checkbox" class="switch" role="switch" />
-            </label>
-            <label class="setting" data-search="смуга таймерів рошан аегіс руни timer strip roshan aegis runes">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="overlayTimers">Timer strip</span>
-                <span class="setting-hint" data-i18n="overlayTimersHint">Under the card: the next runes, stacks, Roshan and the Aegis for your role</span>
-              </span>
-              <input id="overlay-timers" type="checkbox" class="switch" role="switch" />
-            </label>
-            <label class="setting" data-search="мінікарта мала мапа руна табір карта minimap small map rune camp">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="overlayMap">Small map on cards</span>
-                <span class="setting-hint" data-i18n="overlayMapHint">The nearest rune, shrine or camp and your own dot, at the card's right</span>
-              </span>
-              <input id="overlay-map" type="checkbox" class="switch" role="switch" />
             </label>
             <div class="setting" data-search="стрілки навички прокачка здібності очко таланти arrows skills abilities level talents">
               <span class="setting-text">

@@ -44,8 +44,6 @@ MOVERS = 3
 MIN_MOVE = 0.5
 # Inside the week: each half needs this many picks of the hero to compare.
 HALF_MIN_PICKS = 2000
-# The win-rate bars start here, so that 52 % and 55 % look different.
-WIN_BAR_FLOOR = 0.45
 # Valve's patch notes: the list of patches, each patch's notes, and the names
 # behind their ids (heroes, abilities, items) — https://www.dota2.com/datafeed.
 VALVE_FEED = "https://www.dota2.com/datafeed"
@@ -100,23 +98,23 @@ TEXT = {
         "pick_title": "Найпопулярніші",
         "up_title": "Ростуть",
         "down_title": "Падають",
-        "win_hint": "Відсоток перемог серед героїв, яких брали хоча б у {min} % матчів.",
+        "win_hint": "Відсоток перемог серед героїв, яких брали хоча б у {min} % матчів.",
         "pick_hint": "У скількох матчах тижня був цей герой.",
         "moves_week": "Відсоток перемог порівняно з минулим тижнем.",
         "moves_inside": "Відсоток перемог за останні три дні порівняно з першими трьома днями тижня.",
         "source": "Джерело: OpenDota, публічні матчі за {period}.",
-        "cta_title": "Граєте на цих героях?",
-        "cta_text": "Wardly підказує просто в матчі: темп добивань проти вашого суперника, предмети проти вражеського драфту, таймери й прокачку. Безкоштовно для Windows.",
+        "cta_title": "Граєш на цих героях?",
+        "cta_text": "Wardly підказує просто в матчі: темп добивань проти твого суперника, предмети проти вражеського драфту, таймери й прокачку. Безкоштовно для Windows.",
         "download": "Завантажити для Windows",
-        "share_title": "Поділіться з тіммейтами",
-        "share_text": "Скиньте мету друзям перед вечором у Доті: з одного допису видно, кого брати й кого банити.",
+        "share_title": "Поділися з тіммейтами",
+        "share_text": "Скинь мету друзям перед вечором у Доті: з одного допису видно, кого брати й кого банити.",
         "share_tg": "Надіслати в Telegram",
         "channel": "Канал @wardlydota",
         "list_title": "Новини",
         "list_lead": "Мета тижня щопонеділка: хто виграє, кого беруть і хто змінився. Герой тижня щочетверга. І кожен новий патч Dota 2: що змінили Valve. Ті самі дописи й нові версії — у нашому Telegram-каналі.",
         "list_channel": "Підписатися на канал @wardlydota",
         "list_top": "Найсильніший: {hero}, {v}",
-        "changelog": "Що нового в застосунку →",
+        "changelog": "Що нового в застосунку",
         "pp": "п. п.",
         "million": "{n} млн",
         "thousand": "{n} тис.",
@@ -134,8 +132,8 @@ TEXT = {
         "patch_heroes_title": "Герої",
         "patch_talents": "Таланти",
         "patch_source": "Джерело: офіційні нотатки Valve до патча {version}",
-        "patch_share": "Скиньте друзям, що змінилося в патчі: усі герої й предмети на одній сторінці.",
-        "patch_list": "Героїв змінено: {heroes} · предметів: {items}",
+        "patch_share": "Скинь друзям, що змінилося в патчі: усі герої й предмети на одній сторінці.",
+        "patch_list": "Героїв змінено: {heroes}, предметів: {items}",
         "patch_badge": "Патч",
     },
     "en": {
@@ -171,7 +169,7 @@ TEXT = {
         "list_lead": "The meta of the week every Monday: who wins, who is picked and who changed. The hero of the week every Thursday. And every new Dota 2 patch: what Valve changed. The same posts and new versions go to our Telegram channel.",
         "list_channel": "Follow @wardlydota on Telegram",
         "list_top": "Strongest: {hero}, {v}",
-        "changelog": "What's new in the app →",
+        "changelog": "What's new in the app",
         "pp": "pp",
         "million": "{n} million",
         "thousand": "{n} thousand",
@@ -190,7 +188,7 @@ TEXT = {
         "patch_talents": "Talents",
         "patch_source": "Source: Valve's official notes for patch {version}",
         "patch_share": "Tell your friends what the patch changed: every hero and item on one page.",
-        "patch_list": "Heroes changed: {heroes} · items: {items}",
+        "patch_list": "Heroes changed: {heroes}, items: {items}",
         "patch_badge": "Patch",
     },
 }
@@ -772,15 +770,6 @@ def _name(row: dict[str, Any], links: dict[str, str], home: str) -> str:
     return name
 
 
-def _bar(value: str, width: float, tone: str = "") -> str:
-    width = max(4.0, min(100.0, width))
-    return (
-        f'<span class="bar{(" bar-" + tone) if tone else ""}" aria-hidden="true">'
-        f'<span style="width: {width:.0f}%"></span></span>'
-        f'<span class="row-value">{html.escape(value)}</span>'
-    )
-
-
 def _rows(
     rows: list[dict[str, Any]],
     lang: str,
@@ -790,47 +779,39 @@ def _rows(
     up: str,
     images: set[str],
 ) -> str:
-    if kind == "win":
-        floor, top = WIN_BAR_FLOOR, max(row["win"] for row in rows)
-        measured = [
-            ((row["win"] - floor) / max(top - floor, 1e-9), percent(row["win"], lang))
-            for row in rows
-        ]
-    elif kind == "pick":
-        top = max(row["pick"] for row in rows)
-        measured = [(row["pick"] / top, percent(row["pick"], lang)) for row in rows]
+    e = html.escape
+    if kind in ("win", "pick"):
+        values = [percent(row[kind], lang) for row in rows]
     else:
-        top = max(abs(row["change"]) for row in rows)
-        measured = [(abs(row["change"]) / top, points(row["change"], lang)) for row in rows]
-    tone = kind if kind in ("up", "down") else ""
+        values = [points(row["change"], lang) for row in rows]
     items = "\n".join(
-        f"""                <li class="hero-row">
+        f"""                <li class="hero-row{" hero-row-top" if index == 1 else ""}">
                   <span class="row-rank">{index}</span>
-                  {_picture(row, up, images, "sm")}
+                  {_picture(row, up, images, "lg" if index == 1 else "sm")}
                   <span class="row-name">{_name(row, links, home)}</span>
-                  {_bar(value, share * 100, tone)}
+                  <span class="row-value">{e(value)}</span>
                 </li>"""
-        for index, (row, (share, value)) in enumerate(zip(rows, measured, strict=True), 1)
+        for index, (row, value) in enumerate(zip(rows, values, strict=True), 1)
     )
     return f'              <ol class="hero-rows">\n{items}\n              </ol>'
 
 
-def _card(icon: str, heading: str, hint: str, body: str, extra: str = "") -> str:
+def _card(heading: str, hint: str, body: str, extra: str = "") -> str:
     e = html.escape
     return f"""            <article class="mode news-card{extra}">
-              <h2 class="news-card-title">{_icon(icon)}<span>{e(heading)}</span></h2>
+              <h2 class="news-card-title">{e(heading)}</h2>
               <p class="mode-note news-hint">{e(hint)}</p>
 {body}
             </article>"""
 
 
-def _tile(icon: str, label: str, picture: str, name: str, value: str, tone: str = "") -> str:
+def _tile(label: str, picture: str, name: str, value: str, tone: str = "") -> str:
     e = html.escape
     # No picture: no line for it (a blank one would end in spaces).
     picture_line = f"              {picture}\n" if picture else ""
     return f"""            <div class="news-tile{(" news-tile-" + tone) if tone else ""}">
 {picture_line}              <div class="news-tile-text">
-                <p class="news-tile-label">{_icon(icon)}{e(label)}</p>
+                <p class="news-tile-label">{e(label)}</p>
                 <p class="news-tile-name">{name}</p>
                 <p class="news-tile-value">{e(value)}</p>
               </div>
@@ -852,55 +833,14 @@ def post_main(
     e = html.escape
     images = images or set()
     page_url = f"{BASE}{'' if lang == 'uk' else '/en'}/news/{slug(post)}.html"
-    best, popular = data["win"][0], data["pick"][0]
-    tiles = [
-        _tile(
-            "trophy",
-            t["tile_win"],
-            _picture(best, up, images, "lg"),
-            _name(best, links, home),
-            t["tile_win_value"].format(v=percent(best["win"], lang)),
-        ),
-        _tile(
-            "flame",
-            t["tile_pick"],
-            _picture(popular, up, images, "lg"),
-            _name(popular, links, home),
-            t["tile_pick_value"].format(v=percent(popular["pick"], lang)),
-        ),
-    ]
-    if data["up"]:
-        riser = data["up"][0]
-        tiles.append(
-            _tile(
-                "up",
-                t["tile_up"],
-                _picture(riser, up, images, "lg"),
-                _name(riser, links, home),
-                f"{points(riser['change'], lang)} · {t['tile_up_value'].format(v=percent(riser['win'], lang))}",
-                "up",
-            )
-        )
-    else:
-        tiles.append(
-            _tile(
-                "swords",
-                t["tile_matches"],
-                "",
-                e(matches_text(data["matches"], lang)),
-                t["tile_matches_value"],
-            )
-        )
     min_rate = f"{MIN_PICK_RATE * 100:.0f}"
     cards = [
         _card(
-            "trophy",
             t["win_title"],
             t["win_hint"].format(min=min_rate),
             _rows(data["win"], lang, "win", links, home, up, images),
         ),
         _card(
-            "flame",
             t["pick_title"],
             t["pick_hint"],
             _rows(data["pick"], lang, "pick", links, home, up, images),
@@ -910,7 +850,6 @@ def post_main(
     if data["up"]:
         cards.append(
             _card(
-                "up",
                 t["up_title"],
                 moves_hint,
                 _rows(data["up"], lang, "up", links, home, up, images),
@@ -920,24 +859,19 @@ def post_main(
     if data["down"]:
         cards.append(
             _card(
-                "down",
                 t["down_title"],
                 moves_hint,
                 _rows(data["down"], lang, "down", links, home, up, images),
                 " news-card-down",
             )
         )
-    tiles_html = "\n".join(tiles)
     cards_html = "\n".join(cards)
     return f"""    <main id="main">
       <section class="page-head">
         <div class="wrap">
-          <p class="mode-tag"><a href="{home}news.html">{e(t["list_title"])}</a> · <time datetime="{post["date"]}">{e(long_date(post["date"], lang))}</time></p>
+          <p class="mode-tag"><a href="{home}news.html">{e(t["list_title"])}</a>, <time datetime="{post["date"]}">{e(long_date(post["date"], lang))}</time></p>
           <h1>{e(title(post, lang))}</h1>
           <p class="lead">{e(lead(post, data, lang))}</p>
-          <div class="news-tiles">
-{tiles_html}
-          </div>
         </div>
       </section>
 
@@ -967,7 +901,7 @@ def _actions(lang: str, page_url: str, heading: str, share_text: str) -> str:
             <h2>{e(t["share_title"])}</h2>
             <p>{e(share_text)}</p>
             <div class="cta-row">
-              <a class="btn btn-primary btn-lg" href="{share}" rel="noopener">{_icon("send")}<span>{e(t["share_tg"])}</span></a>
+              <a class="btn btn-outline btn-lg" href="{share}" rel="noopener">{_icon("send")}<span>{e(t["share_tg"])}</span></a>
               <a class="btn btn-outline btn-lg" href="{CHANNEL}" rel="noopener">{e(t["channel"])}</a>
             </div>
           </div>
@@ -1062,13 +996,12 @@ def patch_main(
     page_url = f"{BASE}{'' if lang == 'uk' else '/en'}/news/{patch_slug(patch)}.html"
     valve = VALVE_PATCH_PAGE.format(version=patch["version"])
     tiles = [
-        _tile("swords", t["patch_heroes"], "", str(counts["heroes"]), t["patch_count_value"]),
-        _tile("flame", t["patch_items"], "", str(counts["items"]), t["patch_count_value"]),
+        _tile(t["patch_heroes"], "", str(counts["heroes"]), t["patch_count_value"]),
+        _tile(t["patch_items"], "", str(counts["items"]), t["patch_count_value"]),
     ]
     if counts["general"]:
         tiles.append(
             _tile(
-                "trophy",
                 t["patch_general"],
                 "",
                 str(counts["general"]),
@@ -1076,9 +1009,7 @@ def patch_main(
             )
         )
     else:
-        tiles.append(
-            _tile("trophy", t["patch_neutral"], "", str(counts["neutral"]), t["patch_count_value"])
-        )
+        tiles.append(_tile(t["patch_neutral"], "", str(counts["neutral"]), t["patch_count_value"]))
     cards = [
         _patch_card(group["title"], [_patch_notes(group["notes"])], " patch-wide")
         for group in notes["general"]
@@ -1129,7 +1060,7 @@ def patch_main(
     return f"""    <main id="main">
       <section class="page-head">
         <div class="wrap">
-          <p class="mode-tag"><a href="{home}news.html">{e(t["list_title"])}</a> · <time datetime="{patch["date"]}">{e(long_date(patch["date"], lang))}</time></p>
+          <p class="mode-tag"><a href="{home}news.html">{e(t["list_title"])}</a>, <time datetime="{patch["date"]}">{e(long_date(patch["date"], lang))}</time></p>
           <h1>{e(patch_title(patch, lang))}</h1>
           <p class="lead">{e(t["patch_lead"])}</p>
           <div class="news-tiles">

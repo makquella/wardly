@@ -9,6 +9,13 @@
 
   const TEXT = {
     en: {
+      "0.68.0": [
+        "The advice card has a new look: large dark words on a light card, so the action reads at a glance over any part of the map. Only urgent advice is red. The plan, the death screen and the match score stay dark. A light card left unchanged for 20 seconds turns dark and stays readable.",
+        "A panel under the card with your next item and the minute it is usually bought, your last hits against a good pace for your role, and the next timers. Last hits are counted for cores from minute 3 to 30. While advice is on screen the panel's colours are muted.",
+        "The small map shows the piece of the minimap you need: where to go, where you are and the way between them. When the spot is a danger, it is a red dot and no way is drawn.",
+        "New switches in Settings → Advice card: the card's opacity, the next item and the last hits. A card you placed by hand keeps its bottom edge where it was.",
+        "Patch 7.42: Bex & Bogg has a name and a portrait in the app, and the new items have their icons."
+      ],
       "0.67.0": [
         "Runes and map events in their own colours: bounty gold, power purple, water blue, wisdom shrine green, lotus pink, Tormentor steel. The timer strip shows a coloured dot before each name, and an event card has a stripe of the same colour, so the timers no longer blend together.",
         "A small map on rune cards: the spot nearest to you and where you are. The other spot shows dimmer, because a power rune appears on one of the two river spots. Shrines, lotuses and Tormentor get the same map. You can turn the map off in Settings → Advice card → «Small map on cards».",
@@ -620,6 +627,13 @@
       ]
     },
     uk: {
+      "0.68.0": [
+        "Картка поради має новий вигляд: великі темні слова на світлому тлі, тож дію видно з одного погляду над будь-якою частиною мапи. Червона лише термінова порада. План, екран смерті й підсумок матчу лишилися темними. Світла картка, яка не змінюється 20 секунд, темніє, але її можна прочитати.",
+        "Під карткою панель: наступний предмет і хвилина, до якої його зазвичай купують, ваші кріпи проти норми для вашої ролі й найближчі таймери. Кріпи рахуються для корів із 3-ї до 30-ї хвилини. Поки на екрані порада, кольори панелі приглушені.",
+        "Мала мапа показує потрібний шматок мінімапи: куди йти, де ви зараз і шлях між ними. Якщо там небезпека, стоїть червона точка, а шлях не малюється.",
+        "Нове в «Налаштування → Картка з підказками»: непрозорість картки, наступний предмет і кріпи. Якщо ви поставили картку вручну, її нижній край лишиться на місці.",
+        "Патч 7.42: у застосунку є ім'я й портрет Bex & Bogg, а нові предмети мають іконки."
+      ],
       "0.67.0": [
         "Руни й події на мапі мають свої кольори: багатство — золотий, сила — фіолетовий, вода — синій, святилище мудрості — зелений, лотос — рожевий, Торментор — сталевий. У смузі таймерів перед назвою стоїть кольорова крапка, а картка події має смужку того ж кольору, тож таймери більше не зливаються.",
         "Мала мапа на картках рун: найближча до вас точка й ваша позиція. Друга точка — тьмяніша, бо руна сили з'являється на одній із двох точок у річці. Святилища, лотоси й Торментор теж отримали мапу. Вимкнути її можна в «Налаштування → Картка з підказками → Мала мапа на картках».",

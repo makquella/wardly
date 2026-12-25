@@ -598,6 +598,10 @@ class PlayerService:
         self._plans[key] = (now, result)
         return result
 
+    def usual_build(self, hero: str, role: str | None) -> list[dict[str, Any]]:
+        """The plan card's build with its usual minutes (app/stratz_builds.py)."""
+        return stratz_builds.build(hero_id_from_name(hero), hero, role)
+
     def skill_build(self, hero: str, enemies: list[str] | None = None) -> dict[str, Any] | None:
         """How pro players level the hero (app/skill_build.skill_order) for the live
         skill tip and the game plan; read once a minute, fetched on the job thread

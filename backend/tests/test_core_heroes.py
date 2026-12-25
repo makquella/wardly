@@ -146,7 +146,9 @@ def test_the_site_heroes_page_lists_exactly_the_full_advisor(repo_root):
             r"<span><b>([^<]+)</b>(?:<small>([^<]+)</small>)?",
             block,
         )
-        heading = re.search(rf'id="heroes-{position}">.*?· (\d+)</h3>', page, re.S)
+        heading = re.search(
+            rf'id="heroes-{position}">.*?<span class="count">(\d+)</span></h3>', page, re.S
+        )
         assert heading and int(heading.group(1)) == len(cards), position
         for hero_page, key, name, saves in cards:
             name = html.unescape(name)

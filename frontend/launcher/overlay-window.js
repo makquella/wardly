@@ -1,7 +1,7 @@
 const { BrowserWindow, globalShortcut, screen } = require("electron");
 const path = require("node:path");
 
-const { anchorArea, isReachable, physicalRectToDip, presetBounds, sameBounds } = require("./overlay-placement");
+const { anchorArea, customOrigin, isReachable, physicalRectToDip, presetBounds, sameBounds } = require("./overlay-placement");
 const { protectWindow } = require("./renderer-security");
 
 // Always-on-top advice card. It used to be a separate Electron app
@@ -9,8 +9,10 @@ const { protectWindow } = require("./renderer-security");
 // whole coach runs as one process with one tray icon.
 
 const WINDOW_WIDTH = 420;
-// Room for a 3-line action + 2-line reason (Ukrainian text runs ~25% longer).
-const WINDOW_HEIGHT = 212; // the card and, under it, the timer strip
+// Room for the tallest card (Ukrainian text runs ~25% longer) and, under it, the
+// panel with the next item, the last hits and the timers. The cards stand at the
+// window's bottom; the rest is transparent and lets clicks through.
+const WINDOW_HEIGHT = 300;
 // Windows/macOS stack "screen-saver" above fullscreen games. On Linux/X11
 // Electron ignores the level and sets _NET_WM_STATE_ABOVE, which the window
 // manager keeps over normal and borderless windows (not over a fullscreen one).
@@ -33,12 +35,17 @@ const OVERLAY_DEFAULTS = {
   voice: "off",
   voiceVolume: 1,
   size: "normal",
-  // The strip of the next events under the card, a card with the action only,
-  // and the small map on cards (the farm target, the nearest rune spot).
+  // The panel under the card (the next events, the next item, the last hits), a
+  // card with the action only, and the small map on cards.
   timers: true,
+  item: true,
+  creeps: true,
   compact: false,
   map: true
 };
+// How solid the cards are (Settings → Advice card); drawn by the page, because a
+// window's own opacity does nothing on Linux.
+const OPACITIES = [1, 0.85, 0.7];
 const VOICE_MODES = ["off", "urgent", "all"];
 
 // The window exists while the overlay is enabled; whether it is on screen is
@@ -162,7 +169,6 @@ function createOverlayController({
     });
 
     protectWindow(overlayWindow);
-    overlayWindow.setOpacity(Number(current.opacity) || OVERLAY_DEFAULTS.opacity);
     enforceAlwaysOnTop();
     moveToPreset(current.positionPreset || OVERLAY_DEFAULTS.positionPreset, false);
     applyLockedMode();
@@ -195,7 +201,7 @@ function createOverlayController({
           return;
         }
         const bounds = overlayWindow.getBounds();
-        updateConfig({ positionPreset: "custom", customBounds: { x: bounds.x, y: bounds.y } });
+        updateConfig({ positionPreset: "custom", customBounds: { x: bounds.x, y: bounds.y, height: bounds.height } });
       }, 250);
     });
 
@@ -259,11 +265,7 @@ function createOverlayController({
     const size = windowSize();
     let bounds = null;
     if (preset === "custom" && current.customBounds) {
-      const custom = {
-        x: Number(current.customBounds.x) || 0,
-        y: Number(current.customBounds.y) || 0,
-        ...size
-      };
+      const custom = { ...customOrigin(current.customBounds, size), ...size };
       if (isReachable(custom, screen.getAllDisplays().map((display) => display.workArea))) {
         bounds = custom;
       } else {
@@ -361,23 +363,39 @@ function createOverlayController({
     onChange();
   }
 
-  // What the card shows: the timer strip, the compact card (the action only)
-  // and the small map.
+  // What the overlay shows: the rows of the panel, the compact card (the action
+  // only), the small map, and how solid it all is.
   function setDisplay(patch) {
     const next = {};
-    for (const key of ["timers", "compact", "map"]) {
+    for (const key of ["timers", "item", "creeps", "compact", "map"]) {
       if (typeof patch?.[key] === "boolean") {
         next[key] = patch[key];
       }
+    }
+    if (OPACITIES.includes(patch?.opacity)) {
+      next.opacity = patch.opacity;
     }
     updateConfig(next);
     send("overlay-config-updated", publicConfig());
     onChange();
   }
 
+  // An older settings file may hold any number: the nearest offered one.
+  function opacity() {
+    const value = Number(config().opacity) || OVERLAY_DEFAULTS.opacity;
+    return OPACITIES.reduce((best, step) => (Math.abs(step - value) < Math.abs(best - value) ? step : best));
+  }
+
   function display() {
     const current = config();
-    return { timers: current.timers !== false, compact: current.compact === true, map: current.map !== false };
+    return {
+      timers: current.timers !== false,
+      item: current.item !== false,
+      creeps: current.creeps !== false,
+      compact: current.compact === true,
+      map: current.map !== false,
+      opacity: opacity()
+    };
   }
 
   function voice() {
@@ -503,7 +521,6 @@ function createOverlayController({
       positionPreset: current.positionPreset,
       locked: current.locked,
       debugVisible: current.debugVisible,
-      opacity: current.opacity,
       autoHideMs: current.autoHideMs,
       urgentAutoHideMs: current.urgentAutoHideMs,
       voice: voice().mode,
