@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics
 import sys
 import time
@@ -51,6 +52,10 @@ OUT_DIR = ROOT / "data" / "heroes" / "item_stats"
 NET_WORTH_SHARE = 0.96  # final net worth / gold earned, Terrorblade 7.41 games
 TIMEOUT = 150
 RETRIES = (5, 20, 60)
+# A 429 counts per minute and per day: a few whole minutes, then the run stops
+# and keeps the heroes it has.
+RATE_LIMIT_PAUSE = 65
+RATE_LIMIT_WAITS = 3
 PAUSE = 2  # seconds between Explorer queries (a shared free service)
 # OpenDota lane_role of a hero's usual position. A support has no lane of its
 # own (lane_role 1 or 3, often roaming): its games are the ones it farmed under
@@ -76,24 +81,41 @@ MAGIC_LINEUP = 3
 CANDIDATE_MIN_COST = 1500
 
 
+class RateLimited(SystemExit):
+    """OpenDota's request limit for this address is spent."""
+
+
 def _get(url: str) -> Any:
-    for pause in (*RETRIES, None):
+    pauses = iter(RETRIES)
+    limited = 0
+    while True:
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with urllib.request.urlopen(request, timeout=TIMEOUT) as response:  # noqa: S310
                 answer = json.loads(response.read())
+        except urllib.error.HTTPError as error:
+            # Too many requests: another minute helps, another hour does not when
+            # the address (a shared CI runner's too) has spent its day.
+            if error.code == 429:
+                left = error.headers.get("x-rate-limit-remaining-day") if error.headers else None
+                limited += 1
+                if left == "0" or limited > RATE_LIMIT_WAITS:
+                    raise RateLimited("OpenDota: request limit reached") from None
+                time.sleep(RATE_LIMIT_PAUSE)
+                continue
+            failure = str(error)
         except (urllib.error.URLError, TimeoutError, ValueError) as error:
-            if pause is None:
-                raise SystemExit(f"OpenDota: {error}") from None
-            time.sleep(pause)
-            continue
-        if isinstance(answer, dict) and answer.get("err"):
-            if pause is None or "timeout" not in str(answer["err"]).lower():
-                raise SystemExit(f"OpenDota Explorer: {answer['err']}")
-            time.sleep(pause)
-            continue
-        return answer
-    raise SystemExit("OpenDota: no answer")
+            failure = str(error)
+        else:
+            if not (isinstance(answer, dict) and answer.get("err")):
+                return answer
+            failure = f"Explorer: {answer['err']}"
+            if "timeout" not in str(answer["err"]).lower():
+                raise SystemExit(f"OpenDota {failure}")
+        pause = next(pauses, None)
+        if pause is None:
+            raise SystemExit(f"OpenDota: {failure}")
+        time.sleep(pause)
 
 
 def explorer(sql: str) -> list[dict]:
@@ -611,6 +633,34 @@ def report(stats: dict[str, Any]) -> None:
         )
 
 
+def file_key(hero: str) -> str:
+    return hero.lower().replace(" ", "_").replace("'", "").replace("-", "_")
+
+
+def generated(path: Path) -> str:
+    """The date a data file was made; "" for none."""
+    try:
+        return str(json.loads(path.read_text(encoding="utf-8")).get("generated") or "")
+    except (OSError, ValueError, AttributeError):
+        return ""
+
+
+def stalest_first(heroes: set[str]) -> list[str]:
+    """The heroes with the oldest file first, so a run cut short by the request
+    limit is picked up by the next one."""
+    return sorted(heroes, key=lambda hero: (generated(OUT_DIR / f"{file_key(hero)}.json"), hero))
+
+
+def report_unfinished(heroes: list[str], reason: str) -> None:
+    """Name the heroes left for the next run: on stderr and in the job summary."""
+    line = f"{reason}. Not refreshed this time: {', '.join(heroes)}"
+    print(line, file=sys.stderr)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write(f"\n**{line}**\n")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("hero", nargs="?", help="e.g. terrorblade or 'Phantom Lancer'")
@@ -632,7 +682,7 @@ def main() -> int:
     if args.all:
         from app.schemas import _SUPPORTED_HERO_LOOKUP
 
-        heroes = sorted(set(_SUPPORTED_HERO_LOOKUP.values()))
+        heroes = stalest_first(set(_SUPPORTED_HERO_LOOKUP.values()))
     elif args.hero:
         from app.dota_constants import hero_id_from_name
 
@@ -641,21 +691,29 @@ def main() -> int:
         heroes = [next((h for h in typed if hero_id_from_name(h) is not None), typed[1])]
     else:
         parser.error("name a hero or pass --all")
+    written = 0
     for hero in heroes:
         if args.draft:
-            key = hero.lower().replace(" ", "_").replace("'", "").replace("-", "_")
-            stats = json.loads((OUT_DIR / f"{key}.json").read_text(encoding="utf-8"))
+            stats = json.loads((OUT_DIR / f"{file_key(hero)}.json").read_text(encoding="utf-8"))
             print(json.dumps(draft(stats), ensure_ascii=False, indent=2))
             continue
-        stats = hero_stats(hero, args.patch, args.min_games, args.win, args.position)
+        try:
+            stats = hero_stats(hero, args.patch, args.min_games, args.win, args.position)
+        except RateLimited as error:
+            # The heroes already written are good on their own: the next run
+            # starts from the ones left behind (stalest_first).
+            if not (args.all and args.write and written):
+                raise
+            report_unfinished(heroes[written:], str(error))
+            return 0
         if args.write:
             OUT_DIR.mkdir(parents=True, exist_ok=True)
-            key = stats["hero"].lower().replace(" ", "_").replace("'", "").replace("-", "_")
-            path = OUT_DIR / f"{key}.json"
+            path = OUT_DIR / f"{file_key(stats['hero'])}.json"
             path.write_text(
                 json.dumps(stats, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
             )
             print(f"wrote {path.relative_to(ROOT)} ({stats['games']} games)")
+            written += 1
         else:
             report(stats)
     return 0
