@@ -421,6 +421,11 @@ h1 span {
   border-radius: 50%;
   background: var(--text);
 }
+.ticks-review {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 32px;
+}
 .tick-pick {
   display: block;
   width: 100%;
@@ -883,15 +888,34 @@ h2 {
 .step-shot > img {
   width: 100%;
 }
+/* One readable part of the app window instead of the whole window shrunk. */
+.crop-home > img,
+.crop-review > img,
+.crop-profile > img {
+  width: 220%;
+  max-width: none;
+  height: auto;
+  transform: translate(-19%, -1%);
+}
+.crop-review > img {
+  transform: translate(-19%, -10%);
+}
+.crop-profile {
+  aspect-ratio: 16 / 10;
+}
+.crop-profile > img {
+  transform: translate(-19%, -45.5%);
+}
 .step-crop > img {
   height: 100%;
   object-fit: cover;
   object-position: top left;
 }
-.step-game img {
-  height: 100%;
-  object-fit: cover;
-  object-position: right top;
+.crop-game > img {
+  width: 208%;
+  max-width: none;
+  height: auto;
+  transform: translate(-51.9%, 0);
 }
 .step p,
 .step figcaption {
@@ -1330,27 +1354,60 @@ h2 {
   color: inherit;
   text-decoration: none;
 }
+.hero-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 72px;
+  margin-top: 48px;
+}
+.hero-plan h2 {
+  font-size: 26px;
+}
+.hero-plan .facts {
+  margin-top: 14px;
+}
+.hero-plan .facts + h2 {
+  margin-top: 36px;
+}
+/* A bar per minute, from the low number of a good pace to the high one. */
 .pace {
-  width: 100%;
-  margin-top: 18px;
-  border-collapse: collapse;
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: flex;
+  gap: 10px;
   font-variant-numeric: tabular-nums;
-  font-size: 15px;
 }
-.pace th,
-.pace td {
-  padding: 7px 0;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
+.pace li {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 300px;
+  border-bottom: 2px solid var(--text);
+  margin-bottom: 30px;
 }
-.pace th {
-  color: var(--faint);
-  font-weight: 500;
-  font-size: 13px;
+.pace li::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(var(--low) * 88%);
+  height: max(6px, calc((var(--high) - var(--low)) * 88%));
+  border-radius: 4px;
+  background: var(--text);
 }
-.pace td + td,
-.pace th + th {
-  text-align: right;
+.pace b {
+  position: absolute;
+  inset: auto 0 calc(var(--high) * 88% + 6px);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+.pace-minute {
+  position: absolute;
+  inset: calc(100% + 8px) 0 auto;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
 }
 .mode-note {
   margin: 14px 0 0;
@@ -1425,7 +1482,7 @@ h2 {
   }
   .hero-portrait {
     width: 100%;
-    max-width: 320px;
+    max-width: none;
     height: auto;
     aspect-ratio: 16 / 9;
   }
@@ -1530,10 +1587,6 @@ h2 {
 .news-tile-up .news-tile-label {
   color: var(--up);
 }
-.news-tile-label .news-icon {
-  width: 14px;
-  height: 14px;
-}
 .news-tile-name {
   margin-top: 4px !important;
   font: 700 20px/1.2 var(--display, inherit);
@@ -1591,17 +1644,6 @@ h2 {
   margin: 0;
   font-size: 22px;
 }
-.news-card-title .news-icon {
-  width: 22px;
-  height: 22px;
-  color: var(--text);
-}
-.news-card-up .news-icon {
-  color: var(--up);
-}
-.news-card-down .news-icon {
-  color: var(--down);
-}
 .news-hint {
   margin-top: 6px !important;
 }
@@ -1612,11 +1654,21 @@ h2 {
 }
 .hero-row {
   display: grid;
-  grid-template-columns: 20px 48px minmax(0, 1fr) minmax(60px, 120px) 76px;
+  grid-template-columns: 20px 48px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   padding: 9px 0;
   border-bottom: 1px solid var(--line);
+}
+.hero-row-top {
+  grid-template-columns: 20px 112px minmax(0, 1fr) auto;
+  padding: 4px 0 16px;
+}
+.hero-row-top .row-name,
+.hero-row-top .row-value {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .hero-row:last-child {
   border-bottom: 0;
@@ -1631,24 +1683,6 @@ h2 {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.bar {
-  height: 6px;
-  border-radius: 3px;
-  background: var(--track);
-  overflow: hidden;
-}
-.bar > span {
-  display: block;
-  height: 100%;
-  border-radius: 3px;
-  background: var(--text);
-}
-.bar-up > span {
-  background: var(--up);
-}
-.bar-down > span {
-  background: var(--down);
 }
 .row-value {
   font-variant-numeric: tabular-nums;
@@ -1903,9 +1937,6 @@ h2 {
     grid-template-columns: 16px 40px minmax(0, 1fr) auto;
     gap: 10px;
   }
-  .hero-row .bar {
-    display: none;
-  }
   .hero-pic-sm {
     width: 40px;
     height: 23px;
@@ -1932,5 +1963,79 @@ h2 {
   }
   .nav-toggle span {
     transition: none;
+  }
+}
+
+/* The lists stand on the paper, each under its own rule. */
+.news-cards:not(.patch-cards) {
+  gap: 56px 64px;
+}
+.news-cards:not(.patch-cards) > .mode {
+  padding: 18px 0 0;
+  border-top: 2px solid var(--text);
+  border-radius: 0;
+  background: none;
+}
+@media (max-width: 1080px) {
+  .hero-plan {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+}
+@media (max-width: 720px) {
+  .ticks-review {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  .crop-ai {
+    aspect-ratio: 4 / 3;
+  }
+  .crop-ai > img {
+    width: 208%;
+    max-width: none;
+    transform: translate(-19%, -7.5%);
+  }
+  /* On a phone the bars lie on their side, so the numbers have room. */
+  .pace {
+    flex-direction: column;
+    gap: 0;
+  }
+  .pace li {
+    flex: none;
+    height: 34px;
+    margin: 0 76px 0 52px;
+    border-bottom: 0;
+    background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+  }
+  .pace li::before {
+    inset: 11px auto auto calc(var(--low) * 100%);
+    width: max(4px, calc((var(--high) - var(--low)) * 100%));
+    height: 12px;
+  }
+  .pace b {
+    inset: 0 auto auto calc(var(--high) * 100% + 8px);
+    line-height: 34px;
+    padding-right: 4px;
+    background: var(--bg);
+  }
+  .pace-minute {
+    inset: 0 auto auto -52px;
+    line-height: 34px;
+  }
+  .hero-row-top {
+    grid-template-columns: 16px 84px minmax(0, 1fr) auto;
+  }
+  .hero-row-top .row-name,
+  .hero-row-top .row-value {
+    white-space: normal;
+    font-size: 19px;
+  }
+  .btn-lg {
+    padding-inline: 18px;
   }
 }

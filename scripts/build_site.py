@@ -482,15 +482,14 @@ T = {
         "description": "{name} ({position}): темп добивань за хвилинами, коли відходити й чим рятуватися — цифри, за якими безкоштовний тренер Wardly підказує просто в матчі.",
         "lead": "{name} — {archetype}. Нижче цифри, за якими Wardly підказує на цьому герої просто в матчі: скільки добивати, коли відходити й чим рятуватися.",
         "pace_title": "Темп добивань",
-        "pace_minute": "Хвилина",
-        "pace_lh": "Добивання",
+        "pace_axis": "Добрий темп: скільки добивань мати на цій хвилині.",
         "pace_note": "Відстаєш від нижньої цифри — тренер скаже про це просто в матчі й покаже, який темп добрий на цій хвилині.",
         "pace_note_support": "Саппортові не потрібно багато добивати: цифри — орієнтир, а не мета. Якщо почнеш забирати кріпів у керрі, тренер нагадає.",
         "survive_title": "Коли відходити",
-        "hp": "Коли HP нижче {low} %, тренер підкаже відійти, нижче {critical} % — терміново, одразу, без паузи.",
+        "hp": "Коли HP нижче {low} %, тренер підкаже відійти, нижче {critical} % — терміново, одразу, без паузи.",
         "saves": "Порятунок: {saves} — тренер назве його, коли він готовий, і нагадає, якщо ти загинув, не натиснувши його.",
         "no_saves": "Власного порятунку немає: тренер назве готовий предмет — {items}.",
-        "mana": "Мана тут — це порятунок: тренер попередить, коли її менше {mana} %.",
+        "mana": "Мана тут — це порятунок: тренер попередить, коли її менше {mana} %.",
         "fight_title": "У бійці",
         "fight": "Головне в бійці: {abilities}.",
         "note": "Порада тренера: {note}",
@@ -508,7 +507,7 @@ T = {
             ],
             "offlane": [
                 "Програна лінія — підкаже стягнути великий табір.",
-                "Темп фарму хардлайнера, а не керрі: цілі нижчі на 30 %.",
+                "Темп фарму хардлайнера, а не керрі: цілі нижчі на 30 %.",
                 "Ключовий предмет вчасно чи пізно — і коли твоє вікно для бійки.",
             ],
             "support": [
@@ -549,8 +548,7 @@ T = {
         "description": "{name} ({position}): last hits by minute, when to back off and what saves you — the numbers the free Wardly coach uses to advise you during the match.",
         "lead": "{name} is {archetype}. These are the numbers Wardly uses on this hero during the match: how many last hits, when to back off and what saves you.",
         "pace_title": "Last-hit pace",
-        "pace_minute": "Minute",
-        "pace_lh": "Last hits",
+        "pace_axis": "The last hits that make a good pace for each minute.",
         "pace_note": "Below the lower number, the coach tells you during the match and shows a good pace for that minute.",
         "pace_note_support": "A support does not need many last hits: the numbers are a guide, not a goal. If you start taking the carry's creeps, the coach reminds you.",
         "survive_title": "When to back off",
@@ -695,8 +693,11 @@ def hero_page(hero: dict, all_heroes: list[dict], lang: str) -> str:
     if lang == "uk" and re.match(r"[А-ЯІЇЄҐ][а-яіїєґ]", note):
         note = note[0].lower() + note[1:]  # after «Порада тренера:», unless it starts with a name
 
+    # The pace as a chart: a floating bar from the low to the high number per minute.
+    top = max(high for _, _, high in hero["pace"])
     rows = "\n".join(
-        f"                  <tr><td>{minute}:00</td><td>{low}–{high}</td></tr>"
+        f'                <li style="--low: {low / top:.3f}; --high: {high / top:.3f}">'
+        f'<b>{low}–{high}</b><span class="pace-minute">{minute}:00</span></li>'
         for minute, low, high in hero["pace"]
     )
     survive = [
@@ -713,10 +714,7 @@ def hero_page(hero: dict, all_heroes: list[dict], lang: str) -> str:
         survive.append(t["mana"].format(mana=profile["mana_warning_threshold"]))
 
     def checks(items: list[str]) -> str:
-        return "\n".join(
-            f'                  <li><svg class="i" aria-hidden="true"><use href="#i-check" /></svg><span>{e(item)}</span></li>'
-            for item in items
-        )
+        return "\n".join(f"                  <li>{e(item)}</li>" for item in items)
 
     fight = [
         t["fight"].format(abilities=", ".join(profile["key_fight_abilities"])),
@@ -769,29 +767,25 @@ def hero_page(hero: dict, all_heroes: list[dict], lang: str) -> str:
 
       <section class="section section-tight">
         <div class="wrap">
-          <div class="modes">
-            <article class="mode">
+          <div class="hero-plan">
+            <div>
               <h2>{e(t["pace_title"])}</h2>
-              <table class="pace">
-                <thead><tr><th>{e(t["pace_minute"])}</th><th>{e(t["pace_lh"])}</th></tr></thead>
-                <tbody>
+              <p class="mode-note">{e(t["pace_axis"])}</p>
+              <ol class="pace">
 {rows}
-                </tbody>
-              </table>
+              </ol>
               <p class="mode-note">{e(t["pace_note_support" if position == "support" else "pace_note"])}</p>
-            </article>
-            <article class="mode">
+            </div>
+            <div>
               <h2>{e(t["survive_title"])}</h2>
-              <ul class="checks">
+              <ul class="facts facts-one">
 {checks(survive)}
               </ul>
-            </article>
-            <article class="mode">
               <h2>{e(t["fight_title"])}</h2>
-              <ul class="checks">
+              <ul class="facts facts-one">
 {checks(fight)}
               </ul>
-            </article>
+            </div>
           </div>
         </div>
       </section>
@@ -800,7 +794,7 @@ def hero_page(hero: dict, all_heroes: list[dict], lang: str) -> str:
         <div class="wrap hero-more">
           <div>
             <h2>{e(t["more_title"])}</h2>
-            <ul class="checks">
+            <ul class="facts facts-one">
 {checks(more)}
             </ul>
           </div>

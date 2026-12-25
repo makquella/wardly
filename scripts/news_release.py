@@ -75,9 +75,9 @@ def post_main(
     images = images or set()
     tiles = "\n".join(
         [
-            news._tile("swords", t["tiles"]["heroes"], "", str(len(post["heroes"])), ""),
-            news._tile("trophy", t["tiles"]["games"], "", e(_number(post["games"], lang)), ""),
-            news._tile("flame", t["tiles"]["patch"], "", "7.41f", "Valve"),
+            news._tile(t["tiles"]["heroes"], "", str(len(post["heroes"])), ""),
+            news._tile(t["tiles"]["games"], "", e(_number(post["games"], lang)), ""),
+            news._tile(t["tiles"]["patch"], "", "7.41f", "Valve"),
         ]
     )
     cards = "\n".join(

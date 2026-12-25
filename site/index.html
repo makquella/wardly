@@ -152,7 +152,7 @@
               <p data-i18n="lowhpText">Термінова підказка одразу, поки ще можна піти. Решта з паузами, щоб не відволікати.</p>
             </li>
             <li class="tick">
-              <button class="tick-pick" type="button" data-moment="farm" aria-pressed="false"><span class="tick-time">18:01</span> <span class="tick-name" data-i18n="farmTitle">Відставання за фармом</span></button>
+              <button class="tick-pick" type="button" data-moment="farm" aria-pressed="false"><span class="tick-time">18:01</span> <span class="tick-name" data-i18n="farmTitle">Мало фарму</span></button>
               <p data-i18n="farmText">З цифрами: скільки добивань у тебе й який темп добрий на цій хвилині.</p>
             </li>
             <li class="tick">
@@ -187,15 +187,15 @@
           </header>
           <ol class="steps steps-numbered">
             <li class="step">
-              <div class="step-shot"><img src="assets/app/uk/home.jpg?v=29" data-img="home" alt="Застосунок бачить матч: Juggernaut, 18:54" loading="lazy" width="1600" height="1000" data-i18n-alt="step1Alt" /></div>
+              <div class="step-shot crop-home"><img src="assets/app/uk/home.jpg?v=29" data-img="home" alt="Застосунок бачить матч: Juggernaut, 18:54" loading="lazy" width="1600" height="1000" data-i18n-alt="step1Alt" /></div>
               <p data-i18n="step1">Запусти Доту. Тренер побачить матч сам через офіційну інтеграцію Valve.</p>
             </li>
             <li class="step">
-              <div class="step-shot step-game"><img src="assets/game/ingame-uk.jpg?v=29" data-game="ingame" alt="План на гру поверх справжнього матчу Dota 2" loading="lazy" width="1600" height="900" data-i18n-alt="step2Alt" /></div>
+              <div class="step-shot crop-game"><img src="assets/game/ingame-uk.jpg?v=29" data-game="ingame" alt="План на гру поверх справжнього матчу Dota 2" loading="lazy" width="1600" height="900" data-i18n-alt="step2Alt" /></div>
               <p data-i18n="step2">Грай. Коротка підказка з'явиться поверх гри, коли вона потрібна.</p>
             </li>
             <li class="step">
-              <div class="step-shot"><img src="assets/app/uk/review.jpg?v=29" data-img="review" alt="Розбір матчу" loading="lazy" width="1600" height="1000" data-i18n-alt="step3Alt" /></div>
+              <div class="step-shot crop-review"><img src="assets/app/uk/review.jpg?v=29" data-img="review" alt="Розбір матчу" loading="lazy" width="1600" height="1000" data-i18n-alt="step3Alt" /></div>
               <p data-i18n="step3">Після матчу відкрий розбір: оцінка, помилки й що робити в наступній грі.</p>
             </li>
           </ol>
@@ -252,12 +252,25 @@
             <h2 data-i18n="reviewTitle">Після матчу видно, де ти втратив гру</h2>
             <p class="sub" data-i18n="reviewText">Кожен матч записується сам і доповнюється даними OpenDota. Правила рахують усе за цифрами, а ШІ-тренер пояснює матч простими словами. Кожне число в тексті звірено з даними.</p>
           </header>
-          <figure class="win"><img src="assets/app/uk/review-ai.jpg?v=29" data-img="review-ai" alt="Розбір матчу з поясненням ШІ-тренера" data-i18n-alt="reviewAlt" loading="lazy" width="1600" height="1000" /></figure>
+          <figure class="win crop-ai"><img src="assets/app/uk/review-ai.jpg?v=29" data-img="review-ai" alt="Розбір матчу з поясненням ШІ-тренера" data-i18n-alt="reviewAlt" loading="lazy" width="1600" height="1000" /></figure>
+          <ol class="ticks ticks-review">
+            <li class="tick is-on">
+              <span class="tick-time">4:00</span>
+              <h3 class="tick-name" data-i18n="r1Title">Перша смерть від Shadow Fiend</h3>
+              <p data-i18n="r1Text">Лінія стала небезпечною, добивання просіли.</p>
+            </li>
+            <li class="tick is-on">
+              <span class="tick-time">15:00</span>
+              <h3 class="tick-name" data-i18n="r2Title">Фарм зупинився</h3>
+              <p data-i18n="r2Text">До 22:00 золото майже не росло, а вороги забрали центр мапи.</p>
+            </li>
+            <li class="tick is-on">
+              <span class="tick-time">26:00</span>
+              <h3 class="tick-name" data-i18n="r3Title">Maelstrom запізнився на 6 хвилин</h3>
+              <p data-i18n="r3Text">З таким таймінгом герой виграє 40 % ігор замість 50 %.</p>
+            </li>
+          </ol>
           <ul class="facts">
-            <li data-i18n="c1">Оцінка матчу: лінія, фарм, виживання, бійки, предмети</li>
-            <li data-i18n="c2">Мапа на мінімапі Доти: шлях героя, місця смертей і варди</li>
-            <li data-i18n="c3">Збірка й таймінги проти статистики OpenDota</li>
-            <li data-i18n="c4">Ти проти гравця твого рангу в тій самій ролі</li>
             <li data-i18n="c5">Одна помилка у фокусі й рахунок, чи вдається її уникати</li>
             <li data-i18n="c6">«Запитати тренера» — своє запитання про матч</li>
             <li data-i18n="c7">Порівняння з другом за його відкритими матчами</li>
@@ -292,7 +305,7 @@
             <li data-i18n="p4">Друзі за кодом: спільний рейтинг із рівнем, медаллю й оформленням кожного</li>
             </ul>
           </div>
-          <figure class="win"><img src="assets/app/uk/profile.jpg?v=29" data-img="profile" alt="Профіль гравця: рейтинг, рівень і нагороди" data-i18n-alt="profileAlt" loading="lazy" width="1600" height="1000" /></figure>
+          <figure class="win crop-profile"><img src="assets/app/uk/profile.jpg?v=29" data-img="profile" alt="Профіль гравця: рейтинг, рівень і нагороди" data-i18n-alt="profileAlt" loading="lazy" width="1600" height="1000" /></figure>
         </div>
       </section>
 

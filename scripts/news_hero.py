@@ -37,7 +37,7 @@ TEXT = {
         "list_note": "{role}, {win} перемог",
         "list_note_plain": "{role}",
         "source": "Джерело цифр: OpenDota, публічні матчі за {period}.",
-        "share_text": "Скиньте героя тижня тіммейту, який на ньому грає.",
+        "share_text": "Скинь героя тижня тіммейту, який на ньому грає.",
     },
     "en": {
         "title": "Hero of the week: {hero}",
@@ -144,15 +144,11 @@ def post_main(
     hero = entry["hero"]
     row = {"name": hero["name"], "key": hero["key"]}
     picture = news._picture(row, up, images or set(), "lg")
-    tiles = [news._tile("swords", t["tile_role"], picture, e(hero["name"]), fact["role"])]
+    tiles = [news._tile(t["tile_role"], picture, e(hero["name"]), fact["role"])]
     if entry["stats"]:
         tiles += [
-            news._tile(
-                "trophy", t["tile_win"], "", e(news.percent(entry["stats"]["win"], lang)), ""
-            ),
-            news._tile(
-                "flame", t["tile_pick"], "", e(news.percent(entry["stats"]["pick"], lang)), ""
-            ),
+            news._tile(t["tile_win"], "", e(news.percent(entry["stats"]["win"], lang)), ""),
+            news._tile(t["tile_pick"], "", e(news.percent(entry["stats"]["pick"], lang)), ""),
         ]
     found = fact["insights"]
     if found:
