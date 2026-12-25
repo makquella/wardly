@@ -193,7 +193,7 @@ TEXT = {
         "counter": "Проти {against} — <b>{item}</b>",
         "counter_sub": "з ним {with_} перемог, без — {without} ({games} проти них)",
         "counter_plain": "до ~{minute}-ї хвилини",
-        "source": "Цифри: лігові матчі патча {patch}, усього {games} (OpenDota).",
+        "source": "Цифри: лігові матчі з патча {patch}, усього {games} (OpenDota).",
     },
     "en": {
         "heading": "What wins on this hero",
@@ -207,7 +207,7 @@ TEXT = {
         "counter": "Against {against}: <b>{item}</b>",
         "counter_sub": "{with_} win rate with it, {without} without ({games} against them)",
         "counter_plain": "by minute ~{minute}",
-        "source": "Numbers: {games} league matches on patch {patch} (OpenDota).",
+        "source": "Numbers: {games} league matches since patch {patch} (OpenDota).",
     },
 }
 EMOJI = {"skills": "🎯", "tempo": "💰", "fast": "⚡", "counter": "🛡"}

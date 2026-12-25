@@ -127,7 +127,7 @@ def test_the_hero_caption_uses_the_site_numbers():
     )
     assert caption.count(best["item"]) == 2  # the opening line only, not a bullet too
     assert "• Прокачка: <b>" in caption and "нетворсу на" in caption
-    assert "лігові матчі патча" in caption and "Відходьте, коли HP" not in caption
+    assert "лігові матчі з патча" in caption and "Відходьте, коли HP" not in caption
     assert "Керрі — керрі" not in caption
     assert "&#x27;" not in caption  # Telegram needs only <, > and & escaped
     page = cards.hero_card(hero, facts, None, Path("/nonexistent"), "2026-10-29")
