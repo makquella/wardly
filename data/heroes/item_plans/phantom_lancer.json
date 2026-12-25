@@ -5,12 +5,13 @@
     "carry"
   ],
   "patch": "7.41",
-  "checked": "2026-10-17",
+  "checked": "2026-12-25",
   "sources": {
     "games": "317 league games since 7.41 (data/heroes/item_stats), win 50.5%. Reproduce: python scripts/hero_item_stats.py phantom_lancer.",
     "items": "Valve /datafeed/itemdata, 7.41f: Monkey King Bar, Silver Edge, Bloodthorn, Butterfly, Black King Bar.",
     "hero": "Valve /datafeed/herodata hero_id 12, 7.41f.",
-    "player": "Player review, 2026-10-19: Eye of Skadi against heavy healing (it is in the build)."
+    "player": "Player review, 2026-10-19: Eye of Skadi against heavy healing (it is in the build).",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -25,7 +26,7 @@
         "en": "{enemy} dodges attacks: {item} silences them, and your attacks and illusions never miss the silenced target",
         "uk": "{enemy} ухиляється від атак: {item} накладає тишу, і по цілі під тишею ваші атаки й ілюзії не промахуються"
       },
-      "basis": "Valve 7.41f Bloodthorn: Soul Rend silences for 5 s and gives True Strike to your attacks and your controlled units' attacks against the silenced target, so his illusions stop missing too; its passive pierces evasion on 40% of attacks. It is in his build (~35 min, Orchid at ~30): buy it earlier. Orchid 65% of 23 games against them (44% otherwise), won 67% against 25%."
+      "basis": "Valve 7.42a Bloodthorn: Soul Rend silences for 5 s and gives True Strike to your attacks and your controlled units' attacks against the silenced target, so his illusions stop missing too (its own Pierce left it in 7.42; Monkey King Bar's Pierce works on illusions since then, to compare on 7.42 games). It is in his build (~35 min, Orchid at ~30): buy it earlier. Orchid 65% of 23 games against them (44% otherwise), won 67% against 25%."
     },
     {
       "id": "illusion_evasion",
@@ -35,10 +36,10 @@
       "name": "Butterfly",
       "enemy": "illusions",
       "minute": 20,
-      "basis": "Butterfly: 35% evasion, so about a third of the enemy illusions' attacks miss; high-rank Phantom Lancers: 57% of 28 games against them (25% otherwise), won 75% against 33%.",
+      "basis": "Valve 7.42a Butterfly: 30% evasion (35% before 7.42), so nearly a third of the enemy illusions' attacks miss; high-rank Phantom Lancers: 57% of 28 games against them (25% otherwise), won 75% against 33%.",
       "reason": {
-        "en": "{enemy} fights with illusions: with the 35% evasion of {item} about a third of their attacks miss you",
-        "uk": "{enemy} б'ється ілюзіями: з 35 % ухилення від {item} приблизно третина їхніх атак по вас промахується"
+        "en": "{enemy} fights with illusions: with the 30% evasion of {item} nearly a third of their attacks miss you",
+        "uk": "{enemy} б'ється ілюзіями: з 30 % ухилення від {item} майже третина їхніх атак по вас промахується"
       }
     },
     {
@@ -53,7 +54,7 @@
         "en": "{enemy} heals a lot: your {item} halves their health restoration, so keep it in the build",
         "uk": "{enemy} багато лікується: ваш {item} удвічі ріже відновлення здоров'я, тож не пропускайте його"
       },
-      "basis": "Valve 7.41f Eye of Skadi: attacks cut health restoration by 50% for 3 s (+35 all attributes, the slow). It is in the build (66% of the won games, ~29 min); high-rank Phantom Lancers against heavy healers: 51% of 55 games against them (54% otherwise), won 64% against 37%. The player review: Skadi against healing for every carry who has it in the build."
+      "basis": "Valve 7.42a Eye of Skadi: attacks, illusions' too, cut health restoration by 50% for 3 s (+32 all attributes, the slow). It is in the build (66% of the won games, ~29 min); high-rank Phantom Lancers against heavy healers: 51% of 55 games against them (54% otherwise), won 64% against 37%. The player review: Skadi against healing for every carry who has it in the build."
     }
   ],
   "build": [
@@ -156,18 +157,6 @@
       "phantom_lancer_doppelwalk": "Doppelganger"
     },
     "talents": {
-      "10": {
-        "name": "special_bonus_unique_phantom_lancer_juxtapose_illusio_proc_chance",
-        "label": "Juxtapose Illusion Trigger Chance",
-        "picked": 284,
-        "games": 316
-      },
-      "15": {
-        "name": "special_bonus_unique_phantom_lancer_illusion_lances",
-        "label": "Illusion Spirit Lance Damage",
-        "picked": 219,
-        "games": 297
-      },
       "20": {
         "name": "special_bonus_unique_phantom_lancer_juxtapose_damage_in",
         "label": "Juxtapose Illusion Damage Taken",
@@ -181,7 +170,7 @@
         "games": 95
       }
     },
-    "basis": "317 games: maxed phantom_lancer_spirit_lance > phantom_lancer_phantom_edge > phantom_lancer_doppelwalk 241 (win 55.2%), phantom_lancer_phantom_edge > phantom_lancer_spirit_lance > phantom_lancer_doppelwalk 34 (win 32.4%), phantom_lancer_spirit_lance > phantom_lancer_doppelwalk > phantom_lancer_phantom_edge 18 (win 38.9%); talents 10: Juxtapose Illusion Trigger Chance 284/316 (50.4%), Spirit Lance Slow Duration 32/316 (53.1%); 15: Illusion Spirit Lance Damage 219/297 (49.8%), Doppelganger Cast Range 78/297 (65.4%); 20: Juxtapose Illusion Damage Taken 139/214 (59.0%), Spirit Lance Damage 75/214 (66.7%); 25: Doppelganger Cooldown 92/95 (65.2%), Illusory Armaments Duration 3/95 (33.3%)."
+    "basis": "317 games: maxed phantom_lancer_spirit_lance > phantom_lancer_phantom_edge > phantom_lancer_doppelwalk 241 (win 55.2%), phantom_lancer_phantom_edge > phantom_lancer_spirit_lance > phantom_lancer_doppelwalk 34 (win 32.4%), phantom_lancer_spirit_lance > phantom_lancer_doppelwalk > phantom_lancer_phantom_edge 18 (win 38.9%); talents 10: Juxtapose Illusion Trigger Chance 284/316 (50.4%), Spirit Lance Slow Duration 32/316 (53.1%); 15: Illusion Spirit Lance Damage 219/297 (49.8%), Doppelganger Cast Range 78/297 (65.4%); 20: Juxtapose Illusion Damage Taken 139/214 (59.0%), Spirit Lance Damage 75/214 (66.7%); 25: Doppelganger Cooldown 92/95 (65.2%), Illusory Armaments Duration 3/95 (33.3%). The talent of level 10 (Juxtapose Illusion Trigger Chance), 15 (Illusion Spirit Lance Damage) is not in that row at 7.42a: no pick until the hero has enough 7.42 games."
   },
   "fight": [
     "phantom_lancer_doppelwalk"

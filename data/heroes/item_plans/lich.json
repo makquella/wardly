@@ -5,12 +5,13 @@
     "support"
   ],
   "patch": "7.41",
-  "checked": "2026-11-07",
+  "checked": "2026-12-25",
   "sources": {
     "games": "1067 league games since 7.41 (data/heroes/item_stats), win 49.7%. Reproduce: python scripts/hero_item_stats.py lich.",
     "items": "Valve 7.41f: Glimmer Cape, Ghost Scepter.",
     "hero": "Valve /datafeed/herodata hero_id 31 (abilities named in fight and skills), 7.41f.",
-    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones."
+    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -22,7 +23,7 @@
       "enemy": "magic",
       "count": 3,
       "minute": 16,
-      "basis": "Valve 7.41f Glimmer Cape: after a 0.5 s delay, invisibility, 20% movement speed and a barrier absorbing up to 375 magic damage on you or an ally for 5 s, +20 magic resistance passive, 15 s cooldown. High-rank games against 3+ magic damage heroes: 72% of 81 games (55% otherwise), won 47% with it against 44% without. In his build (59% of the won games, ~19 min), so this is buying it earlier.",
+      "basis": "Valve 7.42a Glimmer Cape: after a 0.5 s delay, invisibility, 20% movement speed and a barrier absorbing up to 375 magic damage on you or an ally for 5 s, +20 magic resistance passive, 15 s cooldown. High-rank games against 3+ magic damage heroes: 72% of 81 games (55% otherwise), won 47% with it against 44% without. In his build (59% of the won games, ~19 min), so this is buying it earlier.",
       "reason": {
         "en": "{enemy} and other magic damage heroes are in their team: {item} puts a 375 magic damage barrier on you or an ally for 5 s",
         "uk": "{enemy} та інші герої з магічною шкодою: {item} дає вам або союзнику магічний бар'єр на 375 шкоди на 5 с"
@@ -37,7 +38,7 @@
       "enemy": "physical",
       "count": 2,
       "minute": 22,
-      "basis": "Valve 7.41f Ghost Scepter: Ghost Form for 4 s, immune to physical damage, unable to attack, 30% more magic damage taken, 22 s cooldown. High-rank games against 2+ physical carries: 30% of 37 games (16% otherwise), won 64% with it against 35% without (11 games with it).",
+      "basis": "Valve 7.42a Ghost Scepter: Ghost Form for 4 s, immune to physical damage, unable to attack, 30% more magic damage taken, 22 s cooldown. High-rank games against 2+ physical carries: 30% of 37 games (16% otherwise), won 64% with it against 35% without (11 games with it).",
       "reason": {
         "en": "{enemy} and another physical carry are in their team: {item} makes you immune to physical damage for 4 s, though you cannot attack",
         "uk": "{enemy} та ще один фізичний керрі в їхній команді: {item} робить вас невразливим до фізичної шкоди на 4 с, але атакувати в цей час не можна"

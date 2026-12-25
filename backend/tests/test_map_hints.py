@@ -97,13 +97,29 @@ def test_timers_follow_the_patch_data_and_the_role():
     assert next_timer(6 * 60 - 25, "mid", "en") is None  # 20 s lead
     shrine = next_timer(14 * 60 - 10, "offlane", "en")
     assert shrine["id"] == "wisdom_shrine@840" and shrine["speak"] is True
-    tormentor = next_timer(20 * 60 - 5, "carry", "en")
-    assert tormentor["title"] == "Tormentor"
+    # 7.42: the Tormentor and the second neutral tier come at 15:00 together; the
+    # card is the Tormentor's and names the tier too.
+    tormentor = next_timer(15 * 60 - 5, "carry", "en")
+    assert tormentor["title"] == "Tormentor" and "Tier 2" in tormentor["hint"]
+    assert "Shard only from the 2nd" in tormentor["hint"]
+    assert next_timer(20 * 60 - 5, "carry", "en") is None
     # Power runes stop being a support's timer after 18:00, a mid's after 20:00
     # (till 40:00 the same card came every two minutes, some 17 a game).
     assert next_timer(20 * 60 + 2 * 60 - 10, "support", "en") is None
     assert next_timer(18 * 60 - 10, "mid", "en")["title"] == "Power rune"
     assert next_timer(20 * 60 + 2 * 60 - 10, "mid", "en") is None
+
+
+def test_the_neutral_tiers_are_the_four_of_7_42():
+    tiers = {e["id"]: e["times"] for e in timers()["events"] if e["id"].startswith("neutral")}
+    assert tiers == {
+        "neutral_tier_2": [15 * 60],
+        "neutral_tier_3": [30 * 60],
+        "neutral_tier_4": [50 * 60],
+    }
+    last = next_timer(50 * 60 - 5, "mid", "uk")
+    assert "останній нейтральний предмет" in last["hint"]
+    assert next_timer(60 * 60 - 5, "mid", "en") is None
 
 
 def test_every_event_has_both_languages():
@@ -130,7 +146,7 @@ def test_support_tips_stack_and_wards():
     assert hint["kind"] == "timer" and hint["title"] == "Bounty runes"
     hint = map_hint(7 * 60 + 45, "support", RoleTips(), alive=True, has_ward=True, lang="en")
     assert hint["title"] == "Stack a camp"  # not the 8:00 power rune
-    hint = map_hint(20 * 60 - 10, "support", RoleTips(), alive=True, has_ward=False, lang="en")
+    hint = map_hint(15 * 60 - 10, "support", RoleTips(), alive=True, has_ward=False, lang="en")
     assert hint["title"] == "Tormentor"
     # Nothing without a role or before the horn.
     assert map_hint(-30, "support", RoleTips(), alive=True, has_ward=False, lang="en") is None
@@ -189,8 +205,8 @@ def test_a_carry_gets_only_shared_timers(client):
     power = [p for p in stream if 6 * 60 + 30 < p["map"]["clock_time"] <= 8 * 60 - 10]
     answer = _play_until(client, power, 8 * 60 - 10)
     assert "map_hint" not in answer  # the 8:00 power rune is not a carry timer
-    late = copy.deepcopy([p for p in stream if 8 * 60 - 10 < p["map"]["clock_time"] <= 1190])
-    answer = _play_until(client, late, 1190)
+    late = copy.deepcopy([p for p in stream if 8 * 60 - 10 < p["map"]["clock_time"] <= 890])
+    answer = _play_until(client, late, 890)
     assert answer["map_hint"]["title"] == "Торментор"
 
 
@@ -526,7 +542,11 @@ def test_the_timer_strip_shows_the_next_events_of_the_position():
         ("Мудрість", 110),
     ]
     # A carry has only the shared timers; a stack is a support's.
-    assert [row["kind"] for row in timer_strip(19 * 60, "carry", "en")] == ["tormentor"]
+    assert [row["kind"] for row in timer_strip(14 * 60, "carry", "en")] == [
+        "tormentor",
+        "neutral_tier_2",
+    ]
+    assert timer_strip(19 * 60, "carry", "en") == []
     assert timer_strip(-20, "mid", "en") == [] and timer_strip(300, None, "en") == []
     stack = timer_strip(7 * 60 + 40, "support", "en")
     assert stack[0]["kind"] == "stack" and stack[0]["at_label"] == "7:53"
@@ -537,16 +557,16 @@ def test_roshan_and_the_aegis_lead_the_strip():
     from app.roshan_timer import RoshanTimer
 
     roshan = RoshanTimer()
-    roshan.killed_at = 20 * 60
-    roshan.aegis_at = 20 * 60 + 5
-    items = timer_strip(22 * 60, "carry", "en", roshan.strip(22 * 60, "en"))
-    # Roshan and the Aegis first, then the next shared timer (tier 3 at 25:00).
+    roshan.killed_at = 25 * 60
+    roshan.aegis_at = 25 * 60 + 5
+    items = timer_strip(27 * 60, "carry", "en", roshan.strip(27 * 60, "en"))
+    # Roshan and the Aegis first, then the next shared timer (tier 3 at 30:00).
     assert [row["kind"] for row in items] == ["aegis", "roshan", "neutral_tier_3"]
-    assert items[0]["at_label"] == "25:05"
-    assert items[1]["at_label"] == "28:00" and items[1]["until_label"] == "31:00"
+    assert items[0]["at_label"] == "30:05"
+    assert items[1]["at_label"] == "33:00" and items[1]["until_label"] == "36:00"
     # Inside the window: «Roshan?» until it closes; after that, nothing.
-    assert [row["kind"] for row in roshan.strip(29 * 60, "en")] == ["roshan_maybe"]
-    assert roshan.strip(32 * 60, "en") == []
+    assert [row["kind"] for row in roshan.strip(34 * 60, "en")] == ["roshan_maybe"]
+    assert roshan.strip(37 * 60, "en") == []
 
 
 def test_a_rune_card_points_at_the_spot_nearest_to_the_player():

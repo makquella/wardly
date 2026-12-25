@@ -5,13 +5,14 @@
     "mid"
   ],
   "patch": "7.41",
-  "checked": "2026-10-20",
+  "checked": "2026-12-25",
   "sources": {
     "games": "674 league games since 7.41 (data/heroes/item_stats), win 45.5%. Reproduce: python scripts/hero_item_stats.py shadow_fiend.",
     "items": "Valve /datafeed/itemdata, 7.41f: Monkey King Bar, Silver Edge.",
     "hero": "Valve /datafeed/herodata hero_id 11 (Shadowraze, Presence of the Dark Lord, Feast of Souls), 7.41f.",
     "generic": "The generic Silver Edge against break heroes stays: Shadow Blade or Silver Edge in 24-33% of 46 games against Bristleback, Spectre or Huskar (15-20% otherwise), won 64% against 26%.",
-    "player": "Player review, 2026-10-20: no Spirit Vessel for offlaners against heavy healing (a support's item); Linken's Sphere for Queen of Pain, Puck, Void Spirit and Storm Spirit against Phantom Assassin and Spirit Breaker, not Slark; Axe levels Battle Hunger second; Templar Assassin keeps Meld > Psi Blades > Refraction."
+    "player": "Player review, 2026-10-20: no Spirit Vessel for offlaners against heavy healing (a support's item); Linken's Sphere for Queen of Pain, Puck, Void Spirit and Storm Spirit against Phantom Assassin and Spirit Breaker, not Slark; Axe levels Battle Hunger second; Templar Assassin keeps Meld > Psi Blades > Refraction.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -22,7 +23,7 @@
       "name": "Monkey King Bar",
       "enemy": "evasion",
       "minute": 18,
-      "basis": "Valve 7.41f Monkey King Bar: each attack has an 80% chance to pierce evasion and deal 70 bonus magical damage (+50 damage, +50 attack speed). High-rank Shadow Fiends against Phantom Assassin or Windranger: 26% of 46 games (2% otherwise), won 67% against 38%.",
+      "basis": "Valve 7.42a Monkey King Bar: each attack has an 80% chance to pierce evasion and deal 70 bonus magical damage, 30 from an illusion (+55 damage, +50 attack speed). High-rank Shadow Fiends against Phantom Assassin or Windranger: 26% of 46 games (2% otherwise), won 67% against 38%.",
       "reason": {
         "en": "{enemy} dodges attacks: {item} pierces the evasion on 80% of your attacks",
         "uk": "{enemy} ухиляється від атак: {item} пробиває ухилення 80% ваших атак"
@@ -141,12 +142,6 @@
       "nevermore_frenzy": "Feast of Souls"
     },
     "talents": {
-      "10": {
-        "name": "special_bonus_unique_nevermore_4",
-        "label": "Feast of Souls Attack Speed",
-        "picked": 377,
-        "games": 674
-      },
       "15": {
         "name": "special_bonus_unique_nevermore_3",
         "label": "Presence Armor Reduction",
@@ -166,6 +161,6 @@
         "games": 116
       }
     },
-    "basis": "674 games since 7.41: maxed nevermore_shadowraze1 > nevermore_dark_lord > nevermore_frenzy 550 (win 50.4%), nevermore_shadowraze1 > nevermore_dark_lord 70 (win 10.0%), nevermore_shadowraze1 > nevermore_frenzy > nevermore_dark_lord 47 (win 44.7%); talents 10: Feast of Souls Attack Speed 377/674 (49.3%), Shadowraze Stack Damage 297/674 (40.7%); 15: Presence Armor Reduction 395/658 (49.4%), Feast of Souls Souls Collected Per Hero 263/658 (41.4%); 20: Necromastery Max Souls 427/503 (57.8%), Requiem Fear per line 76/503 (50.0%); 25: Shadowraze Applies Attack Damage 104/116 (68.3%), Feast of Souls Grants Cast Speed 12/116 (75.0%)."
+    "basis": "674 games since 7.41: maxed nevermore_shadowraze1 > nevermore_dark_lord > nevermore_frenzy 550 (win 50.4%), nevermore_shadowraze1 > nevermore_dark_lord 70 (win 10.0%), nevermore_shadowraze1 > nevermore_frenzy > nevermore_dark_lord 47 (win 44.7%); talents 10: Feast of Souls Attack Speed 377/674 (49.3%), Shadowraze Stack Damage 297/674 (40.7%); 15: Presence Armor Reduction 395/658 (49.4%), Feast of Souls Souls Collected Per Hero 263/658 (41.4%); 20: Necromastery Max Souls 427/503 (57.8%), Requiem Fear per line 76/503 (50.0%); 25: Shadowraze Applies Attack Damage 104/116 (68.3%), Feast of Souls Grants Cast Speed 12/116 (75.0%). The talent of level 10 (Feast of Souls Attack Speed) is not in that row at 7.42a: no pick until the hero has enough 7.42 games."
   }
 }

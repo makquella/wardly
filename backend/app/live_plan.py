@@ -173,12 +173,16 @@ def _product(name: str) -> str:
     return "item_" + name.removeprefix("item_recipe_") if name.startswith("item_recipe_") else name
 
 
+# Neutral artifacts under a former shop item's name (7.42): found, never bought.
+NEUTRAL_ARTIFACTS = {"item_revenants_brooch"}
+
+
 def _major(product: str) -> bool:
     """A save, or a completed build item worth a plan (not a component, a
     consumable or a recipe)."""
     if product in SAVERS:
         return True
-    if product.startswith("item_recipe_"):
+    if product.startswith("item_recipe_") or product in NEUTRAL_ARTIFACTS:
         return False
     return bool(classify_item_timing(product)["is_meaningful"])
 

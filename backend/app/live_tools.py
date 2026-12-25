@@ -39,6 +39,7 @@ from app.team_context import contest_near, steady_allies, visible_enemies_near
 ESCAPES = (
     "item_force_staff",
     "item_hurricane_pike",
+    "item_caduceus",
     "item_cyclone",
     "item_wind_waker",
     "item_ghost",

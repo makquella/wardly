@@ -5,12 +5,13 @@
     "mid"
   ],
   "patch": "7.41",
-  "checked": "2026-10-20",
+  "checked": "2026-12-25",
   "sources": {
     "games": "961 league games since 7.41 (data/heroes/item_stats), win 51.2%. Reproduce: python scripts/hero_item_stats.py puck.",
     "items": "Valve /datafeed/itemdata, 7.41f: Linken's Sphere, Black King Bar (generic, in his build).",
     "hero": "Valve /datafeed/herodata hero_id 13 (Illusory Orb, Waning Rift, Phase Shift, Dream Coil), 7.41f.",
-    "player": "Player review, 2026-10-20: no Spirit Vessel for offlaners against heavy healing (a support's item); Linken's Sphere for Queen of Pain, Puck, Void Spirit and Storm Spirit against Phantom Assassin and Spirit Breaker, not Slark; Axe levels Battle Hunger second; Templar Assassin keeps Meld > Psi Blades > Refraction."
+    "player": "Player review, 2026-10-20: no Spirit Vessel for offlaners against heavy healing (a support's item); Linken's Sphere for Queen of Pain, Puck, Void Spirit and Storm Spirit against Phantom Assassin and Spirit Breaker, not Slark; Axe levels Battle Hunger second; Templar Assassin keeps Meld > Psi Blades > Refraction.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -21,7 +22,7 @@
       "name": "Linken's Sphere",
       "enemy": "targeted_jumpers",
       "minute": 18,
-      "basis": "Valve 7.41f Linken's Sphere: Spellblock blocks most targeted spells once every 14 s (+16 all attributes, +6.5 health and +4.25 mana regeneration). Valve /herodata: Phantom Strike and Charge of Darkness are cast on the target (unit-target behavior), Slark's Pounce is not. It is in his build (25%, ~31 min); against Slark, Phantom Assassin or Spirit Breaker 31% of 59 games (19% otherwise), won 67% against 42%: earlier. The player review (2026-10-20): Linken's against Phantom Assassin and Spirit Breaker, not against Slark.",
+      "basis": "Valve 7.42a Linken's Sphere: Spellblock blocks most targeted spells once every 14 s (+17 all attributes, +6.5 health and +4.25 mana regeneration). Valve /herodata: Phantom Strike and Charge of Darkness are cast on the target (unit-target behavior), Slark's Pounce is not. It is in his build (25%, ~31 min); against Slark, Phantom Assassin or Spirit Breaker 31% of 59 games (19% otherwise), won 67% against 42%: earlier. The player review (2026-10-20): Linken's against Phantom Assassin and Spirit Breaker, not against Slark.",
       "reason": {
         "en": "{enemy} jumps on you with {spell}: {item} blocks it, once every 14 seconds",
         "uk": "{enemy} стрибає на вас через {spell}: {item} блокує цю здатність раз на 14 секунд"

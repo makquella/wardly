@@ -6,12 +6,13 @@
     "carry"
   ],
   "patch": "7.41",
-  "checked": "2026-10-20",
+  "checked": "2026-12-25",
   "sources": {
     "games": "1537 league games since 7.41 (data/heroes/item_stats), win 52.8%. Reproduce: python scripts/hero_item_stats.py ember_spirit. Read as a mid (lane_role 2): 52 high-rank games as a carry were too few; the same plan serves a carry Ember.",
     "items": "Valve /datafeed/itemdata, 7.41f: Spirit Vessel.",
     "hero": "Valve /datafeed/herodata hero_id 106 (Sleight of Fist, Flame Guard, Fire Remnant), 7.41f.",
-    "player": "Player review, 2026-10-20: no Spirit Vessel for offlaners against heavy healing (a support's item); Linken's Sphere for Queen of Pain, Puck, Void Spirit and Storm Spirit against Phantom Assassin and Spirit Breaker, not Slark; Axe levels Battle Hunger second; Templar Assassin keeps Meld > Psi Blades > Refraction."
+    "player": "Player review, 2026-10-20: no Spirit Vessel for offlaners against heavy healing (a support's item); Linken's Sphere for Queen of Pain, Puck, Void Spirit and Storm Spirit against Phantom Assassin and Spirit Breaker, not Slark; Axe levels Battle Hunger second; Templar Assassin keeps Meld > Psi Blades > Refraction.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -22,7 +23,7 @@
       "name": "Spirit Vessel",
       "enemy": "healing",
       "minute": 8,
-      "basis": "Valve 7.41f Spirit Vessel: Soul Release on an enemy cuts its health restoration by 70% and drains 4% of its current health per second for 8 s (10 s cooldown, charges from hero deaths within 1500). It is in his build (Urn of Shadows 66% at ~8 min, Spirit Vessel 62% at ~13 min of the won games).",
+      "basis": "Valve 7.42a Spirit Vessel: Soul Release on an enemy cuts its health restoration by 70% and drains 4% of its current health per second for 8 s (10 s cooldown, charges from hero deaths within 1500). It is in his build (Urn of Shadows 66% at ~8 min, Spirit Vessel 62% at ~13 min of the won games).",
       "reason": {
         "en": "{enemy} heals a lot: your {item} cuts their health restoration by 70% while it lasts, so finish it early",
         "uk": "{enemy} багато лікується: ваш {item} на час дії ріже відновлення здоров'я на 70%, тож зберіть його рано"
@@ -157,24 +158,24 @@
       },
       "15": {
         "name": "special_bonus_unique_ember_spirit_3",
-        "label": "+100% Flame Guard Damage Per Second",
+        "label": "+70% Flame Guard Damage Per Second",
         "picked": 1359,
         "games": 1461
       },
       "20": {
         "name": "special_bonus_unique_ember_spirit_6",
-        "label": "+50 Sleight of Fist Hero Damage",
+        "label": "+45 Sleight of Fist Hero Damage",
         "picked": 886,
         "games": 1130
       },
       "25": {
         "name": "special_bonus_unique_ember_spirit_4",
-        "label": "=2 Sleight of Fist Charges",
+        "label": "2 Sleight of Fist Charges",
         "picked": 391,
         "games": 537
       }
     },
-    "basis": "1537 games since 7.41: maxed ember_spirit_flame_guard > ember_spirit_searing_chains > ember_spirit_sleight_of_fist 652 (win 57.1%), ember_spirit_flame_guard > ember_spirit_sleight_of_fist > ember_spirit_searing_chains 452 (win 50.4%), ember_spirit_sleight_of_fist > ember_spirit_searing_chains > ember_spirit_flame_guard 244 (win 54.5%); talents 10: +165 Flame Guard Barrier Amount 1280/1536 (52.5%), +12 Damage 256/1536 (54.7%); 15: +100% Flame Guard Damage Per Second 1359/1461 (54.8%), +0.8s Searing Chains Duration 102/1461 (52.0%); 20: +50 Sleight of Fist Hero Damage 886/1130 (58.5%), +50 Searing Chains Damage 244/1130 (61.5%); 25: =2 Sleight of Fist Charges 391/537 (65.7%), -12s Remnant Charge Restore Time 146/537 (61.6%)."
+    "basis": "1537 games since 7.41: maxed ember_spirit_flame_guard > ember_spirit_searing_chains > ember_spirit_sleight_of_fist 652 (win 57.1%), ember_spirit_flame_guard > ember_spirit_sleight_of_fist > ember_spirit_searing_chains 452 (win 50.4%), ember_spirit_sleight_of_fist > ember_spirit_searing_chains > ember_spirit_flame_guard 244 (win 54.5%); talents 10: +165 Flame Guard Barrier Amount 1280/1536 (52.5%), +12 Damage 256/1536 (54.7%); 15: +100% Flame Guard Damage Per Second 1359/1461 (54.8%), +0.8s Searing Chains Duration 102/1461 (52.0%); 20: +50 Sleight of Fist Hero Damage 886/1130 (58.5%), +50 Searing Chains Damage 244/1130 (61.5%); 25: =2 Sleight of Fist Charges 391/537 (65.7%), -12s Remnant Charge Restore Time 146/537 (61.6%). Values at 7.42a, 15: +70% Flame Guard Damage Per Second (was +100% Flame Guard Damage Per Second); 20: +45 Sleight of Fist Hero Damage (was +50 Sleight of Fist Hero Damage); 25: 2 Sleight of Fist Charges (was =2 Sleight of Fist Charges)."
   },
   "suppress": {
     "break": "Silver Edge is not his item: his damage is Sleight of Fist, Flame Guard and Fire Remnant; high-rank Embers never build it (Bloodstone 25% against break heroes, 17% otherwise).",

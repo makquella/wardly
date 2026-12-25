@@ -40,7 +40,7 @@ Daedalus provides a 30% critical strike chance for 225% damage. It is the highes
 
 ### Butterfly
 
-Butterfly provides the highest agility bonus in the game along with 35% evasion and attack speed. It is a strong damage and survivability hybrid on agility carries. Evasion is particularly effective against right-click heavy lineups.
+Butterfly provides the highest agility bonus in the game along with 30% evasion and attack speed. It is a strong damage and survivability hybrid on agility carries. Evasion is particularly effective against right-click heavy lineups.
 
 ### Satanic
 

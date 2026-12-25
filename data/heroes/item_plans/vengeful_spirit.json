@@ -5,12 +5,13 @@
     "support"
   ],
   "patch": "7.40",
-  "checked": "2026-11-07",
+  "checked": "2026-12-25",
   "sources": {
     "games": "600 league games since 7.40 (data/heroes/item_stats, support position: under 2.5 last hits a minute), win 50.5%. Thin: the stats are read from 7.40 on (7.41 alone had fewer games), the skill build from 7.41 (257 games), and the Solar Crest rule rests on 24 games of physical lineups (14 with it). Reproduce: python scripts/hero_item_stats.py vengeful_spirit.",
     "items": "Valve /datafeed/itemdata, 7.41f: Solar Crest.",
     "hero": "Valve /datafeed/herodata hero_id 20 (Magic Missile, Nether Swap), 7.41f.",
-    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones."
+    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -22,7 +23,7 @@
       "enemy": "physical",
       "count": 2,
       "minute": 18,
-      "basis": "Valve 7.41f Solar Crest (2575 gold): Shine on an ally gives 5 armor, 60 attack speed, 15% movement speed and a 350 physical damage barrier for 7 s, 1000 cast range, 16 s cooldown (shares it with Pavise). It is in her build (32% of the won games, ~22 min); against two or more physical carries she buys it in 58% of 24 games (28% otherwise), won 71% against 50%.",
+      "basis": "Valve 7.42a Solar Crest (2575 gold): Shine on an ally gives 5 armor, 60 attack speed, 15% movement speed and a 350 physical damage barrier for 7 s, 1000 cast range, 16 s cooldown (shares it with Pavise). It is in her build (32% of the won games, ~22 min); against two or more physical carries she buys it in 58% of 24 games (28% otherwise), won 71% against 50%.",
       "reason": {
         "en": "{enemy} and another physical carry are in their team: {item} is in your build, take it earlier, it gives an ally a 350 physical damage barrier and 5 armor for 7 seconds",
         "uk": "{enemy} та ще один фізичний керрі в їхній команді: {item} і так у вашій збірці — візьміть його раніше, він дає союзнику бар'єр на 350 фізичної шкоди й 5 броні на 7 секунд"

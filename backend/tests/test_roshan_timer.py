@@ -44,6 +44,23 @@ def test_a_kill_opens_the_respawn_window_eight_to_eleven_minutes_later():
     assert timer.killed_at == 34 * 60
 
 
+def test_each_kill_brings_the_next_respawn_a_minute_closer():
+    """7.42: 8-11 minutes after his first death, then 7-10, 6-9 and never under 5-8."""
+    timer = RoshanTimer()
+    at = 20 * 60
+    for opens, closes in ((8, 11), (7, 10), (6, 9), (5, 8), (5, 8)):
+        timer.observe(_extra(at, [_kill(at)]))
+        timer.observe(_extra(at + 5, [_kill(at)]))  # GSI repeats the event: one kill
+        strip = timer.strip(at + 10, "en")
+        assert strip[0]["at"] == at + opens * 60
+        assert timer.hint(at + closes * 60, "en")["id"] == f"roshan_up@{at + closes * 60}"
+        assert not timer.maybe_up(at + opens * 60 - 1) and timer.maybe_up(at + opens * 60)
+        at += 12 * 60
+    timer.reset()
+    timer.observe(_extra(20 * 60, [_kill(20 * 60)]))
+    assert timer.strip(20 * 60, "en")[0]["at"] == 28 * 60  # a new match starts over
+
+
 def test_the_aegis_warns_a_minute_before_it_expires():
     timer = RoshanTimer()
     timer.observe(_extra(20 * 60 - 1, aegis=False))

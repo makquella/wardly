@@ -5,12 +5,13 @@
     "support"
   ],
   "patch": "7.40",
-  "checked": "2026-11-07",
+  "checked": "2026-12-25",
   "sources": {
     "games": "51 league games since 7.40 (data/heroes/item_stats; most of his games are cores), win 37.3%; soft support by STRATZ pos4 (5489 games) and pos5 (1275). Under 150 games: the build leans on STRATZ pos4 (Blink Dagger 16 min 100%, Kaya 25 min 45%, won 57%), no rule. Reproduce: python scripts/hero_item_stats.py earthshaker.",
     "items": "No item rule: no group has 20 games with a signal (illusion clearers 22 games, 4 Yasha buys).",
     "hero": "Valve /datafeed/herodata hero_id 7 (Fissure, Echo Slam), fetched 2026-11-07.",
-    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones."
+    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [],
   "build": [
@@ -69,7 +70,7 @@
       },
       "20": {
         "name": "special_bonus_unique_earthshaker_2",
-        "label": "+50 Echo Damage",
+        "label": "+45 Echo Damage",
         "picked": 9,
         "games": 9
       },
@@ -80,7 +81,7 @@
         "games": 3
       }
     },
-    "basis": "51 games since 7.40: maxed earthshaker_fissure > earthshaker_aftershock > earthshaker_enchant_totem 19 (win 47.4%), earthshaker_aftershock > earthshaker_fissure > earthshaker_enchant_totem 13 (win 46.2%), earthshaker_fissure > earthshaker_aftershock 9 (win 44.4%); talents 10: +75 Fissure Damage 44/46 (40.9%), +25 Base Damage 2/46 (50.0%); 15: +50 Aftershock Damage 16/29 (50.0%), +200 Fissure Range 13/29 (53.8%); 20: +50 Echo Damage 9/9 (55.6%); 25: -50% Echo Slam Cooldown 2/3 (100.0%), -1.5s Enchant Totem Cooldown 1/3 (100.0%)."
+    "basis": "51 games since 7.40: maxed earthshaker_fissure > earthshaker_aftershock > earthshaker_enchant_totem 19 (win 47.4%), earthshaker_aftershock > earthshaker_fissure > earthshaker_enchant_totem 13 (win 46.2%), earthshaker_fissure > earthshaker_aftershock 9 (win 44.4%); talents 10: +75 Fissure Damage 44/46 (40.9%), +25 Base Damage 2/46 (50.0%); 15: +50 Aftershock Damage 16/29 (50.0%), +200 Fissure Range 13/29 (53.8%); 20: +50 Echo Damage 9/9 (55.6%); 25: -50% Echo Slam Cooldown 2/3 (100.0%), -1.5s Enchant Totem Cooldown 1/3 (100.0%). Values at 7.42a, 20: +45 Echo Damage (was +50 Echo Damage)."
   },
   "fight": [
     "earthshaker_echo_slam",

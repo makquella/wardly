@@ -5,12 +5,13 @@
     "carry"
   ],
   "patch": "7.40",
-  "checked": "2026-10-19",
+  "checked": "2026-12-25",
   "sources": {
     "games": "290 league games since 7.40 (7.41 alone had under 300) (data/heroes/item_stats), win 59.3%. Reproduce: python scripts/hero_item_stats.py sniper.",
     "items": "Valve /datafeed/itemdata, 7.41f: Monkey King Bar, Silver Edge, Hydra's Breath, Hurricane Pike.",
     "hero": "Valve /datafeed/herodata hero_id 35, 7.41f.",
-    "player": "Player review, 2026-10-19: the 30:00 tempo line only."
+    "player": "Player review, 2026-10-19: the 30:00 tempo line only.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -39,7 +40,7 @@
         "en": "{enemy} relies on {spell}: the hit out of the invisibility of {item} turns it off for 5 seconds",
         "uk": "{enemy} тримається на здатності {spell}: удар із невидимості {item} вимикає її на 5 секунд"
       },
-      "basis": "Valve 7.41f: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Sniper players against Bristleback, Spectre or Huskar: 33% of 24 games against them (7% otherwise), won 75% against 44%."
+      "basis": "Valve 7.42a Silver Edge: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Sniper players against Bristleback, Spectre or Huskar: 33% of 24 games against them (7% otherwise), won 75% against 44%."
     },
     {
       "id": "illusion_splash",
@@ -53,7 +54,7 @@
         "en": "{enemy} fights with illusions: upgrade your Dragon Lance into {item}, not Hurricane Pike; 30% of your attacks also hit up to 3 more enemies and poison them",
         "uk": "{enemy} б'ється ілюзіями: Dragon Lance збирайте в {item}, а не в Hurricane Pike; 30 % атак б'ють ще до 3 ворогів поруч і отруюють їх"
       },
-      "basis": "Valve 7.41f Hydra's Breath (Dragon Lance + Specialist's Array + Orb of Venom): 30% of ranged attacks also fire at up to 3 nearby enemies, and Miasma poisons each one hit for 2.5% of max HP per second. High-rank Snipers against illusion heroes: 34% of 38 games against them (16% otherwise), won 85% against 72%."
+      "basis": "Valve 7.42a Hydra's Breath (Dragon Lance + Specialist's Array + Orb of Venom): 30% of ranged attacks also fire at up to 3 nearby enemies, and Miasma poisons each one hit for 2.5% of max HP per second. High-rank Snipers against illusion heroes: 34% of 38 games against them (16% otherwise), won 85% against 72%."
     }
   ],
   "build": [

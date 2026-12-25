@@ -5,7 +5,8 @@ Dota tells every player when Roshan is killed and when the Aegis is picked up
 (the announcer lines); GSI carries them in its `events` block as
 `roshan_killed` / `aegis_picked_up` with their game time. From a kill the
 respawn window is known (data/meta/map_timers.json `roshan`: 8 to 11 minutes
-in patch 7.41), and while the player's own hero holds the Aegis (the hero's
+after the first kill, a minute sooner after each next one, down to 5 to 8, since
+patch 7.42), and while the player's own hero holds the Aegis (the hero's
 `aegis` flag or `item_aegis`) it expires AEGIS seconds after the pickup.
 
 Hints, in the shape of map_hints timers (kind "timer", never minor):
@@ -17,7 +18,8 @@ Hints, in the shape of map_hints timers (kind "timer", never minor):
   unknown, since a snatch puts it with the other team), and a minute before it
   can expire. An Aegis spent on a death earlier
   is not seen, so the time is the latest it can last.
-Nothing is guessed: without a kill event there is no Roshan hint.
+Nothing is guessed: without a kill event there is no Roshan hint, and a kill the
+app did not see (a restart mid-match) only makes the window later than the real one.
 """
 
 from __future__ import annotations
@@ -76,6 +78,8 @@ def _settings() -> dict[str, int]:
         "grace": int(data.get("grace_seconds", 5)),
         "min": int(roshan.get("respawn_min", 480)),
         "max": int(roshan.get("respawn_max", 660)),
+        "step": int(roshan.get("respawn_step", 60)),
+        "floor": int(roshan.get("respawn_floor", 300)),
         "aegis": int(roshan.get("aegis_seconds", 300)),
         "warn": int(roshan.get("aegis_warn", 60)),
     }
@@ -105,13 +109,14 @@ def _int(value: Any) -> int | None:
 
 
 class RoshanTimer:
-    """Per match (reset with MatchMemory): the last kill and the player's Aegis."""
+    """Per match (reset with MatchMemory): the Roshan kills and the player's Aegis."""
 
     def __init__(self) -> None:
         self.reset()
 
     def reset(self) -> None:
         self.killed_at: int | None = None  # match clock of the last Roshan kill
+        self.kills = 0  # kills seen this match: each one shortens the next respawn
         self.aegis_at: int | None = None  # match clock the player got the Aegis
         self._picked_up_at: int | None = None  # match clock of the last Aegis pickup event
         self.enemy_aegis_at: int | None = None  # match clock an enemy picked the Aegis up
@@ -133,7 +138,8 @@ class RoshanTimer:
                 continue
             self._seen.add((kind, at))
             if kind == "roshan_killed":
-                self.killed_at = at - offset
+                self.kills += 1
+                self.killed_at = max(at - offset, self.killed_at or 0)
             else:
                 self._picked_up_at = at - offset
                 holder = _team_of(event.get("player_id"))
@@ -146,6 +152,14 @@ class RoshanTimer:
         elif has_aegis is False:
             self.aegis_at = None
             self._seen_without_aegis = True
+
+    def _window(self) -> tuple[int, int] | None:
+        """(opens, closes) of the respawn window after the last kill, match clock."""
+        if self.killed_at is None:
+            return None
+        cfg = _settings()
+        sooner = min(max(0, self.kills - 1) * cfg["step"], max(0, cfg["min"] - cfg["floor"]))
+        return self.killed_at + cfg["min"] - sooner, self.killed_at + cfg["max"] - sooner
 
     def _pickup_clock(self, clock: int) -> int | None:
         """When the player got the Aegis: the pickup event when it fits, else now if
@@ -185,8 +199,9 @@ class RoshanTimer:
                 )
                 timer["title_en"] = TEXT["aegis"]["en"][0].format(left=expires - clock)
                 return timer
-        if self.killed_at is not None:
-            opens, closes = self.killed_at + cfg["min"], self.killed_at + cfg["max"]
+        window = self._window()
+        if window is not None:
+            opens, closes = window
             if opens - cfg["lead"] <= clock <= opens + cfg["grace"]:
                 title, hint = TEXT["window"][lang]
                 text = hint.format(at=clock_label(opens), until=clock_label(closes))
@@ -238,10 +253,10 @@ class RoshanTimer:
         """Roshan can be up: from the moment his respawn window opens after the
         last kill (never before: the ward tip says «can be up now») until three
         minutes after it closes (later, nobody knows whether he is still there)."""
-        if clock is None or self.killed_at is None:
+        window = self._window()
+        if clock is None or window is None:
             return False
-        cfg = _settings()
-        return self.killed_at + cfg["min"] <= clock <= self.killed_at + cfg["max"] + 180
+        return window[0] <= clock <= window[1] + 180
 
     def strip(self, clock: int | None, lang: str) -> list[dict[str, Any]]:
         """For the overlay's timer strip: the player's Aegis until it expires, and
@@ -254,8 +269,9 @@ class RoshanTimer:
             items.append(strip_item("aegis", self.aegis_at + cfg["aegis"], clock, lang))
         if self.enemy_aegis(clock) and self.enemy_aegis_at is not None:
             items.append(strip_item("enemy_aegis", self.enemy_aegis_at + cfg["aegis"], clock, lang))
-        if self.killed_at is not None:
-            opens, closes = self.killed_at + cfg["min"], self.killed_at + cfg["max"]
+        window = self._window()
+        if window is not None:
+            opens, closes = window
             if clock < opens:
                 items.append(
                     strip_item("roshan", opens, clock, lang, until_label=clock_label(closes))
