@@ -84,6 +84,20 @@ def _farm_quality_context(minute: int, last_hits: int | None, pace: float = 1.0)
     }
 
 
+def good_pace(clock: int | None, pace: float = 1.0) -> int | None:
+    """The last hits of a good pace at this second of the game: the lower end of
+    the farm advice's range, moving between its minutes; None before 3:00 and
+    from 30:00, where the range ends."""
+    if clock is None or not LH_RANGE_POINTS[0][0] * 60 <= clock < LH_RANGE_POINTS[-1][0] * 60:
+        return None
+    minute, second = divmod(clock, 60)
+    here, after = _expected_lh_range(minute), _expected_lh_range(minute + 1)
+    if here is None or after is None:
+        return None
+    start, end = round(here[0] * pace), round(after[0] * pace)
+    return round(start + (end - start) * second / 60)
+
+
 def _expected_lh_range(minute: int) -> list[int] | None:
     if minute < 3:
         return None

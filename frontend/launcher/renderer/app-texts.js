@@ -108,7 +108,9 @@
         posBottom: "Bottom",
         overlaySize: "Card size",
         overlaySizeHint: "Larger on big and high-resolution screens",
-        overlayTimers: "Timer strip",
+        overlayOpacity: "Opacity",
+        overlayOpacityHint: "Lower it to see more of the game behind the card",
+        overlayTimers: "Timers",
         skillArrowsTitle: "Arrows over your abilities",
         skillArrowsCalibrate: "Fine-tune",
         skillArrowsHint: {
@@ -116,9 +118,13 @@
           manual: "On, with your own frame. “Fine-tune” → “Automatic” goes back to finding the icons by itself.",
           off: "Off. The card still names the ability to level."
         },
-        overlayTimersHint: "Always under the card: how long until the next runes, stacks, Roshan and Aegis for your role",
+        overlayTimersHint: "Under the card: how long until the next runes, stacks, Roshan and Aegis for your role",
+        overlayItem: "Next item",
+        overlayItemHint: "Under the card: the next item of your build and the minute it is usually ready",
+        overlayCreeps: "Last hits",
+        overlayCreepsHint: "Under the card: your last hits and how far you are from a good pace for your role",
         overlayMap: "Small map on cards",
-        overlayMapHint: "The nearest rune, shrine or camp and your own dot, at the card's right",
+        overlayMapHint: "Where to go and where you are, on a piece of the minimap at the card's right",
         overlayCompact: "Short advice",
         overlayCompactHint: "Only what to do, without the reason: less to read during a fight",
         hotkeysTitle: "Hotkeys",
@@ -344,11 +350,11 @@
             },
             card: {
               title: "What advice looks like",
-              text: "A card over the game. The big line is what to do now, the line below is why. “Urgent” with a red dot means right now: low HP, a death coming. The rest are tips you can do at the next good moment. The card shows only during a match, while Dota is in front."
+              text: "A card over the game. The big line is what to do now, the line below is why. A red card means right now: low HP, a death coming. A light one is a tip for the next good moment. The card shows only during a match, while Dota is in front."
             },
             mapline: {
               title: "Map timers and calls",
-              text: "Runes, stacks, Roshan, the Tormentor, an enemy missing from your lane, an unspent skill point: these come as a “Map” card with the time left. Under the card a strip counts down the next timers."
+              text: "Runes, stacks, Roshan, the Tormentor, an enemy missing from your lane, an unspent skill point: these come as a card with the time left. The dark panel under it holds your next item, your last hits against a good pace and the next timers. Each of them can be turned off in Settings → Advice card."
             },
             plan: {
               title: "Plan, death screen and score",
@@ -703,7 +709,9 @@
         posBottom: "Знизу",
         overlaySize: "Розмір картки",
         overlaySizeHint: "Більша — для великих екранів і високої роздільної здатності",
-        overlayTimers: "Смуга таймерів",
+        overlayOpacity: "Непрозорість",
+        overlayOpacityHint: "Зменште, щоб краще бачити гру за карткою",
+        overlayTimers: "Таймери",
         skillArrowsTitle: "Стрілки над навичками",
         skillArrowsCalibrate: "Підправити",
         skillArrowsHint: {
@@ -711,9 +719,13 @@
           manual: "Увімкнено, зі своєю рамкою. «Підправити» → «Автоматично» поверне пошук іконок самою стрілкою.",
           off: "Вимкнено. Картка все одно називає здібність."
         },
-        overlayTimersHint: "Завжди під карткою: скільки лишилося до найближчих рун, стаків, Рошана й Аегіса для вашої ролі",
+        overlayTimersHint: "Під карткою: скільки лишилося до найближчих рун, стаків, Рошана й Аегіса для вашої ролі",
+        overlayItem: "Наступний предмет",
+        overlayItemHint: "Під карткою: що далі у вашій збірці й до якої хвилини це зазвичай купують",
+        overlayCreeps: "Кріпи",
+        overlayCreepsHint: "Під карткою: скільки кріпів ви добили й наскільки це більше чи менше за норму для вашої ролі",
         overlayMap: "Мала мапа на картках",
-        overlayMapHint: "Найближча руна, святилище чи табір і ваша позиція, праворуч на картці",
+        overlayMapHint: "Куди йти й де ви зараз: шматок мінімапи праворуч на картці",
         overlayCompact: "Короткі підказки",
         overlayCompactHint: "Лише що робити, без пояснення: менше читати під час бійки",
         hotkeysTitle: "Гарячі клавіші",
@@ -939,11 +951,11 @@
             },
             card: {
               title: "Як виглядає порада",
-              text: "Картка поверх гри. Великий рядок — що зробити зараз, нижче — чому. «Терміново» з червоною крапкою — робіть одразу: мало HP, поруч смерть. Решта — підказки, які можна виконати в найближчий зручний момент. Картку видно лише в матчі, коли Дота на передньому плані."
+              text: "Картка поверх гри. Великий рядок — що зробити зараз, нижче — чому. Червона картка — робіть одразу: мало HP, поруч смерть. Світла — підказка, яку можна виконати в найближчий зручний момент. Картку видно лише в матчі, коли Дота на передньому плані."
             },
             mapline: {
               title: "Таймери й підказки на мапі",
-              text: "Руни, стаки, Рошан, Торментор, суперник, що зник з лінії, невкладене очко навички — приходять карткою «Мапа» з часом до події. Під карткою смуга таймерів відлічує найближчі події."
+              text: "Руни, стаки, Рошан, Торментор, суперник, що зник з лінії, невкладене очко навички — приходять карткою з часом до події. Темна панель під нею показує наступний предмет, ваші кріпи проти норми й найближчі таймери. Кожне з них вимикається в «Налаштування → Картка з підказками»."
             },
             plan: {
               title: "План, екран смерті й підсумок",

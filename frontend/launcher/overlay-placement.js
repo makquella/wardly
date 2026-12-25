@@ -54,6 +54,19 @@ function presetBounds(preset, area, size) {
   return { x: Math.round(x), y: Math.round(y), width, height };
 }
 
+// The window before 0.68, at the normal size: hand-placed cards were saved
+// without its height.
+const OLD_WINDOW = { width: 420, height: 212 };
+
+// Where a hand-placed window goes now. The cards stand at the window's bottom,
+// so the saved bottom edge is kept when the window's height has changed.
+function customOrigin(saved, size) {
+  const x = Number(saved?.x) || 0;
+  const y = Number(saved?.y) || 0;
+  const height = Number(saved?.height) || Math.round((OLD_WINDOW.height * size.width) / OLD_WINDOW.width);
+  return { x, y: y + height - size.height };
+}
+
 // A hand-placed card must stay reachable after a monitor is unplugged or the
 // resolution changes: at least a 48x48 piece of it has to be on some display.
 function isReachable(bounds, displayAreas) {
@@ -97,4 +110,4 @@ function sameBounds(a, b) {
   return Boolean(a && b) && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
 }
 
-module.exports = { MARGIN, PRESETS, anchorArea, intersect, isReachable, physicalRectToDip, presetBounds, sameBounds };
+module.exports = { MARGIN, PRESETS, anchorArea, customOrigin, intersect, isReachable, physicalRectToDip, presetBounds, sameBounds };

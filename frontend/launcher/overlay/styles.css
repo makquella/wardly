@@ -1,22 +1,35 @@
 /*
- * In-game advice card: one hint at a time, small, quiet and readable.
- * The app's page colour at ~88% opacity, no glow, no blur; a short stripe on
- * the left says what kind of card it is from the corner of the eye.
- * Tokens come from ../assets/ui/tokens.css.
+ * In-game advice card and, under it, the panel of facts.
+ * One thing is bright: the advice, dark words on a light card. Urgent advice is
+ * the only red card. Everything the player only glances at (the plan, the
+ * death and score cards, the panel) is dark. Flat, no glow, no blur, no stripe.
+ * Fonts come from ../assets/fonts/fonts.css, sizes from ../assets/ui/tokens.css.
  */
 * {
   box-sizing: border-box;
 }
 
-/* Each event with a place keeps one colour, as Dota draws it: on its timer
-   chip, on its card's stripe and on the small map. */
 :root {
+  --panel: #1e1519;
+  --panel-ink: #f5ede5;
+  --panel-soft: #dccac6;
+  --panel-line: #57434a;
+  --tip: #f5ede5;
+  --tip-ink: #2a0d15;
+  --tip-soft: #523138;
+  --urgent: #c22b3f;
+  --good: #a9d06f;
+  --close: #f5c04a;
+  --bad: #ffa395;
+  /* Each event with a place keeps one colour, as Dota draws it: in the panel
+     and on the small map. */
   --ev-bounty_rune: #f5c04a;
   --ev-power_rune: #b58cff;
   --ev-water_rune: #4fb3ff;
   --ev-wisdom_shrine: #63d4a6;
   --ev-lotus: #f28fc3;
   --ev-tormentor: #9fb4cc;
+  --ev-aegis: #f4d58a;
 }
 
 html,
@@ -26,84 +39,66 @@ body {
   margin: 0;
   overflow: hidden;
   background: transparent;
-  font-family: var(--font);
+  font-family: "Geologica", var(--font);
   -webkit-font-smoothing: antialiased;
 }
 
+p {
+  margin: 0;
+}
+
+/* The panel stands still at the window's bottom; a card comes and goes above it. */
 .overlay-root {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  justify-content: center;
-  gap: var(--sp-2);
+  justify-content: flex-end;
+  gap: 6px;
   width: 100%;
   height: 100%;
   padding: var(--sp-2);
 }
 
+/* Settings → Opacity thins the background only: the words stay solid, readable
+   (4.5:1) at the lowest step too. */
+.overlay-shell,
+.info-panel {
+  --back: color-mix(in srgb, var(--fill, var(--panel)) calc(var(--card-opacity, 1) * 100%), transparent);
+}
+
 .overlay-shell {
+  --ink: var(--panel-ink);
+  --soft: var(--panel-soft);
+  display: flex;
+  flex: 0 1 auto;
+  align-items: stretch;
   width: 100%;
-  max-height: 160px;
-  padding: var(--sp-3) var(--sp-4);
+  min-height: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: rgba(12, 13, 16, 0.88);
-  box-shadow: inset 3px 0 0 var(--stripe, transparent);
-  color: var(--text);
-  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  border-radius: 7px;
+  background: var(--back);
+  color: var(--ink);
+  transition: background-color 600ms var(--ease);
 }
 
-/* The stripe: red urgent, amber a tip, green a calm note, cream the map line
-   and the plan; an inset shadow, so nothing moves when it changes. */
-.overlay-shell.urgent,
-.overlay-shell.priority-high,
-.overlay-shell.death-screen {
-  --stripe: var(--error);
+.overlay-shell.tip {
+  --ink: var(--tip-ink);
+  --soft: var(--tip-soft);
+  --fill: var(--tip);
 }
 
-.overlay-shell.priority-medium {
-  --stripe: var(--warn);
+.overlay-shell.urgent {
+  --ink: #fff;
+  --soft: #fff;
+  /* Always solid: it must stand out over any part of the map. */
+  --back: var(--urgent);
 }
 
-.overlay-shell.priority-low,
-.overlay-shell.priority-safe {
-  --stripe: var(--ok);
-}
-
-.overlay-shell.hint,
-.overlay-shell.plan:not(.death-screen):not(.post-game) {
-  --stripe: var(--cream);
-}
-
-/* A timer card in its event's colour (overlay/app.js timerEvent). */
-.overlay-shell.hint.event-bounty_rune {
-  --stripe: var(--ev-bounty_rune);
-}
-
-.overlay-shell.hint.event-power_rune {
-  --stripe: var(--ev-power_rune);
-}
-
-.overlay-shell.hint.event-water_rune {
-  --stripe: var(--ev-water_rune);
-}
-
-.overlay-shell.hint.event-wisdom_shrine {
-  --stripe: var(--ev-wisdom_shrine);
-}
-
-.overlay-shell.hint.event-lotus {
-  --stripe: var(--ev-lotus);
-}
-
-.overlay-shell.hint.event-tormentor {
-  --stripe: var(--ev-tormentor);
-}
-
-.overlay-shell.hidden {
-  opacity: 0;
-  transform: translateY(4px);
+.card-text {
+  flex: 1;
+  align-self: center;
+  min-width: 0;
+  padding: 10px 14px 11px;
 }
 
 /* A new card fades in; a refreshed one stays still. */
@@ -122,48 +117,446 @@ body {
   }
 }
 
-/* Unchanged for 20 s (overlay/app.js markCard): into the background until the
-   next new card. Urgent advice and the score screen stay bright. */
-body.idle.locked .overlay-shell:not(.urgent):not(.post-game):not(.hidden) {
-  opacity: 0.35;
-  transition: opacity 600ms var(--ease);
+/* Unchanged for 20 s (overlay/app.js markCard): the light card turns as dark as
+   the panel, still readable, until the next new card. Urgent advice stays red. */
+body.idle.locked .overlay-shell.tip {
+  --ink: var(--panel-ink);
+  --soft: var(--panel-soft);
+  --fill: var(--panel);
 }
 
 /* Compact card (Settings → Overlay): only what to do. */
 body.compact .reason,
+body.compact .also,
 body.compact .status-row {
   display: none;
 }
 
-/* The next events for the player's position, under the card. */
-.timer-strip {
+@media (prefers-reduced-motion: reduce) {
+  .overlay-shell,
+  .overlay-shell.enter {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Unlocked (Ctrl+Alt+L / "Move"): make it obvious the card can be dragged. */
+body:not(.locked) .overlay-shell,
+body:not(.locked) .info-panel {
+  -webkit-app-region: drag;
+  outline: 2px dashed var(--close);
+  outline-offset: -2px;
+  cursor: move;
+}
+
+/* The plan, the death and the score cards are named; advice speaks for itself. */
+.top-row {
   display: flex;
-  flex-wrap: nowrap;
-  gap: var(--sp-1);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-1);
+  color: var(--soft);
+  font-size: var(--fs-13);
+  line-height: 1.3;
+}
+
+.top-row:not(:has(.label:not(:empty), .priority:not(:empty))) {
+  display: none;
+}
+
+.label {
+  flex: none;
+}
+
+.priority {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.priority .dota-pic {
+  margin-right: 6px;
+}
+
+.action {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.action .when {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.reason {
+  display: -webkit-box;
+  margin-top: 5px;
+  overflow: hidden;
+  color: var(--soft);
+  font-size: var(--fs-14);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+/* With the waiting hint under it the card still fits its window. */
+.reason:has(+ .also:not(.hidden)) {
+  -webkit-line-clamp: 2;
+}
+
+.reason:empty,
+.also.hidden {
+  display: none;
+}
+
+.also {
+  margin-top: 6px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: var(--fs-13);
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Item icons under the first line (the plan's build, the usual start). */
+.items-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.items-row .dota-item.dota-pic-sm {
+  width: 36px;
+  height: 27px;
+}
+
+/* A skill tip: the ability's icon before its name, and the pros' order as
+   icons (the ability to level now is outlined). */
+.action .action-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 7px;
+  border-radius: 4px;
+  vertical-align: -5px;
+}
+
+.items-row .dota-ability.dota-pic-sm {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+}
+
+.items-row .dota-ability.is-next {
+  outline: 2px solid var(--ink);
+}
+
+.order-arrow {
+  align-self: center;
+  color: var(--soft);
+  font-size: var(--fs-13);
+  line-height: 1;
+}
+
+/* The usual minute of a plan item, in the icon's corner like Dota's charges. */
+.item-cell {
+  position: relative;
+  display: inline-flex;
+}
+
+.item-min {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0 3px;
+  border-radius: 3px 0 0;
+  background: rgb(0 0 0 / 80%);
+  color: #fff;
+  font-size: 11px;
+  line-height: 13px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* Plan for this game (-0:20 to 1:30): one line per goal. */
+.plan .action {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  -webkit-line-clamp: 2;
+}
+
+.plan .reason {
+  font-size: var(--fs-13);
+  white-space: pre-line;
+  -webkit-line-clamp: 4;
+}
+
+/* Match summary on the score screen: the main tip, then its drill, the focus
+   result and a pointer to the full review. */
+.post-game .reason {
+  white-space: normal;
+  -webkit-line-clamp: 4;
+}
+
+/* Status cards (waiting, muted…): smaller and quieter than advice. */
+.status .card-text {
+  padding: 8px 14px;
+}
+
+.status .action {
+  color: var(--soft);
+  font-size: var(--fs-13);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+/* Debug line (Ctrl+Alt+D). */
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-2);
+  margin: 0 0 var(--sp-1);
+  color: var(--soft);
+  font-size: var(--fs-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.debug-hidden .status-row {
+  display: none;
+}
+
+.status-chip {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The small map (map-marker.js): the piece of the game's minimap with the place
+   the card names and the player's own dot, flush with the card's edge. */
+.hint-map {
+  position: relative;
+  container-type: size;
+  flex: none;
+  width: 104px;
+  min-height: 84px;
+  overflow: hidden;
+  background: #1a2016;
+}
+
+.hint-map-piece {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.hint-map img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  filter: brightness(0.8);
+}
+
+.hint-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mk {
+  --mark: #fff;
+  stroke: #fff;
+  stroke-width: 3;
+  fill: var(--mark);
+}
+
+.mk-way {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 4;
+}
+
+/* Where to go: a white ring. Where the danger is: a red dot, and no way to it. */
+.mk-target.mk-farm {
+  fill: none;
+  stroke-width: 4;
+}
+
+.mk-danger {
+  --mark: #e2384d;
+}
+
+.mk-way.mk-danger {
+  display: none;
+}
+
+.mk-bounty_rune {
+  --mark: var(--ev-bounty_rune);
+}
+
+.mk-power_rune {
+  --mark: var(--ev-power_rune);
+}
+
+.mk-water_rune {
+  --mark: var(--ev-water_rune);
+}
+
+.mk-wisdom_shrine {
+  --mark: var(--ev-wisdom_shrine);
+}
+
+.mk-lotus {
+  --mark: var(--ev-lotus);
+}
+
+.mk-tormentor {
+  --mark: var(--ev-tormentor);
+}
+
+/* The event's other spots: the same colour, smaller and dimmer than the nearest. */
+.mk-other {
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.mk-player {
+  fill: #58c93b;
+}
+
+/* The panel of facts: the next item and the last hits, then the next events. */
+.info-panel {
+  flex: none;
+  padding: 9px 14px 10px;
+  border-radius: 7px;
+  background: var(--back);
+  color: var(--panel-soft);
+  font-size: var(--fs-13);
+  line-height: 1.3;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.info-row:not(.hidden) + .timer-strip:not(.hidden) {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--panel-line);
+}
+
+.info-item {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.info-item p {
+  min-width: 0;
+}
+
+.info-item b,
+.info-creeps b,
+.timer b {
+  display: block;
+  color: var(--panel-ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.info-item b {
+  text-wrap: balance;
+}
+
+.info-creeps {
+  flex: none;
+}
+
+.info-creeps em {
+  font-style: normal;
+}
+
+.creeps-ahead {
+  color: var(--good);
+}
+
+.creeps-near {
+  color: var(--close);
+}
+
+.creeps-behind {
+  color: var(--bad);
+}
+
+.timer-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--sp-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.timer-strip.hidden {
-  display: none;
-}
-
-.timer-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
+.timer {
   min-width: 0;
-  padding: 3px var(--sp-2);
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  background: rgba(12, 13, 16, 0.84);
-  color: var(--text-2);
-  font-size: var(--fs-12);
-  white-space: nowrap;
 }
 
-/* An event's colour as a dot before its name (runes all read the same otherwise). */
+/* The event's colour as a dot before its name (runes all read the same otherwise). */
+.timer:is(.timer-bounty_rune, .timer-power_rune, .timer-water_rune, .timer-wisdom_shrine, .timer-lotus, .timer-tormentor, .timer-aegis)
+  span::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--ev);
+  vertical-align: 1px;
+}
+
+.timer[data-soon="true"] b {
+  color: var(--close);
+}
+
+/* One event: its name and time in a line, not a lone column. */
+.timer:only-child {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+/* While the card says what to do, the numbers under it do not compete: the sign
+   still tells ahead from behind, the colours come back with the card gone. */
+.overlay-shell:is(.tip, .urgent):not(.hidden) + .info-panel .info-creeps em {
+  color: var(--panel-soft);
+}
+
 .timer-bounty_rune {
   --ev: var(--ev-bounty_rune);
 }
@@ -188,290 +581,8 @@ body.compact .status-row {
   --ev: var(--ev-tormentor);
 }
 
-.timer-bounty_rune::before,
-.timer-power_rune::before,
-.timer-water_rune::before,
-.timer-wisdom_shrine::before,
-.timer-lotus::before,
-.timer-tormentor::before {
-  content: "";
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ev);
-}
-
-.timer-bounty_rune > span:first-of-type,
-.timer-power_rune > span:first-of-type,
-.timer-water_rune > span:first-of-type,
-.timer-wisdom_shrine > span:first-of-type,
-.timer-lotus > span:first-of-type,
-.timer-tormentor > span:first-of-type {
-  color: var(--ev);
-}
-
-.timer-time {
-  color: var(--text);
-  font-weight: var(--fw-medium);
-  font-variant-numeric: tabular-nums;
-}
-
-.timer-chip[data-soon="true"] {
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-
-/* Cream, not the red accent: on the overlay red means urgent advice only. */
-.timer-chip[data-soon="true"] .timer-time {
-  color: var(--cream);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .overlay-shell,
-  .overlay-shell.enter {
-    animation: none;
-    transition: none;
-  }
-}
-
-/* Unlocked (Ctrl+Alt+L / "Move"): make it obvious the card can be dragged. */
-body:not(.locked) .overlay-shell {
-  -webkit-app-region: drag;
-  border-style: dashed;
-  border-color: var(--cream);
-  cursor: move;
-}
-
-.top-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  margin-bottom: var(--sp-1);
-}
-
-.dot {
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--idle);
-}
-
-.urgent .dot,
-.priority-high .dot {
-  background: var(--error);
-}
-
-.priority-medium .dot {
-  background: var(--warn);
-}
-
-.priority-low .dot,
-.priority-safe .dot {
-  background: var(--ok);
-}
-
-.label {
-  color: var(--text-2);
-  font-size: var(--fs-12);
-  font-weight: var(--fw-medium);
-}
-
-/* Urgent advice reads as urgent from the corner of the eye: the label and the
-   frame turn red (a moved card keeps its dashed cream frame, rule above). */
-.overlay-shell.urgent {
-  border-color: color-mix(in srgb, var(--error) 55%, transparent);
-}
-
-.overlay-shell.urgent .label {
-  color: var(--error);
-}
-
-.priority {
-  margin-left: auto;
-  color: var(--text-3);
-  font-size: var(--fs-12);
-}
-
-.action {
-  margin: 0;
-  color: var(--text);
-  font-size: var(--fs-16);
-  font-weight: var(--fw-semibold);
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-}
-
-.reason {
-  display: -webkit-box;
-  margin: var(--sp-1) 0 0;
-  overflow: hidden;
-  color: var(--text-2);
-  font-size: var(--fs-13);
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-/* Item icons under the first line (the plan's build, the usual start). */
-.items-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: var(--sp-1);
-}
-
-.items-row.hidden {
-  display: none;
-}
-
-.items-row .dota-item.dota-pic-sm {
-  width: 32px;
-  height: 24px;
-}
-
-/* A skill tip: the ability's icon before its name, and the pros' order as
-   icons (the ability to level now outlined in cream: red stays for urgent). */
-.action .action-icon {
-  width: 22px;
-  height: 22px;
-  margin-right: 7px;
-  border-radius: 4px;
-  vertical-align: -5px;
-}
-
-.items-row .dota-ability.dota-pic-sm {
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
-}
-
-.items-row .dota-ability.is-next {
-  box-shadow: 0 0 0 1.5px var(--cream);
-}
-
-.order-arrow {
-  align-self: center;
-  color: var(--text-3);
-  font-size: 12px;
-  line-height: 1;
-}
-
-/* The usual minute of a plan item, in the icon's corner like Dota's charges. */
-.item-cell {
-  position: relative;
-  display: inline-flex;
-}
-
-.item-min {
-  position: absolute;
-  right: 1px;
-  bottom: 0;
-  padding: 0 2px;
-  border-radius: 3px;
-  background: rgb(0 0 0 / 72%);
-  color: var(--text);
-  font-size: 10px;
-  line-height: 12px;
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-}
-
-/* Plan for this game (-0:20 to 1:30): one line per goal. */
-.plan .action {
-  font-size: var(--fs-14);
-  -webkit-line-clamp: 2;
-}
-
-.plan .reason {
-  white-space: pre-line;
-  -webkit-line-clamp: 3;
-}
-
-/* Match summary on the score screen: the main tip, then its drill, the focus
-   result and a pointer to the full review. */
-.post-game .reason {
-  white-space: normal;
-  -webkit-line-clamp: 3;
-}
-
-/* Map hint card (timer or role tip) while there is no advice. */
-.hint .action {
-  font-size: var(--fs-14);
-}
-
-.hint .priority {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Status cards (waiting, muted…): smaller and dimmer than advice. */
-.overlay-shell.status {
-  width: auto;
-  max-width: 100%;
-  padding: var(--sp-2) var(--sp-3);
-}
-
-.status .top-row {
-  display: none;
-}
-
-.status .action {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  color: var(--text-2);
-  font-size: var(--fs-13);
-  font-weight: var(--fw-medium);
-}
-
-.status .action::before {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--idle);
-}
-
-.status .reason {
-  display: none;
-}
-
-/* Debug line (Ctrl+Alt+D): plain dot-separated facts. */
-.status-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--sp-2);
-  margin: 0 0 var(--sp-1);
-  color: var(--text-3);
-  font-size: var(--fs-12);
-  font-variant-numeric: tabular-nums;
-}
-
-.debug-hidden .status-row {
-  display: none;
-}
-
-.status-chip {
-  max-width: 140px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.status-chip + .status-chip::before {
-  content: "·";
-  margin-right: var(--sp-2);
-}
-
-.hidden {
-  display: none;
+.timer-aegis {
+  --ev: var(--ev-aegis);
 }
 
 /* Hero portraits (16:9) and item icons from dota-asset:// (dota-icons.js); the
@@ -538,106 +649,12 @@ body:not(.locked) .overlay-shell {
   font-size: var(--fs-12);
 }
 
-.priority .dota-pic {
-  margin-right: 6px;
+.items-row .dota-pic,
+.info-item .dota-pic {
+  background: #372830;
+  color: var(--panel-soft);
 }
 
-.priority {
-  display: inline-flex;
-  align-items: center;
-}
-
-/* With the item icons the plan keeps two lines of goals: the card stays in its window. */
-.plan:has(.items-row:not(.hidden)) .reason {
-  -webkit-line-clamp: 2;
-}
-
-/* The small map on a hint card (map-marker.js): the place the card names and
-   the player's own dot over the game's minimap art. */
-.overlay-shell.with-map {
-  position: relative;
-  padding-right: calc(64px + 2 * var(--sp-3));
-}
-
-.hint-map {
-  position: absolute;
-  top: 50%;
-  right: var(--sp-3);
-  width: 64px;
-  height: 64px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  background: rgb(8 9 11);
-  transform: translateY(-50%);
-}
-
-.hint-map.hidden,
-.hint-map img.hidden,
-.hint-map .mk.hidden {
+.hidden.hidden {
   display: none;
-}
-
-.hint-map img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0.75;
-}
-
-.hint-map .mk {
-  position: absolute;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.hint-map .mk-target {
-  width: 9px;
-  height: 9px;
-  border: 2px solid rgb(0 0 0 / 70%);
-  /* Gold: the farm target, not to be read as the player's white dot. */
-  background: #f5c04a;
-}
-
-.hint-map .mk-target.mk-danger {
-  background: var(--error);
-}
-
-.hint-map .mk-bounty_rune {
-  background: var(--ev-bounty_rune);
-}
-
-.hint-map .mk-power_rune {
-  background: var(--ev-power_rune);
-}
-
-.hint-map .mk-water_rune {
-  background: var(--ev-water_rune);
-}
-
-.hint-map .mk-wisdom_shrine {
-  background: var(--ev-wisdom_shrine);
-}
-
-.hint-map .mk-lotus {
-  background: var(--ev-lotus);
-}
-
-.hint-map .mk-tormentor {
-  background: var(--ev-tormentor);
-}
-
-/* The event's other spots: the same colour, smaller and dimmer than the nearest. */
-.hint-map .mk-other {
-  width: 6px;
-  height: 6px;
-  border: 1px solid rgb(0 0 0 / 70%);
-  opacity: 0.55;
-}
-
-.hint-map .mk-player {
-  width: 6px;
-  height: 6px;
-  background: #fff;
-  box-shadow: 0 0 0 2px rgb(0 0 0 / 60%);
 }

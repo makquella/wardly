@@ -817,7 +817,7 @@ STRIP_SIZE = 3
 STRIP_AHEAD = 3 * 60
 STRIP_LABELS = {
     "water_rune": ("Руна води", "Water rune"),
-    "power_rune": ("Руна", "Rune"),
+    "power_rune": ("Руна сили", "Power rune"),
     "bounty_rune": ("Багатство", "Bounty"),
     "wisdom_shrine": ("Мудрість", "Wisdom"),
     "lotus": ("Лотос", "Lotus"),

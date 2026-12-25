@@ -34,6 +34,9 @@ const els = {
   sizeButtons: [...document.querySelectorAll("#size-group [data-size]")],
   overlayTimers: $("#overlay-timers"),
   overlayMap: $("#overlay-map"),
+  overlayItem: $("#overlay-item"),
+  overlayCreeps: $("#overlay-creeps"),
+  opacityButtons: [...document.querySelectorAll("[data-opacity]")],
   skillArrows: $("#skill-arrows"),
   skillArrowsCalibrate: $("#skill-arrows-calibrate"),
   skillArrowsHint: $("#skill-arrows-hint"),
@@ -384,11 +387,18 @@ async function init() {
   }
   for (const [input, key] of [
     [els.overlayTimers, "timers"],
+    [els.overlayItem, "item"],
+    [els.overlayCreeps, "creeps"],
     [els.overlayCompact, "compact"],
     [els.overlayMap, "map"]
   ]) {
     input.addEventListener("change", () =>
       run(async () => renderStatus(await window.launcherApi.setOverlayDisplay({ [key]: input.checked })))
+    );
+  }
+  for (const button of els.opacityButtons) {
+    button.addEventListener("click", () =>
+      run(async () => renderStatus(await window.launcherApi.setOverlayDisplay({ opacity: Number(button.dataset.opacity) })))
     );
   }
   els.skillArrows.addEventListener("change", () =>
@@ -1699,10 +1709,18 @@ function renderOverlaySettings(status) {
     button.disabled = !enabled;
   }
 
-  const display = status.overlayDisplay || { timers: true, compact: false, map: true };
+  const display = status.overlayDisplay || { timers: true, item: true, creeps: true, compact: false, map: true, opacity: 1 };
   els.overlayTimers.checked = display.timers !== false;
   els.overlayCompact.checked = display.compact === true;
   els.overlayMap.checked = display.map !== false;
+  els.overlayItem.checked = display.item !== false;
+  els.overlayCreeps.checked = display.creeps !== false;
+  els.overlayItem.disabled = !enabled;
+  els.overlayCreeps.disabled = !enabled;
+  for (const button of els.opacityButtons) {
+    button.setAttribute("aria-checked", String(Number(button.dataset.opacity) === (display.opacity ?? 1)));
+    button.disabled = !enabled;
+  }
   els.overlayTimers.disabled = !enabled;
   els.overlayCompact.disabled = !enabled;
   els.overlayMap.disabled = !enabled;

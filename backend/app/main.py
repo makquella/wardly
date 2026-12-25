@@ -80,6 +80,7 @@ from app.match_memory import MATCH_MEMORY
 from app.match_record_upload import UploadError, upload_copy
 from app.match_records import KEEP_DAYS, MATCH_RECORDS
 from app.next_item import owned_items
+from app.overlay_panel import overlay_panel
 from app.player_api import PLAYER_SERVICE, refresh_quieter_advice
 from app.player_api import router as player_router
 from app.rag import KNOWLEDGE_BASE, retrieve_context
@@ -130,7 +131,7 @@ app = LocalApiApp(
     lifespan=_lifespan,
     title="Wardly",
     description="MVP-1: rule-based carry coach with local knowledge-base RAG.",
-    version="0.67.0",
+    version="0.68.0",
 )
 app.include_router(player_router)
 
@@ -166,7 +167,7 @@ if _DEBUG_PAGES is not None:
 @app.get("/", summary="Health check")
 def root():
     """Simple health-check endpoint."""
-    return {"status": "ok", "service": "Wardly", "version": "0.67.0"}
+    return {"status": "ok", "service": "Wardly", "version": "0.68.0"}
 
 
 @app.get("/health", summary="Health check")
@@ -598,7 +599,34 @@ def _live_role_and_hint(response: dict[str, object], lang: str) -> dict[str, obj
         else None,
         skill_build=PLAYER_SERVICE.skill_build(hero, trackers.enemies or None),
     )
-    return MATCH_MEMORY.live_hints(state, extra, trackers, inputs, lang)
+    hints = MATCH_MEMORY.live_hints(state, extra, trackers, inputs, lang)
+    panel = _overlay_panel(state, extra, role, gold.next_item)
+    return {**hints, "panel": panel} if panel else hints
+
+
+def _overlay_panel(
+    state: Mapping[str, object],
+    extra: Mapping[str, object],
+    role: dict[str, Any] | None,
+    next_item: dict[str, Any] | None,
+) -> dict[str, Any] | None:
+    """The next item and the last-hit pace under the card (overlay_panel.py)."""
+    clock = extra.get("clock_time")
+    hero = str(state.get("hero") or "")
+    role_name = role.get("role") if role else None
+    try:
+        return overlay_panel(
+            clock=clock if isinstance(clock, int) else None,
+            hero=hero,
+            role=role_name,
+            last_hits=extra.get("last_hits"),
+            next_item=next_item,
+            key_item=PLAYER_SERVICE.key_item(hero) if next_item else None,
+            build=PLAYER_SERVICE.usual_build(hero, role_name) if next_item else [],
+        )
+    except Exception as error:  # noqa: BLE001 - never breaks the live path
+        record_error("overlay-panel", error)
+        return None
 
 
 def _has_support_plan(hero: str, role: dict[str, Any] | None) -> bool:
