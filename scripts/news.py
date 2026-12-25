@@ -116,7 +116,7 @@ TEXT = {
         "list_lead": "Мета тижня щопонеділка: хто виграє, кого беруть і хто змінився. Герой тижня щочетверга. І кожен новий патч Dota 2: що змінили Valve. Ті самі дописи й нові версії — у нашому Telegram-каналі.",
         "list_channel": "Підписатися на канал @wardlydota",
         "list_top": "Найсильніший: {hero}, {v}",
-        "changelog": "Що нового в застосунку →",
+        "changelog": "Що нового в застосунку",
         "pp": "п. п.",
         "million": "{n} млн",
         "thousand": "{n} тис.",
@@ -135,7 +135,7 @@ TEXT = {
         "patch_talents": "Таланти",
         "patch_source": "Джерело: офіційні нотатки Valve до патча {version}",
         "patch_share": "Скиньте друзям, що змінилося в патчі: усі герої й предмети на одній сторінці.",
-        "patch_list": "Героїв змінено: {heroes} · предметів: {items}",
+        "patch_list": "Героїв змінено: {heroes}, предметів: {items}",
         "patch_badge": "Патч",
     },
     "en": {
@@ -171,7 +171,7 @@ TEXT = {
         "list_lead": "The meta of the week every Monday: who wins, who is picked and who changed. The hero of the week every Thursday. And every new Dota 2 patch: what Valve changed. The same posts and new versions go to our Telegram channel.",
         "list_channel": "Follow @wardlydota on Telegram",
         "list_top": "Strongest: {hero}, {v}",
-        "changelog": "What's new in the app →",
+        "changelog": "What's new in the app",
         "pp": "pp",
         "million": "{n} million",
         "thousand": "{n} thousand",
@@ -190,7 +190,7 @@ TEXT = {
         "patch_talents": "Talents",
         "patch_source": "Source: Valve's official notes for patch {version}",
         "patch_share": "Tell your friends what the patch changed: every hero and item on one page.",
-        "patch_list": "Heroes changed: {heroes} · items: {items}",
+        "patch_list": "Heroes changed: {heroes}, items: {items}",
         "patch_badge": "Patch",
     },
 }
@@ -877,7 +877,7 @@ def post_main(
                 t["tile_up"],
                 _picture(riser, up, images, "lg"),
                 _name(riser, links, home),
-                f"{points(riser['change'], lang)} · {t['tile_up_value'].format(v=percent(riser['win'], lang))}",
+                f"{points(riser['change'], lang)}, {t['tile_up_value'].format(v=percent(riser['win'], lang))}",
                 "up",
             )
         )
@@ -932,7 +932,7 @@ def post_main(
     return f"""    <main id="main">
       <section class="page-head">
         <div class="wrap">
-          <p class="mode-tag"><a href="{home}news.html">{e(t["list_title"])}</a> · <time datetime="{post["date"]}">{e(long_date(post["date"], lang))}</time></p>
+          <p class="mode-tag"><a href="{home}news.html">{e(t["list_title"])}</a>, <time datetime="{post["date"]}">{e(long_date(post["date"], lang))}</time></p>
           <h1>{e(title(post, lang))}</h1>
           <p class="lead">{e(lead(post, data, lang))}</p>
           <div class="news-tiles">
@@ -967,7 +967,7 @@ def _actions(lang: str, page_url: str, heading: str, share_text: str) -> str:
             <h2>{e(t["share_title"])}</h2>
             <p>{e(share_text)}</p>
             <div class="cta-row">
-              <a class="btn btn-primary btn-lg" href="{share}" rel="noopener">{_icon("send")}<span>{e(t["share_tg"])}</span></a>
+              <a class="btn btn-outline btn-lg" href="{share}" rel="noopener">{_icon("send")}<span>{e(t["share_tg"])}</span></a>
               <a class="btn btn-outline btn-lg" href="{CHANNEL}" rel="noopener">{e(t["channel"])}</a>
             </div>
           </div>
@@ -1129,7 +1129,7 @@ def patch_main(
     return f"""    <main id="main">
       <section class="page-head">
         <div class="wrap">
-          <p class="mode-tag"><a href="{home}news.html">{e(t["list_title"])}</a> · <time datetime="{patch["date"]}">{e(long_date(patch["date"], lang))}</time></p>
+          <p class="mode-tag"><a href="{home}news.html">{e(t["list_title"])}</a>, <time datetime="{patch["date"]}">{e(long_date(patch["date"], lang))}</time></p>
           <h1>{e(patch_title(patch, lang))}</h1>
           <p class="lead">{e(t["patch_lead"])}</p>
           <div class="news-tiles">

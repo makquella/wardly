@@ -23,7 +23,7 @@ TEXT = {
     "uk": {
         "title": "Бета-тест Wardly: керрі до 4к MMR",
         "description": "Шукаємо керрі-гравців до 4000 MMR: встановіть безкоштовний Windows-тренер, зіграйте три матчі й розкажіть, які поради допомогли.",
-        "kicker": "Бета-тест · керрі до 4к MMR",
+        "kicker": "Бета-тест, керрі до 4к MMR",
         "lead": "Граєте керрі приблизно до 4000 MMR? Wardly тепер має свій план для {n} керрі: предмети проти драфту, збірку й прокачку з лігових матчів. Допоможіть перевірити, чи це справді допомагає у ваших іграх.",
         "download": "Завантажити для Windows",
         "steps_title": "Чотири кроки",
@@ -67,7 +67,7 @@ TEXT = {
     "en": {
         "title": "Wardly beta: carry players under 4K MMR",
         "description": "Looking for carry players under 4,000 MMR: install the free Windows coach, play three matches and tell us which advice helped.",
-        "kicker": "Beta test · carry under 4K MMR",
+        "kicker": "Beta test, carry under 4K MMR",
         "lead": "Play carry at around 4,000 MMR or below? Wardly now has a plan of its own for {n} carries: items against the enemy draft, builds and skills from league matches. Help us check whether it actually helps in your games.",
         "download": "Download for Windows",
         "steps_title": "Four steps",

@@ -72,4 +72,5 @@ DNS домену — у Cloudflare, записи йдуть **через про�
 CDN Valve, ті самі, що показує застосунок. Перезняти все:
 `scripts/site-shots/README.md`.
 
-Шрифти: Montserrat (заголовки) й Inter (текст), обидва OFL, лежать в `assets/fonts/`.
+Шрифт: Geologica (OFL), той самий, що в оверлеї, лежить в `assets/fonts/`. Montserrat
+й Inter поруч потрібні лише карткам для Telegram (`scripts/news_cards.py`).

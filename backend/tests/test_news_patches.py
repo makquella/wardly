@@ -177,7 +177,7 @@ def test_the_patch_page_and_the_news_list():
     listing = news.list_main([post], "uk", "./", "", set(), [patch])
     newest, older = listing.index("2026-10-12-meta.html"), listing.index("2026-09-15-patch-7-41f")
     assert newest < older
-    assert "Героїв змінено: 2 · предметів: 1" in listing
+    assert "Героїв змінено: 2, предметів: 1" in listing
 
 
 def test_the_telegram_patch_post_shows_what_changed_and_links_the_page():

@@ -1,6 +1,6 @@
 """
 Real Dota 2 pictures for the website: gameplay frames from the Dota 2 Steam
-page (tile backgrounds and the in-game view with the real overlay card) and the
+page (the match on the landing, post backgrounds and the in-game view with the real overlay card) and the
 portraits of the heroes with the full advisor (Valve's CDN). Needs the
 overlay card renders from overlay_shots.js and Pillow.
 
@@ -27,8 +27,20 @@ FRAMES = {
     "base": "ss_f9ebafedaf2d5cfb80ef1f74baa18eb08cad6494",  # Juggernaut at 1:12
     "dark": "ss_27b6345f22243bd6b885cc64c5cda74e4bd9c3e8",
     "fight": "ss_b33a65678dc71cc98df4890e22a89601ee56a918",
+    "ambush": "ss_d0f973ce376ca5b6c08e081cb035e86ced105fa9",
 }
-# 16:10 crops of the action for the tiles (the HUD at the bottom left out).
+# The match on the landing: a frame per moment, 16:9 without the score bar and the
+# hero panel (the card on the page has its own minute, the frame's clock differs).
+MOMENTS = {
+    "plan": "base",
+    "lowhp": "ambush",
+    "farm": "forest",
+    "ward": "dark",  # the Roshan pit
+    "tp": "fight",
+    "spend": "chrono",
+}
+MOMENT_CROP = (290, 50, 1774, 885)
+# 16:10 crops of the action behind the Telegram posts (scripts/news_telegram.py) (the HUD at the bottom left out).
 CROPS = {
     "fight": (380, 160, 1580, 910),
     "forest": (300, 60, 1500, 810),
@@ -66,6 +78,8 @@ def main() -> None:
     for name, box in CROPS.items():
         tile = frames[name].crop(box).resize((800, 500), Image.LANCZOS)
         tile.save(SITE / "game" / f"{name}.jpg", quality=78, optimize=True, progressive=True)
+    for name, frame in MOMENTS.items():
+        frames[frame].crop(MOMENT_CROP).save(SITE / "game" / f"{name}.webp", quality=80, method=6)
     # The in-game view: Juggernaut at 1:12 with the plan card where the overlay
     # sits (top right inside Dota's window), at the "large" card size.
     for lang in ("uk", "en"):

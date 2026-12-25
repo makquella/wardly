@@ -43,7 +43,7 @@ import news_release  # noqa: E402
 # One version for styles.css, app.js and i18n-en.js on every page, hand-written
 # (index.html, heroes.html) and generated alike. Separate counters let one page
 # reuse a URL that browsers had already cached with older files.
-ASSET_VERSION = "28"
+ASSET_VERSION = "29"
 POSITIONS = ("carry", "mid", "offlane", "support")
 POSITION_NAMES = {
     "uk": {"carry": "Керрі", "mid": "Мід", "offlane": "Хардлайн", "support": "Саппорт"},
@@ -266,7 +266,7 @@ def with_hero_lists(page: str, all_heroes: list[dict]) -> str:
         if not count:
             raise SystemExit(f"heroes.html: no list for {position}")
         page = re.sub(
-            rf'(id="heroes-{position}">.*?</span> · )\d+(</h3>)',
+            rf'(id="heroes-{position}">.*?<span class="count">)\d+(</span></h3>)',
             rf"\g<1>{len(group)}\2",
             page,
             count=1,
@@ -520,7 +520,7 @@ T = {
         "after": "Після матчу — розбір: оцінка, мапа смертей, збірка проти статистики OpenDota.",
         "cta_title": "Спробуй у наступній грі",
         "cta_text": "Безкоштовно, для Windows 10 і 11. Офіційна інтеграція Valve — без ризику для акаунта.",
-        "others": "Інші герої · {position}",
+        "others": "Інші герої: {position}",
         "all": "Усі герої",
         "footer_label": "Посилання",
         "releases": "Версії",
@@ -587,7 +587,7 @@ T = {
         "after": "After the match — a review: a score, a map of your deaths, the build against OpenDota statistics.",
         "cta_title": "Try it in your next game",
         "cta_text": "Free, for Windows 10 and 11. Valve's official integration — no risk for your account.",
-        "others": "Other heroes · {position}",
+        "others": "Other heroes: {position}",
         "all": "All heroes",
         "footer_label": "Links",
         "releases": "Releases",
@@ -736,7 +736,7 @@ def hero_page(hero: dict, all_heroes: list[dict], lang: str) -> str:
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{e(title)}</title>
     <meta name="description" content="{e(description)}" />
-    <meta name="theme-color" content="#0c0d0f" />
+    <meta name="theme-color" content="#f5ede5" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="{e(title)}" />
     <meta property="og:description" content="{e(description)}" />
@@ -745,7 +745,7 @@ def hero_page(hero: dict, all_heroes: list[dict], lang: str) -> str:
     <link rel="alternate" hreflang="en" href="{en_url}" />
     <link rel="alternate" hreflang="x-default" href="{uk_url}" />
     <meta property="og:url" content="{url}" />
-    <meta property="og:image" content="{BASE}/assets/og.jpg?v=7" />
+    <meta property="og:image" content="{BASE}/assets/og.jpg?v=8" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="{up}assets/favicon.png" type="image/png" />
     <link rel="stylesheet" href="{up}styles.css?v={ASSET_VERSION}" />
@@ -821,7 +821,7 @@ def hero_page(hero: dict, all_heroes: list[dict], lang: str) -> str:
           <nav class="chips" aria-label="{e(t["others"].format(position=position_name))}">
 {others}
           </nav>
-          <p class="note"><a href="{home}heroes.html">{e(t["all"])} →</a></p>
+          <p class="note"><a href="{home}heroes.html">{e(t["all"])}</a></p>
         </div>
       </section>
     </main>
@@ -861,7 +861,7 @@ def _page(
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{e(title)}</title>
     <meta name="description" content="{e(description)}" />
-    <meta name="theme-color" content="#0c0d0f" />
+    <meta name="theme-color" content="#f5ede5" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="{e(title)}" />
     <meta property="og:description" content="{e(description)}" />
@@ -870,7 +870,7 @@ def _page(
     <link rel="alternate" hreflang="en" href="{en_url}" />
     <link rel="alternate" hreflang="x-default" href="{uk_url}" />
     <meta property="og:url" content="{url}" />
-    <meta property="og:image" content="{BASE}/assets/og.jpg?v=7" />
+    <meta property="og:image" content="{BASE}/assets/og.jpg?v=8" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="{up}assets/favicon.png" type="image/png" />
     <link rel="stylesheet" href="{up}styles.css?v={ASSET_VERSION}" />

@@ -104,7 +104,7 @@ def post_main(
     return f"""    <main id="main">
       <section class="page-head">
         <div class="wrap">
-          <p class="mode-tag"><a href="{home}news.html">{e(nt["list_title"])}</a> · <time datetime="{post["date"]}">{e(news.long_date(post["date"], lang))}</time></p>
+          <p class="mode-tag"><a href="{home}news.html">{e(nt["list_title"])}</a>, <time datetime="{post["date"]}">{e(news.long_date(post["date"], lang))}</time></p>
           <h1>{e(t["title"])}</h1>
           <p class="lead">{e(t["lead"])}</p>
           <div class="news-tiles">
