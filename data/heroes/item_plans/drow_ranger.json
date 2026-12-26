@@ -5,12 +5,13 @@
     "carry"
   ],
   "patch": "7.41",
-  "checked": "2026-10-19",
+  "checked": "2026-12-25",
   "sources": {
     "games": "667 league games since 7.41 (data/heroes/item_stats), win 49.5%. Reproduce: python scripts/hero_item_stats.py drow_ranger.",
     "items": "Valve /datafeed/itemdata, 7.41f: Silver Edge, Hurricane Pike, Monkey King Bar; herodata: Marksmanship (true strike on procs).",
     "hero": "Valve /datafeed/herodata hero_id 6, 7.41f.",
-    "player": "Player review, 2026-10-19: Marksmanship pierces the misses (no Monkey King Bar); Hurricane Pike always, Linken's by the situation; no Aghanim's Scepter."
+    "player": "Player review, 2026-10-19: Marksmanship pierces the misses (no Monkey King Bar); Hurricane Pike always, Linken's by the situation; no Aghanim's Scepter.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -25,7 +26,7 @@
         "en": "{enemy} relies on {spell}: the hit out of the invisibility of {item} turns it off for 5 seconds",
         "uk": "{enemy} тримається на здатності {spell}: удар із невидимості {item} вимикає її на 5 секунд"
       },
-      "basis": "Valve 7.41f: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Drow Ranger players against Bristleback, Spectre or Huskar: 52% of 60 games against them (25% otherwise), won 71% against 48%. Shadow Blade (invis_sword) is in her build at ~27 min."
+      "basis": "Valve 7.42a Silver Edge: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Drow Ranger players against Bristleback, Spectre or Huskar: 52% of 60 games against them (25% otherwise), won 71% against 48%. Shadow Blade (invis_sword) is in her build at ~27 min."
     }
   ],
   "build": [
@@ -164,12 +165,12 @@
       },
       "25": {
         "name": "special_bonus_unique_drow_ranger_8",
-        "label": "+1 Multishot Wave",
+        "label": "+2 Multishot Waves",
         "picked": 94,
         "games": 183
       }
     },
-    "basis": "667 games: maxed drow_ranger_multishot > drow_ranger_frost_arrows > drow_ranger_wave_of_silence 547 (win 50.5%), drow_ranger_multishot > drow_ranger_frost_arrows 61 (win 44.3%), drow_ranger_frost_arrows > drow_ranger_multishot > drow_ranger_wave_of_silence 46 (win 50.0%); talents 10: +1 Multishot Arrow Per Wave 549/667 (50.6%), -18% Frost Arrows Mana Cost 118/667 (44.1%); 15: -6s Multishot Cooldown 462/634 (52.4%), +75 Attack Range 172/634 (47.7%); 20: 50% Gust Self Movement Speed 252/455 (53.2%), +25% Multishot Damage 203/455 (62.1%); 25: +1 Multishot Wave 94/183 (60.6%), +8% Marksmanship Chance 89/183 (61.8%)."
+    "basis": "667 games: maxed drow_ranger_multishot > drow_ranger_frost_arrows > drow_ranger_wave_of_silence 547 (win 50.5%), drow_ranger_multishot > drow_ranger_frost_arrows 61 (win 44.3%), drow_ranger_frost_arrows > drow_ranger_multishot > drow_ranger_wave_of_silence 46 (win 50.0%); talents 10: +1 Multishot Arrow Per Wave 549/667 (50.6%), -18% Frost Arrows Mana Cost 118/667 (44.1%); 15: -6s Multishot Cooldown 462/634 (52.4%), +75 Attack Range 172/634 (47.7%); 20: 50% Gust Self Movement Speed 252/455 (53.2%), +25% Multishot Damage 203/455 (62.1%); 25: +1 Multishot Wave 94/183 (60.6%), +8% Marksmanship Chance 89/183 (61.8%). Values at 7.42a, 25: +2 Multishot Waves (was +1 Multishot Wave)."
   },
   "fight": [
     "drow_ranger_wave_of_silence"

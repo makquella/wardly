@@ -45,12 +45,13 @@
 | Juggernaut | `juggernaut.slash_items.prepare` | Omnislash и BKB/Manta явно доступны в активном инвентаре | Предмет можно подготовить к slash; нет команды тратить его без причины |
 | Juggernaut | `juggernaut.ward_reset.self` | Ward доступен, своё HP 55–75%, нет свежей тяжёлой потери HP | Условное собственное восстановление, без выдуманных HP группы или позиции ward |
 | Juggernaut | `juggernaut.spin_tp.prepare` | Blade Fury доступна, телепорт наблюдается | Отдельная проверка готовности TP и контроля, без гарантии выхода |
-| Juggernaut | `juggernaut.swift_scope.prepare` | Реальная Swiftslash изучена и доступна | Выбор короткого окна по задаче, без предположения по одному Scepter |
 | Terrorblade | `terrorblade.sunder_target.prepare` | Sunder доступна | Процент HP цели и цена обмена с союзником; нет команды нажать по неизвестной цели |
 | Terrorblade | `terrorblade.meta_arrival.prepare` | Metamorphosis доступна | Цена подхода при ранней активации, с исключением для текущей задачи |
 | Terrorblade | `terrorblade.image_route.prepare` | Conjure Image доступна | Условная отдельная пачка, без выдуманной позиции/жизни иллюзии |
 | Terrorblade | `terrorblade.zeal_meta.prepare` | Zeal и Metamorphosis явно доступны | Цена HP и отмена Zeal при Meta, без вывода об активном эффекте по cooldown |
 | Terrorblade | `terrorblade.wave_meta_distinction.prepare` | Реальная Terror Wave доступна | Отдельная форма, без вывода о текущей обычной Meta или иллюзиях |
+
+Правило `juggernaut.swift_scope.prepare` снято: патч 7.42 убрал Swiftslash из игры.
 
 Управление иллюзиями по конкретной пачке, выбор цели Sunder, геометрия cleave,
 точное окно spin+TP и таймер уже активного баффа остаются заблокированы до

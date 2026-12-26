@@ -50,6 +50,8 @@ SAVERS: dict[str, dict[str, str]] = {
     "item_arcane_blink": {"uk": "Arcane Blink", "en": "Arcane Blink"},
     "item_force_staff": {"uk": "Force Staff", "en": "Force Staff"},
     "item_hurricane_pike": {"uk": "Hurricane Pike", "en": "Hurricane Pike"},
+    # 7.42: built from Force Staff, the same push.
+    "item_caduceus": {"uk": "Caduceus", "en": "Caduceus"},
     "item_glimmer_cape": {"uk": "Glimmer Cape", "en": "Glimmer Cape"},
     "item_ghost": {"uk": "Ghost Scepter", "en": "Ghost Scepter"},
     "item_ethereal_blade": {"uk": "Ethereal Blade", "en": "Ethereal Blade"},

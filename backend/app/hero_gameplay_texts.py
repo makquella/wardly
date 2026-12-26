@@ -86,17 +86,6 @@ RULES = (
         "Ваш HP знижений, Ward доступний. Тримайте його поза досяжністю ворога й перевірте ману на наступну здібність.",
     ),
     GameplayRule(
-        "juggernaut.swift_scope.prepare",
-        "Juggernaut",
-        "juggernaut_swift_slash",
-        "ready",
-        ("J-swift",),
-        "Consider Swiftslash for a brief task only if its shorter window is enough.",
-        "Your actual Swiftslash is available. Check the target and follow-up before choosing it over Omnislash.",
-        "Розгляньте Swiftslash для короткої задачі, лише якщо її коротшого вікна достатньо.",
-        "Ваша Swiftslash доступна. Перевірте ціль і продовження, перш ніж обирати її замість Omnislash.",
-    ),
-    GameplayRule(
         "juggernaut.omni_isolation.prepare",
         "Juggernaut",
         "juggernaut_omni_slash",

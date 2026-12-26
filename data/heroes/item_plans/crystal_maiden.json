@@ -5,12 +5,13 @@
     "support"
   ],
   "patch": "7.41",
-  "checked": "2026-11-07",
+  "checked": "2026-12-25",
   "sources": {
     "games": "476 league games since 7.41 (data/heroes/item_stats), win 49.2%, hard support (STRATZ pos5, 9500 games). Reproduce: python scripts/hero_item_stats.py crystal_maiden.",
     "items": "No item rule: Glimmer Cape against magic lineups is 61% vs 52% of 31 games, too weak; build from the games.",
     "hero": "Valve /datafeed/herodata hero_id 5 (Frostbite, Freezing Field), fetched 2026-11-07.",
-    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones."
+    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [],
   "build": [
@@ -83,7 +84,7 @@
       "id": "jumpers_field",
       "enemy": "jumpers",
       "minute": 8,
-      "basis": "Valve Freezing Field (fetched 2026-11-07): a 10 s channel (can_move 0, 90-100 s cooldown); Frostbite (6-9 s cooldown) stops movement and attack for 1.5-3 s and is considered a root. High-rank Crystal Maidens won 41.5% of 82 games against Slark, Phantom Assassin or Spirit Breaker (49.2% overall).",
+      "basis": "Valve Freezing Field (7.42a): a 10 s channel (can_move 0, 90-110 s cooldown); Frostbite (6-9 s cooldown) stops movement and attack for 1.5-3 s and is considered a root. High-rank Crystal Maidens won 41.5% of 82 games against Slark, Phantom Assassin or Spirit Breaker (49.2% overall).",
       "reason": {
         "en": "{enemy} jumps onto casters: Freezing Field is a 10 s channel you cannot move in, so start it only with your team around you and keep Frostbite for the one who jumps",
         "uk": "{enemy} стрибає на кастерів: Freezing Field — канал на 10 с без руху, тож починайте його лише коли команда поруч і приберігайте Frostbite для того, хто стрибає"

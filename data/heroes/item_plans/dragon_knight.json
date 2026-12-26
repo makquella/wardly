@@ -5,13 +5,14 @@
     "mid"
   ],
   "patch": "7.41",
-  "checked": "2026-10-20",
+  "checked": "2026-12-25",
   "sources": {
     "games": "683 league games since 7.40 (data/heroes/item_stats), win 49.2%; skills from 218 games of 7.41. Reproduce: python scripts/hero_item_stats.py dragon_knight.",
     "items": "Valve /datafeed/itemdata, 7.41f: Bloodthorn, Orchid Malevolence, Silver Edge.",
     "hero": "Valve /datafeed/herodata hero_id 49 (Breathe Fire, Dragon Tail, Wyrm's Wrath, Elder Dragon Form), 7.41f.",
     "generic": "The generic Silver Edge against break heroes stays: 25% of 28 games against them (5% otherwise), won 71% against 43%.",
-    "player": "Player review, 2026-10-20: no Spirit Vessel for offlaners against heavy healing (a support's item); Linken's Sphere for Queen of Pain, Puck, Void Spirit and Storm Spirit against Phantom Assassin and Spirit Breaker, not Slark; Axe levels Battle Hunger second; Templar Assassin keeps Meld > Psi Blades > Refraction."
+    "player": "Player review, 2026-10-20: no Spirit Vessel for offlaners against heavy healing (a support's item); Linken's Sphere for Queen of Pain, Puck, Void Spirit and Storm Spirit against Phantom Assassin and Spirit Breaker, not Slark; Axe levels Battle Hunger second; Templar Assassin keeps Meld > Psi Blades > Refraction.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -22,7 +23,7 @@
       "name": "Bloodthorn",
       "enemy": "evasion",
       "minute": 20,
-      "basis": "Valve 7.41f Bloodthorn: Soul Rend silences for 5 s and gives True Strike against the silenced target; the passive pierces evasion on 40% of attacks. Orchid is in his build (34%, ~18 min). High-rank Dragon Knights against Phantom Assassin or Windranger: Bloodthorn 22% of 102 games (14% otherwise), won 65% against 42%.",
+      "basis": "Valve 7.42a Bloodthorn: Soul Rend silences for 5 s and gives True Strike against the silenced target (the passive that pierced evasion left it in 7.42). Orchid is in his build (34%, ~18 min). High-rank Dragon Knights against Phantom Assassin or Windranger: Bloodthorn 22% of 102 games (14% otherwise), won 65% against 42%.",
       "reason": {
         "en": "{enemy} dodges attacks: {item} silences them, and your attacks never miss the silenced target",
         "uk": "{enemy} ухиляється від атак: {item} накладає тишу, і по цілі під тишею ваші атаки не промахуються"
@@ -37,7 +38,7 @@
       "enemy": "escape",
       "also": "evasion",
       "minute": 20,
-      "basis": "Valve 7.41f Bloodthorn is built from Orchid Malevolence and keeps its 5 s silence (Soul Rend), with True Strike against the silenced target: with an escape hero and an evasion hero together, one item answers both.",
+      "basis": "Valve 7.42a Bloodthorn is built from Orchid Malevolence and keeps its 5 s silence (Soul Rend), with True Strike against the silenced target: with an escape hero and an evasion hero together, one item answers both.",
       "reason": {
         "en": "{enemy} can escape and {escape} dodges attacks: {item} silences either one, and your attacks never miss the silenced target",
         "uk": "{enemy} може втекти, а {escape} ухиляється від атак: {item} накладає тишу на будь-кого з них, і по цілі під тишею ваші атаки не промахуються"
@@ -51,7 +52,7 @@
       "name": "Orchid Malevolence",
       "enemy": "escape",
       "minute": 14,
-      "basis": "Valve 7.41f Orchid Malevolence: Soul Burn silences for 5 s (900 range, 18 s cooldown), so Blink, Ball Lightning or Phase Shift cannot be cast. High-rank Dragon Knights against escape heroes: Orchid 43% of 288 games (22% otherwise), Bloodthorn 24% (9%), won 59% against 47% with Bloodthorn.",
+      "basis": "Valve 7.42a Orchid Malevolence: Soul Burn silences for 5 s (900 range, 18 s cooldown), so Blink, Ball Lightning or Phase Shift cannot be cast. High-rank Dragon Knights against escape heroes: Orchid 43% of 288 games (22% otherwise), Bloodthorn 24% (9%), won 59% against 47% with Bloodthorn.",
       "reason": {
         "en": "{enemy} escapes with {spell}: {item} silences them for 5 seconds, so the escape cannot be cast",
         "uk": "{enemy} тікає через {spell}: {item} накладає тишу на 5 секунд, і втекти не вийде"

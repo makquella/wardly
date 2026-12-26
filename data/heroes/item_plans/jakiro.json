@@ -5,12 +5,13 @@
     "support"
   ],
   "patch": "7.41",
-  "checked": "2026-11-07",
+  "checked": "2026-12-25",
   "sources": {
     "games": "792 league games since 7.41 (data/heroes/item_stats), win 47.0%. Reproduce: python scripts/hero_item_stats.py jakiro.",
     "items": "Valve 7.41f: Glimmer Cape, Eul's Scepter of Divinity.",
     "hero": "Valve /datafeed/herodata hero_id 64 (abilities named in fight and skills), 7.41f.",
-    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones."
+    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -22,7 +23,7 @@
       "enemy": "magic",
       "count": 3,
       "minute": 18,
-      "basis": "Valve 7.41f Glimmer Cape: after a 0.5 s delay, invisibility, 20% movement speed and a barrier absorbing up to 375 magic damage on you or an ally for 5 s, +20 magic resistance passive, 15 s cooldown. High-rank games against 3+ magic damage heroes: 55% of 64 games (36% otherwise), won 60% with it against 45% without. In his build (41% of the won games, ~22 min); Dual Breath, Ice Path and Macropyre keep him in the middle of the fight.",
+      "basis": "Valve 7.42a Glimmer Cape: after a 0.5 s delay, invisibility, 20% movement speed and a barrier absorbing up to 375 magic damage on you or an ally for 5 s, +20 magic resistance passive, 15 s cooldown. High-rank games against 3+ magic damage heroes: 55% of 64 games (36% otherwise), won 60% with it against 45% without. In his build (41% of the won games, ~22 min); Dual Breath, Ice Path and Macropyre keep him in the middle of the fight.",
       "reason": {
         "en": "{enemy} and other magic damage heroes are in their team: {item} puts a 375 magic damage barrier on you or an ally for 5 s",
         "uk": "{enemy} та інші герої з магічною шкодою: {item} дає вам або союзнику магічний бар'єр на 375 шкоди на 5 с"
@@ -36,7 +37,7 @@
       "name": "Eul's Scepter of Divinity",
       "enemy": "targeted_jumpers",
       "minute": 19,
-      "basis": "Valve 7.41f Eul's Scepter of Divinity: Cyclone on an enemy or on yourself (never an ally), 2.5 s of invulnerability, 23 s cooldown, 175 mana; cast on yourself it goes through spell immunity. Whether a jump cast on a cycloned hero is lost is not in the datafeed (asked). High-rank games against heroes that jump onto a target: 67% of 60 games (23% otherwise), won 47% with it against 55% without; Eul's is in his build (30% of the won games, ~23 min).",
+      "basis": "Valve 7.42a Eul's Scepter of Divinity: Cyclone on an enemy or on yourself (never an ally), 2.5 s of invulnerability, 23 s cooldown, 175 mana; cast on yourself it goes through spell immunity. Whether a jump cast on a cycloned hero is lost is not in the datafeed (asked). High-rank games against heroes that jump onto a target: 67% of 60 games (23% otherwise), won 47% with it against 55% without; Eul's is in his build (30% of the won games, ~23 min).",
       "reason": {
         "en": "{enemy} jumps onto a chosen target: {item} makes you invulnerable for 2.5 s or lifts the jumper out of the fight",
         "uk": "{enemy} стрибає на обрану ціль: {item} робить вас невразливим на 2,5 с або підхоплює стрибуна й забирає його з бійки"

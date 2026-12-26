@@ -5,12 +5,13 @@
     "carry"
   ],
   "patch": "7.40",
-  "checked": "2026-10-19",
+  "checked": "2026-12-25",
   "sources": {
     "games": "741 league games since 7.40 (7.41 alone had under 300) (data/heroes/item_stats), win 47.8%. Reproduce: python scripts/hero_item_stats.py morphling.",
     "items": "Valve /datafeed/itemdata, 7.41f: Monkey King Bar, Silver Edge, Butterfly, Hydra's Breath, Daedalus.",
     "hero": "Valve /datafeed/herodata hero_id 10, 7.41f.",
-    "player": "Player review, 2026-10-19: against illusion heroes Hydra's Breath after Butterfly."
+    "player": "Player review, 2026-10-19: against illusion heroes Hydra's Breath after Butterfly.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -39,7 +40,7 @@
         "en": "{enemy} relies on {spell}: the hit out of the invisibility of {item} turns it off for 5 seconds",
         "uk": "{enemy} тримається на здатності {spell}: удар із невидимості {item} вимикає її на 5 секунд"
       },
-      "basis": "Valve 7.41f: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Morphling players against Bristleback, Spectre or Huskar: 17% of 47 games against them (3% otherwise), won 62% against 54%."
+      "basis": "Valve 7.42a Silver Edge: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Morphling players against Bristleback, Spectre or Huskar: 17% of 47 games against them (3% otherwise), won 62% against 54%."
     },
     {
       "id": "illusion_evasion",
@@ -50,10 +51,10 @@
       "enemy": "illusions",
       "minute": 20,
       "reason": {
-        "en": "{enemy} fights with illusions: with the 35% evasion of {item} about a third of their attacks miss you",
-        "uk": "{enemy} б'ється ілюзіями: з 35 % ухилення від {item} приблизно третина їхніх атак по вас промахується"
+        "en": "{enemy} fights with illusions: with the 30% evasion of {item} nearly a third of their attacks miss you",
+        "uk": "{enemy} б'ється ілюзіями: з 30 % ухилення від {item} майже третина їхніх атак по вас промахується"
       },
-      "basis": "Valve 7.41f Butterfly: +35% evasion, so about a third of the illusions' attacks miss; it is in his build (~25 min). High-rank Morphlings against illusion heroes: 57% of 49 games against them (56% otherwise), won 71% against 14%. The player review: Butterfly first, then Hydra's Breath."
+      "basis": "Valve 7.42a Butterfly: +30% evasion (35% before 7.42), so nearly a third of the illusions' attacks miss; it is in his build (~25 min). High-rank Morphlings against illusion heroes: 57% of 49 games against them (56% otherwise), won 71% against 14%. The player review: Butterfly first, then Hydra's Breath."
     },
     {
       "id": "illusion_splash",
@@ -67,7 +68,7 @@
         "en": "{enemy} fights with illusions: after Butterfly, upgrade your Dragon Lance into {item}; 30% of your attacks also hit up to 3 more enemies and poison them",
         "uk": "{enemy} б'ється ілюзіями: після Butterfly збирайте Dragon Lance в {item}; 30 % атак б'ють ще до 3 ворогів поруч і отруюють їх"
       },
-      "basis": "Valve 7.41f Hydra's Breath (Dragon Lance + Specialist's Array + Orb of Venom): 30% of ranged attacks also fire at up to 3 nearby enemies, and Miasma poisons each one hit for 2.5% of max HP per second. Dragon Lance is in his build. High-rank Morphlings against illusion heroes: 14% of 49 games against them (5% otherwise), won 29% against 50% (a thin sample). The player review: Hydra's Breath against illusion heroes after Butterfly."
+      "basis": "Valve 7.42a Hydra's Breath (Dragon Lance + Specialist's Array + Orb of Venom): 30% of ranged attacks also fire at up to 3 nearby enemies, and Miasma poisons each one hit for 2.5% of max HP per second. Dragon Lance is in his build. High-rank Morphlings against illusion heroes: 14% of 49 games against them (5% otherwise), won 29% against 50% (a thin sample). The player review: Hydra's Breath against illusion heroes after Butterfly."
     }
   ],
   "build": [

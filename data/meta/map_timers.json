@@ -1,9 +1,10 @@
 {
-  "patch": "7.41f",
-  "checked": "2026-09-27",
+  "patch": "7.42a",
+  "checked": "2026-12-25",
   "sources": [
-    "Dota 2 patch notes 7.38-7.41f (dota2.com/datafeed/patchnotes)",
-    "Dota 2 wiki: Runes, Lotus Pool, Tormentor"
+    "Dota 2 patch notes 7.38-7.42a (dota2.com/datafeed/patchnotes; 7.42 and 7.42a in data/news/patches)",
+    "Dota 2 wiki: Runes, Lotus Pool, Tormentor",
+    "Liquipedia: Roshan (the respawn window by the number of kills in 7.42)"
   ],
   "spots_comment": "World coordinates (GSI xpos/ypos) of where the event happens: rune spawners, wisdom shrines (xp fountains), lotus pools, Tormentor spawners, from the map entity dump github.com/leamare/dota-map-coordinates (mapdata.json); its towers, lotus pools, shrines and watch towers match the GSI minimap of a 7.41 match.",
   "comment": "Clock seconds. roles: position -> last clock second the event is announced for it. speak: read aloud when the voice reads every advice. minor: a role tip (stack, wards) wins over it.",
@@ -71,14 +72,14 @@
     },
     {
       "id": "tormentor",
-      "times": [1200],
-      "roles": {"carry": 1200, "mid": 1200, "offlane": 1200, "support": 1200},
+      "times": [900],
+      "roles": {"carry": 900, "mid": 900, "offlane": 900, "support": 900},
       "spots": [[-7680, 6336], [7744, -6208]],
       "speak": true,
       "en": "Tormentor",
       "uk": "Торментор",
-      "hint_en": "First spawn: an Aghanim's Shard for the team that kills it.",
-      "hint_uk": "Перша поява: Aghanim's Shard команді, яка його вб'є."
+      "hint_en": "First kill: gold and a Greater Horn of Battle, the Shard only from the 2nd. Tier 2 neutral items open too.",
+      "hint_uk": "За перше вбивство — золото й Greater Horn of Battle, Shard лише з 2-го. Відкрився й рівень 2 нейтральних предметів."
     },
     {
       "id": "neutral_tier_2",
@@ -91,8 +92,8 @@
     },
     {
       "id": "neutral_tier_3",
-      "times": [1500],
-      "roles": {"carry": 1500, "mid": 1500, "offlane": 1500, "support": 1500},
+      "times": [1800],
+      "roles": {"carry": 1800, "mid": 1800, "offlane": 1800, "support": 1800},
       "en": "Neutral items, tier 3",
       "uk": "Нейтральні предмети, рівень 3",
       "hint_en": "Clear camps for Madstone and craft the next neutral item.",
@@ -100,27 +101,20 @@
     },
     {
       "id": "neutral_tier_4",
-      "times": [2100],
-      "roles": {"carry": 2100, "mid": 2100, "offlane": 2100, "support": 2100},
+      "times": [3000],
+      "roles": {"carry": 3000, "mid": 3000, "offlane": 3000, "support": 3000},
       "en": "Neutral items, tier 4",
       "uk": "Нейтральні предмети, рівень 4",
-      "hint_en": "Clear camps for Madstone; lotus pools now grow Great Lotuses.",
-      "hint_uk": "Зачищайте табори заради Madstone; у ставках тепер великі лотоси."
-    },
-    {
-      "id": "neutral_tier_5",
-      "times": [3600],
-      "roles": {"carry": 3600, "mid": 3600, "offlane": 3600, "support": 3600},
-      "en": "Neutral items, tier 5",
-      "uk": "Нейтральні предмети, рівень 5",
       "hint_en": "Clear camps for Madstone and craft the last neutral item.",
       "hint_uk": "Зачищайте табори заради Madstone і створіть останній нейтральний предмет."
     }
   ],
   "roshan": {
-    "comment": "Seconds. Roshan respawns at random between respawn_min and respawn_max after a kill; the Aegis expires aegis_seconds after it is picked up (a warning aegis_warn seconds before).",
+    "comment": "Seconds. Roshan respawns at random between respawn_min and respawn_max after his first death; each later death brings both respawn_step closer until the minimum is respawn_floor (7.42: 8-11, 7-10, 6-9, then 5-8 minutes). The Aegis expires aegis_seconds after it is picked up (a warning aegis_warn seconds before).",
     "respawn_min": 480,
     "respawn_max": 660,
+    "respawn_step": 60,
+    "respawn_floor": 300,
     "aegis_seconds": 300,
     "aegis_warn": 60
   }

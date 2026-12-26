@@ -5,12 +5,13 @@
     "carry"
   ],
   "patch": "7.41",
-  "checked": "2026-10-17",
+  "checked": "2026-12-25",
   "sources": {
     "games": "895 league games since 7.41 (data/heroes/item_stats), win 47.7%. Reproduce: python scripts/hero_item_stats.py lifestealer.",
     "items": "Valve /datafeed/itemdata, 7.41f: Monkey King Bar, Silver Edge, Bloodthorn, Butterfly, Black King Bar.",
     "hero": "Valve /datafeed/herodata hero_id 54, 7.41f.",
-    "player": "Player review, 2026-10-18: Radiance is enough against illusions, Mjollnir as advice when they are very hard to kill; no Black King Bar against magic (Rage)."
+    "player": "Player review, 2026-10-18: Radiance is enough against illusions, Mjollnir as advice when they are very hard to kill; no Black King Bar against magic (Rage).",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -39,7 +40,7 @@
         "en": "{enemy} relies on {spell}: the hit out of the invisibility of {item} turns it off for 5 seconds",
         "uk": "{enemy} тримається на здатності {spell}: удар із невидимості {item} вимикає її на 5 секунд"
       },
-      "basis": "Valve 7.41f: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Lifestealers buy it against Bristleback, Spectre or Huskar: 27% of 55 games against them (2% otherwise), won 53% against 52%."
+      "basis": "Valve 7.42a Silver Edge: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Lifestealers buy it against Bristleback, Spectre or Huskar: 27% of 55 games against them (2% otherwise), won 53% against 52%."
     }
   ],
   "build": [
@@ -178,12 +179,6 @@
       "life_stealer_open_wounds": "Open Wounds"
     },
     "talents": {
-      "10": {
-        "name": "special_bonus_movement_speed_20",
-        "label": "+20 Movement Speed",
-        "picked": 493,
-        "games": 859
-      },
       "15": {
         "name": "special_bonus_unique_lifestealer_4",
         "label": "Attack Speed on Open Wounds Target",
@@ -203,7 +198,7 @@
         "games": 273
       }
     },
-    "basis": "895 games: maxed life_stealer_feast > life_stealer_rage > life_stealer_open_wounds 790 (win 48.7%), life_stealer_feast > life_stealer_open_wounds > life_stealer_rage 75 (win 53.3%), life_stealer_feast > life_stealer_rage 18 (win 0.0%); talents 10: +20 Movement Speed 493/859 (48.1%), +4 All Attributes 366/859 (48.6%); 15: Attack Speed on Open Wounds Target 724/852 (50.4%), Infest Damage 128/852 (46.9%); 20: Open Wounds Lifesteal 371/603 (54.4%), Infest Target Movespeed/Health 232/603 (60.3%); 25: Rage Duration 190/273 (66.3%), Feast Heal and Damage 83/273 (67.5%)."
+    "basis": "895 games: maxed life_stealer_feast > life_stealer_rage > life_stealer_open_wounds 790 (win 48.7%), life_stealer_feast > life_stealer_open_wounds > life_stealer_rage 75 (win 53.3%), life_stealer_feast > life_stealer_rage 18 (win 0.0%); talents 10: +20 Movement Speed 493/859 (48.1%), +4 All Attributes 366/859 (48.6%); 15: Attack Speed on Open Wounds Target 724/852 (50.4%), Infest Damage 128/852 (46.9%); 20: Open Wounds Lifesteal 371/603 (54.4%), Infest Target Movespeed/Health 232/603 (60.3%); 25: Rage Duration 190/273 (66.3%), Feast Heal and Damage 83/273 (67.5%). The talent of level 10 (+20 Movement Speed) is not in that row at 7.42a: no pick until the hero has enough 7.42 games."
   },
   "fight": [
     "life_stealer_rage"
