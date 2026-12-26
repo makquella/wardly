@@ -82,21 +82,26 @@
               </div>
             </div>
           </div>
+          <nav class="patch-toc" aria-label="Contents">
+            <p class="patch-toc-title">Contents</p>
+            <ul><li><a href="#general-1">Global Mechanics</a></li><li><a href="#items">Items</a> <small>3</small></li><li><a href="#neutral">Neutral items</a> <small>1</small></li><li><a href="#creeps">Neutral creeps</a> <small>1</small></li><li><a href="#heroes">Heroes</a> <small>39</small></li></ul>
+            <p class="patch-toc-hint">Items and heroes are folded: tap a heading to open it.</p>
+          </nav>
         </div>
       </section>
 
       <section class="section section-tight">
         <div class="wrap">
           <div class="news-cards patch-cards">
-            <article class="mode news-card patch-card patch-wide">
-              <h2 class="news-card-title"><span>Global Mechanics</span></h2>
+            <details class="mode news-card patch-card patch-fold patch-wide" id="general-1" open>
+              <summary><h2 class="news-card-title"><span>Global Mechanics</span></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Vector-targeted abilities that are reflected will now reflect in the opposite direction of the initial cast (Walrus Kick, Nightmare, and Rebound. Dead Shot already did this)</li>
                 <li class="patch-note patch-note-1">Damaging neutral creeps while under the effect of Smoke of Deceit will now make them attempt to flee</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title"><span>Items</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold patch-wide" id="items">
+              <summary><h2 class="news-card-title"><span>Items</span><small class="patch-count">3 entries</small></h2></summary>
               <h3 class="patch-name">Bloodslinger</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Sling Grenade Health Cost increased from 75 to 100</li>
@@ -109,31 +114,31 @@
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Now correctly states that it summons Super Creeps when used, and Mega Creeps when all enemy barracks are destroyed</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title"><span>Neutral items</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold patch-wide" id="neutral">
+              <summary><h2 class="news-card-title"><span>Neutral items</span><small class="patch-count">1 entries</small></h2></summary>
               <h3 class="patch-name">Safety Bubble</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Bubbled Up damage taken by barrier on illusions now is amplified by the illusion&#x27;s incoming damage taken percentage</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title"><span>Neutral creeps</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold patch-wide" id="creeps">
+              <summary><h2 class="news-card-title"><span>Neutral creeps</span><small class="patch-count">1 entries</small></h2></summary>
               <h3 class="patch-name">Radigull</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Eggstremism Fuse Duration increased from 2s to 2.5s</li>
               </ul>
-            </article>
+            </details>
           </div>
         </div>
       </section>
 
-      <section class="section section-tight">
+      <section class="section section-tight" id="heroes">
         <div class="wrap">
           <h2 class="patch-section-title">Heroes</h2>
-          <div class="news-cards patch-cards">
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/abaddon.webp" alt="" width="256" height="144" loading="lazy" /><span>Abaddon</span></h2>
+          <div class="news-cards patch-cards patch-heroes">
+            <details class="mode news-card patch-card patch-fold" id="hero-abaddon">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/abaddon.webp" alt="" width="256" height="144" loading="lazy" /><span>Abaddon</span><small class="patch-count">3 changes</small></h2></summary>
               <h3 class="patch-name">Withering Mist</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Max Health Restoration Reduction decreased from 40% + 1% per level to 35% + 1% per level</li>
@@ -146,26 +151,26 @@
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Level 10 Talent Curse of Avernus DPS decreased from +25 to +20</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/beastmaster.webp" alt="" width="256" height="144" loading="lazy" /><span>Beastmaster</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-beastmaster">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/beastmaster.webp" alt="" width="256" height="144" loading="lazy" /><span>Beastmaster</span><small class="patch-count">3 changes</small></h2></summary>
               <h3 class="patch-name">Summon Ancient Thunderhide</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Thunderhide Base Health decreased from 2200 to 2100</li>
                 <li class="patch-note patch-note-1">Thunderhide Base Magic Resistance decreased from 35% to 30%</li>
                 <li class="patch-note patch-note-1">Slam Slow Duration decreased from 4s (3s for heroes) to 2s</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/brewmaster.webp" alt="" width="256" height="144" loading="lazy" /><span>Brewmaster</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-brewmaster">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/brewmaster.webp" alt="" width="256" height="144" loading="lazy" /><span>Brewmaster</span><small class="patch-count">2 changes</small></h2></summary>
               <h3 class="patch-name">Thunder Clap</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Movement Slow rescaled from 15/30/45/60% to 20/30/40/50%</li>
                 <li class="patch-note patch-note-1">Attack Slow rescaled from 15/30/45/60 to 20/30/40/50</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/bristleback.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/bristleback.html">Bristleback</a></span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-bristleback">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/bristleback.webp" alt="" width="256" height="144" loading="lazy" /><span>Bristleback</span><small class="patch-count">2 changes</small></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Base Intelligence increased from 14 to 15</li>
               </ul>
@@ -173,61 +178,64 @@
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Level 25 Talent Bristleback Damage Threshold Reduction increased from 30 to 35</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/broodmother.webp" alt="" width="256" height="144" loading="lazy" /><span>Broodmother</span></h2>
+              <p class="patch-hero-link"><a href="../heroes/bristleback.html">Bristleback&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-broodmother">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/broodmother.webp" alt="" width="256" height="144" loading="lazy" /><span>Broodmother</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Spawn Spiderlings</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Mana cost increased from 100 to 100/125/150</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/centaur.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/centaur-warrunner.html">Centaur Warrunner</a></span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-centaur">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/centaur.webp" alt="" width="256" height="144" loading="lazy" /><span>Centaur Warrunner</span><small class="patch-count">2 changes</small></h2></summary>
               <h3 class="patch-name">Talents</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Level 10 Talent Health Regen increased from +4 to +4.5</li>
                 <li class="patch-note patch-note-1">Level 20 Talent Stampede Cooldown Reduction increased from 25s to 30s</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/chaos_knight.webp" alt="" width="256" height="144" loading="lazy" /><span>Chaos Knight</span></h2>
+              <p class="patch-hero-link"><a href="../heroes/centaur-warrunner.html">Centaur Warrunner&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-chaos_knight">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/chaos_knight.webp" alt="" width="256" height="144" loading="lazy" /><span>Chaos Knight</span><small class="patch-count">2 changes</small></h2></summary>
               <h3 class="patch-name">Ahead, Armageddon</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Now is refreshed on Phantasm cast</li>
                 <li class="patch-note patch-note-1">Now can be used only once per Phantasm cast</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/dazzle.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/dazzle.html">Dazzle</a></span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-dazzle">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/dazzle.webp" alt="" width="256" height="144" loading="lazy" /><span>Dazzle</span><small class="patch-count">4 changes</small></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Base Intelligence reduced from 25 to 23</li>
                 <li class="patch-note patch-note-2">Damage at level 1 decreased from 47-53 to 46-52</li>
               </ul>
               <h3 class="patch-name">Nothl Projection</h3>
               <ul class="patch-notes">
-                <li class="patch-note patch-note-1">Aghanim&#x27;s Shard bonus cast range and leash range decreased from 250/500 to 200/450<span class="patch-info">Total Cast Range: from 700 to 650; Total Leash Range: from 2100 to 2050</span></li>
+                <li class="patch-note patch-note-1">Aghanim&#x27;s Shard bonus cast range and leash range decreased from 250/500 to 200/450<div class="patch-info"><p>Total Cast Range: from 700 to 650; Total Leash Range: from 2100 to 2050</p></div></li>
               </ul>
               <h3 class="patch-name">Talents</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Level 10 Talent Shadow Wave Cast Range decreased from +125 to +100</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/enigma.webp" alt="" width="256" height="144" loading="lazy" /><span>Enigma</span></h2>
+              <p class="patch-hero-link"><a href="../heroes/dazzle.html">Dazzle&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-enigma">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/enigma.webp" alt="" width="256" height="144" loading="lazy" /><span>Enigma</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Talents</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Level 20 Talent Eidolon Damage decreased from +30 to +25</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/faceless_void.webp" alt="" width="256" height="144" loading="lazy" /><span>Faceless Void</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-faceless_void">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/faceless_void.webp" alt="" width="256" height="144" loading="lazy" /><span>Faceless Void</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Time Dilation</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Bonus DPS per Stack increased from 6/8/10/12 to 9/10/11/12</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/grimstroke.webp" alt="" width="256" height="144" loading="lazy" /><span>Grimstroke</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-grimstroke">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/grimstroke.webp" alt="" width="256" height="144" loading="lazy" /><span>Grimstroke</span><small class="patch-count">3 changes</small></h2></summary>
               <h3 class="patch-name">Stroke of Fate</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Base Damage rescaled from 100/160/220/280 to 110/160/210/260</li>
@@ -240,16 +248,17 @@
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Illusion Bonus Movespeed decreased from 30% to 25%</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/gyrocopter.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/gyrocopter.html">Gyrocopter</a></span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-gyrocopter">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/gyrocopter.webp" alt="" width="256" height="144" loading="lazy" /><span>Gyrocopter</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Flak Cannon</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Cooldown decreased from 25s to 24s</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/huskar.webp" alt="" width="256" height="144" loading="lazy" /><span>Huskar</span></h2>
+              <p class="patch-hero-link"><a href="../heroes/gyrocopter.html">Gyrocopter&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-huskar">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/huskar.webp" alt="" width="256" height="144" loading="lazy" /><span>Huskar</span><small class="patch-count">3 changes</small></h2></summary>
               <h3 class="patch-name">Burning Spear</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Max Health Burn increased from 0.5% to 0.6%</li>
@@ -259,9 +268,9 @@
                 <li class="patch-note patch-note-1">Cooldown decreased from 16/14/12s to 15/13/11s</li>
                 <li class="patch-note patch-note-1">Magic Resistance while leaping increased from 60% to 80%</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/juggernaut.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/juggernaut.html">Juggernaut</a></span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-juggernaut">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/juggernaut.webp" alt="" width="256" height="144" loading="lazy" /><span>Juggernaut</span><small class="patch-count">2 changes</small></h2></summary>
               <h3 class="patch-name">Bladeform</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Max Stacks increased from 10 to 12</li>
@@ -270,9 +279,10 @@
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Mana Cost decreased from 120 to 110</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/kez.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/kez.html">Kez</a></span></h2>
+              <p class="patch-hero-link"><a href="../heroes/juggernaut.html">Juggernaut&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-kez">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/kez.webp" alt="" width="256" height="144" loading="lazy" /><span>Kez</span><small class="patch-count">3 changes</small></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Base Intelligence decreased from 20 to 18</li>
                 <li class="patch-note patch-note-1">Intelligence gain increased from 1.7 to 1.9</li>
@@ -281,16 +291,17 @@
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Damage increased from 60/120/180/240 to 80/140/200/260</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/largo.webp" alt="" width="256" height="144" loading="lazy" /><span>Largo</span></h2>
+              <p class="patch-hero-link"><a href="../heroes/kez.html">Kez&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-largo">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/largo.webp" alt="" width="256" height="144" loading="lazy" /><span>Largo</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Amphibian Rhapsody</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Max Stacks rescaled from 5 to 4/5/6</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/lina.webp" alt="" width="256" height="144" loading="lazy" /><span>Lina</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-lina">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/lina.webp" alt="" width="256" height="144" loading="lazy" /><span>Lina</span><small class="patch-count">4 changes</small></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Base Strength increased from 20 to 21</li>
                 <li class="patch-note patch-note-1">Agility gain increased from 2.4 to 2.6</li>
@@ -300,31 +311,32 @@
                 <li class="patch-note patch-note-1">Magic Resistance increased from 35% to 40%</li>
                 <li class="patch-note patch-note-1">Duration increased from 7s to 8s</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/lone_druid.webp" alt="" width="256" height="144" loading="lazy" /><span>Lone Druid</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-lone_druid">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/lone_druid.webp" alt="" width="256" height="144" loading="lazy" /><span>Lone Druid</span><small class="patch-count">1 changes</small></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Moving Aghanim&#x27;s Scepter from Lone Druid to Spirit Bear and vice versa puts the item on a 6s cooldown, preventing it from being used</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/lycan.webp" alt="" width="256" height="144" loading="lazy" /><span>Lycan</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-lycan">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/lycan.webp" alt="" width="256" height="144" loading="lazy" /><span>Lycan</span><small class="patch-count">3 changes</small></h2></summary>
               <h3 class="patch-name">Pack Hunter</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Now marks can only be applied by Lycan&#x27;s units within 1200 units of him</li>
                 <li class="patch-note patch-note-2">Still benefit from attacking marked units even outside of this radius</li>
                 <li class="patch-note patch-note-1">Can now be dispelled</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/medusa.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/medusa.html">Medusa</a></span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-medusa">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/medusa.webp" alt="" width="256" height="144" loading="lazy" /><span>Medusa</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Stone Gaze</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Duration decreased from 5/5.5/6s to 4.5/5/5.5s</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/meepo.webp" alt="" width="256" height="144" loading="lazy" /><span>Meepo</span></h2>
+              <p class="patch-hero-link"><a href="../heroes/medusa.html">Medusa&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-meepo">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/meepo.webp" alt="" width="256" height="144" loading="lazy" /><span>Meepo</span><small class="patch-count">3 changes</small></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Base Movement Speed decreased from 310 to 305</li>
                 <li class="patch-note patch-note-1">Agility gain decreased from 2.1 to 2.0</li>
@@ -333,9 +345,9 @@
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Experience penalty time increased from 5s to 10s</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/morphling.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/morphling.html">Morphling</a></span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-morphling">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/morphling.webp" alt="" width="256" height="144" loading="lazy" /><span>Morphling</span><small class="patch-count">9 changes</small></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Aghanim&#x27;s Scepter no longer triggers additional casts on certain abilities</li>
                 <li class="patch-note patch-note-2">Chen&#x27;s Holy Persuasion</li>
@@ -350,37 +362,39 @@
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">No longer allows Morphling to Multicast when morphed into Ogre Magi</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/naga_siren.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/naga-siren.html">Naga Siren</a></span></h2>
+              <p class="patch-hero-link"><a href="../heroes/morphling.html">Morphling&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-naga_siren">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/naga_siren.webp" alt="" width="256" height="144" loading="lazy" /><span>Naga Siren</span><small class="patch-count">2 changes</small></h2></summary>
               <h3 class="patch-name">Eelskin</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Evasion per Naga increased from 4% + 0.1% per level to 5% + 0.1% per level</li>
                 <li class="patch-note patch-note-1">Radius increased from 900 to 1200</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/furion.webp" alt="" width="256" height="144" loading="lazy" /><span>Nature&#x27;s Prophet</span></h2>
+              <p class="patch-hero-link"><a href="../heroes/naga-siren.html">Naga Siren&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-furion">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/furion.webp" alt="" width="256" height="144" loading="lazy" /><span>Nature&#x27;s Prophet</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Talents</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Level 10 Talent Wrath of Nature Base Damage increased from +25 to +30</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/necrolyte.webp" alt="" width="256" height="144" loading="lazy" /><span>Necrophos</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-necrolyte">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/necrolyte.webp" alt="" width="256" height="144" loading="lazy" /><span>Necrophos</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Reaper&#x27;s Scythe</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Cooldown decreased from 100s to 95s</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/omniknight.webp" alt="" width="256" height="144" loading="lazy" /><span>Omniknight</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-omniknight">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/omniknight.webp" alt="" width="256" height="144" loading="lazy" /><span>Omniknight</span><small class="patch-count">1 changes</small></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Agility Gain decreased from 1.7 to 1.5</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/phantom_assassin.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/phantom-assassin.html">Phantom Assassin</a></span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-phantom_assassin">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/phantom_assassin.webp" alt="" width="256" height="144" loading="lazy" /><span>Phantom Assassin</span><small class="patch-count">2 changes</small></h2></summary>
               <h3 class="patch-name">Stifling Dagger</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Attack Damage decreased from 30/45/60/75% to 25/40/55/70%</li>
@@ -389,23 +403,26 @@
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Bonus Attack Speed decreased from 80/120/160/200 to 75/100/125/150</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/phantom_lancer.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/phantom-lancer.html">Phantom Lancer</a></span></h2>
+              <p class="patch-hero-link"><a href="../heroes/phantom-assassin.html">Phantom Assassin&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-phantom_lancer">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/phantom_lancer.webp" alt="" width="256" height="144" loading="lazy" /><span>Phantom Lancer</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Illusory Armaments</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Damage decreased from 17% + 2% per 3 levels to 15% + 2% per 3 levels</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/primal_beast.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/primal-beast.html">Primal Beast</a></span></h2>
+              <p class="patch-hero-link"><a href="../heroes/phantom-lancer.html">Phantom Lancer&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-primal_beast">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/primal_beast.webp" alt="" width="256" height="144" loading="lazy" /><span>Primal Beast</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Colossal</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Slow Resistance per 100 Max Health decreased from 1% to 0.75%</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/riki.webp" alt="" width="256" height="144" loading="lazy" /><span>Riki</span></h2>
+              <p class="patch-hero-link"><a href="../heroes/primal-beast.html">Primal Beast&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-riki">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/riki.webp" alt="" width="256" height="144" loading="lazy" /><span>Riki</span><small class="patch-count">5 changes</small></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Base Agility decreased from 30 to 26</li>
                 <li class="patch-note patch-note-2">Damage at level 1 decreased from 52-56 to 48-52</li>
@@ -419,30 +436,31 @@
                 <li class="patch-note patch-note-1">Bonus XP Hero Kill decreased from 130/260/390 to 100/200/300</li>
                 <li class="patch-note patch-note-1">Bonus XP Assist decreased from 100 to 50</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/sand_king.webp" alt="" width="256" height="144" loading="lazy" /><span>Sand King</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-sand_king">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/sand_king.webp" alt="" width="256" height="144" loading="lazy" /><span>Sand King</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Burrowstrike</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Aghanim&#x27;s Scepter Stinger damage decreased from 75% to 70%</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/shadow_demon.webp" alt="" width="256" height="144" loading="lazy" /><span>Shadow Demon</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-shadow_demon">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/shadow_demon.webp" alt="" width="256" height="144" loading="lazy" /><span>Shadow Demon</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Disruption</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Bonus Base Damage decreased from 20/35/50/65 to 15/30/45/60</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/shadow_shaman.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/shadow-shaman.html">Shadow Shaman</a></span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-shadow_shaman">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/shadow_shaman.webp" alt="" width="256" height="144" loading="lazy" /><span>Shadow Shaman</span><small class="patch-count">1 changes</small></h2></summary>
               <h3 class="patch-name">Shackles</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Cooldown increased from 14/13/12/11s to 15/14/13/12s</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/snapfire.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/snapfire.html">Snapfire</a></span></h2>
+              <p class="patch-hero-link"><a href="../heroes/shadow-shaman.html">Shadow Shaman&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-snapfire">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/snapfire.webp" alt="" width="256" height="144" loading="lazy" /><span>Snapfire</span><small class="patch-count">2 changes</small></h2></summary>
               <h3 class="patch-name">Firesnap Cookie</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Cooldown decreased from 18/17/16/15s to 17/16/15/14s</li>
@@ -451,26 +469,29 @@
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Mana Cost decreased from 70/80/90/100 to 60/65/70/75</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/sven.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/sven.html">Sven</a></span></h2>
+              <p class="patch-hero-link"><a href="../heroes/snapfire.html">Snapfire&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-sven">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/sven.webp" alt="" width="256" height="144" loading="lazy" /><span>Sven</span><small class="patch-count">2 changes</small></h2></summary>
               <h3 class="patch-name">Wrath of God</h3>
               <ul class="patch-notes">
-                <li class="patch-note patch-note-1">Damage per Strength rescaled from 0.08 + 0.02 per level to 0.15 + 0.01 per level<span class="patch-info">From 0.1-0.68 to 0.16-0.45</span></li>
+                <li class="patch-note patch-note-1">Damage per Strength rescaled from 0.08 + 0.02 per level to 0.15 + 0.01 per level<div class="patch-info"><p>From 0.1-0.68 to 0.16-0.45</p></div></li>
               </ul>
               <h3 class="patch-name">God&#x27;s Strength</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Slow Resistance decreased from 40% to 30%</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/shredder.webp" alt="" width="256" height="144" loading="lazy" /><span><a href="../heroes/timbersaw.html">Timbersaw</a></span></h2>
+              <p class="patch-hero-link"><a href="../heroes/sven.html">Sven&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-shredder">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/shredder.webp" alt="" width="256" height="144" loading="lazy" /><span>Timbersaw</span><small class="patch-count">1 changes</small></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Attacks that miss Timbersaw (due to evasion, blindness, or uphill disadvantage) now provide Reactive Armor stacks</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/troll_warlord.webp" alt="" width="256" height="144" loading="lazy" /><span>Troll Warlord</span></h2>
+              <p class="patch-hero-link"><a href="../heroes/timbersaw.html">Timbersaw&#x27;s hero page</a></p>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-troll_warlord">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/troll_warlord.webp" alt="" width="256" height="144" loading="lazy" /><span>Troll Warlord</span><small class="patch-count">2 changes</small></h2></summary>
               <h3 class="patch-name">Berserker&#x27;s Rage</h3>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Bonus Move Speed decreased from 15/25/35/45 to 15/20/25/30</li>
@@ -479,20 +500,20 @@
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Movement Speed Bonus decreased from 35% to 30%</li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/visage.webp" alt="" width="256" height="144" loading="lazy" /><span>Visage</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-visage">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/visage.webp" alt="" width="256" height="144" loading="lazy" /><span>Visage</span><small class="patch-count">3 changes</small></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Intelligence gain decreased from 2.9 to 2.6</li>
                 <li class="patch-note patch-note-2">Damage gain per level decreased from 3.1 to 3.0</li>
               </ul>
               <h3 class="patch-name">Silent as the Grave</h3>
               <ul class="patch-notes">
-                <li class="patch-note patch-note-1">Cooldown increased from 45.75s - 0.75s per level to 45.5s - 0.5s per level<span class="patch-info">From 45-23.25s to 45-30.5s</span></li>
+                <li class="patch-note patch-note-1">Cooldown increased from 45.75s - 0.75s per level to 45.5s - 0.5s per level<div class="patch-info"><p>From 45-23.25s to 45-30.5s</p></div></li>
               </ul>
-            </article>
-            <article class="mode news-card patch-card">
-              <h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/skeleton_king.webp" alt="" width="256" height="144" loading="lazy" /><span>Wraith King</span></h2>
+            </details>
+            <details class="mode news-card patch-card patch-fold" id="hero-skeleton_king">
+              <summary><h2 class="news-card-title patch-hero"><img class="hero-pic hero-pic-lg" src="../../assets/heroes/skeleton_king.webp" alt="" width="256" height="144" loading="lazy" /><span>Wraith King</span><small class="patch-count">2 changes</small></h2></summary>
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Agility gain decreased from 1.7 to 1.5</li>
               </ul>
@@ -500,7 +521,7 @@
               <ul class="patch-notes">
                 <li class="patch-note patch-note-1">Mana Cost increased from 70/80/90/100 to 70/85/100/115</li>
               </ul>
-            </article>
+            </details>
           </div>
         </div>
       </section>
