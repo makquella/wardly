@@ -184,6 +184,8 @@ def small_picture(key: str) -> str:
 STYLE = """
 @font-face { font-family: Montserrat; font-weight: 100 900; src: url("{fonts}/montserrat-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: Montserrat; font-weight: 100 900; src: url("{fonts}/montserrat-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: Geologica; font-weight: 100 900; src: url("{fonts}/geologica-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Geologica; font-weight: 100 900; src: url("{fonts}/geologica-latin-wght-normal.woff2") format("woff2"); }
 @font-face { font-family: Inter; font-weight: 100 900; src: url("{fonts}/inter-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: Inter; font-weight: 100 900; src: url("{fonts}/inter-latin-wght-normal.woff2") format("woff2"); }
 :root { --bg: #0c0d0f; --card: #17181c; --line: rgba(255,255,255,.08); --text: #f3f3f4; --muted: #a0a2a9;
@@ -758,11 +760,11 @@ RELEASE_CSS = """
 .scene .tag { position: absolute; z-index: 2; left: 28px; top: 26px; padding: 10px 16px; border-radius: 12px;
   background: rgba(12,13,16,.72); color: var(--muted); font: 700 20px/1 Montserrat, sans-serif;
   letter-spacing: .1em; text-transform: uppercase; }
-.hint { position: absolute; z-index: 2; left: 40px; right: 40px; bottom: 40px; padding: 28px 34px;
-  border-radius: 18px; border: 1px solid rgba(255,255,255,.12); background: rgba(12,13,16,.88);
-  box-shadow: inset 6px 0 0 var(--cream), 0 20px 50px rgba(0,0,0,.5); }
-.hint b { display: block; font: 700 34px/1.25 Inter, sans-serif; }
-.hint span { display: block; margin-top: 10px; color: var(--muted); font-size: 28px; line-height: 1.3; }
+/* The advice card in the overlay's own colours and type (overlay/styles.css, .tip). */
+.hint { position: absolute; z-index: 2; left: 40px; right: 40px; bottom: 40px; padding: 26px 34px 28px;
+  border-radius: 16px; background: #f5ede5; color: #2a0d15; }
+.hint b { display: block; font: 700 42px/1.2 Geologica, Inter, sans-serif; }
+.hint span { display: block; margin-top: 10px; color: #523138; font: 400 30px/1.35 Geologica, Inter, sans-serif; }
 .shot { position: absolute; z-index: 1; left: 300px; top: 860px; width: 980px; border-radius: 18px;
   border: 1px solid var(--line); box-shadow: 0 -10px 60px rgba(0,0,0,.6); opacity: .9; }
 """

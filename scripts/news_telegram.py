@@ -9,12 +9,14 @@ channel gets its own short post instead, in Ukrainian (the channel's language):
       "headline": "the promise, on the card and first in the caption",
       "example": {"title": "...", "body": "..."},   # optional: a hint as the overlay shows it
       "scene": "forest",                             # optional: site/assets/game/<scene>.jpg behind it
+      "picture": "0.61.0.jpg",                      # optional: a ready picture beside this file, sent instead
       "text": "the caption's body: **bold**, *italic*, [text](https://...) and blank lines"
     }
 
 Every minor release (0.X.0) has one (scripts/bump_version.py --check); a fix
 (0.X.Y) is not posted unless it has one. scripts/build_news.py telegram-release
-draws the card (news_cards.release_card) and sends the caption.
+draws the card (news_cards.release_card), or takes the post's own picture, and
+sends it with the caption.
 """
 
 from __future__ import annotations
@@ -30,6 +32,7 @@ import news
 POSTS = news.ROOT / "data" / "news" / "telegram"
 # Telegram's caption limit for a photo, counted without the HTML tags.
 CAPTION_LIMIT = 1024
+PICTURE_LIMIT = 10_000_000
 HEADLINE_LIMIT = 70
 EXAMPLE_LIMIT = 90
 URL = re.compile(r"https://[^\s)]+")
@@ -44,6 +47,11 @@ def path(version: str, root: Path | None = None) -> Path:
 def load(version: str, root: Path | None = None) -> dict[str, Any] | None:
     file = path(version, root)
     return json.loads(file.read_text(encoding="utf-8")) if file.exists() else None
+
+
+def picture(post: dict[str, Any]) -> Path | None:
+    """The post's own ready picture; None when the card is drawn from the template."""
+    return POSTS / post["picture"] if post.get("picture") else None
 
 
 def is_fix(version: str) -> bool:
@@ -123,7 +131,13 @@ def validate(post: Any, version: str | None = None) -> list[str]:
         or not (SCENES / f"{scene}.jpg").is_file()
     ):
         problems.append(f"«scene» must name a picture in {SCENES.relative_to(news.ROOT)}")
-    unknown = set(post) - {"version", "headline", "example", "scene", "text"}
+    if post.get("picture") is not None:
+        name = f"{post['version']}.jpg"
+        if post["picture"] != name or not (POSTS / name).is_file():
+            problems.append(f"«picture» must be {name}, a file beside the post")
+        elif (POSTS / name).stat().st_size > PICTURE_LIMIT:
+            problems.append(f"{name} is over Telegram's 10 MB for a photo")
+    unknown = set(post) - {"version", "headline", "example", "scene", "picture", "text"}
     if unknown:
         problems.append(f"unknown fields: {', '.join(sorted(unknown))}")
     if any(

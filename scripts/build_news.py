@@ -35,6 +35,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 import urllib.error
@@ -238,9 +239,10 @@ def send_photo(picture: Path, caption: str) -> None:
         parts.append(
             f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode()
         )
+    kind = "jpeg" if picture.suffix == ".jpg" else "png"
     parts.append(
-        f'--{boundary}\r\nContent-Disposition: form-data; name="photo"; filename="card.png"\r\n'
-        "Content-Type: image/png\r\n\r\n".encode()
+        f'--{boundary}\r\nContent-Disposition: form-data; name="photo"; '
+        f'filename="card{picture.suffix}"\r\nContent-Type: image/{kind}\r\n\r\n'.encode()
         + picture.read_bytes()
         + b"\r\n"
     )
@@ -269,16 +271,22 @@ def _post(request: urllib.request.Request) -> None:
 
 
 def publish(
-    card: str, caption: str, fallback: str, send_it: bool, out: str | None, name: str
+    card: str | Path, caption: str, fallback: str, send_it: bool, out: str | None, name: str
 ) -> None:
-    """Draw the card; send it (or the text post when it cannot be drawn), save it
+    """Draw the card (a ready picture is used as it is); send it (or the text post when it cannot be drawn), save it
     with its caption to `out`, or print the caption."""
     with tempfile.TemporaryDirectory() as tmp:
-        target = Path(out) / f"{name}.png" if out else Path(tmp) / f"{name}.png"
+        ready = isinstance(card, Path)
+        file = f"{name}{card.suffix if ready else '.png'}"
+        target = Path(out) / file if out else Path(tmp) / file
         if out:
             Path(out).mkdir(parents=True, exist_ok=True)
             (Path(out) / f"{name}.txt").write_text(caption + "\n", encoding="utf-8")
-        drawn = (send_it or bool(out)) and cards.render(card, target)
+        drawn = False
+        if ready:
+            drawn = bool(shutil.copyfile(card, target))
+        elif send_it or out:
+            drawn = cards.render(card, target)
         if send_it:
             if drawn:
                 send_photo(target, caption)
@@ -437,7 +445,7 @@ def main() -> int:
                 raise SystemExit("the Telegram post is not ready: " + "; ".join(problems))
             caption = cards.release_caption(post, news_release.find(args.version))
             publish(
-                cards.release_card(post),
+                news_telegram.picture(post) or cards.release_card(post),
                 caption,
                 caption,
                 args.send,

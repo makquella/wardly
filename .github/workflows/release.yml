@@ -210,7 +210,7 @@ jobs:
         # To https://t.me/wardlydota (variable TELEGRAM_CHANNEL overrides it; secret
         # TELEGRAM_BOT_TOKEN, the bot an admin of the channel): the release's own
         # post from data/news/telegram/<version>.json (scripts/news_telegram.py) as a
-        # picture card (drawn with the runner's Chrome) and its caption; the caption
+        # picture card (its own picture, or one drawn with the runner's Chrome) and its caption; the caption
         # as a text post when the card cannot be drawn. A fix without a post is not
         # posted. Never fails the release.
         continue-on-error: true
