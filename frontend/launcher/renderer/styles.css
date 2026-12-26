@@ -1898,72 +1898,11 @@ span.setup-mark {
   display: inline;
 }
 
-/* «Fix · The match · Scores · Map · Teams»: the zones of a long page. */
-.section-nav {
-  display: flex;
-  flex: 1 1 auto;
-  flex-wrap: nowrap;
-  justify-content: safe center;
-  gap: 2px;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.section-nav::-webkit-scrollbar {
-  display: none;
-}
-
-.page-toolbar .section-nav {
-  justify-content: flex-start;
-}
-
-/* Links scrolled sideways fade out at the cut edge, so more are to be found. */
-.section-nav.fade-start {
-  mask-image: linear-gradient(to right, transparent, #000 24px);
-}
-
-.section-nav.fade-end {
-  mask-image: linear-gradient(to left, transparent, #000 24px);
-}
-
-.section-nav.fade-start.fade-end {
-  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
-}
-
 /* A narrower window: the stuck bar keeps the hero's portrait, not the name. */
 @media (max-width: 1239px) {
   .review-toolbar.is-stuck .toolbar-hero {
     display: none;
   }
-}
-
-.section-link {
-  padding: 5px 10px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--text-2);
-  font: inherit;
-  font-size: var(--fs-13);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-
-.section-link:hover {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.section-link.is-current {
-  background: var(--surface-3);
-  color: var(--text);
-}
-
-.section-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
 }
 
 /* A zone scrolled to stops under the sticky bar, not behind it. */
@@ -3903,14 +3842,6 @@ kbd {
   line-height: 1.5;
 }
 
-/* Goals zone on Progress: the focus next to the streak goals --------------- */
-.goals-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: var(--sp-5);
-  align-items: start;
-}
-
 .streaks {
   display: grid;
   gap: var(--sp-3);
@@ -3958,17 +3889,6 @@ kbd {
 
 .table-wrapping .with-pic > span:last-child {
   white-space: normal;
-}
-
-.goal-make {
-  justify-self: start;
-  max-width: 100%;
-}
-
-@media (max-width: 720px) {
-  .goals-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* Focus goal: the one problem the player works on --------------------------- */

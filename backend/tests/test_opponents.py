@@ -40,6 +40,17 @@ def test_record_against_each_enemy_hero():
     assert opponents([_match(True, [1])]) is None
 
 
+def test_only_a_record_off_the_usual_win_rate_is_named():
+    # 6 of 9 won: 2-1 against Axe (2) is the usual result, 0-3 against Pudge (14) is not.
+    matches = [_match(True, [2])] * 2 + [_match(False, [2, 14])] + [_match(False, [14])] * 2
+    matches += [_match(True, [5])] * 4
+    result = opponents(matches)
+    assert [r["hero"] for r in result["hard"]] == ["Pudge"] and result["winrate"] == 67
+    lost = [_match(False, [2])] * 3
+    assert opponents(lost)["hard"] == []
+    assert opponents(lost, against_usual=False)["hard"][0]["hero"] == "Axe"
+
+
 def test_progress_lists_the_hardest_opponents(client, tmp_path):
     recent = recent_matches(12)
     fake = FakeOpenDota(
@@ -56,5 +67,5 @@ def test_progress_lists_the_hardest_opponents(client, tmp_path):
     record = career["opponents"]
     # Every fixture match has the same enemy lineup: 12 games against each hero.
     assert record["matches"] == 12
-    rows = record["hard"] or record["easy"]
-    assert rows and all(r["games"] == 12 for r in rows)
+    # So each record is the win rate itself, and no hero is hard or easy.
+    assert record["winrate"] == career["winrate"] and record["hard"] == record["easy"] == []

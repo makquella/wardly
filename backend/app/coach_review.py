@@ -395,8 +395,8 @@ def career_facts(career: dict[str, Any], recent: list[dict[str, Any]]) -> dict[s
                 {
                     "item": row["item"],
                     "games": row["games"],
-                    "winrate_percent_with_it": row["winrate"],
-                    "winrate_percent_without_it": row["winrate_without"],
+                    "bought_in_wins": f"{row['in_wins']} of {build['wins']}",
+                    "bought_in_losses": f"{row['in_losses']} of {build['losses']}",
                     "median_time_in_wins": clock(row["t_win"]) if row["t_win"] else None,
                     "median_time_in_losses": clock(row["t_loss"]) if row["t_loss"] else None,
                 }

@@ -41,6 +41,7 @@ def test_dire_games_are_turned_so_the_player_is_always_radiant():
     assert own == [OWN_JUNGLE] * 3, "the Dire game's own-jungle death lands on the same spot"
     assert result["by_side"] == {"own": 3, "river": 0, "enemy": 2}
     assert result["enemy_share_late"] == 40
+    assert result["late"] == {"enemy": 2, "total": 5} and result["played"] == 5
     spot = result["spots"][0]
     assert (spot["zone"], spot["side"], spot["count"], spot["matches"]) == ("jungle", "own", 3, 3)
     assert spot["label"]

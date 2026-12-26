@@ -12,55 +12,6 @@
       story, laneCard, adviceLogCard, sectionsCard, rankCard,
       draftCard, baselineCard, buildCard, popularCard, skillsCard, scoreboardCard, stickToolbar, drawMatchCharts, getTab, setTab
     } = ports;
-    // One part of the review at a time. The chosen part stays for the next match,
-    // so a player can go through the builds of several games in a row; the PDF
-    // prints every part (review.css).
-    function partTabs(root, match) {
-      const zones = Array.from(root.querySelectorAll("section.zone[data-nav]"));
-      if (zones.length < 2) {
-        return null;
-      }
-      const tabs = zones.map((zoneEl) =>
-        h("button", {
-          type: "button",
-          role: "tab",
-          id: `${zoneEl.id}-tab`,
-          "aria-controls": zoneEl.id,
-          text: zoneEl.dataset.nav,
-          onclick: () => show(zoneEl.id)
-        })
-      );
-      const list = h("div", { class: "review-parts", role: "tablist", "aria-label": t("sectionNav") }, tabs);
-      const bar = h("div", { class: "review-tabs no-print" }, match, list);
-      function show(id, {focus = false} = {}) {
-        const index = Math.max(0, zones.findIndex((zoneEl) => zoneEl.id === id));
-        setTab(zones[index].id);
-        zones.forEach((zoneEl, i) => {
-          zoneEl.classList.toggle("is-off", i !== index);
-          tabs[i].setAttribute("aria-selected", String(i === index));
-          tabs[i].tabIndex = i === index ? 0 : -1;
-        });
-        if (focus) tabs[index].focus();
-        // Scrolled deep into one part, the next one starts from its own top.
-        if (bar.isConnected && bar.classList.contains("is-stuck")) {
-          zones[index].scrollIntoView({ block: "start" });
-        }
-        drawMatchCharts(zones[index], detailShown?.analysis);
-      }
-      list.addEventListener("keydown", (event) => {
-        const at = tabs.indexOf(event.target);
-        const next = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[event.key];
-        if (at >= 0 && next !== undefined) {
-          event.preventDefault();
-          show(zones[(next + zones.length) % zones.length].id, {focus: true});
-        }
-      });
-      for (const zoneEl of zones) {
-        zoneEl.setAttribute("role", "tabpanel");
-        zoneEl.setAttribute("aria-labelledby", `${zoneEl.id}-tab`);
-      }
-      return {bar, show};
-    }
     let detailShown = null;
     let shown = null;
     function openPart(id) {
@@ -132,7 +83,12 @@
       // Charts measure their container: all of them are drawn while every part
       // is still on the page (the PDF needs each), then again as a part opens.
       drawMatchCharts(root, analysis);
-      shown = partTabs(root, toolbarMatch(detail, analysis, summary));
+      // The chosen part stays for the next match, so a player can go through the
+      // builds of several games in a row.
+      shown = window.WardlyPartTabs.attach({
+        h, page: root, lead: toolbarMatch(detail, analysis, summary), label: t("sectionNav"), setTab,
+        onShow: (part) => drawMatchCharts(part, detailShown?.analysis)
+      });
       if (shown) {
         header.after(shown.bar);
         hydrate(shown.bar);

@@ -68,28 +68,31 @@ EN = {
 }
 
 CAREER_UK = {
-    "summary": "Juggernaut — ваш основний герой, і на ньому ви виграєте найчастіше. Головна проблема — серії смертей: після першої смерті наступні йдуть одна за одною.",
+    "summary": "Juggernaut — ваш основний герой, і на ньому ви виграєте найчастіше. У поразках ви перестаєте фармити після лінії й отримуєте предмети запізно.",
     "patterns": [
         {
-            "title": "Серії смертей",
-            "detail": "Смерті йдуть поспіль після першої помилки.",
-            "fix": "Після смерті спершу погляньте на мапу, потім обирайте маршрут.",
+            "title": "Провал у фармі після лінії",
+            "detail": "У програних матчах ви надовго лишаєтеся без кріпів одразу після лінії.",
+            "fix": "Після лінії одразу оберіть наступну хвилю або табір і йдіть туди найкоротшим шляхом.",
         },
     ],
     "strengths": ["Добра лінія в переможних матчах."],
-    "plan": ["Не більше 5 смертей за матч.", "Перший предмет до 15:00."],
+    "plan": ["Після лінії одразу на наступну хвилю або в табір.", "Не більше 4 смертей за матч."],
 }
 CAREER_EN = {
-    "summary": "Juggernaut is your main hero and the one you win on most. The main problem is death streaks: after the first death the next ones come one after another.",
+    "summary": "Juggernaut is your main hero and the one you win on most. In the losses you stop farming after the lane and your items come late.",
     "patterns": [
         {
-            "title": "Death streaks",
-            "detail": "Deaths come in a row after the first mistake.",
-            "fix": "After a death look at the map first, then pick your route.",
+            "title": "Farm stalls after the lane",
+            "detail": "In lost matches you go long without creeps right after the lane.",
+            "fix": "Right after the lane pick the next wave or camp and take the shortest way there.",
         },
     ],
     "strengths": ["A good lane in the games you win."],
-    "plan": ["No more than 5 deaths per match.", "First item by 15:00."],
+    "plan": [
+        "Straight to the next wave or camp after the lane.",
+        "No more than 4 deaths per match.",
+    ],
 }
 
 
@@ -189,6 +192,9 @@ def _lineup_items(match: dict[str, Any]) -> None:
     for player in match["players"][1:]:
         for slot, key in enumerate(LINEUP_ITEMS.get(player.get("hero_id"), [])):
             player[f"item_{slot}"] = key
+        # The fixture gives everyone the same worth, whatever they earned.
+        minutes = match["duration"] / 60
+        player["net_worth"] = int(player.get("gold_per_min", 0) * minutes * 0.9)
 
 
 TOTALS = ("last_hits", "net_worth", "hero_damage", "tower_damage")

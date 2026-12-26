@@ -18,6 +18,11 @@ catalogs were extracted earlier; this patch completes the concrete desktop moves
   explicit card/DOM/action ports. `matches.js` retains accepted-response ownership,
   navigation state and card implementations; career/profile do not live in the
   detail controller. The renderer script is shipped under `renderer/**/*`.
+- `renderer/part-tabs.js` owns the tab row of a long page (roles, arrow keys, the
+  chosen part, the toolbar scroll); the review and Progress both use it.
+- `renderer/progress-view.js` composes Progress from the same kind of ports and owns
+  its numbers strip, headline, problems and strengths; the other cards stay in
+  `matches.js`.
 
 Behavior tests use genuine filesystem/gzip/crypto/fetch with scripted external
 backend/Worker HTTP boundaries: gzipped/plain JSON, damaged input, cancellation,

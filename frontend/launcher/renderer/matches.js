@@ -43,6 +43,7 @@
     match: null,
     chartMetric: null,
     matchTab: "zone-story",
+    careerTab: "zone-career-fix",
     career: null,
     profile: null,
     friends: null,
@@ -828,7 +829,7 @@
       },
       h("option", { value: "", text: t("filterAllHeroes") }),
       state.heroes.map((hero) => {
-        const option = h("option", { value: String(hero.hero_id), text: `${hero.hero || "—"} · ${hero.games}` });
+        const option = h("option", { value: String(hero.hero_id), text: `${hero.hero || "—"} (${hero.games})` });
         option.selected = state.filter.heroId === hero.hero_id;
         return option;
       })
@@ -1333,12 +1334,8 @@
     );
   }
 
-  // A zone counts as being read once its top passes this line (px from the top
-  // of the window: under the sticky bar of the review and of Progress).
-  const SECTION_LINE = 120;
-
   // Cards grouped under a small heading (styles.css .zone); null without cards.
-  // `nav` ({id, label}) lists the zone in the page's section links (sectionNav).
+  // `nav` ({id, label}) lists the zone as a tab of its page (part-tabs.js).
   function zone(title, hint, cards, nav) {
     const items = cards.filter(Boolean);
     if (!items.length) {
@@ -1350,115 +1347,6 @@
       h("header", { class: "zone-head" }, h("h2", { class: "zone-title", text: title }), hint ? h("p", { class: "zone-hint", text: hint }) : null),
       items
     );
-  }
-
-  // «Fix · The match · Scores · Map · Teams»: one link per zone of a long page
-  // (the zones made with a `nav`), in the page's order; three zones or more.
-  function sectionNav(root) {
-    const zones = Array.from(root.querySelectorAll("section.zone[data-nav]"));
-    if (zones.length < 3) {
-      return null;
-    }
-    const nav = h("nav", { class: "section-nav no-print", "aria-label": t("sectionNav") });
-    nav.append(
-      ...zones.map((zoneEl) =>
-        h("button", {
-          type: "button",
-          class: "section-link",
-          dataset: { target: zoneEl.id },
-          text: zoneEl.dataset.nav,
-          onclick: () => {
-            // Two columns start zones side by side: the one clicked wins the tie.
-            nav.dataset.picked = zoneEl.id;
-            goToZone(zoneEl);
-          }
-        })
-      )
-    );
-    return nav;
-  }
-
-  function goToZone(zoneEl) {
-    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    zoneEl.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-    // Keyboard users go on from the zone, not from the top of the page.
-    const heading = zoneEl.querySelector(".zone-title");
-    if (heading) {
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-    }
-  }
-
-  // The zone being read is marked in the links: the last one whose top has
-  // passed under the sticky bar (at the very bottom, the last zone).
-  function watchSections(nav) {
-    if (state.sectionSpy) {
-      window.removeEventListener("scroll", state.sectionSpy, true);
-      state.sectionSpy = null;
-    }
-    if (!nav) {
-      return;
-    }
-    const links = Array.from(nav.querySelectorAll(".section-link"));
-    let frame = 0;
-    let shown = null;
-    const update = () => {
-      frame = 0;
-      if (!nav.isConnected) {
-        window.removeEventListener("scroll", spy, true);
-        return;
-      }
-      const scroller = document.scrollingElement || document.documentElement;
-      const atBottom = scroller.scrollTop > 0 && scroller.scrollTop + window.innerHeight >= scroller.scrollHeight - 4;
-      let current = atBottom ? links[links.length - 1] : null;
-      let best = -Infinity;
-      if (!current) {
-        for (const link of links) {
-          const top = document.getElementById(link.dataset.target)?.getBoundingClientRect().top;
-          if (top === undefined || top > SECTION_LINE) {
-            continue;
-          }
-          const tie = Math.abs(top - best) <= 2;
-          if ((!tie && top > best) || (tie && link.dataset.target === nav.dataset.picked)) {
-            best = top;
-            current = link;
-          }
-        }
-      }
-      links.forEach((link) => {
-        link.classList.toggle("is-current", link === current);
-        if (link === current) {
-          link.setAttribute("aria-current", "true");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-      // In a narrow window the links scroll sideways: keep the current one in
-      // view, and back at the top of the page start from the first link.
-      if (!current && shown) {
-        shown = null;
-        nav.scrollLeft = 0;
-      }
-      if (current && current !== shown) {
-        shown = current;
-        const box = current.getBoundingClientRect();
-        const area = nav.getBoundingClientRect();
-        if (box.left < area.left || box.right > area.right) {
-          nav.scrollLeft += box.left - area.left - (area.width - box.width) / 2;
-        }
-      }
-      const hidden = nav.scrollWidth - nav.clientWidth;
-      nav.classList.toggle("fade-start", hidden > 1 && nav.scrollLeft > 1);
-      nav.classList.toggle("fade-end", hidden > 1 && nav.scrollLeft < hidden - 1);
-    };
-    const spy = () => {
-      if (!frame) {
-        frame = requestAnimationFrame(update);
-      }
-    };
-    window.addEventListener("scroll", spy, { capture: true, passive: true });
-    state.sectionSpy = spy;
-    update();
   }
 
   // Main and side cards as two columns (styles.css .layout-2).
@@ -1533,12 +1421,15 @@
     if (!basis || !basis.matches) {
       return null;
     }
-    const notes = [t("basisCareerRules", basis.matches, basis.rules)];
+    const notes = [];
     if (basis.mixed_patches) {
       notes.push(t("basisCareerPatches", Object.keys(basis.patches).length));
     }
     if (basis.mixed_data) {
       notes.push(t("basisCareerParsed", basis.parsed, basis.matches));
+    }
+    if (!notes.length) {
+      return null;
     }
     return h("p", { class: "muted small career-basis", text: notes.join(" ") });
   }
@@ -2228,7 +2119,7 @@
 
   function selfValue(key, value, item) {
     if (key === "first_item_t") {
-      return item ? `${item} · ${clock(value)}` : clock(value);
+      return item ? `${item}, ${clock(value)}` : clock(value);
     }
     if (key === "kill_participation") {
       return `${Math.round(value)}%`;
@@ -2408,23 +2299,25 @@
         heroLabel(hero.hero_id, hero.hero),
         h("span", { class: "muted num", text: t("friendHeroGames", hero.me.games, hero.me.win_rate, hero.friend.games, hero.friend.win_rate) })
       );
-    const theirHeroes = (data.friend_heroes || []).map((hero) => h("span", { class: "chip with-pic" }, heroLabel(hero.hero_id, hero.hero), h("span", { class: "num muted", text: ` · ${hero.games}` })));
+    const theirHeroes = (data.friend_heroes || []).map((hero) => h("span", { class: "chip with-pic" }, heroLabel(hero.hero_id, hero.hero), h("span", { class: "num muted", text: `${hero.games}` })));
     host.replaceChildren(
       ...friendShell(
         h(
           "div",
-          { class: "friend" },
+          { class: "friend friend-ready" },
           h(
             "div",
             { class: "friend-head" },
-            h("div", {}, h("p", { class: "friend-name", text: who }), h("p", { class: "muted small", text: [friend.rank, t("friendGames", data.games.me, data.games.friend)].filter(Boolean).join(" · ") })),
+            h("div", {}, h("p", { class: "friend-name", text: who }), h("p", { class: "muted small", text: [friend.rank, t("friendGames", data.games.me, data.games.friend)].filter(Boolean).join(", ") })),
             groups
           ),
-          data.enough ? null : h("p", { class: "muted small", text: t("friendFew", data.min_games) }),
+          data.enough ? null : h("p", { class: "muted small friend-few", text: t("friendFew", data.min_games) }),
           table,
+          h("div", { class: "friend-side" },
           data.common_heroes?.length ? h("div", {}, h("p", { class: "friend-sub", text: t("friendCommon") }), h("ul", { class: "friend-heroes" }, data.common_heroes.map(heroLine))) : null,
-          theirHeroes.length ? h("div", {}, h("p", { class: "friend-sub", text: t("friendTheirHeroes", who) }), h("div", { class: "chips" }, theirHeroes)) : null,
-          h("p", { class: "muted small", text: t("friendNote") })
+          theirHeroes.length ? h("div", {}, h("p", { class: "friend-sub", text: t("friendTheirHeroes", who) }), h("div", { class: "chips" }, theirHeroes)) : null
+          ),
+          h("p", { class: "muted small friend-note", text: t("friendNote") })
         ),
         friendActions(data)
       )
@@ -2434,16 +2327,28 @@
 
   // Every death of the last 20 matches with a map, as if always Radiant
   // (app/career_deaths.py); the map itself is drawn once the card is in the page.
+  const DEATH_MAP_MATCHES = 5;
+
   function deathMapCard(data) {
     if (!data || !(data.deaths || []).length) {
       return null;
     }
-    const facts = [h("p", { class: "fact-line" }, h("strong", { text: t("mapDeaths") }), h("span", { class: "num", text: String(data.total) }))];
-    for (const side of ["own", "river", "enemy"]) {
-      if (data.by_side && data.by_side[side]) {
-        facts.push(h("p", { class: "fact-line muted small" }, h("span", { text: t(`mapSide.${side}`) }), h("span", { class: "num", text: String(data.by_side[side]) })));
-      }
-    }
+    // Where the deaths come from first: that is what changes the next game. A few
+    // matches are not a habit yet.
+    const late = data.late || { enemy: 0, total: 0 };
+    const habit = data.matches >= DEATH_MAP_MATCHES;
+    const sides = ["own", "river", "enemy"].filter((side) => data.by_side && data.by_side[side]);
+    const facts = [
+      habit && late.enemy ? h("p", { class: "map-lead", text: t("deathMapLate", late.enemy, late.total) }) : null,
+      habit && late.enemy * 2 >= late.total ? h("p", { class: "map-advice", text: t("deathMapAdvice") }) : null,
+      habit ? null : h("p", { class: "map-advice", text: t("deathMapFew", DEATH_MAP_MATCHES) }),
+      h("dl", { class: "problem-sides death-sides" }, sides.map((side) =>
+        h("div", { dataset: { side: "loss" } },
+          h("dt", { text: t(`mapSide.${side}`) }),
+          h("dd", {},
+            h("span", { class: "problem-bar", "aria-hidden": "true" }, h("i", { style: `width: ${Math.round((100 * data.by_side[side]) / data.total)}%` })),
+            h("span", { class: "num", text: String(data.by_side[side]) })))))
+    ].filter(Boolean);
     const spots = (data.spots || []).filter((spot) => spot.label);
     if (spots.length) {
       facts.push(h("p", { class: "friend-sub", text: t("deathMapSpots") }));
@@ -2451,14 +2356,11 @@
         facts.push(h("p", { class: "fact-line map-spot-line small" }, h("span", { text: t("deathMapSpot", spot.label, spot.count, spot.matches) })));
       }
     }
-    if (data.enemy_share_late != null) {
-      facts.push(h("p", { class: "muted small", text: t("deathMapLate", data.enemy_share_late) }));
-    }
     const body = h(
       "div",
       {},
-      h("p", { class: "muted small chart-note", text: `${t("deathMapNote", data.matches, data.total, data.per_match)} ${t("deathMapTurned")}` }),
-      h("div", { class: "map-layout" }, h("div", { class: "chart-host", dataset: { chart: "career-map" } }), h("div", { class: "map-facts" }, facts))
+      h("p", { class: "muted small chart-note", text: `${t("deathMapNote", data.matches, data.total, data.played, data.per_match)} ${t("deathMapTurned")}` }),
+      h("div", { class: habit ? "map-layout" : "map-layout is-few" }, h("div", { class: "chart-host", dataset: { chart: "career-map" } }), h("div", { class: "map-facts" }, facts))
     );
     return card(t("deathMapTitle"), "skull", body);
   }
@@ -2480,8 +2382,11 @@
 
   // The record against enemy heroes met 3+ times (career_analysis.opponents).
   function opponentsCard(record) {
-    if (!record || !(record.hard?.length || record.easy?.length)) {
+    if (!record) {
       return null;
+    }
+    if (!record.hard?.length && !record.easy?.length) {
+      return card(t("opponentsTitle"), "swords", h("p", { class: "muted", text: t("opponentsNone") }));
     }
     const row = (hero) =>
       h(
@@ -2496,7 +2401,7 @@
       h(
         "div",
         { class: "friend" },
-        h("p", { class: "muted small", text: t("opponentsNote", record.matches, record.min_games) }),
+        h("p", { class: "muted small", text: t("opponentsNote", record.matches, record.min_games, record.winrate) }),
         record.hard?.length ? h("div", {}, h("p", { class: "friend-sub", text: t("opponentsHard") }), h("ul", { class: "friend-heroes" }, record.hard.map(row))) : null,
         record.easy?.length ? h("div", {}, h("p", { class: "friend-sub", text: t("opponentsEasy") }), h("ul", { class: "friend-heroes" }, record.easy.map(row))) : null
       )
@@ -2533,8 +2438,10 @@
     );
   }
 
-  function heroPoolCard(pool) {
-    if (!pool || !(pool.play_more?.length || pool.park?.length)) {
+  // The hero they already play most needs no «play it more».
+  function heroPoolCard(pool, mainHero) {
+    const more = (pool?.play_more || []).filter((hero) => hero.hero_id !== mainHero);
+    if (!more.length && !pool?.park?.length) {
       return null;
     }
     const row = (hero) =>
@@ -2551,7 +2458,7 @@
         "div",
         { class: "friend" },
         h("p", { class: "muted small", text: t("poolNote") }),
-        pool.play_more?.length ? h("div", {}, h("p", { class: "friend-sub", text: t("poolMore") }), h("ul", { class: "friend-heroes" }, pool.play_more.map(row))) : null,
+        more.length ? h("div", {}, h("p", { class: "friend-sub", text: t("poolMore") }), h("ul", { class: "friend-heroes" }, more.map(row))) : null,
         pool.park?.length ? h("div", {}, h("p", { class: "friend-sub", text: t("poolPark") }), h("ul", { class: "friend-heroes" }, pool.park.map(row))) : null
       )
     );
@@ -2576,7 +2483,7 @@
         h(
           "div",
           { class: "death-summary" },
-          history.steps.map((step) => h("span", { class: "chip" }, h("span", { text: step.label || "—" }), h("span", { class: "muted num", text: ` · ${day(step.date)}` })))
+          history.steps.map((step) => h("span", { class: "chip" }, h("span", { text: step.label || "—" }), h("span", { class: "muted num", text: day(step.date) })))
         ),
         h("p", { class: "muted small", text: t("rankNote") })
       )
@@ -2588,8 +2495,6 @@
     if (!build || !(build.items || []).length) {
       return null;
     }
-    const pct = (value) => (value == null ? "—" : `${value}%`);
-    const time = (value) => (value == null ? "—" : clock(value));
     return card(
       t("heroBuildTitle", build.hero),
       "coins",
@@ -2597,7 +2502,7 @@
         "div",
         { class: "draft" },
         h("p", { class: "muted small", text: t("buildNote", build.matches, build.wins) }),
-        build.highlights.length ? coachList(build.highlights, "idle") : null,
+        build.highlights.length ? h("div", { class: "build-lines" }, build.highlights.map((line) => h("p", { text: line }))) : null,
         h(
           "div",
           { class: "table-wrap table-wrap-tight" },
@@ -2611,9 +2516,6 @@
                 "tr",
                 {},
                 h("th", { text: t("buildItem") }),
-                h("th", { class: "num-col", text: t("buildGames") }),
-                h("th", { class: "num-col", text: t("buildWinrate") }),
-                h("th", { class: "num-col hide-narrow", text: t("buildWithout") }),
                 h("th", { class: "num-col", text: t("buildWinTime") }),
                 h("th", { class: "num-col", text: t("buildLossTime") })
               )
@@ -2626,11 +2528,8 @@
                   "tr",
                   {},
                   h("td", {}, itemLabel(row.item, row.item)),
-                  h("td", { class: "num-col num", text: String(row.games) }),
-                  h("td", { class: "num-col num", text: pct(row.winrate) }),
-                  h("td", { class: "num-col num muted hide-narrow", text: pct(row.winrate_without) }),
-                  h("td", { class: "num-col num", text: time(row.t_win) }),
-                  h("td", { class: "num-col num muted", text: time(row.t_loss) })
+                  h("td", { class: "num-col num", text: t("buildBoughtIn", row.in_wins, build.wins, clock(row.t_win)) }),
+                  h("td", { class: "num-col num muted", text: t("buildBoughtIn", row.in_losses, build.losses, clock(row.t_loss)) })
                 )
               )
             )
@@ -2644,6 +2543,11 @@
   // The key item's timing game by game (hero_build.timing_trend): drawn by drawItemTrend.
   function itemTrendBlock(trend) {
     if (!trend || !(trend.points || []).length) {
+      return null;
+    }
+    // The same minute every game: the table above has already said it.
+    const times = trend.points.map((point) => point.t);
+    if (Math.max(...times) - Math.min(...times) <= 60) {
       return null;
     }
     let line;
@@ -2674,7 +2578,7 @@
       items: trend.points.map((point, index) => ({
         label: String(point.match_id ?? index),
         value: Math.round(point.t / 6) / 10,
-        title: `${trend.item} · ${clock(point.t)}`,
+        title: `${trend.item}, ${clock(point.t)}`,
         detail: point.win ? t("win") : t("loss"),
         key: point.win ? "win" : "loss",
         matchId: point.match_id
@@ -2699,7 +2603,6 @@
         "div",
         { class: "draft" },
         h("p", { class: "muted small", text: t("selfNote", compare.matches) }),
-        compare.highlights.length ? coachList(compare.highlights, "idle") : null,
         h(
           "div",
           { class: "table-wrap table-wrap-tight" },
@@ -2881,13 +2784,24 @@
         diffCell(row.key, row.you, row.peers, row.better)
       )
     );
+    const lag = (row) => Math.abs(row.diff_pct || 0);
+    const pick = (better) => rank.metrics.filter((row) => row.better === better && row.diff_pct).sort((a, b) => lag(b) - lag(a))[0];
+    const behind = pick(false);
+    const ahead = pick(true);
     return card(
       t("rankCareerTitle"),
       "swords",
       h(
         "div",
-        {},
-        h("p", { class: "muted small", text: t("rankCareerNote", rank.rank_label, rank.role_label || "", rank.matches) }),
+        { class: "compare-grid" },
+        h("p", { class: "muted small compare-note", text: t("rankCareerNote", rank.rank_label, rank.role_label || "", rank.matches) }),
+        h(
+          "div",
+          { class: "compare-side" },
+          h("p", { class: "map-lead", text: behind ? t("rankBehind", t(`metrics.${behind.key}`).toLowerCase(), lag(behind)) : t("rankEven") }),
+          behind ? h("p", { class: "map-advice", text: t(`rankAdvice.${behind.key}`) }) : null,
+          ahead ? h("p", { class: "compare-ahead", text: t("rankAhead", t(`metrics.${ahead.key}`).toLowerCase(), lag(ahead)) }) : null
+        ),
         h(
           "div",
           { class: "table-wrap table-wrap-tight" },
@@ -3438,16 +3352,17 @@
 
   function careerReview(review) {
     const parts = [h("p", { class: "coach-summary", text: review.summary })];
+    const pair = [];
     if (review.patterns?.length) {
       parts.push(coachSection(t("coachPatterns"), coachBlocks(review.patterns, t("coachTrain"))));
     }
     if (review.strengths?.length) {
-      parts.push(coachSection(t("coachStrengths"), coachList(review.strengths, "good")));
+      pair.push(coachSection(t("coachStrengths"), coachList(review.strengths, "good")));
     }
     if (review.plan?.length) {
-      parts.push(coachSection(t("coachPlan"), coachGoals(review.plan)));
+      pair.unshift(coachSection(t("coachPlan"), coachGoals(review.plan)));
     }
-    return h("div", { class: "coach-review" }, parts);
+    return h("div", { class: "coach-review" }, parts, pair.length ? h("div", { class: "coach-pair" }, pair) : null);
   }
 
   function coachSection(title, content) {
@@ -4279,15 +4194,19 @@
     }, 4000);
   }
 
+  // The change against the matches before, on its own line under the number; a
+  // number without enough matches says so.
   function trendDelta(trend, key, format = (v) => v) {
     const item = trend && trend[key];
-    if (!item || item.delta === null || item.delta === undefined || !trend.enough) {
+    if (!item || !trend.enough) {
       return null;
     }
+    if (item.delta === null || item.delta === undefined) {
+      return h("span", { class: "delta delta-idle", text: t("trendFew") });
+    }
     const tone = item.better === true ? "good" : item.better === false ? "bad" : "idle";
-    const iconName = item.direction === "up" ? "trending-up" : item.direction === "down" ? "trending-down" : "minus";
-    const sign = item.delta > 0 ? "+" : "";
-    return h("span", { class: `delta delta-${tone}` }, icon(iconName), h("span", { class: "num", text: `${sign}${format(item.delta)}` }), h("span", { class: "muted", text: ` ${t("vsPrevious", trend.window)}` }));
+    const sign = item.delta > 0 ? "+" : item.delta < 0 ? "−" : "";
+    return h("span", { class: `delta delta-${tone}` }, h("span", { class: "num", text: `${sign}${format(Math.abs(item.delta))}` }));
   }
 
   function tile(label, value, delta, sub, extra) {
@@ -4351,7 +4270,7 @@
       },
       h("option", { value: "", text: t("filterAllHeroes") }),
       heroes.map((hero) => {
-        const option = h("option", { value: String(hero.hero_id), text: `${hero.hero || "—"} · ${hero.games}` });
+        const option = h("option", { value: String(hero.hero_id), text: `${hero.hero || "—"} (${hero.games})` });
         option.selected = state.careerHero === hero.hero_id;
         return option;
       })
@@ -4382,14 +4301,12 @@
 
   // «Goals» at the top of Progress: the focus (or the most repeated problem to
   // make one) and the streak goals of the status (app/player_goals.py).
-  function goalsCard(career) {
-    const left = career.focus ? goalBody(career.focus) : noFocusBody(career);
+  function streaksCard() {
     const goals = ((state.status && state.status.player && state.status.player.goals) || []).filter((goal) => window.WardlyHomeView.GOAL_TEXT[goal.id]);
-    const streaks = goals.length
-      ? h(
+    return goals.length
+      ? card(t("streaksTitle"), "target", h(
           "div",
           { class: "streaks" },
-          h("p", { class: "friend-sub", text: t("streaksTitle") }),
           goals.map((goal) =>
             h(
               "div",
@@ -4399,29 +4316,8 @@
               h("p", { class: "muted small", text: t("streakBest", goal.best) })
             )
           )
-        )
+        ))
       : null;
-    return card(t("goalsTitle"), "target", h("div", { class: "goals-grid" }, left, streaks));
-  }
-
-  function noFocusBody(career) {
-    // The most repeated problem with a drill: one click makes it the focus.
-    const top = (career.recurring || []).find((item) => item.id && item.drill);
-    return h(
-      "div",
-      { class: "goal" },
-      h("p", { class: "friend-sub", text: t("goalTitle") }),
-      h("p", { class: "muted small", text: t("summaryNoFocus") }),
-      top
-        ? h(
-            "button",
-            { type: "button", class: "btn btn-sm goal-make no-print", onclick: (event) => setGoal(top.id, event.currentTarget) },
-            icon("target"),
-            h("span", { text: t("goalMakeTop", top.title) })
-          )
-        : null,
-      explain("explainFocus")
-    );
   }
 
   // The problem the player chose to work on and how the matches since went.
@@ -4438,50 +4334,31 @@
       })
     );
     const progress = focus.total
-      ? [t("goalProgress", focus.met, focus.total), focus.streak >= 2 ? t("goalStreak", focus.streak) : null].filter(Boolean).join(" · ")
+      ? [t("goalProgress", focus.met, focus.total), focus.streak >= 2 ? t("goalStreak", focus.streak) : null].filter(Boolean).join(", ")
       : t("goalWaiting");
     return h(
+      "div",
+      { class: "problem goal-now is-main" },
+      h(
         "div",
-        { class: "goal" },
-        h("p", { class: "friend-sub", text: t("goalTitle") }),
-        h("p", { class: "finding-title" }, h("span", { text: focus.title }), focus.section_label ? h("span", { class: "tag", text: focus.section_label }) : null),
-        focus.drill ? h("p", { class: "finding-drill" }, icon("lightbulb"), h("span", {}, h("strong", { text: `${t("drill")}: ` }), focus.drill)) : null,
+        { class: "problem-text" },
+        h("h3", { text: focus.title }),
+        focus.drill ? h("p", { text: focus.drill }) : null,
+        h("div", { class: "goal-actions no-print" }, h("button", { class: "btn btn-sm", type: "button", onclick: clearGoal }, h("span", { text: t("goalClear") })), explain("explainFocus"))
+      ),
+      h(
+        "div",
+        { class: "goal-result" },
         marks.length ? h("div", { class: "goal-marks" }, marks) : null,
-        h("p", { class: "muted small num", text: since ? `${progress} · ${t("goalSince", since)}` : progress }),
-        h("div", { class: "row no-print" }, h("button", { class: "btn btn-ghost btn-sm", type: "button", onclick: clearGoal }, h("span", { text: t("goalClear") }))),
-        explain("explainFocus")
-      );
+        h("p", { text: progress }),
+        since && focus.total ? h("p", { class: "muted small", text: t("goalSince", since) }) : null
+      )
+    );
   }
 
-  function renderCareer() {
-    const root = document.getElementById("progress-root");
-    const career = state.career;
-    if (!career || !career.matches) {
-      root.replaceChildren(
-        pageHead(t("progressTitle"), t("progressSub")),
-        h("section", { class: "card" }, h("div", { class: "card-body" }, emptyState("chart-line", t("progressEmptyTitle"), t("progressEmptyHint")), linkPerks("progress", "progressSoon"))),
-        (career && coachCard(career.coach, "career")) || ""
-      );
-      hydrate(root);
-      return;
-    }
-    const avg = career.averages || {};
-    const trend = career.trend || {};
-    const series = career.series || [];
-    const streak = career.streak;
-    const streakText = streak && streak.length >= 2 ? (streak.win ? t("streakWin", streak.length) : t("streakLoss", streak.length)) : null;
-    const tiles = h(
-      "div",
-      { class: "tiles" },
-      tile(t("tiles.winrate"), career.winrate == null ? "—" : `${career.winrate}%`, trendDelta(trend, "winrate", (v) => `${Math.round(v)}%`), streakText || t("recordLine", career.wins, career.losses, career.matches), resultStrip(series)),
-      tile(t("tiles.kda"), decimal(avg.kda), trendDelta(trend, "kda", (v) => decimal(v))),
-      tile(t("tiles.gpm"), number(avg.gpm), trendDelta(trend, "gpm", (v) => Math.round(v)), null, sparkline(series.map((match) => match.gpm))),
-      tile(t("tiles.lh10"), number(avg.lh_10), trendDelta(trend, "lh_10", (v) => Math.round(v)), null, sparkline(series.map((match) => match.lh_10))),
-      tile(t("tiles.score"), avg.score == null ? "—" : String(Math.round(avg.score)), trendDelta(trend, "score", (v) => Math.round(v)), null, sparkline(series.map((match) => match.score)))
-    );
-
+  function scoreCard(career) {
     const chartHost = h("div", { class: "chart-host", dataset: { chart: "career" } });
-    const scoreCard = card(
+    return card(
       t("scoreChartTitle"),
       "chart-line",
       h(
@@ -4498,73 +4375,19 @@
         )
       )
     );
+  }
 
-    const plan = career.focus_plan || [];
-    const planCard = card(
-      t("planTitle"),
-      "target",
-      plan.length
-        ? h(
-            "div",
-            {},
-            h("p", { class: "muted small", text: t("planHint") }),
-            h(
-              "ol",
-              { class: "findings" },
-              plan.map((item, index) =>
-                h(
-                  "li",
-                  { class: "finding finding-improve" },
-                  h("span", { class: "finding-index num", text: String(index + 1) }),
-                  h(
-                    "div",
-                    { class: "finding-body" },
-                    h(
-                      "p",
-                      { class: "finding-title" },
-                      h("span", { text: item.title }),
-                      item.section_label ? h("span", { class: "tag", text: item.section_label }) : null,
-                      career.focus && career.focus.id === item.id ? h("span", { class: "tag tag-accent", text: t("goalCurrent") }) : null
-                    ),
-                    h("div", { class: "share" }, window.LauncherCharts.meter(item.share, item.share >= 50 ? "bad" : "ok"), h("span", { class: "muted small", text: item.text })),
-                    item.drill ? h("p", { class: "finding-drill" }, icon("lightbulb"), h("span", {}, h("strong", { text: `${t("drill")}: ` }), item.drill)) : null,
-                    career.focus && career.focus.id === item.id
-                      ? null
-                      : h(
-                          "button",
-                          { class: "btn btn-ghost btn-sm goal-set no-print", type: "button", onclick: (event) => setGoal(item.id, event.currentTarget) },
-                          icon("target"),
-                          h("span", { text: t("goalSet") })
-                        )
-                  )
-                )
-              )
-            )
-          )
-        : h("p", { class: "muted", text: t("planEmpty") })
-    );
-
-    const strengths = career.recurring_strengths || [];
-    const strengthsCard = strengths.length
-      ? card(
-          t("strengthsRecurring"),
-          "sparkles",
-          h(
-            "ul",
-            { class: "findings findings-compact" },
-            strengths.map((item) =>
-              h("li", { class: "finding finding-strength" }, h("span", { class: "dot", "data-tone": "good" }), h("div", { class: "finding-body" }, h("p", { class: "finding-title", text: item.title }), h("p", { class: "finding-text muted", text: item.text })))
-            )
-          )
-        )
-      : null;
-
-    const heroes = career.heroes || [];
-    const heroesCard = heroes.length
+  function heroesCard(career) {
+    const all = career.heroes || [];
+    // A single game is not a record: those heroes take one line under the table.
+    const often = all.filter((hero) => hero.matches > 1);
+    const heroes = often.length ? often : all;
+    const once = often.length ? all.filter((hero) => hero.matches === 1) : [];
+    return heroes.length
       ? card(
           t("heroesTitle"),
           "user",
-          h(
+          [h(
             "div",
             { class: "table-wrap" },
             h(
@@ -4581,7 +4404,8 @@
                     {},
                     h("td", {}, heroLabel(hero.hero_id || hero.hero, hero.hero)),
                     h("td", { class: "num-col num", text: String(hero.matches) }),
-                    h("td", { class: "num-col num", text: hero.winrate == null ? "—" : `${hero.winrate}%` }),
+                    // One or two games are a result, not a win rate.
+                    h("td", { class: `num-col num${hero.matches < 4 ? " muted" : ""}`, text: hero.winrate == null ? "—" : `${hero.winrate}%` }),
                     h("td", { class: "num-col num muted", text: hero.bracket_winrate == null ? "—" : percent1(hero.bracket_winrate) }),
                     h("td", { class: "num-col num hide-narrow", text: decimal(hero.kda) }),
                     h("td", { class: "num-col num hide-narrow", text: number(hero.gpm) }),
@@ -4590,86 +4414,61 @@
                 )
               )
             )
-          )
+          ),
+          once.length ? h("p", { class: "heroes-once", text: t("heroesOnce", once.map((hero) => hero.hero).join(", ")) }) : null]
         )
       : null;
+  }
 
-    const sharePanel = h("section", { class: "card share-panel no-print", hidden: true });
-    const head = pageHead(t("progressTitle"), t("analyzed", career.analyzed, career.matches), [
-      careerHeroSelect(career),
-      // Progress over all heroes only: that is what the page shows.
-      state.careerHero === null && career.analyzed ? shareButton(sharePanel, career, "progress") : null,
-      pdfButton("career")
-    ].filter(Boolean));
-    root.replaceChildren(
-      head,
-      sharePanel,
-      zone(t("zoneSummary"), t("zoneSummaryHint"), [tiles], { id: "summary", label: t("navSummary") }),
-      zone(t("zoneGoals"), t("zoneGoalsHint"), [goalsCard(career)], { id: "goals", label: t("navGoals") }),
-      twoColumns(
-        [
-          zone(t("zoneCoach"), t("zoneCoachHint"), [
-            coachCard(career.coach, "career"),
-            planCard,
-            // Asking needs at least one review (the backend answers not_enough without one).
-            state.careerHero === null && career.analyzed ? askCard(career, true) : null,
-            state.careerHero === null ? adviceMarksCard(career.advice_feedback) : null
-          ], { id: "coach", label: t("navCoach") }),
-          zone(t("zoneGames"), t("zoneGamesHint"), [
-            scoreCard,
-            deathMapCard(career.death_map),
-            lanesCard(career.lanes),
-            heroesCard,
-            state.careerHero === null ? heroPoolCard(career.hero_pool) : null,
-            strengthsCard
-          ], { id: "games", label: t("navGames") })
-        ].filter(Boolean),
-        [
-          zone(t("zoneCompare"), t("zoneCompareHint"), [
-            careerRankCard(career),
-            state.careerHero === null ? rankHistoryCard(career.rank_history) : null,
-            opponentsCard(career.opponents),
-            state.careerHero === null ? friendCard() : null
-          ], { id: "compare", label: t("navCompare") }),
-          zone(t("zoneHero"), t("zoneHeroHint"), [selfCompareCard(career.self_compare), heroBuildCard(career.hero_build)], { id: "hero", label: t("navHero") })
-        ].filter(Boolean)
-      )
-    );
-    // A sticky bar with the zone links under the title; once the title has
-    // scrolled away it names the page.
-    const nav = sectionNav(root);
-    if (nav) {
-      const bar = h("div", { class: "page-toolbar no-print" }, h("span", { class: "page-toolbar-title", text: t("progressTitle") }), nav);
-      head.after(bar);
-      stickToolbar(bar, head);
-    }
-    watchSections(nav);
-    hydrate(root);
-    const careerMap = root.querySelector('[data-chart="career-map"]');
+  function streakText(career) {
+    const streak = career.streak;
+    return `${streak && streak.length >= 2 ? (streak.win ? t("streakWin", streak.length) : t("streakLoss", streak.length)) : t("recordLine", career.wins, career.losses, career.matches)}`;
+  }
+
+  // The charts of one part of Progress (or of the whole page, before the tabs).
+  function drawCareerCharts(part, career) {
+    const careerMap = part.querySelector('[data-chart="career-map"]');
     if (careerMap) {
       drawCareerMap(careerMap, career.death_map);
     }
-    const itemTrend = root.querySelector('[data-chart="item-trend"]');
+    const itemTrend = part.querySelector('[data-chart="item-trend"]');
     if (itemTrend) {
       drawItemTrend(itemTrend, career.hero_build.timing_trend);
     }
-    const items = (career.series || []).map((match) => ({
-      label: String(match.match_id),
-      value: match.score,
-      color: TONE_COLORS[scoreTone(match.score)],
-      title: `${match.hero || "—"} · ${match.win === true ? t("win") : match.win === false ? t("loss") : "—"}`,
-      detail: relativeTime(match.start_time),
-      key: match.win === true ? "win" : match.win === false ? "loss" : null,
-      matchId: match.match_id
-    }));
-    window.LauncherCharts.columns(chartHost, {
-      items,
-      yMax: 100,
-      color: VIZ_1,
-      valueLabel: t("scoreLabel"),
-      ariaLabel: t("scoreChartTitle"),
-      onSelect: (item) => openMatch(item.matchId)
-    });
+    const host = part.querySelector('[data-chart="career"]');
+    if (host) {
+      const items = (career.series || []).map((match) => ({
+        label: String(match.match_id),
+        value: match.score,
+        color: TONE_COLORS[scoreTone(match.score)],
+        title: `${match.hero || "—"}, ${match.win === true ? t("win") : match.win === false ? t("loss") : "—"}`,
+        detail: relativeTime(match.start_time),
+        key: match.win === true ? "win" : match.win === false ? "loss" : null,
+        matchId: match.match_id
+      }));
+      window.LauncherCharts.columns(host, {
+        items,
+        yMax: 100,
+        color: VIZ_1,
+        valueLabel: t("scoreLabel"),
+        ariaLabel: t("scoreChartTitle"),
+        onSelect: (item) => openMatch(item.matchId)
+      });
+    }
+  }
+
+  const progressView = window.WardlyProgressView.create({
+    h, t, icon, number, decimal, hydrate, card, zone, pageHead, emptyState, linkPerks,
+    trendDelta, sparkline, resultStrip, streakText, heroSelect: careerHeroSelect, shareButton, pdfButton,
+    goalBody, setGoal, streaksCard, coachCard, askCard, adviceMarksCard, scoreCard, deathMapCard,
+    lanesCard, heroesCard, heroPoolCard, careerRankCard, rankHistoryCard, opponentsCard, openMatch,
+    friendCard, selfCompareCard, heroBuildCard, drawCharts: drawCareerCharts, stickToolbar,
+    getTab: () => state.careerTab,
+    setTab: (id) => { state.careerTab = id; }
+  });
+
+  function renderCareer() {
+    progressView.draw({ root: document.getElementById("progress-root"), career: state.career, allHeroes: state.careerHero === null });
   }
 
   // --- home: the summary (app/home_summary.py) -------------------------------------------

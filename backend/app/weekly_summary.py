@@ -12,11 +12,10 @@ a calendar week for the Discord post): matches after it are left out.
 
 from __future__ import annotations
 
-from collections import Counter
 from typing import Any
 
-from app.analysis_texts import lead_finding, render_finding
-from app.focus_goal import GENERAL_TITLES, NOT_FOCUSABLE, focus_summary
+from app.analysis_texts import lead_finding
+from app.focus_goal import NOT_FOCUSABLE, focus_summary, shared_finding
 
 WEEK_SECONDS = 7 * 24 * 3600
 PLAN_MATCHES = 3
@@ -34,36 +33,29 @@ def repeated_problem(matches: list[dict[str, Any]], lang: str) -> dict[str, Any]
     """The problem that most often comes first in the reviews of `matches` (newest
     first), or None when none repeats. Counted by the lead finding, so it agrees
     with the line under each match in the list, and out of the reviewed matches
-    only. `finding` and `match` are its newest case."""
+    only. `shown` is its wording for all of them, `match` its newest case."""
     reviewed = [m for m in matches if m.get("analysis")]
-    counts: Counter[str] = Counter()
-    latest: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+    cases: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {}
     for match in reviewed:
         finding = lead_finding(match["analysis"])
         if finding is None or finding["id"] in NOT_A_HABIT:
             continue
-        counts[finding["id"]] += 1
-        latest.setdefault(finding["id"], (finding, match))
-    if not counts:
+        cases.setdefault(finding["id"], []).append((finding, match))
+    if not cases:
         return None
-    finding_id, count = counts.most_common(1)[0]
-    if count < MIN_REPEATS:
+    # Ties go to the newest match: dicts keep the order, max() takes the first.
+    finding_id = max(cases, key=lambda key: len(cases[key]))
+    found = cases[finding_id]
+    if len(found) < MIN_REPEATS:
         return None
-    finding, match = latest[finding_id]
-    # A title that names one match's hero or item would be wrong for the others.
-    general = GENERAL_TITLES.get(finding_id)
-    title = (
-        general["uk" if lang == "uk" else "en"]
-        if general
-        else render_finding(finding, lang).get("title")
-    )
+    shown = shared_finding([finding for finding, _ in found], lang)
     return {
         "id": finding_id,
-        "title": title,
-        "count": count,
+        "title": shown.get("title"),
+        "count": len(found),
         "of": len(reviewed),
-        "finding": finding,
-        "match": match,
+        "shown": shown,
+        "match": found[0][1],
     }
 
 

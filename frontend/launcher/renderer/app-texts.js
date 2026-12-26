@@ -352,7 +352,7 @@
             },
             plan: {
               title: "Plan, death screen and score",
-              text: "Before the horn the card shows a plan: last hits to reach by 10:00, the key item and your focus. While you are dead it says why you died and what to buy, and on the score screen it gives the match score and one thing to fix."
+              text: "Before the horn the card shows a plan: last hits to reach by 10:00, the key item and your goal. While you are dead it says why you died and what to buy, and on the score screen it gives the match score and one thing to fix."
             },
             status: {
               title: "Status line",
@@ -372,7 +372,7 @@
             },
             progress: {
               title: "Progress",
-              text: "How you play over the last games: the trends, the mistakes that repeat, your lanes and heroes. Pick one problem as your focus: every next match shows whether you fixed it."
+              text: "How you play over the last games: the trends, the mistakes that repeat, your lanes and heroes. Pick one problem as your goal: every next match shows whether you fixed it."
             },
             profile: {
               title: "Profile and friends",
@@ -946,7 +946,7 @@
             },
             plan: {
               title: "План, екран смерті й підсумок",
-              text: "До горна картка покаже план: скільки добити до 10:00, ключовий предмет і ваш фокус. Поки герой мертвий — чому ви загинули й що купити, а на екрані рахунку — оцінку матчу й одну річ, яку варто виправити."
+              text: "До горна картка покаже план: скільки добити до 10:00, ключовий предмет і вашу ціль. Поки герой мертвий — чому ви загинули й що купити, а на екрані рахунку — оцінку матчу й одну річ, яку варто виправити."
             },
             status: {
               title: "Рядок стану",
@@ -966,7 +966,7 @@
             },
             progress: {
               title: "Прогрес",
-              text: "Як ви граєте в останніх матчах: тренди, повторювані помилки, лінії й герої. Оберіть одну проблему фокусом — кожен наступний матч покаже, чи вдалося її виправити."
+              text: "Як ви граєте в останніх матчах: тренди, повторювані помилки, лінії й герої. Оберіть одну помилку ціллю, і кожен наступний матч покаже, чи вдалося її виправити."
             },
             profile: {
               title: "Профіль і друзі",

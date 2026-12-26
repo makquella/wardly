@@ -14,9 +14,10 @@ from collections import Counter, defaultdict
 from statistics import mean
 from typing import Any
 
-from app.analysis_texts import FINDINGS, ROLE_NAMES, rank_label, render_finding
+from app.analysis_texts import FINDINGS, ROLE_NAMES, lead_finding, rank_label
 from app.career_deaths import death_map
 from app.dota_constants import hero_name
+from app.focus_goal import shared_finding
 from app.hero_build import hero_build
 from app.hero_meta import bracket_winrate, rank_bracket
 from app.lane_duel import career_lanes
@@ -26,6 +27,10 @@ from app.self_compare import compare_best_worst
 TREND_WINDOW = 10
 RECURRING_MIN_SHARE = 0.25
 RECURRING_MIN_COUNT = 2
+PLAN_ITEMS = 3
+TREND_MIN_KNOWN = 3
+WINRATE_TREND = 20
+TREND_SHARE = 0.1  # ten matches move an average by less than that on their own
 # For these metrics a lower value is better.
 LOWER_IS_BETTER = {"deaths"}
 # Advice that depends on one match's enemy lineup, not a habit to train.
@@ -41,6 +46,16 @@ def _score(match: dict[str, Any]) -> int | None:
     analysis = match.get("analysis") or {}
     value = (analysis.get("headline") or {}).get("score", match.get("score"))
     return int(value) if isinstance(value, (int, float)) else None
+
+
+def _kda_of(matches: list[dict[str, Any]]) -> float | None:
+    """(kills + assists) / deaths over all the games. A mean of each game's own KDA is
+    pulled up by the games with one death: 8.5 for a player who averages 7/4.5/10."""
+    known = [m for m in matches if m.get("kills") is not None and m.get("deaths") is not None]
+    if not known:
+        return None
+    fights = sum(m["kills"] + (m.get("assists") or 0) for m in known)
+    return round(fights / max(1, sum(m["deaths"] for m in known)), 2)
 
 
 def _kda(match: dict[str, Any]) -> float | None:
@@ -84,9 +99,7 @@ def analyze_career(
         "rank_bracket_label": rank_label(bracket * 10 if bracket else None, lang),
         "recurring": _recurring(analyzed, "improve", lang),
         "recurring_strengths": _recurring(analyzed, "strength", lang)[:3],
-        "focus_plan": [item for item in _recurring(analyzed, "improve", lang) if item.get("drill")][
-            :3
-        ],
+        "focus_plan": _plan(_recurring(analyzed, "improve", lang)),
         "self_compare": compare_best_worst(matches, lang),
         "hero_build": hero_build(matches, lang),
         "opponents": opponents(analyzed),
@@ -103,7 +116,7 @@ def _averages(matches: list[dict[str, Any]]) -> dict[str, Any]:
         "kills": _avg([m.get("kills") for m in matches]),
         "deaths": _avg([m.get("deaths") for m in matches]),
         "assists": _avg([m.get("assists") for m in matches]),
-        "kda": _avg([_kda(m) for m in matches]),
+        "kda": _kda_of(matches),
         "gpm": _avg([m.get("gpm") for m in matches]),
         "xpm": _avg([m.get("xpm") for m in matches]),
         "last_hits": _avg([m.get("last_hits") for m in matches]),
@@ -128,10 +141,17 @@ def _trend(matches: list[dict[str, Any]]) -> dict[str, Any]:
     for name, getter in getters.items():
         now = _avg([getter(m) for m in recent])
         before = _avg([getter(m) for m in previous])
-        delta = round(now - before, 1) if now is not None and before is not None else None
+        # Reviewed matches are fewer than the played ones: a score of one or two
+        # says nothing about the ten matches around it.
+        known = [sum(getter(m) is not None for m in side) for side in (recent, previous)]
+        delta = None
+        if now is not None and before is not None and min(known) >= TREND_MIN_KNOWN:
+            delta = round(now - before, 1)
         direction = None
         if delta is not None:
-            threshold = max(1.0, abs(before or 0) * 0.05)
+            threshold = max(1.0, abs(before or 0) * TREND_SHARE)
+            if name == "winrate":  # one game of ten is luck, not a trend
+                threshold = WINRATE_TREND
             direction = "flat" if abs(delta) < threshold else ("up" if delta > 0 else "down")
         better = None
         if direction in {"up", "down"}:
@@ -148,23 +168,29 @@ def _trend(matches: list[dict[str, Any]]) -> dict[str, Any]:
 
 # Enemy heroes met this many times before their record means something.
 OPPONENT_MIN_GAMES = 3
+OPPONENT_EDGE = 15  # points off the player's own win rate
 OPPONENTS_SHOWN = 5
 
 
-def opponents(analyzed: list[dict[str, Any]]) -> dict[str, Any] | None:
+def opponents(
+    analyzed: list[dict[str, Any]], *, against_usual: bool = True
+) -> dict[str, Any] | None:
     """The player's record against each enemy hero (lineups of OpenDota matches):
-    the hardest (lowest win rate) and the easiest, heroes met 3+ times."""
+    the hardest and the easiest, heroes met 3+ times. On Progress only a record that
+    differs from the player's own win rate says something about the hero; the plan of
+    a match (`against_usual=False`) names whoever they lose to."""
     record: dict[int, list[int]] = defaultdict(lambda: [0, 0])
-    lineups = 0
+    lineups = won = 0
     for match in analyzed:
         enemies = (match.get("analysis") or {}).get("enemy_heroes") or []
         if not enemies or match.get("win") is None:
             continue
         lineups += 1
+        won += 1 if match["win"] else 0
         for hero_id in set(enemies):
             record[hero_id][0] += 1
             record[hero_id][1] += 1 if match["win"] else 0
-    rows = [
+    rows: list[dict[str, Any]] = [
         {
             "hero_id": hero_id,
             "hero": hero_name(hero_id),
@@ -178,12 +204,19 @@ def opponents(analyzed: list[dict[str, Any]]) -> dict[str, Any] | None:
     ]
     if not rows:
         return None
-    hard = sorted((r for r in rows if r["winrate"] < 50), key=lambda r: (r["winrate"], -r["games"]))
+    usual = 100 * won / lineups
+    hard_from = usual - OPPONENT_EDGE if against_usual else 49
+    hard = sorted(
+        (r for r in rows if r["winrate"] <= hard_from),
+        key=lambda r: (r["winrate"], -r["games"]),
+    )
     easy = sorted(
-        (r for r in rows if r["winrate"] >= 60), key=lambda r: (-r["winrate"], -r["games"])
+        (r for r in rows if r["winrate"] >= usual + OPPONENT_EDGE),
+        key=lambda r: (-r["winrate"], -r["games"]),
     )
     return {
         "matches": lineups,
+        "winrate": round(usual),
         "min_games": OPPONENT_MIN_GAMES,
         "hard": hard[:OPPONENTS_SHOWN],
         "easy": easy[:3],
@@ -210,7 +243,7 @@ def _heroes(
                 "matches": len(games),
                 "wins": wins,
                 "winrate": round(100 * wins / len(decided)) if decided else None,
-                "kda": _avg([_kda(g) for g in games]),
+                "kda": _kda_of(games),
                 "gpm": _avg([g.get("gpm") for g in games]),
                 "score": _avg([_score(g) for g in games]),
                 # The hero's win rate among all players of the same rank bracket.
@@ -264,7 +297,12 @@ def _recurring(analyzed: list[dict[str, Any]], kind: str, lang: str) -> list[dic
     if not analyzed:
         return []
     counts: Counter[str] = Counter()
-    latest: dict[str, dict[str, Any]] = {}
+    found: dict[str, list[dict[str, Any]]] = {}
+    # How often it comes in the wins and in the losses, and in how many losses it was
+    # the main problem (Home's tip counts the same way).
+    leads: Counter[str] = Counter()
+    shown_in: dict[str, dict[str, Any]] = {}
+    by_result: dict[bool, Counter[str]] = {True: Counter(), False: Counter()}
     for match in analyzed:
         analysis = match["analysis"]
         findings = analysis.get("improvements" if kind == "improve" else "strengths") or []
@@ -272,9 +310,22 @@ def _recurring(analyzed: list[dict[str, Any]], kind: str, lang: str) -> list[dic
         # a set's order changes with every process (string hash seed).
         for finding_id in dict.fromkeys(f["id"] for f in findings):
             counts[finding_id] += 1
-            if finding_id not in latest:
-                latest[finding_id] = next(f for f in findings if f["id"] == finding_id)
+            if match.get("win") is not None:
+                by_result[bool(match["win"])][finding_id] += 1
+            # The newest loss with it is the match to look at, else the newest match.
+            if finding_id not in shown_in or (
+                match.get("win") is False and shown_in[finding_id].get("win") is not False
+            ):
+                shown_in[finding_id] = match
+            found.setdefault(finding_id, []).append(
+                next(f for f in findings if f["id"] == finding_id)
+            )
+        lead = lead_finding(analysis) if kind == "improve" and match.get("win") is False else None
+        if lead:
+            leads[lead["id"]] += 1
     total = len(analyzed)
+    wins = sum(1 for match in analyzed if match.get("win") is True)
+    losses = sum(1 for match in analyzed if match.get("win") is False)
     result = []
     for finding_id, count in counts.most_common():
         share = count / total
@@ -285,7 +336,7 @@ def _recurring(analyzed: list[dict[str, Any]], kind: str, lang: str) -> list[dic
             or finding_id in NOT_RECURRING
         ):
             continue
-        rendered = render_finding(latest[finding_id], lang)
+        rendered = shared_finding(found[finding_id], lang)
         result.append(
             {
                 "id": finding_id,
@@ -297,6 +348,11 @@ def _recurring(analyzed: list[dict[str, Any]], kind: str, lang: str) -> list[dic
                 "count": count,
                 "of": total,
                 "share": round(100 * share),
+                "in_losses": by_result[False][finding_id],
+                "losses": losses,
+                "in_wins": by_result[True][finding_id],
+                "wins": wins,
+                "match_id": shown_in[finding_id].get("match_id"),
                 "text": (
                     f"У {count} з {total} останніх розібраних матчів"
                     if lang == "uk"
@@ -304,7 +360,28 @@ def _recurring(analyzed: list[dict[str, Any]], kind: str, lang: str) -> list[dic
                 ),
             }
         )
+    if kind == "improve":
+        # The main problem of the losses first, then what they have and the wins do not.
+        result.sort(
+            key=lambda row: (
+                -leads[row["id"]],
+                row["in_wins"] / max(wins, 1) - row["in_losses"] / max(losses, 1),
+            )
+        )
     return result
+
+
+def _plan(recurring: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """What to work on: the first problems in order, one part of the game each while
+    there are enough (three farm problems would be the same advice three times)."""
+    items = [item for item in recurring if item.get("drill")]
+    sections: set[Any] = set()
+    first: list[dict[str, Any]] = []
+    rest: list[dict[str, Any]] = []
+    for item in items:
+        (rest if item["section"] in sections else first).append(item)
+        sections.add(item["section"])
+    return (first + rest)[:PLAN_ITEMS]
 
 
 def _streak(decided: list[dict[str, Any]]) -> dict[str, Any] | None:

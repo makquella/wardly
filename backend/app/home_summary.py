@@ -29,16 +29,12 @@ FOCUS_MARKS = 5
 PATTERN_LOSSES = 10
 
 
+def _picked(rendered: dict[str, Any]) -> dict[str, Any]:
+    return {key: rendered.get(key) for key in ("id", "title", "text", "drill")}
+
+
 def _shown(finding: dict[str, Any] | None, lang: str) -> dict[str, Any] | None:
-    if finding is None:
-        return None
-    rendered = render_finding(finding, lang)
-    return {
-        "id": rendered.get("id"),
-        "title": rendered.get("title"),
-        "text": rendered.get("text"),
-        "drill": rendered.get("drill"),
-    }
+    return None if finding is None else _picked(render_finding(finding, lang))
 
 
 def last_match(matches: list[dict[str, Any]], lang: str) -> dict[str, Any] | None:
@@ -70,8 +66,7 @@ def next_tip(
     losses = [m for m in matches if m.get("analysis") and m.get("win") is False]
     pattern = repeated_problem(losses[:PATTERN_LOSSES], lang)
     if pattern and pattern["count"] * 2 >= pattern["of"]:
-        tip = _shown(pattern["finding"], lang) or {}
-        tip["title"] = pattern["title"]
+        tip = _picked(pattern["shown"])
         tip["repeat"] = {"count": pattern["count"], "of": pattern["of"]}
         match = pattern["match"]
     elif last["tip"]:

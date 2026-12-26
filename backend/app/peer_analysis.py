@@ -214,7 +214,8 @@ def career_peers(analyses: list[dict[str, Any]], rank_tier: Any = None) -> dict[
     roles = [b["role"] for b in blocks]
     main_role = max(set(roles), key=roles.count)
     rows = []
-    for key in METRICS:
+    # Not the KDA: a mean of each game's ratio is pulled up by games with one death.
+    for key in (name for name in METRICS if name != "kda"):
         you = _avg([b["me"].get(key) for b in blocks])
         peers = _avg([b["avg"].get(key) for b in blocks])
         if you is None or peers is None:

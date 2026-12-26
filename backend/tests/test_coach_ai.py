@@ -470,7 +470,7 @@ def test_the_coach_hears_about_the_players_focus(client, tmp_path):
     service.ai_jobs.run_pending(until=float("inf"))
     prompt = json.loads(llm.calls[0][-1]["content"])
     assert prompt["player_focus"] == {
-        "problem_the_player_trains": "Death streak",
+        "problem_the_player_trains": "No deaths in a row",
         "this_match": "it happened again",
     }
     assert "player_focus" in llm.calls[0][0]["content"]
@@ -538,8 +538,8 @@ def test_ask_the_coach_about_the_recent_matches(client, tmp_path):
     messages = llm.calls[-1]
     assert "recent matches" in messages[0]["content"]
     facts = json.loads(messages[1]["content"])
-    # Same lineup in every fixture match, won 8 of 12: the easy list.
-    assert facts["recurring_problems"] and facts["enemy_heroes_you_beat_most"]
+    # Same lineup in every fixture match: no enemy hero stands out from the win rate.
+    assert facts["recurring_problems"] and "enemy_heroes_you_beat_most" not in facts
     # Asking wrote no career review (it would spend the player's quota).
     assert service.ai_jobs.pending() == []
     career = client.get("/player/career?lang=uk").json()

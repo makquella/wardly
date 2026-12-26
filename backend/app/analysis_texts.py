@@ -275,12 +275,12 @@ FINDINGS: dict[str, dict[str, dict[str, str]]] = {
         "uk": {
             "title": "Часто помирали від {hero}",
             "text": "{count} з {deaths} смертей — від {hero}.",
-            "drill": "Перед виходом уперед знайдіть {hero} на мапі. Якщо його не видно, лишайтеся на своїй половині.",
+            "drill": "Перед виходом уперед знайдіть {hero} на мапі. Якщо його не видно, фарміть там, де поруч ваша вежа або союзники.",
         },
         "en": {
             "title": "{hero} killed you most",
             "text": "{hero} killed you {count} times out of {deaths}.",
-            "drill": "Find {hero} on the map before stepping forward. While you cannot see them, stay on your half.",
+            "drill": "Find {hero} on the map before stepping forward. While you cannot see them, farm next to your tower or allies.",
         },
     },
     "kp_high": {
@@ -658,12 +658,12 @@ FINDINGS.update(
             "uk": {
                 "title": "Програли лінію за добиваннями",
                 "text": "{lh10} добивань до 10:00 проти {peer_lh10} у {role_label} у цьому матчі ({heroes}).",
-                "drill": "Бийте кріпа, коли вистачить одного удару. Якщо біля хвилі небезпечно, забирайте найближчий лісовий табір, а не стійте без добивань.",
+                "drill": "Тримайте хвилю ближче до своєї вежі: бийте кріпа лише на добивання, тоді хвиля не йде вперед. Якщо біля неї небезпечно, забирайте найближчий лісовий табір.",
             },
             "en": {
                 "title": "Lost the last-hit race",
                 "text": "{lh10} last hits by 10:00 vs {peer_lh10} for the {role_label} of this match ({heroes}).",
-                "drill": "Hit a creep when one attack is enough. If the wave is dangerous, take the nearest jungle camp instead of standing without last hits.",
+                "drill": "Keep the wave near your tower: attack creeps only for the last hit, then it does not push out. If it is dangerous there, take the nearest jungle camp.",
             },
         },
         "peer_deaths_more": {
@@ -739,7 +739,7 @@ SELF_COMPARE = {
         "deaths": "Смертей за матч: {best} у найкращих проти {worst} у найгірших.",
         "lane_deaths": "Смертей на лінії: {best} у найкращих матчах проти {worst} у найгірших.",
         "kill_participation": "Участь у вбивствах: {best} у найкращих матчах проти {worst} у найгірших.",
-        "first_item_t": "Перший великий предмет: {item_best} до {best} у найкращих матчах, {item_worst} до {worst} у найгірших.",
+        "first_item_t": "Перший великий предмет: {item_best} о {best} у найкращих матчах, {item_worst} о {worst} у найгірших.",
     },
     "en": {
         "lh_10": "By 10:00 you have {best} last hits in your best games and {worst} in your worst.",
@@ -747,22 +747,18 @@ SELF_COMPARE = {
         "deaths": "Deaths per game: {best} in your best games against {worst} in your worst.",
         "lane_deaths": "Lane deaths: {best} in your best games against {worst} in your worst.",
         "kill_participation": "Kill participation: {best} in your best games against {worst} in your worst.",
-        "first_item_t": "First big item: {item_best} by {best} in your best games, {item_worst} by {worst} in your worst.",
+        "first_item_t": "First big item: {item_best} at {best} in your best games, {item_worst} at {worst} in your worst.",
     },
 }
 
 # The player's own build on a hero (hero_build.py): one line per clear gap.
 HERO_BUILD = {
     "uk": {
-        "timing": "{item} у перемогах у вас до {win}, у поразках — до {loss}.",
-        "with_better": "З {item} ви виграєте {winrate}% ({games_text}), без нього — {without}% ({without_text}).",
-        "without_better": "З {item} у вас {winrate}% перемог ({games_text}), без нього — {without}% ({without_text}): перевірте, коли він потрібен.",
+        "timing": "{item} у перемогах у вас о {win}, у поразках о {loss}.",
         "first": "Перший великий предмет у перемогах — частіше {win}, у поразках — {loss}.",
     },
     "en": {
-        "timing": "{item} comes by {win} in your wins and by {loss} in your losses.",
-        "with_better": "With {item} you win {winrate}% ({games_text}), without it {without}% ({without_text}).",
-        "without_better": "With {item} you win {winrate}% ({games_text}), without it {without}% ({without_text}): check when you need it.",
+        "timing": "{item} comes at {win} in your wins and at {loss} in your losses.",
         "first": "Your first big item in wins is most often {win}, in losses {loss}.",
     },
 }
