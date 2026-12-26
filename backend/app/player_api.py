@@ -194,6 +194,7 @@ def player_matches(
     result: str | None = None,
     sort: str | None = None,
     order: str | None = None,
+    lang: str = "en",
 ) -> dict[str, Any]:
     """`hero_id` and `result` (win | loss) filter the table; `sort` (date | score |
     gpm | lh_10 | duration | kda) and `order` (asc | desc) order it."""
@@ -207,6 +208,7 @@ def player_matches(
         win=win,
         sort=key if key in MATCH_SORTS else "date",
         ascending=str(order or "").lower() == "asc",
+        lang=lang,
     )
 
 

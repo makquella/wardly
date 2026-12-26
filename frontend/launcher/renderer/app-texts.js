@@ -70,6 +70,7 @@
           copied: "Copied"
         },
         matchTitle: "Current match",
+        matchLive: "In a match now",
         coverageSafety: "The full advice is for 64 heroes (carries, mids, offlaners and supports); on this hero the coach gives survival advice, map timers and role tips.",
         coverageSupport: "Support advice: your own saves, fights and objectives, stacks, pulls, wards and save items. No farm or item advice: the gold goes to your cores.",
         statHero: "Hero",
@@ -268,13 +269,6 @@
         settingsSearch: "Find a setting",
         settingsSearchEmpty: "Nothing found. Try another word, for example “voice”, “size” or “key”.",
         settingsSearchClear: "Show all settings",
-        zoneNow: "Now",
-        zoneNowHint: "The current match and the advice it got",
-        zoneHistory: "Last matches",
-        zoneHistoryHint: "Open one for its review",
-        zoneWeek: "Your week",
-        zoneWeekHint: "The last seven days against the seven before",
-        zoneAllMatches: "All matches",
         zoneGame: "In the game",
         zoneGameHint: "What you see and hear during a match",
         zoneData: "After the match",
@@ -406,7 +400,6 @@
             }
           }
         },
-        summaryTitle: "Summary",
         sessionTitle: "Your evening",
         sessionHide: "Hide",
         tourTitle: "How to use Wardly",
@@ -671,6 +664,7 @@
           copied: "Скопійовано"
         },
         matchTitle: "Поточний матч",
+        matchLive: "Зараз у грі",
         coverageSafety: "Повні підказки — для 64 героїв (керрі, мід, хардлайн, саппорти); на цьому герої тренер підказує щодо виживання, таймерів мапи й ролі.",
         coverageSupport: "Поради саппорта: власні порятунки, бійки й цілі, стаки, пули, варди й рятівні предмети. Без порад щодо фарму й предметів — золото дістається корам.",
         statHero: "Герой",
@@ -869,13 +863,6 @@
         settingsSearch: "Знайти налаштування",
         settingsSearchEmpty: "Нічого не знайшлося. Спробуйте інше слово, наприклад «голос», «розмір» або «ключ».",
         settingsSearchClear: "Показати всі налаштування",
-        zoneNow: "Зараз",
-        zoneNowHint: "Поточний матч і підказки в ньому",
-        zoneHistory: "Останні матчі",
-        zoneHistoryHint: "Відкрийте матч, щоб побачити розбір",
-        zoneWeek: "Ваш тиждень",
-        zoneWeekHint: "Останні сім днів проти семи до них",
-        zoneAllMatches: "Усі матчі",
         zoneGame: "У грі",
         zoneGameHint: "Що ви бачите й чуєте під час матчу",
         zoneData: "Після матчу",
@@ -1007,7 +994,6 @@
             }
           }
         },
-        summaryTitle: "Зведення",
         sessionTitle: "Підсумок вечора",
         sessionHide: "Сховати",
         tourTitle: "Як користуватися Wardly",

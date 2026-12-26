@@ -72,7 +72,9 @@ test("the walk to a moment is the minute before it, a stall shows all of it", ()
 });
 
 test("the verdict leads with a stretch of the match and names what it cost", () => {
+  // `lead` is the backend's choice, shared with Home and the match list.
   const analysis = {
+    lead: "farm_stall",
     focus: ["peer_gpm_behind", "farm_stall"],
     improvements: [
       { id: "peer_gpm_behind", params: {} },
@@ -83,7 +85,7 @@ test("the verdict leads with a stretch of the match and names what it cost", () 
   const main = story.verdict(analysis);
   assert.deepEqual([main.finding.id, main.from, main.to, main.behind], ["farm_stall", 120, 240, 10]);
   // Without such a stretch the first thing to change leads; a clean match has none.
-  assert.equal(story.verdict({ ...analysis, focus: ["peer_gpm_behind"] }).from, null);
+  assert.equal(story.verdict({ ...analysis, lead: "peer_gpm_behind", focus: ["peer_gpm_behind"] }).from, null);
   assert.equal(story.verdict({ focus: [], improvements: [] }), null);
 });
 

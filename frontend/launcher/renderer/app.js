@@ -1478,6 +1478,11 @@ function renderStatusLine(status) {
   els.status.dataset.state = line.state;
   els.statusTitle.textContent = line.title;
   els.statusHint.textContent = line.hint || "";
+  // During a match the card below shows the hero and the clock; a warning stays a line.
+  const inMatch = line.state === "ok" && Boolean((status.live || {}).inMatch);
+  els.status.classList.toggle("is-live", inMatch);
+  document.getElementById("match-heading").textContent = tr(inMatch ? "matchLive" : "matchTitle");
+  document.getElementById("live-hint").textContent = inMatch ? line.hint || "" : "";
   statusAction = line.action || null;
   els.statusAction.classList.toggle("hidden", !statusAction);
   if (statusAction) {

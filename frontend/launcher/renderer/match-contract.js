@@ -107,6 +107,7 @@
    * @property {boolean} has_timeline
    * @property {string[]|null} [items]
    * @property {string|null} [note]
+   * @property {{id: string, title: string|null, text: string|null, from: number|null, to: number|null}|null} [main] The problem its review names first.
    */
 
   /**

@@ -15,8 +15,8 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any
 
-from app.analysis_texts import render_finding
-from app.focus_goal import NOT_FOCUSABLE, focus_summary
+from app.analysis_texts import lead_finding, render_finding
+from app.focus_goal import GENERAL_TITLES, NOT_FOCUSABLE, focus_summary
 
 WEEK_SECONDS = 7 * 24 * 3600
 PLAN_MATCHES = 3
@@ -28,6 +28,43 @@ TOP_HEROES = 3
 
 def _scores(rows: list[dict[str, Any]]) -> list[float]:
     return [float(r["score"]) for r in rows if isinstance(r.get("score"), (int, float))]
+
+
+def repeated_problem(matches: list[dict[str, Any]], lang: str) -> dict[str, Any] | None:
+    """The problem that most often comes first in the reviews of `matches` (newest
+    first), or None when none repeats. Counted by the lead finding, so it agrees
+    with the line under each match in the list, and out of the reviewed matches
+    only. `finding` and `match` are its newest case."""
+    reviewed = [m for m in matches if m.get("analysis")]
+    counts: Counter[str] = Counter()
+    latest: dict[str, tuple[dict[str, Any], dict[str, Any]]] = {}
+    for match in reviewed:
+        finding = lead_finding(match["analysis"])
+        if finding is None or finding["id"] in NOT_A_HABIT:
+            continue
+        counts[finding["id"]] += 1
+        latest.setdefault(finding["id"], (finding, match))
+    if not counts:
+        return None
+    finding_id, count = counts.most_common(1)[0]
+    if count < MIN_REPEATS:
+        return None
+    finding, match = latest[finding_id]
+    # A title that names one match's hero or item would be wrong for the others.
+    general = GENERAL_TITLES.get(finding_id)
+    title = (
+        general["uk" if lang == "uk" else "en"]
+        if general
+        else render_finding(finding, lang).get("title")
+    )
+    return {
+        "id": finding_id,
+        "title": title,
+        "count": count,
+        "of": len(reviewed),
+        "finding": finding,
+        "match": match,
+    }
 
 
 def weekly_summary(
@@ -105,25 +142,9 @@ def weekly_summary(
     summary["heroes"] = sorted(heroes.values(), key=lambda h: (-h["games"], -h["wins"]))[
         :TOP_HEROES
     ]
-    counts: Counter[str] = Counter()
-    latest: dict[str, dict[str, Any]] = {}
-    for match in week:  # newest first: `latest` keeps the newest wording
-        findings = (match.get("analysis") or {}).get("improvements") or []
-        for finding in {f["id"]: f for f in reversed(findings)}.values():
-            if finding["id"] in NOT_A_HABIT:
-                continue
-            counts[finding["id"]] += 1
-            latest.setdefault(finding["id"], finding)
-    repeated = [(fid, n) for fid, n in counts.most_common() if n >= MIN_REPEATS and fid in latest]
-    if repeated:
-        finding_id, count = repeated[0]
-        rendered = render_finding(latest[finding_id], lang)
-        summary["top_problem"] = {
-            "id": finding_id,
-            "title": rendered.get("title"),
-            "count": count,
-            "of": len(week),
-        }
+    problem = repeated_problem(week, lang)
+    if problem:
+        summary["top_problem"] = {key: problem[key] for key in ("id", "title", "count", "of")}
     if focus is not None:
         plan = focus_summary(focus, matches, lang)
         last = plan["results"][-PLAN_MATCHES:]

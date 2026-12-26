@@ -18,19 +18,16 @@ again after one more match.
 
 from __future__ import annotations
 
-from collections import Counter
 from typing import Any
 
-from app.analysis_texts import render_finding
 from app.focus_goal import focus_summary
-from app.weekly_summary import NOT_A_HABIT
+from app.weekly_summary import repeated_problem
 
 SESSION_CHAIN_GAP = 3 * 3600  # between the starts of two games of one sitting
 SESSION_RECENT = 12 * 3600  # since the end of its last game
 SESSION_MIN_GAMES = 2
 USUAL_MATCHES = 20
 USUAL_MIN = 5
-MIN_REPEATS = 2
 SITE = "https://luhovyimvp.dev/"
 
 
@@ -181,24 +178,9 @@ def session_summary(
             "score": best["score"],
             "win": best.get("win"),
         }
-    counts: Counter[str] = Counter()
-    latest: dict[str, dict[str, Any]] = {}
-    for match in games:  # newest first: `latest` keeps the newest wording
-        findings = (match.get("analysis") or {}).get("improvements") or []
-        for finding in {f["id"]: f for f in reversed(findings)}.values():
-            if finding["id"] in NOT_A_HABIT:
-                continue
-            counts[finding["id"]] += 1
-            latest.setdefault(finding["id"], finding)
-    repeated = [(fid, n) for fid, n in counts.most_common() if n >= MIN_REPEATS]
-    if repeated:
-        finding_id, count = repeated[0]
-        summary["top_problem"] = {
-            "id": finding_id,
-            "title": render_finding(latest[finding_id], lang).get("title"),
-            "count": count,
-            "of": len(games),
-        }
+    problem = repeated_problem(games, lang)
+    if problem:
+        summary["top_problem"] = {key: problem[key] for key in ("id", "title", "count", "of")}
     if focus is not None:
         plan = focus_summary(focus, games, lang)
         if plan["results"]:

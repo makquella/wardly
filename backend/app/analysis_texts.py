@@ -979,6 +979,38 @@ def render_finding(finding: dict[str, Any], lang: str) -> dict[str, Any]:
     return rendered
 
 
+# A stretch of the game says where the match was lost: it leads the review.
+STRETCH_FINDINGS = ("farm_stall", "death_streak")
+
+
+def lead_finding(analysis: dict[str, Any]) -> dict[str, Any] | None:
+    """The one problem to name first: the review's verdict, Home and the match list."""
+    improvements = {f.get("id"): f for f in analysis.get("improvements") or []}
+    focus = [name for name in analysis.get("focus") or list(improvements) if name in improvements]
+    lead = next((name for name in focus if name in STRETCH_FINDINGS), focus[0] if focus else None)
+    return improvements[lead] if lead else None
+
+
+def finding_line(finding: dict[str, Any], lang: str) -> dict[str, Any]:
+    """A finding in one table row: its title, the sentence for the tooltip and the
+    stretch of the match it covers (seconds; None when it is about all of it)."""
+    shown = render_finding(finding, lang)
+    params = finding.get("params") or {}
+    # A farm stall counts minutes, a death streak seconds.
+    unit = {"farm_stall": 60, "death_streak": 1}.get(finding["id"])
+    start, end = params.get("from"), params.get("to")
+    stretch = None
+    if unit is not None and start is not None and end is not None:
+        stretch = (start * unit, end * unit)
+    return {
+        "id": finding["id"],
+        "title": shown.get("title"),
+        "text": shown.get("text"),
+        "from": stretch[0] if stretch else None,
+        "to": stretch[1] if stretch else None,
+    }
+
+
 def render_analysis(analysis: dict[str, Any], lang: str) -> dict[str, Any]:
     """Copy of a stored analysis with titles/texts in `lang` (uk or en)."""
     lang = "uk" if lang == "uk" else "en"
@@ -986,6 +1018,8 @@ def render_analysis(analysis: dict[str, Any], lang: str) -> dict[str, Any]:
     rendered["lang"] = lang
     rendered["strengths"] = [render_finding(f, lang) for f in analysis.get("strengths") or []]
     rendered["improvements"] = [render_finding(f, lang) for f in analysis.get("improvements") or []]
+    lead = lead_finding(analysis)
+    rendered["lead"] = lead["id"] if lead else None
     rendered["role_label"] = ROLES.get(analysis.get("role", ""), {}).get(lang)
     peers = analysis.get("peers")
     if peers:

@@ -1382,22 +1382,6 @@ span.setup-mark {
   background: var(--warn);
 }
 
-.goals-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  margin: 0 0 var(--sp-3);
-}
-
-.goal-chip[data-met="true"] {
-  border-color: var(--ok);
-  color: var(--text);
-}
-
-.goal-chip .goal-count {
-  color: var(--text);
-}
-
 /* Link account */
 .link-head {
   display: flex;
@@ -1543,21 +1527,6 @@ span.setup-mark {
   margin-left: auto;
 }
 
-/* Player bar */
-.player-bar {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  padding: var(--sp-3) var(--sp-4);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface-1);
-}
-
-.player-bar-wrap > * + * {
-  margin-top: var(--sp-2);
-}
-
 /* Saved profiles: two people on one computer (matches.js profilesRow). */
 .profiles {
   padding: var(--sp-2) var(--sp-3);
@@ -1647,30 +1616,12 @@ span.setup-mark {
   font-weight: var(--fw-semibold);
 }
 
-.player-info {
-  flex: 1;
-  min-width: 0;
-}
-
 .player-name {
   overflow: hidden;
   font-size: var(--fs-14);
   font-weight: var(--fw-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.player-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  color: var(--text-3);
-  font-size: var(--fs-12);
-}
-
-.player-actions {
-  display: flex;
-  gap: var(--sp-1);
 }
 
 /* Tables */
@@ -1767,17 +1718,6 @@ span.setup-mark {
   border-radius: var(--r-sm);
   background: var(--surface-2);
   opacity: 0.5;
-}
-
-/* A rare long date may take two lines: the items fit at the window's
-   default 1280 px without a sideways scroll. */
-.table td.when-col {
-  white-space: normal;
-}
-
-/* The pill's colour says win or loss; in the table its dot is room for the items. */
-.table .result[data-tone] .dot {
-  display: none;
 }
 
 /* The default 1280 px window: a size smaller, so the row fits. */
@@ -2270,23 +2210,6 @@ span.setup-mark {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-}
-
-.art-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--result, var(--cream)) 14%, transparent), transparent 60%);
-  pointer-events: none;
-}
-
-.art-card[data-result="win"] {
-  --result: var(--ok);
-}
-
-.art-card[data-result="loss"] {
-  --result: var(--error);
 }
 
 .art-card > .dota-hero-art {
@@ -3772,7 +3695,6 @@ span.setup-mark {
   .service,
   .tabs,
   .no-print,
-  .art-card::before,
   button,
   input,
   select,
@@ -4514,152 +4436,6 @@ kbd {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.summary-card {
-  margin-bottom: var(--sp-4);
-}
-.summary-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: var(--sp-4);
-}
-.summary-last {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-  width: 100%;
-  padding: var(--sp-3);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--border-strong);
-  border-radius: var(--r-md);
-  background: var(--surface-2);
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
-}
-.summary-last[data-result="win"] {
-  border-left-color: var(--ok);
-}
-.summary-last[data-result="loss"] {
-  border-left-color: var(--error);
-}
-.summary-last:hover {
-  background: var(--surface-hover);
-}
-.summary-last:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.summary-last-head {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-}
-.summary-last-text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.summary-label {
-  margin: 0;
-  color: var(--text-3);
-  font-size: var(--fs-12);
-}
-/* The result tag goes under a long name in a narrow column instead of over
-   the score ring. */
-.summary-hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px var(--sp-2);
-  min-width: 0;
-  font-size: var(--fs-16);
-  font-weight: var(--fw-semibold);
-}
-.result-tag {
-  padding: 1px var(--sp-2);
-  border-radius: var(--r-sm);
-  background: var(--surface-1);
-  color: var(--text-2);
-  font-size: var(--fs-12);
-  font-weight: var(--fw-medium);
-}
-.result-tag.result-win {
-  color: var(--ok);
-}
-.result-tag.result-loss {
-  color: var(--error);
-}
-.summary-tip {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-top: var(--sp-3);
-  border-top: 1px solid var(--border);
-}
-.summary-tip-label {
-  color: var(--text-3);
-  font-size: var(--fs-12);
-}
-.summary-tip-title {
-  font-size: var(--fs-14);
-  font-weight: var(--fw-medium);
-}
-.summary-open {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  color: var(--accent);
-  font-size: var(--fs-13);
-  font-weight: var(--fw-medium);
-}
-.summary-side {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-  min-width: 0;
-}
-.summary-block {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-}
-.summary-value {
-  margin: 0;
-  font-size: var(--fs-14);
-  font-weight: var(--fw-medium);
-}
-.summary-block .goals-line,
-.summary-block .tilt-line {
-  margin: 0;
-}
-.summary-block .goals-line {
-  flex-direction: column;
-  flex-wrap: nowrap;
-  gap: var(--sp-1);
-}
-.summary-block .goal-chip {
-  justify-content: flex-start;
-  width: 100%;
-  border-radius: var(--r-md);
-}
-.summary-block .goal-chip > span:not(.goal-count) {
-  flex: 1;
-  min-width: 0;
-}
-.summary-block .goal-count {
-  flex: none;
-  white-space: nowrap;
-}
-@media (max-width: 720px) {
-  .summary-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* Home: «Підсумок вечора», the latest sitting (shown once Dota is closed). */
 .session-card {
   margin-bottom: var(--sp-3);
@@ -4739,20 +4515,9 @@ kbd {
   gap: var(--sp-1);
 }
 
-.week-plan-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  margin-bottom: var(--sp-1);
-}
-
 .goal-mark[data-met="none"] {
   border: 1px dashed var(--border-strong);
   background: transparent;
-}
-
-.week-plan .goal-mark {
-  cursor: default;
 }
 
 /* Wide window: the brand, the tabs and the service status become a side
@@ -4912,39 +4677,9 @@ kbd {
   min-width: 0;
 }
 
-.col > .summary-card {
-  margin: 0;
-}
-
-/* Home while Dota runs: the current match first (after the first-run
-   checklist), the last match's summary under it. */
-#setup-card {
-  order: -2;
-}
-
-#now-zone {
-  order: -1;
-}
-
-/* Under «Now» the summary is the past: the room between zones, not cards. */
-.col-main:has(> #now-zone:not(.hidden)) > .summary-card {
-  margin-top: var(--sp-5);
-}
-
 /* A zone heading after a lone card (Home: «Now» under the summary) needs the
    room a zone gets after another zone, not the gap between two cards. */
 .col > .card:not(.hidden) + .zone {
-  margin-top: var(--sp-5);
-}
-
-/* «Now» follows the summary in the markup but is drawn first: no room above
-   it, so its heading lines up with «Last matches» — unless the checklist is
-   drawn above it. */
-.col-main > #now-zone {
-  margin-top: 0;
-}
-
-.col-main:has(> #setup-card:not(.hidden)) > #now-zone {
   margin-top: var(--sp-5);
 }
 
@@ -4998,99 +4733,6 @@ kbd {
   .settings-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
-}
-
-/* Match table: a result stripe on each row, the score as a ring and letter. */
-/* A stripe shorter than the row, so the stripes of two rows never join. */
-tr.row-link > td:first-child {
-  --stripe: var(--idle);
-  background-image: linear-gradient(var(--stripe), var(--stripe));
-  background-position: left center;
-  background-repeat: no-repeat;
-  background-size: 3px calc(100% - 8px);
-}
-
-tr.row-link[data-result="win"] > td:first-child {
-  --stripe: var(--ok);
-}
-
-tr.row-link[data-result="loss"] > td:first-child {
-  --stripe: var(--error);
-}
-
-.score-cell {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-}
-
-.score-cell .score-ring {
-  width: 30px;
-  height: 30px;
-}
-
-.score-cell .score-ring-value {
-  font-size: 11px;
-}
-
-/* «Останні матчі» on Home. */
-.recent-list {
-  display: grid;
-  gap: var(--sp-1);
-  margin: 0;
-  padding: var(--sp-2);
-  list-style: none;
-}
-
-.recent-item {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  width: 100%;
-  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-2);
-  border: 0;
-  border-left: 3px solid var(--idle);
-  border-radius: var(--r-md);
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease);
-}
-
-.recent-item[data-result="win"] {
-  border-left-color: var(--ok);
-}
-
-.recent-item[data-result="loss"] {
-  border-left-color: var(--error);
-}
-
-.recent-item:hover {
-  background: var(--surface-2);
-}
-
-.recent-item:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-.recent-text {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-}
-
-.recent-hero {
-  overflow: hidden;
-  font-weight: var(--fw-semibold);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.recent-facts {
-  font-size: var(--fs-12);
 }
 
 /* Score ring: the review's 0–100 as an arc in the grade's tone. */
@@ -5231,10 +4873,6 @@ tr.row-link[data-result="loss"] > td:first-child {
   font-size: var(--fs-13);
 }
 
-.zone-head .zone-extra {
-  margin-left: auto;
-}
-
 .zone > :empty {
   display: none;
 }
@@ -5281,29 +4919,9 @@ tr.row-link[data-result="loss"] > td:first-child {
   }
 }
 
-/* «Ваш тиждень»: the score of every match under the tiles. */
-.week-chart-title {
-  margin: var(--sp-5) 0 var(--sp-1);
-}
-
-.week-chart {
-  min-height: 132px;
-}
-
 /* The App card sits alone under the «Застосунок» zone heading: no second title. */
 #app-card > .card-head {
   display: none;
-}
-
-/* A zone heading with a button: the hint goes under the title, the button
-   stays on the title's line. */
-.zone-head:has(> .zone-extra) .zone-hint {
-  flex-basis: 100%;
-  order: 3;
-}
-
-.zone-head .zone-extra {
-  flex: none;
 }
 
 /* The page's buttons stay on one line next to the title (Chrome measures a
@@ -5333,8 +4951,7 @@ tr.row-link[data-result="loss"] > td:first-child {
 }
 
 @media print {
-  .tilt-line,
-  .goals-line {
+  .tilt-line {
     display: none;
   }
 }
@@ -6055,40 +5672,18 @@ tr.row-link[data-result="loss"] > td:first-child {
 
 /* The current match on Home: the hero's art behind the hero, clock and stage. */
 #match-card.art-card > .dota-hero-art {
+  right: -40px;
   width: 300px;
   height: 100%;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 50%);
   mask-image: linear-gradient(to right, transparent 0%, #000 50%);
 }
 
-/* The facts keep clear of the art. */
-#match-card.art-card #match-body {
-  padding-right: 230px;
-}
-
 #match-card.art-card .stat dd {
   white-space: normal;
 }
 
-#match-card.art-card .stats {
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  column-gap: var(--sp-10);
-  row-gap: var(--sp-4);
-}
-
-@media (max-width: 720px) {
-  #match-card.art-card #match-body {
-    padding-right: var(--sp-5);
-  }
-}
-
 #match-card.art-card #stat-clock {
-  font-family: var(--display);
-  font-size: var(--fs-28);
-  font-weight: 700;
-}
-
-.summary-last .summary-hero {
   font-family: var(--display);
   font-weight: 700;
 }
@@ -6246,12 +5841,6 @@ tr.row-link[data-result="loss"] > td:first-child {
   max-width: 340px;
   height: 30px;
   font-size: var(--fs-13);
-}
-
-.hero-note-cell {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
 }
 
 .row-note {
@@ -6496,19 +6085,6 @@ tr.row-link[data-result="loss"] > td:first-child {
   .setting.flash {
     animation: none;
   }
-}
-
-/* Home's last matches: the note's icon after the hero (0.53). */
-.recent-hero {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-}
-
-.recent-hero > span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* «Автоматичні копії»: the list of copies under the switch (renderBackups). */

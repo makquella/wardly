@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../assets/ui/tokens.css" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./review.css" />
+    <link rel="stylesheet" href="./home.css" />
   </head>
   <body data-loading="true">
     <main class="page">
@@ -59,9 +60,8 @@
         </button>
       </section>
 
-      <!-- Wide window: what is happening now on the left, the history on the right. -->
-      <div class="home-grid">
-        <div class="col col-main">
+      <!-- First run: the checklist and what the player gets. -->
+      <div class="home-start">
           <!-- First run: what is set up and what is left (hidden when done or dismissed). -->
           <section class="card setup hidden" id="setup-card" aria-labelledby="setup-heading">
             <header class="card-head">
@@ -75,17 +75,21 @@
             <div class="setup-progress" aria-hidden="true"><span id="setup-bar"></span></div>
             <ol class="setup-steps" id="setup-steps"></ol>
           </section>
-          <!-- One summary: the last match with its main tip, the day, the goals, the focus. -->
-          <section class="card summary-card hidden" id="summary-card" aria-labelledby="summary-heading">
-            <h2 class="visually-hidden" id="summary-heading" data-i18n="summaryTitle">Summary</h2>
-            <div class="card-body" id="summary-body"></div>
+          <!-- First run: what the player gets, a real advice card (the tour's picture). -->
+          <section class="card setup-preview hidden" id="setup-preview" aria-labelledby="setup-preview-heading">
+            <header class="card-head">
+              <i data-icon="monitor"></i>
+              <h2 id="setup-preview-heading" data-i18n="setupPreviewTitle">What you will see in game</h2>
+            </header>
+            <div class="card-body">
+              <img class="setup-preview-img" id="setup-preview-img" alt="" />
+              <p class="muted small" data-i18n="setupPreviewText">Advice appears over the game when it matters, and after the match the coach writes a review with a score and one thing to fix.</p>
+            </div>
           </section>
-          <!-- While Dota runs: the current match and the advice it got. -->
-          <section class="zone" id="now-zone" aria-labelledby="zone-now">
-          <header class="zone-head">
-            <h2 class="zone-title" id="zone-now" data-i18n="zoneNow">Now</h2>
-            <p class="zone-hint" data-i18n="zoneNowHint">The current match and the advice it got</p>
-          </header>
+      </div>
+
+      <!-- While Dota runs: the current match and the advice it got. -->
+      <section class="home-now" id="now-zone" aria-labelledby="match-heading">
         <!-- Current match -->
         <section class="card" id="match-card" aria-labelledby="match-heading">
           <header class="card-head">
@@ -111,6 +115,7 @@
                 <dd id="stat-data"><span class="skeleton skeleton-line w-50"></span></dd>
               </div>
             </dl>
+            <p id="live-hint"></p>
             <p class="note coverage-note hidden" id="coverage-note"></p>
             <p class="note role-note hidden" id="role-note"></p>
             <div class="note role-mismatch hidden" id="role-mismatch">
@@ -144,30 +149,20 @@
             </div>
           </div>
         </section>
-          </section>
-          <section class="zone" aria-labelledby="zone-week">
-          <header class="zone-head">
-            <h2 class="zone-title" id="zone-week" data-i18n="zoneWeek">Your week</h2>
-            <p class="zone-hint" data-i18n="zoneWeekHint">The last seven days against the seven before</p>
-          </header>
-          <!-- The last seven days: games, score against the week before, best match, focus plan. -->
-          <section class="card week-card hidden" id="week-card" aria-labelledby="zone-week">
-            <div class="card-body" id="week-body"></div>
-          </section>
-          </section>
+      </section>
+
+      <!-- The next game: what to do in it, why, and how the chosen goal goes (home-view.js). -->
+      <section class="card next-card hidden" id="summary-card"></section>
+
+      <!-- Last hits, gold and deaths in the wins and in the losses. -->
+      <section class="card hidden" id="form-card"></section>
+
+      <!-- Wide window: the last matches on the left, the day, the week and the notices on the right. -->
+      <div class="home-grid">
+        <div class="col col-main">
+          <section class="card recent-card hidden" id="recent-card"></section>
         </div>
         <div class="col col-side">
-          <!-- First run: what the player gets, a real advice card (the tour's picture). -->
-          <section class="card setup-preview hidden" id="setup-preview" aria-labelledby="setup-preview-heading">
-            <header class="card-head">
-              <i data-icon="monitor"></i>
-              <h2 id="setup-preview-heading" data-i18n="setupPreviewTitle">What you will see in game</h2>
-            </header>
-            <div class="card-body">
-              <img class="setup-preview-img" id="setup-preview-img" alt="" />
-              <p class="muted small" data-i18n="setupPreviewText">Advice appears over the game when it matters, and after the match the coach writes a review with a score and one thing to fix.</p>
-            </div>
-          </section>
           <!-- «Підсумок вечора»: the latest sitting of 2+ games, shown once Dota is closed. -->
           <section class="card session-card hidden" id="session-card" aria-labelledby="session-heading">
             <header class="card-head">
@@ -190,6 +185,7 @@
               <button id="whats-new-dismiss" class="btn btn-sm" type="button" data-i18n="whatsNewOk">Got it</button>
             </div>
           </section>
+          <section class="card home-side hidden" id="week-card"></section>
           <!-- After a few matches played with the app: send the site to a friend. -->
           <!-- Asked once (main.js statsAsked): the opt-in anonymous statistics of Settings → App. -->
           <section class="card invite-card hidden" id="stats-ask-card" aria-labelledby="stats-ask-heading">
@@ -219,22 +215,10 @@
               </div>
             </div>
           </section>
-          <section class="zone" aria-labelledby="zone-history">
-          <header class="zone-head">
-            <h2 class="zone-title" id="zone-history" data-i18n="zoneHistory">Last matches</h2>
-            <p class="zone-hint" data-i18n="zoneHistoryHint">Open one for its review</p>
-            <button type="button" class="btn btn-ghost btn-sm zone-extra" id="zone-all-matches"><span data-i18n="zoneAllMatches">All matches</span><i data-icon="chevron-right"></i></button>
-          </header>
-          <!-- The last matches, newest first: hero, result, score (opens the review). -->
-          <section class="card recent-card hidden" id="recent-card" aria-labelledby="zone-history">
-            <ul class="recent-list" id="recent-list"></ul>
-          </section>
-          </section>
         </div>
       </div>
       </div>
 
-      <!-- Settings: overlay, advice, app, and the developer tools. -->
       <div class="view hidden" id="view-settings" role="tabpanel" aria-labelledby="tab-settings">
       <header class="page-head">
         <div class="page-head-text">
@@ -850,6 +834,7 @@
     <script src="./career-requests.js"></script>
     <script src="./player-status-requests.js"></script>
     <script src="./profile-requests.js"></script>
+    <script src="./home-view.js"></script>
     <script src="./match-story.js"></script>
     <script src="./match-detail.js"></script>
     <script src="./matches.js"></script>

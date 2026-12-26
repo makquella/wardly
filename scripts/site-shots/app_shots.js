@@ -52,13 +52,13 @@ const CARD_SIZE = { width: 720, height: 620 };
 
 const ADVICE = {
   uk: [
-    ["Надолужуйте фарм: добивань до 18-ї хвилини — 98, добрий темп — 120+.", "medium", "18:01"],
+    ["Надолужуйте фарм: добивань до 18-ї хвилини — 74, добрий темп — 102+.", "medium", "18:01"],
     ["Тримайте сувій телепортації в слоті: купіть його зараз, кур'єр принесе.", "medium", "15:12"],
     ["Ідіть із хвилі зараз і відновіть HP, перш ніж повернутися.", "high", "12:34"],
     ["Купіть частини наступного предмета на 1800 золота зараз — заберете їх біля фонтана.", "medium", "9:40"]
   ],
   en: [
-    ["Recover farm: 98 last hits at minute 18, a good pace is 120+.", "medium", "18:01"],
+    ["Recover farm: 74 last hits at minute 18, a good pace is 102+.", "medium", "18:01"],
     ["Keep a TP scroll in its slot: buy one now, the courier can bring it.", "medium", "15:12"],
     ["Leave the wave now and reset HP before rejoining.", "high", "12:34"],
     ["Buy parts of your next item now with your 1800 gold: they wait for you at the fountain.", "medium", "9:40"]
@@ -118,7 +118,7 @@ function playerRequest(lang, op, args = {}) {
     case "status":
       return "/player";
     case "matches":
-      return `/player/matches?limit=${args.limit || 30}&offset=${args.offset || 0}${hero}${args.result ? `&result=${args.result}` : ""}${args.sort ? `&sort=${args.sort}` : ""}${args.order ? `&order=${args.order}` : ""}`;
+      return `/player/matches?lang=${lang}&limit=${args.limit || 30}&offset=${args.offset || 0}${hero}${args.result ? `&result=${args.result}` : ""}${args.sort ? `&sort=${args.sort}` : ""}${args.order ? `&order=${args.order}` : ""}`;
     case "match":
       return `/player/matches/${args.matchId || args.id}?lang=${lang}`;
     case "career":

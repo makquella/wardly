@@ -47,7 +47,7 @@ from app import (
     review_basis,
     stratz_builds,
 )
-from app.analysis_texts import rank_label, render_analysis
+from app.analysis_texts import finding_line, lead_finding, rank_label, render_analysis
 from app.ask_runs import AskRuns
 from app.auto_backup import AutoBackups
 from app.career_analysis import NOT_RECURRING, analyze_career
@@ -1186,6 +1186,7 @@ class PlayerService:
         win: bool | None = None,
         sort: str = "date",
         ascending: bool = False,
+        lang: str = "en",
     ) -> dict[str, Any]:
         """The match table; hero_id / win filter it (totals and stats follow the
         filter), sort / ascending order it (newest first by default)."""
@@ -1202,6 +1203,11 @@ class PlayerService:
             ascending=ascending,
         )
         self._backfill_items(primary, rows)
+        found = self.store.match_findings(primary, [row["match_id"] for row in rows])
+        for row in rows:
+            # What to fix in it, named as its review names it.
+            lead = lead_finding(found.get(row["match_id"]) or {})
+            row["main"] = finding_line(lead, lang) if lead else None
         return {
             "linked": True,
             "items": rows,

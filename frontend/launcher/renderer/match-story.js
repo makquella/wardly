@@ -100,15 +100,15 @@
   }
 
   /** The one thing to say first: {finding, from, to (seconds, null without a
-   *  stretch of the match), behind}. A stretch of the game beats a verdict on the
-   *  whole match: «3 last hits from 15:00 to 22:00» shows where it was lost. */
+   *  stretch of the match), behind}. */
   function verdict(analysis) {
     const focus = (analysis?.focus || [])
       .map((id) => (analysis.improvements || []).find((finding) => finding.id === id))
       .filter(Boolean);
-    const stretch = focus.find((finding) => ["farm_stall", "death_streak"].includes(finding.id));
-    const finding = stretch || focus[0];
+    // The backend names it (analysis_texts.lead_finding), so Home and the match list agree.
+    const finding = focus.find((item) => item.id === analysis.lead) || focus[0];
     if (!finding) return null;
+    const stretch = ["farm_stall", "death_streak"].includes(finding.id);
     if (!stretch) {
       const times = finding.id === "lane_deaths" ? finding.params?.times || [] : [];
       return { finding, from: times.length > 1 ? times[0] : null, to: times.length > 1 ? times.at(-1) : null, behind: null };
