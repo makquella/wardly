@@ -493,7 +493,8 @@ label.setting {
 }
 
 /* Match recordings: the switch beside the text, the week's matches under the row. */
-.records-row .setting-text {
+.records-row .setting-text,
+.auto-backup-row .setting-text {
   flex: 1 1 0;
   min-width: 0;
 }
@@ -559,57 +560,6 @@ label.setting {
   color: var(--text-3);
   font-size: var(--fs-12);
   font-variant-numeric: tabular-nums;
-}
-
-/* «Ще налаштування» at the end of Settings: rarely needed rows, folded. */
-.settings-more {
-  margin-top: var(--sp-3);
-}
-
-/* A folded row like «For developers»: chevron, title, what is inside. */
-.settings-more > summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-3) var(--sp-4);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  color: var(--text-2);
-  font-size: var(--fs-14);
-  font-weight: var(--fw-medium);
-  list-style: none;
-  cursor: pointer;
-  user-select: none;
-  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
-}
-
-.settings-more > summary::-webkit-details-marker {
-  display: none;
-}
-
-.settings-more > summary:hover {
-  background: var(--surface-1);
-  color: var(--text);
-}
-
-.settings-more .chevron {
-  color: var(--text-3);
-  transition: transform var(--dur) var(--ease);
-}
-
-.settings-more[open] .chevron {
-  transform: rotate(90deg);
-}
-
-.settings-more > summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: var(--r-sm);
-}
-
-.settings-more[open] > summary {
-  margin-bottom: var(--sp-3);
 }
 
 .report-preview > summary {
@@ -4647,12 +4597,6 @@ kbd {
     grid-template-columns: 1fr 1fr;
     gap: var(--sp-6);
   }
-
-  /* Settings: two fixed columns (the game on the left, the app on the right);
-     developer tools stay full width below. */
-  .settings-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
 }
 
 /* Score ring: the review's 0–100 as an arc in the grade's tone. */
@@ -4802,13 +4746,6 @@ kbd {
   display: none;
 }
 
-.settings-grid {
-  display: grid;
-  gap: var(--sp-8) var(--sp-6);
-  align-items: start;
-}
-
-.settings-grid > .col,
 .col:has(> .zone) {
   gap: 0;
 }
@@ -4816,8 +4753,7 @@ kbd {
 /* A page's zones and column pairs: the same room between them (ids: the
    page roots' own "* + *" spacing is an id rule too). */
 #match-root > .layout-2 + .zone,
-#progress-root > .zone + .layout-2,
-#view-settings > .settings-grid + * {
+#progress-root > .zone + .layout-2 {
   margin-top: var(--sp-8);
 }
 
@@ -4926,8 +4862,9 @@ kbd {
 }
 
 .search-field .input:focus-visible {
-  outline: none;
-  border-color: var(--accent);
+  outline: 2px solid var(--text-2);
+  outline-offset: -1px;
+  border-color: transparent;
 }
 
 .search-field .input::-webkit-search-cancel-button {

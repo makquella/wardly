@@ -3444,6 +3444,7 @@
           "div",
           { class: "ai-off-text" },
           h("p", { class: "ai-off-title", text: t("aiOnTitle") }),
+          h("p", { class: "muted small", text: t("aiOnHint") }),
           h("p", { class: "muted small", text: t("aiCurrent", ai.provider_label || "", ai.model || "", ai.key_hint || "") }),
           ai.source === "env" ? h("p", { class: "muted small", text: t("aiEnvKey") }) : null,
           note
@@ -4391,6 +4392,7 @@
         run: () => {
           setView("settings");
           const button = document.getElementById("report-open");
+          button?.dispatchEvent(new CustomEvent("settings-reveal", { bubbles: true }));
           if (button && button.getAttribute("aria-expanded") !== "true") {
             button.click();
           }
@@ -4430,10 +4432,7 @@
           keys: row.dataset.search || "",
           run: () => {
             setView("settings");
-            const folded = row.closest("details");
-            if (folded && !folded.open) {
-              folded.open = true;
-            }
+            row.dispatchEvent(new CustomEvent("settings-reveal", { bubbles: true }));
             row.scrollIntoView({ block: "center" });
             row.classList.remove("flash");
             void row.offsetWidth;
@@ -4597,11 +4596,11 @@
   }
 
   function showHotkeys() {
-    const source = document.querySelector("details.hotkeys");
+    const source = document.getElementById("hotkeys-card");
     if (!source || document.querySelector("dialog.hotkeys-dialog")) {
       return;
     }
-    const title = source.querySelector("summary span")?.textContent || "";
+    const title = source.querySelector("h2")?.textContent || "";
     const close = h("button", { class: "btn btn-ghost btn-sm btn-icon", type: "button", "aria-label": t("dialogClose"), title: t("dialogClose") }, icon("x"));
     const dialog = h(
       "dialog",

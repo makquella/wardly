@@ -2,7 +2,7 @@
    build and the comparisons. Flat panels; colour belongs to the game (the hero,
    the map, red for behind the pace and deaths, green for ahead). */
 
-:is(#match-root, #progress-root, #profile-root) {
+:is(#match-root, #progress-root, #profile-root, #view-settings) {
   --behind: #f0666f;
   --ahead: #4cc38a;
   --you: #5b9cff;
@@ -11,40 +11,40 @@
   container: review / inline-size;
 }
 
-:is(#match-root, #progress-root, #profile-root) .card-head {
+:is(#match-root, #progress-root, #profile-root, #view-settings) .card-head {
   min-height: 0;
   padding: var(--sp-5) var(--sp-6) 0;
 }
 
-:is(#match-root, #progress-root, #profile-root) .card-head > .icon {
+:is(#match-root, #progress-root, #profile-root, #view-settings) .card-head > .icon {
   display: none;
 }
 
-:is(#match-root, #progress-root, #profile-root) .card-head h2 {
+:is(#match-root, #progress-root, #profile-root, #view-settings) .card-head h2 {
   font-family: var(--display);
   font-size: 17px;
   font-weight: 650;
 }
 
-:is(#match-root, #progress-root, #profile-root) .card-body {
+:is(#match-root, #progress-root, #profile-root, #view-settings) .card-body {
   padding: var(--sp-4) var(--sp-6) var(--sp-6);
 }
 
-:is(#match-root, #progress-root, #profile-root) .zone-title {
+:is(#match-root, #progress-root, #profile-root, #view-settings) .zone-title {
   font-size: 26px;
   font-weight: 750;
 }
 
 /* One part at a time on screen; its name is already in the tabs. */
 @media screen {
-  :is(#match-root, #progress-root, #profile-root) .zone.is-off,
-  :is(#match-root, #progress-root, #profile-root) .zone > .zone-head {
+  :is(#match-root, #progress-root, #profile-root, #view-settings:not(.is-searching)) .zone.is-off,
+  :is(#match-root, #progress-root, #profile-root, #view-settings) .zone > .zone-head {
     display: none;
   }
 }
 
-:is(#match-root, #progress-root, #profile-root) .zone,
-:is(#match-root, #progress-root, #profile-root) .zone + .zone {
+:is(#match-root, #progress-root, #profile-root, #view-settings) .zone,
+:is(#match-root, #progress-root, #profile-root, #view-settings) .zone + .zone {
   margin-top: var(--sp-3);
   scroll-margin-top: 68px;
 }
@@ -97,7 +97,7 @@
   color: var(--text);
 }
 
-:is(#match-root, #progress-root, #profile-root) :is(.muted.small, .chart-note, .tag, .btn-sm) {
+:is(#match-root, #progress-root, #profile-root, #view-settings) :is(.muted.small, .chart-note, .tag, .btn-sm) {
   font-size: var(--fs-13);
 }
 

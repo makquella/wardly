@@ -71,7 +71,7 @@ function status(lang) {
     language: lang,
     live: { connected: true, inMatch: true, hero: "Juggernaut", coverage: "full", clockTime: 1134, secondsSinceLastGsi: 0.4, stage: "post-laning" },
     recentAdvice: ADVICE[lang].map(([action, priority, time], i) => ({ timestamp: 10 - i, action, priority, game_time: time })),
-    overlayPosition: "top-right",
+    overlayPosition: "right-center",
     overlayVoice: { mode: "urgent", volume: 0.8 },
     overlaySize: "normal",
     adviceFrequency: "normal",

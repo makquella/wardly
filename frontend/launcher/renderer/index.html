@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="./home.css" />
     <link rel="stylesheet" href="./progress.css" />
     <link rel="stylesheet" href="./profile.css" />
+    <link rel="stylesheet" href="./settings.css" />
   </head>
   <body data-loading="true">
     <main class="page">
@@ -189,14 +190,14 @@
           </section>
           <section class="card home-side hidden" id="week-card"></section>
           <!-- After a few matches played with the app: send the site to a friend. -->
-          <!-- Asked once (main.js statsAsked): the opt-in anonymous statistics of Settings → App. -->
+          <!-- Asked once (main.js statsAsked): the opt-in anonymous statistics of Settings, «Your data». -->
           <section class="card invite-card hidden" id="stats-ask-card" aria-labelledby="stats-ask-heading">
             <header class="card-head">
               <i data-icon="chart-line"></i>
               <h2 id="stats-ask-heading" data-i18n="statsAskTitle">Help improve the advice</h2>
             </header>
             <div class="card-body">
-              <p class="muted" data-i18n="statsAskText">Share anonymous statistics: once a day, counts of which tips were shown and which warnings came before a death. No heroes, matches, nickname, Steam ID or keys. You can turn it off any time in Settings → App.</p>
+              <p class="muted" data-i18n="statsAskText">Share anonymous statistics: once a day, counts of which tips were shown, which warnings came before a death, your marks on the advice and whether the app crashed. They show which advice to fix first. No heroes, matches, nickname, Steam ID or keys. You can turn it off any time in Settings, “Your data”.</p>
               <p class="report-terms"><button id="stats-ask-privacy" class="report-link" type="button" data-i18n="statsAskWhat">What exactly is sent</button></p>
               <div class="report-actions">
                 <button id="stats-ask-yes" class="btn btn-primary btn-sm" type="button" data-i18n="statsAskYes">Share statistics</button>
@@ -239,205 +240,216 @@
         <span data-i18n="settingsSearchEmpty">Nothing found. Try another word, for example “voice”, “size” or “key”.</span>
         <button id="settings-search-clear" class="report-link" type="button" data-i18n="settingsSearchClear">Show all settings</button>
       </p>
-      <!-- Fixed columns (not CSS columns): opening «More» must not move cards
-           from one column to the other. -->
-      <div class="settings-grid">
-      <div class="col">
-      <section class="zone" aria-labelledby="zone-game">
+      <!-- One part at a time (settings-view.js); a search shows them all. -->
+      <div id="settings-tabs"></div>
+      <section class="zone" id="set-card" data-nav="Card in the game" data-i18n-nav="setTabCard">
         <header class="zone-head">
-          <h2 class="zone-title" id="zone-game" data-i18n="zoneGame">In the game</h2>
-          <p class="zone-hint" data-i18n="zoneGameHint">What you see and hear during a match</p>
+          <h2 class="zone-title" data-i18n="setTabCard">Card in the game</h2>
         </header>
-        <section class="card" id="overlay-card" aria-labelledby="overlay-card-heading">
-          <header class="card-head">
-            <i data-icon="monitor"></i>
-            <h2 id="overlay-card-heading" data-i18n="overlayTitle">Advice card</h2>
-          </header>
-          <div class="card-body settings">
-            <label class="setting" data-search="оверлей картка підказки показати сховати вимкнути overlay card advice show hide">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="overlayShow">Show advice over the game</span>
-                <span class="setting-hint" id="overlay-hint"></span>
-              </span>
-              <input id="overlay-toggle" type="checkbox" class="switch" role="switch" />
-            </label>
-            <div class="setting" data-search="позиція місце екран кут ліворуч праворуч знизу position screen corner left right bottom">
-              <span class="setting-text">
-                <span class="setting-title" id="position-title" data-i18n="overlayPosition">Where on the screen</span>
-                <span class="setting-hint" id="position-hint" data-i18n="positionHint">Away from the minimap and the hero panel</span>
-              </span>
-              <div class="segmented" role="radiogroup" id="position-group" aria-labelledby="position-title">
-                <button type="button" role="radio" data-position="left-center"><i data-icon="panel-left"></i><span data-i18n="posLeft">Left</span></button>
-                <button type="button" role="radio" data-position="right-center"><i data-icon="panel-right"></i><span data-i18n="posRight">Right</span></button>
-                <button type="button" role="radio" data-position="bottom-center"><i data-icon="panel-bottom"></i><span data-i18n="posBottom">Bottom</span></button>
-              </div>
+        <!-- The card itself over a game picture, drawn with the overlay's own styles
+             (settings-view.js): every switch below is seen here at once. -->
+        <div class="set-stage">
+        <section class="card" id="settings-preview" aria-labelledby="preview-title">
+          <div class="set-scene" id="preview-scene" aria-hidden="true"></div>
+          <div class="set-stage-foot">
+            <p id="preview-title"></p>
+            <div class="segmented" role="radiogroup" id="preview-kind" data-i18n-aria="setPreviewKind" aria-label="Example of advice">
+              <button type="button" role="radio" data-kind="farm" aria-checked="true"><span data-i18n="setPreviewTip">Advice</span></button>
+              <button type="button" role="radio" data-kind="urgent" aria-checked="false"><span data-i18n="setPreviewUrgent">Urgent</span></button>
             </div>
-            <div class="setting" data-search="перетягнути зсунути пересунути мишею drag move mouse">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="overlayMove">Move by hand</span>
-                <span class="setting-hint" id="move-hint" data-i18n="moveHint">Shows the card so you can drag it anywhere</span>
-              </span>
-              <button id="move-toggle" class="btn" type="button"><i data-icon="move"></i><span id="move-label" data-i18n="moveStart">Move</span></button>
-            </div>
-            <div class="setting" data-search="розмір картки більше менше card size bigger smaller">
-              <span class="setting-text">
-                <span class="setting-title" id="size-title" data-i18n="overlaySize">Card size</span>
-                <span class="setting-hint" data-i18n="overlaySizeHint">Larger on big and high-resolution screens</span>
-              </span>
-              <div class="segmented" role="radiogroup" id="size-group" aria-labelledby="size-title">
-                <button type="button" role="radio" data-size="small"><span data-i18n="sizeSmall">Small</span></button>
-                <button type="button" role="radio" data-size="normal"><span data-i18n="sizeNormal">Normal</span></button>
-                <button type="button" role="radio" data-size="large"><span data-i18n="sizeLarge">Large</span></button>
-              </div>
-            </div>
-            <div class="setting" data-search="прозорість прозора видимість картки opacity transparent see through">
-              <span class="setting-text">
-                <span class="setting-title" id="opacity-title" data-i18n="overlayOpacity">Opacity</span>
-                <span class="setting-hint" data-i18n="overlayOpacityHint">Lower it to see more of the game behind the card</span>
-              </span>
-              <div class="segmented" role="radiogroup" id="opacity-group" aria-labelledby="opacity-title">
-                <button type="button" role="radio" data-opacity="1"><span>100%</span></button>
-                <button type="button" role="radio" data-opacity="0.85"><span>85%</span></button>
-                <button type="button" role="radio" data-opacity="0.7"><span>70%</span></button>
-              </div>
-            </div>
-            <label class="setting" data-search="коротко короткі компактна compact short brief">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="overlayCompact">Short advice</span>
-                <span class="setting-hint" data-i18n="overlayCompactHint">Only what to do, without the reason: less to read during a fight</span>
-              </span>
-              <input id="overlay-compact" type="checkbox" class="switch" role="switch" />
-            </label>
-            <label class="setting" data-search="мінікарта мала мапа руна табір карта minimap small map rune camp">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="overlayMap">Small map on cards</span>
-                <span class="setting-hint" data-i18n="overlayMapHint">Where to go and where you are, on a piece of the minimap at the card's right</span>
-              </span>
-              <input id="overlay-map" type="checkbox" class="switch" role="switch" />
-            </label>
-            <label class="setting" data-search="таймери смуга рошан аегіс руни timer strip roshan aegis runes">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="overlayTimers">Timers</span>
-                <span class="setting-hint" data-i18n="overlayTimersHint">Under the card: how long until the next runes, stacks, Roshan and Aegis for your role</span>
-              </span>
-              <input id="overlay-timers" type="checkbox" class="switch" role="switch" />
-            </label>
-            <label class="setting" data-search="наступний предмет збірка айтем час next item build timing">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="overlayItem">Next item</span>
-                <span class="setting-hint" data-i18n="overlayItemHint">Under the card: the next item of your build and the minute it is usually ready</span>
-              </span>
-              <input id="overlay-item" type="checkbox" class="switch" role="switch" />
-            </label>
-            <label class="setting" data-search="крипи кріпи добивання ластхіти фарм темп creeps last hits farm pace">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="overlayCreeps">Last hits</span>
-                <span class="setting-hint" data-i18n="overlayCreepsHint">Under the card: your last hits and how far you are from a good pace for your role</span>
-              </span>
-              <input id="overlay-creeps" type="checkbox" class="switch" role="switch" />
-            </label>
-            <details class="explain hotkeys" data-search="гарячі клавіші поєднання клавіатура hotkeys shortcuts keyboard keys">
-              <summary><i data-icon="circle-help"></i><span data-i18n="hotkeysTitle">Hotkeys</span></summary>
-              <p class="hotkeys-group" data-i18n="hotkeysGame">In the game</p>
-              <dl class="hotkeys-list">
-                <div><dt><kbd>Ctrl+Alt+O</kbd></dt><dd data-i18n="hotkeyToggle">Turn the advice card on or off</dd></div>
-                <div><dt><kbd>Ctrl+Alt+R</kbd></dt><dd data-i18n="hotkeyRepeat">Show (and say) the last advice again</dd></div>
-                <div><dt><kbd>Ctrl+Alt+M</kbd></dt><dd data-i18n="hotkeyMute">No advice for 5 minutes</dd></div>
-                <div><dt><kbd>Ctrl+Alt+L</kbd></dt><dd data-i18n="hotkeyMove">Unlock the card to drag it, press again to lock</dd></div>
-                <div><dt><kbd>Ctrl+Alt+1 / 2 / 3</kbd></dt><dd data-i18n="hotkeyPlace">The card on the left / on the right / at the bottom</dd></div>
-              </dl>
-              <p class="hotkeys-group" data-i18n="hotkeysApp">In this window</p>
-              <dl class="hotkeys-list">
-                <div><dt><kbd>Ctrl+1 … 5</kbd></dt><dd data-i18n="hotkeyTabs">Home, Matches, Progress, Profile, Settings</dd></div>
-                <div><dt><kbd>Esc</kbd></dt><dd data-i18n="hotkeyBack">From a match review back to where you opened it</dd></div>
-                <div><dt><kbd>?</kbd></dt><dd data-i18n="hotkeyHelp">This list of keys, from any tab</dd></div>
-                <div><dt><kbd>← / →</kbd></dt><dd data-i18n="hotkeyNeighbour">In a match review: the match above / below in the list (newer / older unless the list is sorted)</dd></div>
-                <div><dt><kbd>Alt+← / →</kbd></dt><dd data-i18n="hotkeyHistory">Back / forward through the pages you opened (the mouse's side buttons too)</dd></div>
-                <div><dt><kbd>Ctrl+K</kbd></dt><dd data-i18n="hotkeyPalette">Find a tab, a match, a setting or an action</dd></div>
-                <div><dt><kbd>Ctrl+F</kbd></dt><dd data-i18n="hotkeyFind">On Settings: find a setting</dd></div>
-                <div><dt><kbd>Ctrl++ / Ctrl+−</kbd></dt><dd data-i18n="hotkeyZoom">Interface size bigger / smaller, Ctrl+0 back to 100%</dd></div>
-              </dl>
-            </details>
           </div>
         </section>
-        <section class="card" id="advice-settings-card" aria-labelledby="advice-settings-card-heading">
-          <header class="card-head">
-            <i data-icon="lightbulb"></i>
-            <h2 id="advice-settings-card-heading" data-i18n="adviceSettingsTitle">Advice</h2>
-          </header>
-          <div class="card-body settings">
-            <div class="setting" data-search="частота порад рідше частіше спам багато мало frequency often less more spam">
-              <span class="setting-text">
-                <span class="setting-title" id="frequency-title" data-i18n="frequencyTitle">How often</span>
-                <span class="setting-hint" id="frequency-hint"></span>
-              </span>
-              <div class="segmented" role="radiogroup" id="frequency-group" aria-labelledby="frequency-title">
-                <button type="button" role="radio" data-frequency="calm"><span data-i18n="frequencyCalm">Less</span></button>
-                <button type="button" role="radio" data-frequency="normal"><span data-i18n="frequencyNormal">Normal</span></button>
-                <button type="button" role="radio" data-frequency="active"><span data-i18n="frequencyActive">More</span></button>
-              </div>
-            </div>
-            <div class="setting" data-search="голос звук озвучення гучність мовлення tts voice sound volume speech speak">
-              <span class="setting-text">
-                <span class="setting-title" id="voice-title" data-i18n="voiceTitle">Voice</span>
-                <span class="setting-hint" id="voice-hint"></span>
-              </span>
-              <div class="setting-controls">
-                <div class="segmented" role="radiogroup" id="voice-group" aria-labelledby="voice-title">
-                  <button type="button" role="radio" data-voice="off"><span data-i18n="voiceOff">Off</span></button>
-                  <button type="button" role="radio" data-voice="urgent"><span data-i18n="voiceUrgent">Urgent</span></button>
-                  <button type="button" role="radio" data-voice="all"><span data-i18n="voiceAll">All</span></button>
+        </div>
+        <div class="set-columns">
+          <section class="card" id="overlay-card" aria-labelledby="overlay-card-heading">
+            <header class="card-head">
+              <i data-icon="monitor"></i>
+              <h2 id="overlay-card-heading" data-i18n="setCardPlace">Place and look</h2>
+            </header>
+            <div class="card-body settings">
+              <label class="setting" data-search="оверлей картка підказки показати сховати вимкнути overlay card advice show hide">
+                <span class="setting-text">
+                  <span class="setting-title" data-i18n="overlayShow">Show advice over the game</span>
+                  <span class="setting-hint" id="overlay-hint"></span>
+                </span>
+                <input id="overlay-toggle" type="checkbox" class="switch" role="switch" />
+              </label>
+              <div class="setting" data-search="позиція місце екран кут ліворуч праворуч знизу position screen corner left right bottom">
+                <span class="setting-text">
+                  <span class="setting-title" id="position-title" data-i18n="overlayPosition">Where on the screen</span>
+                  <span class="setting-hint" id="position-hint" data-i18n="positionHint">Clear of the minimap</span>
+                </span>
+                <div class="segmented" role="radiogroup" id="position-group" aria-labelledby="position-title">
+                  <button type="button" role="radio" data-position="left-center"><span data-i18n="posLeft">Left</span></button>
+                  <button type="button" role="radio" data-position="right-center"><span data-i18n="posRight">Right</span></button>
+                  <button type="button" role="radio" data-position="bottom-center"><span data-i18n="posBottom">Bottom</span></button>
                 </div>
-                <button id="voice-test" class="btn btn-icon" type="button" data-i18n-title="voiceTest" title="Listen"><i data-icon="volume-2"></i></button>
-                <button id="voice-settings" class="btn btn-ghost btn-sm hidden" type="button" data-i18n="voiceSettings">Add a voice</button>
               </div>
-            </div>
-            <div class="setting setting-wrap" data-search="роль позиція керрі мід хардлайн офлейн саппорт авто role position carry mid offlane support auto">
-              <span class="setting-text">
-                <span class="setting-title" id="role-title" data-i18n="roleTitle">Your role</span>
-                <span class="setting-hint" id="role-hint"></span>
-              </span>
-              <div class="segmented" role="radiogroup" id="role-group" aria-labelledby="role-title">
-                <button type="button" role="radio" data-role="auto"><span data-i18n="roleAuto">Auto</span></button>
-                <button type="button" role="radio" data-role="carry"><span data-i18n="roleCarry">Carry</span></button>
-                <button type="button" role="radio" data-role="mid"><span data-i18n="roleMid">Mid</span></button>
-                <button type="button" role="radio" data-role="offlane"><span data-i18n="roleOfflane">Offlane</span></button>
-                <button type="button" role="radio" data-role="support"><span data-i18n="roleSupport">Support</span></button>
+              <div class="setting" data-search="перетягнути зсунути пересунути мишею drag move mouse">
+                <span class="setting-text">
+                  <span class="setting-title" data-i18n="overlayMove">Move by hand</span>
+                  <span class="setting-hint" id="move-hint" data-i18n="moveHint">Shows the card so you can drag it anywhere</span>
+                </span>
+                <button id="move-toggle" class="btn" type="button"><i data-icon="move"></i><span id="move-label" data-i18n="moveStart">Move</span></button>
               </div>
-            </div>
-            <label class="setting" data-search="таймери мапи руни святилища торментор стаки варди map timers runes shrines tormentor stacks wards">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="mapHintsTitle">Map timers</span>
-                <span class="setting-hint" data-i18n="mapHintsHint">Runes, shrines, Tormentor, stacks and wards 20 s ahead, on the card</span>
-              </span>
-              <input id="map-hints" type="checkbox" class="switch" role="switch" />
-            </label>
-            <div class="setting" data-search="стрілки навички прокачка здібності очко таланти arrows skills abilities level talents">
-              <span class="setting-text">
-                <span class="setting-title" id="skill-arrows-title" data-i18n="skillArrowsTitle">Arrows over your abilities</span>
-                <span class="setting-hint" id="skill-arrows-hint"></span>
-              </span>
-              <div class="setting-controls">
-                <button id="skill-arrows-calibrate" class="btn btn-ghost btn-sm" type="button"><i data-icon="target"></i><span data-i18n="skillArrowsCalibrate">Fine-tune</span></button>
-                <input id="skill-arrows" type="checkbox" class="switch" role="switch" aria-labelledby="skill-arrows-title" />
+              <div class="setting" data-search="розмір картки більше менше card size bigger smaller">
+                <span class="setting-text">
+                  <span class="setting-title" id="size-title" data-i18n="overlaySize">Card size</span>
+                  <span class="setting-hint" data-i18n="overlaySizeHint">Larger for a big screen</span>
+                </span>
+                <div class="segmented" role="radiogroup" id="size-group" aria-labelledby="size-title">
+                  <button type="button" role="radio" data-size="small"><span data-i18n="sizeSmall">Small</span></button>
+                  <button type="button" role="radio" data-size="normal"><span data-i18n="sizeNormal">Normal</span></button>
+                  <button type="button" role="radio" data-size="large"><span data-i18n="sizeLarge">Large</span></button>
+                </div>
               </div>
+              <div class="setting" data-search="прозорість прозора видимість картки opacity transparent see through">
+                <span class="setting-text">
+                  <span class="setting-title" id="opacity-title" data-i18n="overlayOpacity">Transparency</span>
+                  <span class="setting-hint" data-i18n="overlayOpacityHint">Higher shows more of the game behind the card</span>
+                </span>
+                <div class="segmented" role="radiogroup" id="opacity-group" aria-labelledby="opacity-title">
+                  <button type="button" role="radio" data-opacity="1"><span>0%</span></button>
+                  <button type="button" role="radio" data-opacity="0.85"><span>15%</span></button>
+                  <button type="button" role="radio" data-opacity="0.7"><span>30%</span></button>
+                </div>
+              </div>
+              <dl class="hotkeys-list set-card-keys">
+                <div><dt><kbd>Ctrl+Alt+O</kbd></dt><dd data-i18n="setKeyToggle">Turn the card on or off during a match</dd></div>
+                <div><dt><kbd>Ctrl+Alt+M</kbd></dt><dd data-i18n="setKeyMute">Five minutes without advice</dd></div>
+              </dl>
             </div>
-          </div>
-        </section>
+          </section>
+          <section class="card" id="overlay-show-card" aria-labelledby="overlay-show-heading">
+            <header class="card-head">
+              <i data-icon="monitor"></i>
+              <h2 id="overlay-show-heading" data-i18n="setCardShow">What it shows</h2>
+            </header>
+            <div class="card-body settings">
+              <label class="setting" data-search="коротко короткі компактна compact short brief">
+                <span class="setting-text">
+                  <span class="setting-title" data-i18n="overlayCompact">Short advice</span>
+                  <span class="setting-hint" data-i18n="overlayCompactHint">Only what to do, without the reason: less to read during a fight</span>
+                </span>
+                <input id="overlay-compact" type="checkbox" class="switch" role="switch" />
+              </label>
+              <label class="setting" data-search="мінікарта мала мапа руна табір карта minimap small map rune camp">
+                <span class="setting-text">
+                  <span class="setting-title" data-i18n="overlayMap">Small map on cards</span>
+                  <span class="setting-hint" data-i18n="overlayMapHint">Where to go and where you are, on a piece of the minimap at the card's right</span>
+                </span>
+                <input id="overlay-map" type="checkbox" class="switch" role="switch" />
+              </label>
+              <label class="setting" data-search="таймери смуга рошан аегіс руни timer strip roshan aegis runes">
+                <span class="setting-text">
+                  <span class="setting-title" data-i18n="overlayTimers">Timers</span>
+                  <span class="setting-hint" id="overlay-timers-hint"></span>
+                </span>
+                <input id="overlay-timers" type="checkbox" class="switch" role="switch" />
+              </label>
+              <label class="setting" data-search="наступний предмет збірка айтем час next item build timing">
+                <span class="setting-text">
+                  <span class="setting-title" data-i18n="overlayItem">Next item</span>
+                  <span class="setting-hint" data-i18n="overlayItemHint">Under the card: the next item of your build and the minute it is usually ready</span>
+                </span>
+                <input id="overlay-item" type="checkbox" class="switch" role="switch" />
+              </label>
+              <label class="setting" data-search="крипи кріпи добивання ластхіти фарм темп creeps last hits farm pace">
+                <span class="setting-text">
+                  <span class="setting-title" data-i18n="overlayCreeps">Last hits</span>
+                  <span class="setting-hint" data-i18n="overlayCreepsHint">Under the card: your last hits and how far you are from a good pace for your role</span>
+                </span>
+                <input id="overlay-creeps" type="checkbox" class="switch" role="switch" />
+              </label>
+            </div>
+          </section>
+        </div>
       </section>
-      <section class="zone" aria-labelledby="zone-data">
+      <section class="zone" id="set-advice" data-nav="Advice" data-i18n-nav="setTabAdvice">
         <header class="zone-head">
-          <h2 class="zone-title" id="zone-data" data-i18n="zoneData">After the match</h2>
-          <p class="zone-hint" data-i18n="zoneDataHint">The review of every match written by the AI coach</p>
+          <h2 class="zone-title" data-i18n="setTabAdvice">Advice</h2>
         </header>
-        <div id="ai-settings-root"></div>
+        <div class="set-columns">
+          <section class="card" id="advice-settings-card" aria-labelledby="advice-settings-card-heading">
+            <header class="card-head">
+              <i data-icon="lightbulb"></i>
+              <h2 id="advice-settings-card-heading" data-i18n="adviceSettingsTitle">How the coach speaks</h2>
+            </header>
+            <div class="card-body settings">
+              <div class="setting setting-wrap set-under" data-search="частота порад рідше частіше спам багато мало frequency often less more spam">
+                <span class="setting-text">
+                  <span class="setting-title" id="frequency-title" data-i18n="frequencyTitle">How often</span>
+                  <span class="setting-hint" id="frequency-hint"></span>
+                </span>
+                <div class="segmented" role="radiogroup" id="frequency-group" aria-labelledby="frequency-title">
+                  <button type="button" role="radio" data-frequency="calm"><span data-i18n="frequencyCalm">Less</span></button>
+                  <button type="button" role="radio" data-frequency="normal"><span data-i18n="frequencyNormal">Normal</span></button>
+                  <button type="button" role="radio" data-frequency="active"><span data-i18n="frequencyActive">More</span></button>
+                </div>
+              </div>
+              <div class="setting setting-wrap set-under" data-search="голос звук озвучення гучність мовлення tts voice sound volume speech speak">
+                <span class="setting-text">
+                  <span class="setting-title" id="voice-title" data-i18n="voiceTitle">Voice</span>
+                  <span class="setting-hint" id="voice-hint"></span>
+                </span>
+                <div class="setting-controls">
+                  <div class="segmented" role="radiogroup" id="voice-group" aria-labelledby="voice-title">
+                    <button type="button" role="radio" data-voice="off"><span data-i18n="voiceOff">Off</span></button>
+                    <button type="button" role="radio" data-voice="urgent"><span data-i18n="voiceUrgent">Urgent</span></button>
+                    <button type="button" role="radio" data-voice="all"><span data-i18n="voiceAll">All</span></button>
+                  </div>
+                  <button id="voice-test" class="btn" type="button"><i data-icon="volume-2"></i><span data-i18n="voiceTest">Listen</span></button>
+                  <button id="voice-settings" class="btn btn-ghost btn-sm hidden" type="button" data-i18n="voiceSettings">Add a voice</button>
+                </div>
+              </div>
+              <div class="setting setting-wrap" data-search="роль позиція керрі мід хардлайн офлейн саппорт авто role position carry mid offlane support auto">
+                <span class="setting-text">
+                  <span class="setting-title" id="role-title" data-i18n="roleTitle">Your role</span>
+                  <span class="setting-hint" id="role-hint"></span>
+                </span>
+                <div class="segmented" role="radiogroup" id="role-group" aria-labelledby="role-title">
+                  <button type="button" role="radio" data-role="auto"><span data-i18n="roleAuto">Auto</span></button>
+                  <button type="button" role="radio" data-role="carry"><span data-i18n="roleCarry">Carry</span></button>
+                  <button type="button" role="radio" data-role="mid"><span data-i18n="roleMid">Mid</span></button>
+                  <button type="button" role="radio" data-role="offlane"><span data-i18n="roleOfflane">Offlane</span></button>
+                  <button type="button" role="radio" data-role="support"><span data-i18n="roleSupport">Support</span></button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="set-stack">
+            <section class="card" id="reminders-card" aria-labelledby="reminders-heading">
+              <header class="card-head">
+                <i data-icon="target"></i>
+                <h2 id="reminders-heading" data-i18n="setRemindersTitle">Reminders</h2>
+              </header>
+              <div class="card-body settings">
+                <label class="setting" data-search="таймери мапи руни святилища торментор стаки варди map timers runes shrines tormentor stacks wards">
+                  <span class="setting-text">
+                    <span class="setting-title" data-i18n="mapHintsTitle">Runes, stacks and wards</span>
+                    <span class="setting-hint" data-i18n="mapHintsHint">A reminder on the card 20 s before runes, shrines, Tormentor, stacks and wards, only the ones your role needs. Off also hides the timers under the card</span>
+                  </span>
+                  <input id="map-hints" type="checkbox" class="switch" role="switch" />
+                </label>
+                <div class="setting" data-search="стрілки навички прокачка здібності очко таланти arrows skills abilities level talents">
+                  <span class="setting-text">
+                    <span class="setting-title" id="skill-arrows-title" data-i18n="skillArrowsTitle">Arrows over your abilities</span>
+                    <span class="setting-hint" id="skill-arrows-hint"></span>
+                  </span>
+                  <div class="setting-controls">
+                    <button id="skill-arrows-calibrate" class="btn btn-ghost btn-sm" type="button"><i data-icon="target"></i><span data-i18n="skillArrowsCalibrate">Fine-tune</span></button>
+                    <input id="skill-arrows" type="checkbox" class="switch" role="switch" aria-labelledby="skill-arrows-title" />
+                  </div>
+                </div>
+              </div>
+            </section>
+            <div id="ai-settings-root"></div>
+          </div>
+        </div>
       </section>
-      </div>
-      <div class="col">
-      <section class="zone" aria-labelledby="zone-app">
+      <section class="zone" id="set-app" data-nav="App" data-i18n-nav="setTabApp">
         <header class="zone-head">
-          <h2 class="zone-title" id="zone-app" data-i18n="zoneApp">App</h2>
-          <p class="zone-hint" data-i18n="zoneAppHint">Language, start with Windows, updates</p>
+          <h2 class="zone-title" data-i18n="setTabApp">App</h2>
         </header>
         <section class="card" id="app-card" aria-labelledby="app-card-heading">
           <header class="card-head">
@@ -460,7 +472,7 @@
             <div class="setting setting-wrap" data-search="масштаб розмір інтерфейсу тексту шрифт більше менше збільшити zoom scale interface text font size bigger smaller">
               <span class="setting-text">
                 <span class="setting-title" id="ui-scale-title" data-i18n="uiScaleTitle">Interface size</span>
-                <span class="setting-hint" data-i18n="uiScaleHint">Bigger text and buttons for a large or high-resolution screen. Ctrl + plus and Ctrl + minus work too.</span>
+                <span class="setting-hint" data-i18n="uiScaleHint">Bigger text and buttons for a large screen. Ctrl + plus and Ctrl + minus work too.</span>
               </span>
               <div class="segmented" role="radiogroup" id="ui-scale-group" aria-labelledby="ui-scale-title">
                 <button type="button" role="radio" data-scale="0.9"><span class="num">90%</span></button>
@@ -486,7 +498,7 @@
             <label class="setting" data-search="діскорд статус активність друзі discord status presence activity friends">
               <span class="setting-text">
                 <span class="setting-title" data-i18n="discordTitle">Status in Discord</span>
-                <span class="setting-hint" data-i18n="discordHint">Your Discord friends see “Playing Juggernaut · with the Wardly coach” while Dota runs</span>
+                <span class="setting-hint" data-i18n="discordHint">Your Discord friends see “Playing Juggernaut” and that Wardly is your coach while Dota runs</span>
                 <span class="setting-hint discord-state" id="discord-state" aria-live="polite"></span>
               </span>
               <input id="discord-presence" type="checkbox" class="switch" role="switch" />
@@ -494,324 +506,367 @@
           </div>
         </section>
       </section>
-      <section class="zone" aria-labelledby="zone-my-matches">
+      <section class="zone" id="set-data" data-nav="Your data" data-i18n-nav="setTabData">
         <header class="zone-head">
-          <h2 class="zone-title" id="zone-my-matches" data-i18n="zoneMyData">Your matches</h2>
-          <p class="zone-hint" data-i18n="zoneMyDataHint">Keep your history when you change computers</p>
+          <h2 class="zone-title" data-i18n="setTabData">Your data</h2>
         </header>
-        <section class="card" id="data-card" aria-labelledby="data-card-heading">
-          <header class="card-head">
-            <i data-icon="history"></i>
-            <h2 id="data-card-heading" data-i18n="dataTitle">Match history</h2>
-          </header>
-          <div class="card-body settings">
-            <div class="setting setting-wrap transfer-row" data-search="перенесення інший комп'ютер код новий пк transfer move another computer code new pc">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="transferTitle">Move to another computer</span>
-                <span class="setting-hint" data-i18n="transferIntro">Installed Wardly on a new computer? Move your matches and reviews there in a minute.</span>
-                <ol class="setting-steps">
-                  <li data-i18n="transferStep1">Here, press “Get a code”.</li>
-                  <li data-i18n="transferStep2">On the new computer: Wardly → Settings → Move to another computer → “I have a code”, and type it in.</li>
-                </ol>
-                <span class="setting-hint" id="transfer-hint" aria-live="polite"></span>
-                <span class="transfer-code num" id="transfer-code" hidden></span>
-              </span>
-              <div class="setting-controls transfer-controls">
-                <button id="transfer-send" class="btn" type="button"><i data-icon="send"></i><span data-i18n="transferSend">Get a code</span></button>
-                <button id="transfer-have" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="transfer-form"><i data-icon="download"></i><span data-i18n="transferHave">I have a code</span></button>
-                <form id="transfer-form" class="link-form transfer-form" hidden>
-                  <input id="transfer-input" class="input" type="text" autocomplete="off" spellcheck="false" maxlength="16" placeholder="ABCD-EFGH-JKMN" data-i18n-aria="transferInputLabel" aria-label="Code from the other computer" />
-                  <button id="transfer-receive" class="btn btn-primary" type="submit"><span data-i18n="transferReceive">Load</span></button>
-                </form>
-              </div>
-            </div>
-            <div class="setting setting-wrap backup-row" data-search="резервна копія бекап файл зберегти відновити backup copy file save restore export import">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="backupTitle">Spare copy in a file</span>
-                <span class="setting-hint" id="backup-hint" aria-live="polite"></span>
-              </span>
-              <div class="setting-controls">
-                <button id="backup-export" class="btn" type="button"><i data-icon="download"></i><span data-i18n="backupExport">Save to file</span></button>
-                <button id="backup-import" class="btn btn-ghost" type="button"><i data-icon="upload"></i><span data-i18n="backupImport">Open a file</span></button>
-              </div>
-            </div>
-            <div class="setting setting-wrap auto-backup-row" data-search="автоматичні копії резервна копія відновити щотижня automatic copies backup restore weekly">
-              <span class="setting-text">
-                <label class="setting-title" for="auto-backup" data-i18n="autoBackupTitle">Automatic copies</label>
-                <span class="setting-hint" data-i18n="autoBackupHint">Once a week and before each update Wardly keeps a copy of your history on this computer: the last 4, up to 200 MB. Restoring only adds what is missing and never removes anything.</span>
-                <span class="setting-hint" id="auto-backup-status" aria-live="polite"></span>
-              </span>
-              <input id="auto-backup" type="checkbox" class="switch" role="switch" />
-              <div class="auto-backup-body">
-                <div class="row">
-                  <button id="auto-backup-now" class="btn btn-sm" type="button"><i data-icon="history"></i><span data-i18n="autoBackupNow">Make a copy now</span></button>
-                </div>
-                <ul class="auto-backup-list" id="auto-backup-list"></ul>
-              </div>
-            </div>
-          </div>
-        </section>
-      </section>
-      <section class="zone" aria-labelledby="zone-help">
-        <header class="zone-head">
-          <h2 class="zone-title" id="zone-help" data-i18n="zoneHelp">Help</h2>
-          <p class="zone-hint" data-i18n="zoneHelpHint">How to use the app and what to do if something breaks</p>
-        </header>
-        <section class="card" id="help-card" aria-labelledby="zone-help">
-          <div class="card-body settings">
-            <div class="setting" data-search="навчання екскурсія тур як користуватися допомога tour guide help how to">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="tourTitle">How to use Wardly</span>
-                <span class="setting-hint" data-i18n="tourHint">A short tour of the app, one minute</span>
-              </span>
-              <div class="setting-controls">
-                <button id="tour-start" class="btn" type="button"><i data-icon="compass"></i><span data-i18n="tourStart">Show</span></button>
-              </div>
-            </div>
-            <div class="setting setting-wrap report-row" data-search="проблема помилка баг звіт не працює розробник report bug problem error broken developer">
-              <span class="setting-text">
-                <span class="setting-title" data-i18n="reportTitle">Report a problem</span>
-                <span class="setting-hint" id="report-hint" aria-live="polite"></span>
-              </span>
-              <div class="setting-controls">
-                <button id="report-open" class="btn" type="button" aria-expanded="false" aria-controls="report-panel"><i data-icon="send"></i><span data-i18n="reportSend">Report</span></button>
-              </div>
-              <div class="report-panel" id="report-panel" hidden>
-                <label class="report-label" for="report-note" data-i18n="reportNoteLabel">What happened, or an idea? (optional)</label>
-                <textarea id="report-note" class="input report-note" rows="4" maxlength="2000" data-i18n-placeholder="reportNotePlaceholder" placeholder="For example: no advice shows in a match"></textarea>
-                <span class="report-count" id="report-count" aria-live="polite">0 / 2000</span>
-                <details class="report-preview" id="report-preview">
-                  <summary data-i18n="reportPreview">What will be sent</summary>
-                  <pre id="report-preview-text" class="report-preview-text" tabindex="0"></pre>
-                </details>
-                <p class="report-terms">
-                  <span data-i18n="reportTerms">Keys are cut out. The report is kept for 180 days.</span>
-                  <button id="report-privacy" class="report-link" type="button" data-i18n="reportPrivacy">Privacy</button>
-                </p>
-                <div class="report-actions">
-                  <button id="report-send" class="btn btn-primary" type="button"><span data-i18n="reportSendNow">Send</span></button>
-                  <button id="report-action" class="btn btn-ghost" type="button"><i data-icon="file-text"></i><span data-i18n="reportSave">Save as a file instead</span></button>
-                  <button id="report-cancel" class="btn btn-ghost" type="button"><span data-i18n="reportCancel">Cancel</span></button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <!-- Rarely needed options, collapsed. -->
-        <details class="settings-more" id="settings-more">
-          <summary>
-            <i data-icon="chevron-right" class="chevron"></i>
-            <span data-i18n="settingsMore">More settings</span>
-            <span class="dev-hint" data-i18n="settingsMoreHint">Match recordings, statistics, the OpenDota key, your week in Discord</span>
-          </summary>
-          <section class="card" aria-labelledby="more-card-heading">
-            <h2 class="visually-hidden" id="more-card-heading" data-i18n="settingsMore">More settings</h2>
+        <div class="set-columns">
+          <section class="card" id="data-card" aria-labelledby="data-card-heading">
+            <header class="card-head">
+              <i data-icon="history"></i>
+              <h2 id="data-card-heading" data-i18n="dataTitle">Match history</h2>
+            </header>
             <div class="card-body settings">
-              <!-- A week of match recordings on this computer (backend match_records.py). -->
-              <div class="setting setting-wrap records-row" data-search="записи матчів запис файл recordings record match file">
+              <div class="setting setting-wrap transfer-row" data-search="перенесення інший комп'ютер код новий пк transfer move another computer code new pc">
                 <span class="setting-text">
-                  <label class="setting-title" for="match-records" data-i18n="recordsTitle">Keep match recordings for a week</label>
-                  <span class="setting-hint" data-i18n="recordsHint">Everything the game sent during each match and every advice shown, kept on this computer for 7 days. Save any match as a file and send it to the developer, the next day too, only after you confirm it. No nicknames, Steam IDs or chat.</span>
-                  <span class="setting-hint" id="records-hint" aria-live="polite"></span>
-                </span>
-                <input id="match-records" type="checkbox" class="switch" role="switch" />
-                <ul class="records-list" id="records-list" hidden></ul>
-                <!-- One consent per recording: what is sent and what is not, then «Send». -->
-                <div class="report-panel" id="records-send-panel" hidden>
-                  <strong class="report-label" data-i18n="recordsSendTitle">Send this match to the developer?</strong>
-                  <p class="report-terms" id="records-send-label"></p>
-                  <p class="report-terms" data-i18n="recordsSendWhat"></p>
-                  <p class="report-terms" data-i18n="recordsSendRemoved"></p>
-                  <p class="report-terms">
-                    <span data-i18n="recordsSendKept"></span>
-                    <button id="records-send-privacy" class="report-link" type="button" data-i18n="recordsSendPrivacy">Privacy</button>
-                  </p>
-                  <div class="report-actions">
-                    <button id="records-send-now" class="btn btn-primary" type="button"><span data-i18n="recordsSendNow">Send</span></button>
-                    <button id="records-send-cancel" class="btn btn-ghost" type="button"><span data-i18n="recordsSendCancel">Cancel</span></button>
-                  </div>
-                </div>
-              </div>
-              <!-- Opt-in anonymous statistics (advice-stats.js): off by default. -->
-              <div class="setting setting-wrap stats-row" data-search="статистика анонімна допомогти видалити дані statistics anonymous help delete data">
-                <span class="setting-text">
-                  <label class="setting-title" for="share-stats" data-i18n="statsTitle">Help improve the advice</label>
-                  <span class="setting-hint" data-i18n="statsHint">Once a day: which advice the coach showed and which warnings came before a death. No heroes, matches, nickname or keys.</span>
-                  <span class="setting-hint" id="stats-hint" aria-live="polite"></span>
-                </span>
-                <input id="share-stats" type="checkbox" class="switch" role="switch" />
-                <details class="report-preview stats-preview" id="stats-preview">
-                  <summary data-i18n="statsPreview">What is sent (today so far)</summary>
-                  <pre id="stats-preview-text" class="report-preview-text" tabindex="0"></pre>
-                  <p class="report-terms">
-                    <span data-i18n="statsTerms">Kept for a year.</span>
-                    <button id="stats-privacy" class="report-link" type="button" data-i18n="reportPrivacy">Privacy</button>
-                  </p>
-                  <div class="report-actions">
-                    <button id="server-delete" class="btn btn-ghost" type="button"><i data-icon="x"></i><span data-i18n="serverDelete">Delete my data on the server</span></button>
-                  </div>
-                </details>
-              </div>
-              <div class="setting setting-wrap" data-search="opendota опендота ключ історія швидше key history faster">
-                <span class="setting-text">
-                  <span class="setting-title" data-i18n="odTitle">Faster match history</span>
-                  <span class="setting-hint" id="od-hint"></span>
-                </span>
-                <div class="setting-controls" id="od-form">
-                  <input id="od-key" class="input" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="odPlaceholder" placeholder="OpenDota key" />
-                  <button id="od-save" class="btn" type="button" data-i18n="odSave">Save</button>
-                  <button id="od-get" class="btn btn-ghost btn-icon" type="button" data-i18n-title="odGet" title="Get a key"><i data-icon="external-link"></i></button>
-                </div>
-                <button id="od-clear" class="btn btn-ghost hidden" type="button"><i data-icon="trash-2"></i><span data-i18n="odClear">Remove key</span></button>
-              </div>
-              <div class="setting setting-wrap weekly-row" data-search="тиждень діскорд вебхук канал підсумки week discord webhook channel summary">
-                <span class="setting-text">
-                  <span class="setting-title" data-i18n="weeklyTitle">The week in Discord</span>
-                  <span class="setting-hint" id="weekly-hint" aria-live="polite"></span>
+                  <span class="setting-title" data-i18n="transferTitle">Move to another computer</span>
+                  <span class="setting-hint" data-i18n="transferIntro">Installed Wardly on a new computer? Move your matches and reviews there in a minute.</span>
+                  <ol class="setting-steps">
+                    <li data-i18n="transferStep1">Here, press “Get a code”.</li>
+                    <li data-i18n="transferStep2">On the new computer open Wardly, Settings, “Your data”, press “I have a code” and type it in.</li>
+                  </ol>
+                  <span class="setting-hint" id="transfer-hint" aria-live="polite"></span>
+                  <span class="transfer-code num" id="transfer-code" hidden></span>
                 </span>
                 <div class="setting-controls transfer-controls">
-                  <form id="weekly-form" class="link-form weekly-form">
-                    <input id="weekly-input" class="input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="300" placeholder="https://discord.com/api/webhooks/…" data-i18n-aria="weeklyInputLabel" aria-label="Webhook link" />
-                    <button id="weekly-connect" class="btn" type="submit"><i data-icon="link"></i><span data-i18n="weeklyConnect">Connect</span></button>
+                  <button id="transfer-send" class="btn" type="button"><i data-icon="send"></i><span data-i18n="transferSend">Get a code</span></button>
+                  <button id="transfer-have" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="transfer-form"><i data-icon="download"></i><span data-i18n="transferHave">I have a code</span></button>
+                  <form id="transfer-form" class="link-form transfer-form" hidden>
+                    <input id="transfer-input" class="input" type="text" autocomplete="off" spellcheck="false" maxlength="16" placeholder="ABCD-EFGH-JKMN" data-i18n-aria="transferInputLabel" aria-label="Code from the other computer" />
+                    <button id="transfer-receive" class="btn btn-primary" type="submit"><span data-i18n="transferReceive">Load</span></button>
                   </form>
-                  <button id="weekly-send" class="btn" type="button" hidden><i data-icon="send"></i><span data-i18n="weeklySendNow">Send now</span></button>
-                  <button id="weekly-clear" class="btn btn-ghost" type="button" hidden><i data-icon="unlink"></i><span data-i18n="weeklyDisconnect">Disconnect</span></button>
+                </div>
+              </div>
+              <div class="setting setting-wrap backup-row" data-search="резервна копія бекап файл зберегти відновити backup copy file save restore export import">
+                <span class="setting-text">
+                  <span class="setting-title" data-i18n="backupTitle">Spare copy in a file</span>
+                  <span class="setting-hint" id="backup-hint" aria-live="polite"></span>
+                </span>
+                <div class="setting-controls">
+                  <button id="backup-export" class="btn" type="button"><i data-icon="download"></i><span data-i18n="backupExport">Save to file</span></button>
+                  <button id="backup-import" class="btn btn-ghost" type="button"><i data-icon="upload"></i><span data-i18n="backupImport">Open a file</span></button>
+                </div>
+              </div>
+              <div class="setting setting-wrap auto-backup-row" data-search="автоматичні копії резервна копія відновити щотижня automatic copies backup restore weekly">
+                <span class="setting-text">
+                  <label class="setting-title" for="auto-backup" data-i18n="autoBackupTitle">Automatic copies</label>
+                  <span class="setting-hint" data-i18n="autoBackupHint">Once a week and before each update Wardly keeps a copy of your history on this computer: the last 4, up to 200 MB. Restoring only adds what is missing and never removes anything.</span>
+                  <span class="setting-hint" id="auto-backup-status" aria-live="polite"></span>
+                </span>
+                <input id="auto-backup" type="checkbox" class="switch" role="switch" />
+                <div class="auto-backup-body">
+                  <div class="row">
+                    <button id="auto-backup-now" class="btn" type="button"><i data-icon="history"></i><span data-i18n="autoBackupNow">Make a copy now</span></button>
+                  </div>
+                  <ul class="auto-backup-list" id="auto-backup-list"></ul>
                 </div>
               </div>
             </div>
           </section>
-        </details>
+          <div class="set-stack">
+            <section class="card" id="share-card" aria-labelledby="share-heading">
+              <header class="card-head">
+                <i data-icon="shield"></i>
+                <h2 id="share-heading" data-i18n="setShareTitle">Recordings and statistics</h2>
+              </header>
+              <div class="card-body settings">
+                <!-- A week of match recordings on this computer (backend match_records.py). -->
+                <div class="setting setting-wrap records-row" data-search="записи матчів запис файл recordings record match file">
+                  <span class="setting-text">
+                    <label class="setting-title" for="match-records" data-i18n="recordsTitle">Keep match recordings for a week</label>
+                    <span class="setting-hint" data-i18n="recordsHint">Everything the game sent during each match and every advice shown, kept on this computer for 7 days. Save any match as a file and send it to the developer, only after you confirm it. No nicknames, Steam IDs or chat.</span>
+                    <span class="setting-hint" id="records-hint" aria-live="polite"></span>
+                  </span>
+                  <input id="match-records" type="checkbox" class="switch" role="switch" />
+                  <ul class="records-list" id="records-list" hidden></ul>
+                  <!-- One consent per recording: what is sent and what is not, then «Send». -->
+                  <div class="report-panel" id="records-send-panel" hidden>
+                    <strong class="report-label" data-i18n="recordsSendTitle">Send this match to the developer?</strong>
+                    <p class="report-terms" id="records-send-label"></p>
+                    <p class="report-terms" data-i18n="recordsSendWhat"></p>
+                    <p class="report-terms" data-i18n="recordsSendRemoved"></p>
+                    <p class="report-terms">
+                      <span data-i18n="recordsSendKept"></span>
+                      <button id="records-send-privacy" class="report-link" type="button" data-i18n="recordsSendPrivacy">Privacy</button>
+                    </p>
+                    <div class="report-actions">
+                      <button id="records-send-now" class="btn btn-primary" type="button"><span data-i18n="recordsSendNow">Send</span></button>
+                      <button id="records-send-cancel" class="btn btn-ghost" type="button"><span data-i18n="recordsSendCancel">Cancel</span></button>
+                    </div>
+                  </div>
+                </div>
+                <!-- Opt-in anonymous statistics (advice-stats.js): off by default. -->
+                <div class="setting setting-wrap stats-row" data-search="статистика анонімна допомогти видалити дані statistics anonymous help delete data">
+                  <span class="setting-text">
+                    <label class="setting-title" for="share-stats" data-i18n="statsTitle">Help improve the advice</label>
+                    <span class="setting-hint" data-i18n="statsHint">Once a day: which advice the coach showed and which warnings came before a death. No heroes, matches, nickname or keys.</span>
+                    <span class="setting-hint" id="stats-hint" aria-live="polite"></span>
+                  </span>
+                  <input id="share-stats" type="checkbox" class="switch" role="switch" />
+                  <details class="report-preview stats-preview" id="stats-preview">
+                    <summary data-i18n="statsPreview">What is sent (today so far)</summary>
+                    <pre id="stats-preview-text" class="report-preview-text" tabindex="0"></pre>
+                    <p class="report-terms">
+                      <span data-i18n="statsTerms">Kept for a year.</span>
+                      <button id="stats-privacy" class="report-link" type="button" data-i18n="reportPrivacy">Privacy</button>
+                    </p>
+                    <div class="report-actions">
+                      <button id="server-delete" class="btn btn-ghost" type="button"><i data-icon="x"></i><span data-i18n="serverDelete">Delete my data on the server</span></button>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </section>
+            <section class="card" id="services-card" aria-labelledby="services-heading">
+              <header class="card-head">
+                <i data-icon="link"></i>
+                <h2 id="services-heading" data-i18n="setServicesTitle">Connected services</h2>
+              </header>
+              <div class="card-body settings">
+                <div class="setting setting-wrap" data-search="opendota опендота ключ історія швидше key history faster">
+                  <span class="setting-text">
+                    <span class="setting-title" data-i18n="odTitle">Faster match history</span>
+                    <span class="setting-hint" id="od-hint"></span>
+                  </span>
+                  <div class="setting-controls" id="od-form">
+                    <input id="od-key" class="input" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="odPlaceholder" placeholder="OpenDota key" />
+                    <button id="od-save" class="btn" type="button" data-i18n="odSave">Save</button>
+                    <button id="od-get" class="btn btn-ghost btn-icon" type="button" data-i18n-title="odGet" title="Get a key"><i data-icon="external-link"></i></button>
+                  </div>
+                  <button id="od-clear" class="btn btn-ghost hidden" type="button"><i data-icon="trash-2"></i><span data-i18n="odClear">Remove key</span></button>
+                </div>
+                <div class="setting setting-wrap weekly-row" data-search="тиждень діскорд вебхук канал підсумки week discord webhook channel summary">
+                  <span class="setting-text">
+                    <span class="setting-title" data-i18n="weeklyTitle">The week in Discord</span>
+                    <span class="setting-hint" id="weekly-hint" aria-live="polite"></span>
+                    <details class="report-preview" id="weekly-how">
+                      <summary data-i18n="weeklyHowTitle">How to get the link</summary>
+                      <p class="setting-hint" data-i18n="weeklyHow">In Discord open the channel settings, “Integrations”, “Webhooks”. Create one, copy its link and paste it here.</p>
+                    </details>
+                  </span>
+                  <div class="setting-controls transfer-controls">
+                    <form id="weekly-form" class="link-form weekly-form">
+                      <input id="weekly-input" class="input" type="text" inputmode="url" autocomplete="off" spellcheck="false" maxlength="300" placeholder="https://discord.com/api/webhooks/…" data-i18n-aria="weeklyInputLabel" aria-label="Webhook link" />
+                      <button id="weekly-connect" class="btn" type="submit"><i data-icon="link"></i><span data-i18n="weeklyConnect">Connect</span></button>
+                    </form>
+                    <button id="weekly-send" class="btn" type="button" hidden><i data-icon="send"></i><span data-i18n="weeklySendNow">Send now</span></button>
+                    <button id="weekly-clear" class="btn btn-ghost" type="button" hidden><i data-icon="unlink"></i><span data-i18n="weeklyDisconnect">Disconnect</span></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
       </section>
-      </div>
-      </div>
-
-      <!-- Everything technical, collapsed by default. -->
-      <details class="dev" id="dev-tools" data-search="розробник сервіс gsi логи журнал демо реплей developer service logs demo replay">
-        <summary>
-          <i data-icon="chevron-right" class="chevron"></i>
-          <span data-i18n="devTitle">For developers</span>
-          <span class="dev-hint" data-i18n="devHint">Service, GSI, replay demos, recordings, logs</span>
-        </summary>
-
-        <div class="dev-body">
-          <dl class="facts">
-            <div><dt data-i18n="factBackend">Service</dt><dd id="backend-status">—</dd></div>
-            <div><dt data-i18n="factDota">Dota</dt><dd id="dota-status">—</dd></div>
-            <div><dt data-i18n="factOverlay">Overlay</dt><dd id="overlay-status">—</dd></div>
-            <div><dt data-i18n="factDemo">Demo</dt><dd id="demo-status">—</dd></div>
-            <div><dt data-i18n="factRecording">Recording</dt><dd id="recording-status">—</dd></div>
-            <div><dt data-i18n="factGsiConfig">GSI config</dt><dd id="gsi-status">—</dd></div>
-            <div><dt data-i18n="factMode">Mode</dt><dd id="mode-status">—</dd></div>
-            <div><dt>LLM</dt><dd id="llm-status">—</dd></div>
-          </dl>
-
-          <section class="dev-section">
-            <h3 data-i18n="groupBackend">Service</h3>
-            <div class="row">
-              <button id="start-backend" class="btn btn-sm" type="button"><i data-icon="play"></i><span data-i18n="startBackend">Start</span></button>
-              <button id="restart-backend" class="btn btn-sm" type="button"><i data-icon="rotate-cw"></i><span data-i18n="restartBackend">Restart</span></button>
-              <button id="stop-backend" class="btn btn-sm" type="button"><i data-icon="square"></i><span data-i18n="stopBackend">Stop</span></button>
-              <span class="row-sep" aria-hidden="true"></span>
-              <button id="start-overlay" class="btn btn-sm" type="button"><i data-icon="eye"></i><span data-i18n="showOverlay">Show overlay</span></button>
-              <button id="stop-overlay" class="btn btn-sm" type="button"><i data-icon="eye-off"></i><span data-i18n="hideOverlay">Hide overlay</span></button>
-            </div>
-            <p class="note" data-i18n="hotkeys">Ctrl+Alt+O on/off · Ctrl+Alt+L move · Ctrl+Alt+M mute 5 min · Ctrl+Alt+1/2/3 left/right/bottom · Ctrl+Alt+D debug line</p>
-          </section>
-
-          <section class="dev-section">
-            <h3 data-i18n="groupGsi">GSI config</h3>
-            <div class="row">
-              <input id="gsi-path" class="input" type="text" data-i18n-placeholder="gsiPathPlaceholder" placeholder="Custom gamestate_integration folder" />
-              <button id="choose-gsi" class="btn btn-sm" type="button"><i data-icon="folder-search"></i><span data-i18n="chooseFolder">Choose</span></button>
-            </div>
-            <div class="row">
-              <button id="check-gsi" class="btn btn-sm" type="button"><i data-icon="scan-search"></i><span data-i18n="checkGsi">Check</span></button>
-              <button id="install-gsi" class="btn btn-sm" type="button"><i data-icon="download"></i><span data-i18n="installGsi">Install</span></button>
-            </div>
-            <p class="note mono" id="gsi-detail"></p>
-          </section>
-
-          <section class="dev-section">
-            <h3 data-i18n="groupLive">Live GSI</h3>
-            <dl class="facts facts-tight">
-              <div><dt data-i18n="kvConnection">Connection</dt><dd id="live-connection">—</dd></div>
-              <div><dt data-i18n="kvLast">Last data</dt><dd id="live-last">—</dd></div>
-              <div><dt data-i18n="kvHero">Hero</dt><dd id="live-hero">—</dd></div>
-              <div><dt data-i18n="kvTime">Game time</dt><dd id="live-time" class="num">—</dd></div>
-              <div><dt data-i18n="kvStage">Stage</dt><dd id="live-stage">—</dd></div>
-            </dl>
-            <p class="note" id="live-advice"></p>
-            <p class="note" id="live-missing"></p>
-            <div class="row">
-              <button id="check-live-gsi" class="btn btn-sm" type="button"><i data-icon="radio"></i><span data-i18n="checkLive">Check</span></button>
-              <button id="start-recording" class="btn btn-sm" type="button"><i data-icon="circle-dot"></i><span data-i18n="startRecording">Record</span></button>
-              <button id="stop-recording" class="btn btn-sm" type="button"><i data-icon="square"></i><span data-i18n="stopRecording">Stop recording</span></button>
-              <button id="open-records" class="btn btn-sm btn-ghost" type="button"><i data-icon="folder-open"></i><span data-i18n="openRecords">Recordings</span></button>
-            </div>
-          </section>
-
-          <section class="dev-section">
-            <h3 data-i18n="groupDemo">Replay demo</h3>
-            <p class="note" data-i18n="demoHint">Plays recorded match states into the service; the overlay shows without Dota.</p>
-            <div class="row">
-              <button id="run-demo" class="btn btn-sm" type="button"><i data-icon="film"></i><span data-i18n="runDemo">Run demo</span></button>
-              <button id="preset-pl" class="btn btn-sm" type="button"><span data-i18n="presetPl">Phantom Lancer 20–30</span></button>
-              <button id="preset-jugg" class="btn btn-sm" type="button"><span data-i18n="presetJugg">Juggernaut 10–20</span></button>
-              <button id="deep-review" class="btn btn-sm" type="button"><i data-icon="scan-search"></i><span data-i18n="deepReview">Deep Review</span></button>
-              <button id="stop-demo" class="btn btn-sm" type="button"><i data-icon="square"></i><span data-i18n="stopDemo">Stop</span></button>
-              <button id="open-results" class="btn btn-sm btn-ghost" type="button"><i data-icon="folder-open"></i><span data-i18n="openResults">Results</span></button>
-            </div>
-          </section>
-
-          <section class="dev-section" id="ops-health" data-search="стан операцій черга завдання збереження матчу свіжість operations health queue jobs saving freshness">
-            <div class="row row-between">
-              <h3 data-i18n="groupOps">Operations health</h3>
-              <button id="ops-refresh" class="btn btn-sm btn-ghost" type="button"><i data-icon="refresh-cw"></i><span data-i18n="opsRefresh">Refresh</span></button>
-            </div>
-            <p class="note" data-i18n="opsHint">Background queues, saving the finished match, the live GSI path and how fresh the data are. Counts and times only.</p>
-            <dl class="facts facts-tight" id="ops-rows"></dl>
-            <ul class="note ops-warnings" id="ops-warnings" aria-live="polite"></ul>
-          </section>
-
-          <section class="dev-section">
-            <div class="row row-between">
-              <h3 id="logs-title" data-i18n="groupLogs">Logs</h3>
-              <div class="row">
-                <div class="segmented segmented-sm" role="radiogroup" aria-labelledby="logs-title">
-                  <button id="log-clean" type="button" role="radio" data-i18n="logClean">Clean</button>
-                  <button id="log-verbose" type="button" role="radio" data-i18n="logVerbose">Verbose</button>
+      <section class="zone" id="set-help" data-nav="Help" data-i18n-nav="setTabHelp">
+        <header class="zone-head">
+          <h2 class="zone-title" data-i18n="setTabHelp">Help</h2>
+        </header>
+        <div class="set-stack">
+          <section class="card" id="help-card" aria-labelledby="help-heading">
+            <header class="card-head">
+              <i data-icon="compass"></i>
+              <h2 id="help-heading" data-i18n="setHelpTitle">Learn and report</h2>
+            </header>
+            <div class="card-body settings">
+              <div class="setting" data-search="навчання екскурсія тур як користуватися допомога tour guide help how to">
+                <span class="setting-text">
+                  <span class="setting-title" data-i18n="tourTitle">How to use Wardly</span>
+                  <span class="setting-hint" data-i18n="tourHint">A short tour of the app</span>
+                </span>
+                <div class="setting-controls">
+                  <button id="tour-start" class="btn" type="button"><i data-icon="compass"></i><span data-i18n="tourStart">Show</span></button>
                 </div>
-                <button id="copy-logs" class="btn btn-sm btn-ghost btn-icon" type="button" data-i18n-title="copyLogs" title="Copy"><i data-icon="copy"></i></button>
-                <button id="clear-logs" class="btn btn-sm btn-ghost btn-icon" type="button" data-i18n-title="clearLogs" title="Clear"><i data-icon="trash-2"></i></button>
-                <button id="open-logs" class="btn btn-sm btn-ghost btn-icon" type="button" data-i18n-title="openLogs" title="Logs folder"><i data-icon="folder-open"></i></button>
-                <button id="open-readme" class="btn btn-sm btn-ghost btn-icon" type="button" title="README"><i data-icon="book-open"></i></button>
+              </div>
+              <div class="setting setting-wrap report-row" data-search="проблема помилка баг звіт не працює розробник report bug problem error broken developer">
+                <span class="setting-text">
+                  <span class="setting-title" data-i18n="reportTitle">Report a problem</span>
+                  <span class="setting-hint" id="report-hint" aria-live="polite"></span>
+                </span>
+                <div class="setting-controls">
+                  <button id="report-open" class="btn" type="button" aria-expanded="false" aria-controls="report-panel"><i data-icon="send"></i><span data-i18n="reportSend">Report</span></button>
+                </div>
+                <div class="report-panel" id="report-panel" hidden>
+                  <label class="report-label" for="report-note" data-i18n="reportNoteLabel">What happened, or an idea? (optional)</label>
+                  <textarea id="report-note" class="input report-note" rows="4" maxlength="2000" data-i18n-placeholder="reportNotePlaceholder" placeholder="For example: no advice shows in a match"></textarea>
+                  <span class="report-count" id="report-count" aria-live="polite">0 / 2000</span>
+                  <details class="report-preview" id="report-preview">
+                    <summary data-i18n="reportPreview">What will be sent</summary>
+                    <pre id="report-preview-text" class="report-preview-text" tabindex="0"></pre>
+                  </details>
+                  <p class="report-terms">
+                    <span data-i18n="reportTerms">Keys are cut out. The report is kept for 180 days.</span>
+                    <button id="report-privacy" class="report-link" type="button" data-i18n="reportPrivacy">Privacy</button>
+                  </p>
+                  <div class="report-actions">
+                    <button id="report-send" class="btn btn-primary" type="button"><span data-i18n="reportSendNow">Send</span></button>
+                    <button id="report-action" class="btn btn-ghost" type="button"><i data-icon="file-text"></i><span data-i18n="reportSave">Save as a file instead</span></button>
+                    <button id="report-cancel" class="btn btn-ghost" type="button"><span data-i18n="reportCancel">Cancel</span></button>
+                  </div>
+                </div>
               </div>
             </div>
-            <pre id="logs" aria-live="polite"></pre>
+          </section>
+          <section class="card hotkeys" id="hotkeys-card" aria-labelledby="hotkeys-heading" data-search="гарячі клавіші поєднання клавіатура hotkeys shortcuts keyboard keys">
+            <header class="card-head">
+              <i data-icon="circle-help"></i>
+              <h2 id="hotkeys-heading" data-i18n="hotkeysTitle">Hotkeys</h2>
+            </header>
+            <div class="card-body set-keys">
+              <div>
+              <p class="hotkeys-group" data-i18n="hotkeysGame">In the game</p>
+              <dl class="hotkeys-list">
+                <div><dt><kbd>Ctrl+Alt+O</kbd></dt><dd data-i18n="hotkeyToggle">Turn the advice card on or off</dd></div>
+                <div><dt><kbd>Ctrl+Alt+R</kbd></dt><dd data-i18n="hotkeyRepeat">Show (and say) the last advice again</dd></div>
+                <div><dt><kbd>Ctrl+Alt+M</kbd></dt><dd data-i18n="hotkeyMute">No advice for 5 minutes</dd></div>
+                <div><dt><kbd>Ctrl+Alt+L</kbd></dt><dd data-i18n="hotkeyMove">Unlock the card to drag it, press again to lock</dd></div>
+                <div><dt><kbd>Ctrl+Alt+1 / 2 / 3</kbd></dt><dd data-i18n="hotkeyPlace">The card on the left, on the right or at the bottom</dd></div>
+              </dl>
+              </div>
+              <div>
+              <p class="hotkeys-group" data-i18n="hotkeysApp">In this window</p>
+              <dl class="hotkeys-list">
+                <div><dt><kbd>Ctrl+1 … 5</kbd></dt><dd data-i18n="hotkeyTabs">Home, Matches, Progress, Profile, Settings</dd></div>
+                <div><dt><kbd>Esc</kbd></dt><dd data-i18n="hotkeyBack">From a match review back to where you opened it</dd></div>
+                <div><dt><kbd>?</kbd></dt><dd data-i18n="hotkeyHelp">This list of keys, from any tab</dd></div>
+                <div><dt><kbd>← / →</kbd></dt><dd data-i18n="hotkeyNeighbour">In a match review: the match above or below in the list</dd></div>
+                <div><dt><kbd>Alt+← / →</kbd></dt><dd data-i18n="hotkeyHistory">Back or forward through the pages you opened (the mouse's side buttons too)</dd></div>
+                <div><dt><kbd>Ctrl+K</kbd></dt><dd data-i18n="hotkeyPalette">Find a tab, a match, a setting or an action</dd></div>
+                <div><dt><kbd>Ctrl+F</kbd></dt><dd data-i18n="hotkeyFind">On Settings: find a setting</dd></div>
+                <div><dt><kbd>Ctrl++ / Ctrl+−</kbd></dt><dd data-i18n="hotkeyZoom">Interface size bigger or smaller, Ctrl+0 back to 100%</dd></div>
+              </dl>
+              </div>
+            </div>
           </section>
         </div>
-      </details>
-      </div>
+        <!-- Everything technical, collapsed by default. -->
+        <details class="dev" id="dev-tools" data-search="розробник сервіс gsi логи журнал демо реплей developer service logs demo replay">
+          <summary>
+            <i data-icon="chevron-right" class="chevron"></i>
+            <span data-i18n="devTitle">For developers</span>
+            <span class="dev-hint" data-i18n="devHint">Service, GSI, replay demos, recordings, logs</span>
+          </summary>
 
-      <!-- Matches: linked Steam account + match table. -->
-      <div class="view hidden" id="view-matches" role="tabpanel" aria-labelledby="tab-matches">
-        <div id="matches-root"></div>
-      </div>
+          <div class="dev-body">
+            <dl class="facts">
+              <div><dt data-i18n="factBackend">Service</dt><dd id="backend-status">—</dd></div>
+              <div><dt data-i18n="factDota">Dota</dt><dd id="dota-status">—</dd></div>
+              <div><dt data-i18n="factOverlay">Overlay</dt><dd id="overlay-status">—</dd></div>
+              <div><dt data-i18n="factDemo">Demo</dt><dd id="demo-status">—</dd></div>
+              <div><dt data-i18n="factRecording">Recording</dt><dd id="recording-status">—</dd></div>
+              <div><dt data-i18n="factGsiConfig">GSI config</dt><dd id="gsi-status">—</dd></div>
+              <div><dt data-i18n="factMode">Mode</dt><dd id="mode-status">—</dd></div>
+              <div><dt>LLM</dt><dd id="llm-status">—</dd></div>
+            </dl>
 
-      <!-- One match: post-match review (opened from the table). -->
-      <div class="view hidden" id="view-match" role="tabpanel" aria-labelledby="tab-matches">
-        <div id="match-root"></div>
-      </div>
+            <section class="dev-section">
+              <h3 data-i18n="groupBackend">Service</h3>
+              <div class="row">
+                <button id="start-backend" class="btn btn-sm" type="button"><i data-icon="play"></i><span data-i18n="startBackend">Start</span></button>
+                <button id="restart-backend" class="btn btn-sm" type="button"><i data-icon="rotate-cw"></i><span data-i18n="restartBackend">Restart</span></button>
+                <button id="stop-backend" class="btn btn-sm" type="button"><i data-icon="square"></i><span data-i18n="stopBackend">Stop</span></button>
+                <span class="row-sep" aria-hidden="true"></span>
+                <button id="start-overlay" class="btn btn-sm" type="button"><i data-icon="eye"></i><span data-i18n="showOverlay">Show overlay</span></button>
+                <button id="stop-overlay" class="btn btn-sm" type="button"><i data-icon="eye-off"></i><span data-i18n="hideOverlay">Hide overlay</span></button>
+              </div>
+              <p class="note" data-i18n="hotkeys">Ctrl+Alt+D shows the debug line on the card</p>
+            </section>
 
-      <!-- Profile: rating graph, level, achievements, sparks (backend player_profile.py). -->
-      <div class="view hidden" id="view-profile" role="tabpanel" aria-labelledby="tab-profile">
-        <div id="profile-root"></div>
-      </div>
+            <section class="dev-section">
+              <h3 data-i18n="groupGsi">GSI config</h3>
+              <div class="row">
+                <input id="gsi-path" class="input" type="text" data-i18n-placeholder="gsiPathPlaceholder" placeholder="Custom gamestate_integration folder" />
+                <button id="choose-gsi" class="btn btn-sm" type="button"><i data-icon="folder-search"></i><span data-i18n="chooseFolder">Choose</span></button>
+              </div>
+              <div class="row">
+                <button id="check-gsi" class="btn btn-sm" type="button"><i data-icon="scan-search"></i><span data-i18n="checkGsi">Check</span></button>
+                <button id="install-gsi" class="btn btn-sm" type="button"><i data-icon="download"></i><span data-i18n="installGsi">Install</span></button>
+              </div>
+              <p class="note mono" id="gsi-detail"></p>
+            </section>
 
-      <!-- Progress: statistics and advice over many matches. -->
-      <div class="view hidden" id="view-progress" role="tabpanel" aria-labelledby="tab-progress">
-        <div id="progress-root"></div>
-      </div>
+            <section class="dev-section">
+              <h3 data-i18n="groupLive">Live GSI</h3>
+              <dl class="facts facts-tight">
+                <div><dt data-i18n="kvConnection">Connection</dt><dd id="live-connection">—</dd></div>
+                <div><dt data-i18n="kvLast">Last data</dt><dd id="live-last">—</dd></div>
+                <div><dt data-i18n="kvHero">Hero</dt><dd id="live-hero">—</dd></div>
+                <div><dt data-i18n="kvTime">Game time</dt><dd id="live-time" class="num">—</dd></div>
+                <div><dt data-i18n="kvStage">Stage</dt><dd id="live-stage">—</dd></div>
+              </dl>
+              <p class="note" id="live-advice"></p>
+              <p class="note" id="live-missing"></p>
+              <div class="row">
+                <button id="check-live-gsi" class="btn btn-sm" type="button"><i data-icon="radio"></i><span data-i18n="checkLive">Check</span></button>
+                <button id="start-recording" class="btn btn-sm" type="button"><i data-icon="circle-dot"></i><span data-i18n="startRecording">Record</span></button>
+                <button id="stop-recording" class="btn btn-sm" type="button"><i data-icon="square"></i><span data-i18n="stopRecording">Stop recording</span></button>
+                <button id="open-records" class="btn btn-sm btn-ghost" type="button"><i data-icon="folder-open"></i><span data-i18n="openRecords">Recordings</span></button>
+              </div>
+            </section>
+
+            <section class="dev-section">
+              <h3 data-i18n="groupDemo">Replay demo</h3>
+              <p class="note" data-i18n="demoHint">Plays recorded match states into the service; the overlay shows without Dota.</p>
+              <div class="row">
+                <button id="run-demo" class="btn btn-sm" type="button"><i data-icon="film"></i><span data-i18n="runDemo">Run demo</span></button>
+                <button id="preset-pl" class="btn btn-sm" type="button"><span data-i18n="presetPl">Phantom Lancer 20–30</span></button>
+                <button id="preset-jugg" class="btn btn-sm" type="button"><span data-i18n="presetJugg">Juggernaut 10–20</span></button>
+                <button id="deep-review" class="btn btn-sm" type="button"><i data-icon="scan-search"></i><span data-i18n="deepReview">Deep Review</span></button>
+                <button id="stop-demo" class="btn btn-sm" type="button"><i data-icon="square"></i><span data-i18n="stopDemo">Stop</span></button>
+                <button id="open-results" class="btn btn-sm btn-ghost" type="button"><i data-icon="folder-open"></i><span data-i18n="openResults">Results</span></button>
+              </div>
+            </section>
+
+            <section class="dev-section" id="ops-health" data-search="стан операцій черга завдання збереження матчу свіжість operations health queue jobs saving freshness">
+              <div class="row row-between">
+                <h3 data-i18n="groupOps">Operations health</h3>
+                <button id="ops-refresh" class="btn btn-sm btn-ghost" type="button"><i data-icon="refresh-cw"></i><span data-i18n="opsRefresh">Refresh</span></button>
+              </div>
+              <p class="note" data-i18n="opsHint">Background queues, saving the finished match, the live GSI path and how fresh the data are. Counts and times only.</p>
+              <dl class="facts facts-tight" id="ops-rows"></dl>
+              <ul class="note ops-warnings" id="ops-warnings" aria-live="polite"></ul>
+            </section>
+
+            <section class="dev-section">
+              <div class="row row-between">
+                <h3 id="logs-title" data-i18n="groupLogs">Logs</h3>
+                <div class="row">
+                  <div class="segmented segmented-sm" role="radiogroup" aria-labelledby="logs-title">
+                    <button id="log-clean" type="button" role="radio" data-i18n="logClean">Clean</button>
+                    <button id="log-verbose" type="button" role="radio" data-i18n="logVerbose">Verbose</button>
+                  </div>
+                  <button id="copy-logs" class="btn btn-sm btn-ghost btn-icon" type="button" data-i18n-title="copyLogs" title="Copy"><i data-icon="copy"></i></button>
+                  <button id="clear-logs" class="btn btn-sm btn-ghost btn-icon" type="button" data-i18n-title="clearLogs" title="Clear"><i data-icon="trash-2"></i></button>
+                  <button id="open-logs" class="btn btn-sm btn-ghost btn-icon" type="button" data-i18n-title="openLogs" title="Logs folder"><i data-icon="folder-open"></i></button>
+                  <button id="open-readme" class="btn btn-sm btn-ghost btn-icon" type="button" title="README"><i data-icon="book-open"></i></button>
+                </div>
+              </div>
+              <pre id="logs" aria-live="polite"></pre>
+            </section>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- Matches: linked Steam account + match table. -->
+    <div class="view hidden" id="view-matches" role="tabpanel" aria-labelledby="tab-matches">
+      <div id="matches-root"></div>
+    </div>
+
+    <!-- One match: post-match review (opened from the table). -->
+    <div class="view hidden" id="view-match" role="tabpanel" aria-labelledby="tab-matches">
+      <div id="match-root"></div>
+    </div>
+
+    <!-- Profile: rating graph, level, achievements, sparks (backend player_profile.py). -->
+    <div class="view hidden" id="view-profile" role="tabpanel" aria-labelledby="tab-profile">
+      <div id="profile-root"></div>
+    </div>
+
+    <!-- Progress: statistics and advice over many matches. -->
+    <div class="view hidden" id="view-progress" role="tabpanel" aria-labelledby="tab-progress">
+      <div id="progress-root"></div>
+    </div>
     </main>
     <!-- A short note after a key press (the interface size), gone in 2 s. -->
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -822,6 +877,10 @@
     <script src="./charts.js"></script>
     <script src="./tour.js"></script>
     <script src="./settings-search.js"></script>
+    <script src="./part-tabs.js"></script>
+    <script src="../overlay/map-marker.js"></script>
+    <script src="../overlay/info-panel.js"></script>
+    <script src="./settings-view.js"></script>
     <script src="./ops-health.js"></script>
     <script src="./whats-new.js"></script>
     <script src="./app-texts.js"></script>
@@ -836,7 +895,6 @@
     <script src="./career-requests.js"></script>
     <script src="./player-status-requests.js"></script>
     <script src="./profile-requests.js"></script>
-    <script src="./part-tabs.js"></script>
     <script src="./home-view.js"></script>
     <script src="./progress-view.js"></script>
     <script src="./profile-view.js"></script>

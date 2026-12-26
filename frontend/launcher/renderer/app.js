@@ -33,6 +33,7 @@ const els = {
   positionHint: $("#position-hint"),
   sizeButtons: [...document.querySelectorAll("#size-group [data-size]")],
   overlayTimers: $("#overlay-timers"),
+  overlayTimersHint: $("#overlay-timers-hint"),
   overlayMap: $("#overlay-map"),
   overlayItem: $("#overlay-item"),
   overlayCreeps: $("#overlay-creeps"),
@@ -64,6 +65,7 @@ const els = {
   discordState: $("#discord-state"),
   weeklyHint: $("#weekly-hint"),
   weeklyForm: $("#weekly-form"),
+  weeklyHow: $("#weekly-how"),
   weeklyInput: $("#weekly-input"),
   weeklyConnect: $("#weekly-connect"),
   weeklySend: $("#weekly-send"),
@@ -116,7 +118,6 @@ const els = {
   reportNote: $("#report-note"),
   reportCount: $("#report-count"),
   shareStats: $("#share-stats"),
-  settingsMore: $("#settings-more"),
   matchRecords: $("#match-records"),
   recordsHint: $("#records-hint"),
   recordsList: $("#records-list"),
@@ -204,6 +205,8 @@ let weeklyBusy = false;
 let lastWeekly = null;
 let reportPreviewLoaded = false;
 let settingsSearching = false;
+// The tabs of Settings and the card on its stage (settings-view.js).
+let settingsPage = null;
 let toastTimer = null;
 let serverDeleteArmed = false;
 let serverDeleteNote = "";
@@ -235,6 +238,7 @@ function renderWeekly(state) {
   lastWeekly = state;
   const configured = Boolean(state && state.configured);
   els.weeklyForm.hidden = configured;
+  els.weeklyHow.hidden = configured;
   els.weeklySend.hidden = !configured;
   els.weeklyClear.hidden = !configured;
   if (weeklyMessage) {
@@ -280,6 +284,7 @@ function applyStaticTexts() {
   for (const element of document.querySelectorAll("[data-i18n-aria]")) {
     element.setAttribute("aria-label", tr(element.dataset.i18nAria));
   }
+  settingsPage?.setTexts();
   els.backupHint.textContent = tr("backupHint");
   if (!transferBusy && els.transferCode.hidden) {
     els.transferHint.textContent = tr("transferHint");
@@ -357,12 +362,22 @@ async function init() {
   // key, not the letter: «а» on a Cyrillic layout), and leaving Settings clears
   // it, so every row is back the next time.
   const settingsView = $("#view-settings");
+  settingsPage = window.WardlySettingsView.attach({
+    view: settingsView,
+    tr,
+    onOpen: (part) => {
+      if (part === "set-data") {
+        refreshRecords();
+      }
+    }
+  });
   const settingsSearch = window.SettingsSearch?.attach({
     view: settingsView,
     input: $("#settings-search"),
     empty: $("#settings-search-empty"),
     onChange: (active) => {
       settingsSearching = active;
+      settingsPage.searching(active);
     }
   });
   $("#settings-search-clear")?.addEventListener("click", () => {
@@ -683,11 +698,6 @@ async function init() {
   els.recordsSendCancel.addEventListener("click", closeRecordsSend);
   els.recordsSendPrivacy.addEventListener("click", () => run(() => window.launcherApi.openPrivacy()));
   els.recordsSendNow.addEventListener("click", () => run(sendPendingRecord));
-  els.settingsMore.addEventListener("toggle", () => {
-    if (els.settingsMore.open) {
-      refreshRecords();
-    }
-  });
   els.shareStats.addEventListener("change", () =>
     run(async () => {
       serverDeleteNote = "";
@@ -831,7 +841,7 @@ const TOUR_STEPS = [
   { id: "matches", view: "home", target: "#tab-matches" },
   { id: "progress", view: "home", target: "#tab-progress" },
   { id: "profile", view: "home", target: "#tab-profile" },
-  { id: "settings", view: "settings", target: "#overlay-card" },
+  { id: "settings", view: "settings", target: "#settings-preview" },
   { id: "voice", view: "settings", target: "#advice-settings-card" },
   { id: "ai", view: "settings", target: "#ai-settings-root" },
   { id: "help", view: "settings", target: "#help-card" },
@@ -841,10 +851,14 @@ const TOUR_STEPS = [
 let tourShown = false;
 let activeTour = null;
 
-function openTourView(view) {
+function openTourView(view, step) {
   const tab = document.querySelector(`#tab-${view}`);
   if (tab && tab.getAttribute("aria-selected") !== "true") {
     tab.click();
+  }
+  // A step in Settings opens the part its element is in.
+  if (step?.view === "settings") {
+    settingsPage?.openFor(document.querySelector(step.target));
   }
 }
 
@@ -1244,7 +1258,9 @@ function setupSteps(status) {
       optional: true,
       action: () => {
         window.PlayerViews?.setView("settings");
-        document.getElementById("ai-settings-root")?.scrollIntoView({ block: "start" });
+        const coach = document.getElementById("ai-settings-root");
+        settingsPage.openFor(coach);
+        coach?.scrollIntoView({ block: "center" });
       }
     }
   ];
@@ -1683,6 +1699,7 @@ function renderAdvice(status) {
 }
 
 function renderOverlaySettings(status) {
+  settingsPage?.render(status);
   const enabled = status.overlay === "running";
   els.overlayToggle.checked = enabled;
   els.overlayHint.textContent = !enabled
@@ -1726,7 +1743,10 @@ function renderOverlaySettings(status) {
     button.setAttribute("aria-checked", String(Number(button.dataset.opacity) === (display.opacity ?? 1)));
     button.disabled = !enabled;
   }
-  els.overlayTimers.disabled = !enabled;
+  // The strip goes with the reminders («Runes, stacks and wards» on the Advice tab).
+  const strip = status.mapHints !== false;
+  els.overlayTimers.disabled = !enabled || !strip;
+  els.overlayTimersHint.textContent = tr(strip ? "overlayTimersHint" : "overlayTimersOff");
   els.overlayCompact.disabled = !enabled;
   els.overlayMap.disabled = !enabled;
 

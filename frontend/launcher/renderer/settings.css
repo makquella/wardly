@@ -1,0 +1,302 @@
+/* Settings (settings-view.js): the parts as tabs, the stage with the card, two
+   columns of rows. Panels, tabs and headings come from review.css. */
+
+.set-columns,
+.set-stack {
+  display: grid;
+  gap: var(--sp-3);
+  align-items: start;
+}
+
+.set-columns > *,
+.set-stack > * {
+  min-width: 0;
+}
+
+/* Cards in a grid: the gap is the grid's, not the cards' own margin. */
+#view-settings :is(.set-columns, .set-stack) > :is(.card, #ai-settings-root) {
+  margin: 0;
+}
+
+@container settings (min-width: 860px) {
+  .set-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+#view-settings {
+  container: settings / inline-size;
+}
+
+/* The stage ------------------------------------------------------------- */
+
+/* The rows pass under it: a straight edge in the page's colour, then a short fade,
+   so no line of text is cut in half and no card corner shows beside the stage. */
+#view-settings .set-stage {
+  position: sticky;
+  z-index: 5;
+  top: 56px;
+  margin-bottom: var(--sp-4);
+  background: var(--bg);
+}
+
+#view-settings .set-stage::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: var(--sp-4);
+  background: linear-gradient(var(--bg) 30%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+#view-settings #settings-preview {
+  margin: 0;
+  overflow: hidden;
+}
+
+/* A row reached with Tab stops below the stage, not behind it. */
+#set-card .setting {
+  scroll-margin-top: 450px;
+}
+
+.set-scene {
+  position: relative;
+  height: 304px;
+  overflow: hidden;
+  background: #2c3322 url("../assets/settings/game.webp") 50% 12% / cover;
+}
+
+.set-overlay {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 420px;
+  font-family: "Geologica", var(--font);
+  max-width: 100%;
+  translate: calc(-100% - 16px) -50%;
+  transition: left 280ms var(--ease), translate 280ms var(--ease);
+}
+
+[data-place="left-center"] > .set-overlay {
+  left: 0;
+  translate: 16px -50%;
+}
+
+[data-place="bottom-center"] > .set-overlay {
+  top: 100%;
+  left: 50%;
+  translate: -50% calc(-100% - 8px);
+}
+
+.set-scene-off {
+  display: none;
+}
+
+.set-scene.is-empty > .set-overlay {
+  display: none;
+}
+
+.set-scene.is-empty > .set-scene-off {
+  position: absolute;
+  bottom: var(--sp-5);
+  left: var(--sp-6);
+  display: block;
+  margin: 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--surface-1);
+  color: var(--text);
+  font-size: var(--fs-14);
+}
+
+.set-stage-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-6);
+}
+
+.set-stage-foot p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-14);
+  line-height: 1.4;
+}
+
+/* A low window has no room for a stage that stays. */
+@media (max-height: 700px) {
+  #view-settings .set-stage {
+    position: static;
+  }
+
+  #view-settings .set-stage::after {
+    content: none;
+  }
+
+  #set-card .setting {
+    scroll-margin-top: 72px;
+  }
+}
+
+/* Rows ------------------------------------------------------------------ */
+
+#view-settings .settings {
+  padding-top: var(--sp-2);
+}
+
+#view-settings .setting {
+  min-height: 60px;
+  gap: var(--sp-5);
+}
+
+#view-settings .setting:last-child {
+  padding-bottom: 0;
+}
+
+#view-settings .setting-text {
+  gap: 3px;
+}
+
+/* The words take the whole row, the controls stand under them. */
+#view-settings :is(.set-under > .setting-text, .ai-off > .ai-off-text) {
+  flex: 1 1 100%;
+}
+
+#view-settings .segmented button {
+  height: 32px;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-14);
+}
+
+/* Controls on their own line under the words, one height, room before the next rule. */
+#view-settings .setting-wrap {
+  padding-bottom: var(--sp-5);
+}
+
+#view-settings .setting-wrap .input:not(textarea) {
+  height: 32px;
+}
+
+#view-settings .report-preview > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-14);
+  list-style: none;
+}
+
+#view-settings .report-preview > summary::-webkit-details-marker {
+  display: none;
+}
+
+#view-settings .report-preview > summary::before {
+  width: 6px;
+  height: 6px;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: -45deg;
+  content: "";
+}
+
+#view-settings .report-preview[open] > summary::before {
+  rotate: 45deg;
+}
+
+/* The two keys a match needs, under the card's place. */
+.set-card-keys {
+  margin: 0;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+.set-card-keys > div {
+  grid-template-columns: 6.5em minmax(0, 1fr);
+}
+
+#view-settings .ai-off .btn {
+  height: 32px;
+}
+
+#view-settings .ai-off {
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+}
+
+#view-settings .setting:has(+ .set-card-keys) {
+  padding-bottom: var(--sp-4);
+}
+
+#view-settings.is-searching :is(.set-stage, .set-card-keys) {
+  display: none;
+}
+
+.set-keys {
+  display: grid;
+  gap: var(--sp-5) var(--sp-8);
+}
+
+.set-keys .hotkeys-group {
+  margin-top: 0;
+  font-size: var(--fs-14);
+}
+
+.set-keys .hotkeys-list {
+  margin-top: var(--sp-3);
+  gap: var(--sp-3);
+}
+
+.set-keys .hotkeys-list > div {
+  grid-template-columns: 8.5em minmax(0, 1fr);
+}
+
+.set-keys kbd {
+  white-space: nowrap;
+}
+
+@container settings (min-width: 860px) {
+  .set-keys {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* A search looks in every part ------------------------------------------ */
+
+#view-settings.is-searching .review-tabs {
+  display: none;
+}
+
+#view-settings.is-searching .zone {
+  margin-top: var(--sp-6);
+}
+
+@media screen {
+  #view-settings.is-searching .zone > .zone-head {
+    display: block;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+#view-settings.is-searching .search-out + .setting {
+  border-top: 0;
+}
+
+#view-settings.is-searching .hotkeys-group {
+  display: none;
+}
+
+/* The search leaves holes in the columns: one column reads in order. */
+#view-settings.is-searching .set-columns {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .set-overlay {
+    transition: none;
+  }
+}

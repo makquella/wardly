@@ -19,12 +19,17 @@ catalogs were extracted earlier; this patch completes the concrete desktop moves
   navigation state and card implementations; career/profile do not live in the
   detail controller. The renderer script is shipped under `renderer/**/*`.
 - `renderer/part-tabs.js` owns the tab row of a long page (roles, arrow keys, the
-  chosen part, the toolbar scroll); the review, Progress and Profile use it.
+  chosen part, the toolbar scroll); the review, Progress, Profile and Settings use it.
 - `renderer/progress-view.js` composes Progress from the same kind of ports and owns
   its numbers strip, headline, problems and strengths; the other cards stay in
   `matches.js`.
 - `renderer/profile-view.js` composes Profile (header, rating, awards, friends, looks)
   and owns the look being tried on; `matches.js` keeps the requests and mutations.
+- `renderer/settings-view.js` owns the tabs of Settings and the stage with the example
+  card; the rows are markup in `index.html`, their wiring and texts stay in `app.js` /
+  `app-texts.js`. The stage loads `overlay/styles.css` in a shadow root and uses
+  `overlay/map-marker.js` / `info-panel.js`, so it cannot drift from the real card.
+  Another module opens a row's tab by a bubbling `settings-reveal` event on the row.
 
 Behavior tests use genuine filesystem/gzip/crypto/fetch with scripted external
 backend/Worker HTTP boundaries: gzipped/plain JSON, damaged input, cancellation,
