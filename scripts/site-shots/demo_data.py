@@ -9,7 +9,7 @@ from typing import Any
 from match_fixtures import opendota_match
 
 UK = {
-    "summary": "Матч вирішила лінія. На 10:00 у вас 36 добивань проти 65 в Anti-Mage. Дві смерті від Shadow Fiend (4:00 і 7:00) віддали йому темп, а далі відставання зростало: з 15:00 до 22:00 майже немає фарму, і Maelstrom прийшов на 26:00 замість звичних 20:00.",
+    "summary": "Найбільше ви втратили в середині гри. На 10:00 у вас 36 добивань проти 65 в Anti-Mage. Дві смерті від Shadow Fiend (4:00 і 7:00) дали йому перевагу, але далі відставання лише зросло: з 15:00 до 22:00 майже немає фарму, і Maelstrom прийшов на 26:00 замість звичних 20:00.",
     "turning_points": [
         {
             "time": "4:00",
@@ -17,7 +17,7 @@ UK = {
         },
         {
             "time": "15:00",
-            "text": "Почався провал у фармі до 22:00: золото майже не росло, а вороги забрали центр мапи.",
+            "text": "Почався провал у фармі до 22:00: за 7 хвилин лише 3 добивання.",
         },
         {
             "time": "26:00",
@@ -26,16 +26,19 @@ UK = {
     ],
     "mistakes": [
         {
-            "title": "Лінія проти Shadow Fiend і Anti-Mage",
-            "detail": "Дві смерті на лінії віддали темп. На 10:00 у вас 36 добивань, а добрий темп для керрі — помітно більший.",
-            "fix": "Проти Shadow Fiend стійте за кріпами й відходьте, коли він підходить на удар. Якщо лінію програно, раніше йдіть у ліс: збережете і добивання, і життя.",
+            "title": "Дві смерті на лінії",
+            "detail": "На лінії ви загинули о 4:00 і 7:00. На 10:00 у вас 36 добивань, а добрий темп для керрі — помітно більший.",
+            "fix": "Коли Shadow Fiend зникає з мапи, відходьте до вежі. Якщо біля хвилі небезпечно, раніше йдіть у ліс: збережете і добивання, і життя.",
         },
     ],
     "strengths": [],
-    "next_game": ["Maelstrom до 20:00.", "Не більше 2 смертей на лінії."],
+    "next_game": [
+        "Без провалу у фармі після 15:00: між бійками хвиля або табір.",
+        "Не більше 1 смерті на лінії.",
+    ],
 }
 EN = {
-    "summary": "The lane decided the match. By 10:00 you had 36 last hits against 65 for Anti-Mage. Two deaths to Shadow Fiend (4:00 and 7:00) handed him the tempo, and then the gap grew: almost no farm from 15:00 to 22:00, and Maelstrom came at 26:00 instead of the usual 20:00.",
+    "summary": "You lost the most in the middle game. By 10:00 you had 36 last hits against 65 for Anti-Mage. Two deaths to Shadow Fiend (4:00 and 7:00) gave him a lead, but the gap only grew after that: almost no farm from 15:00 to 22:00, and Maelstrom came at 26:00 instead of the usual 20:00.",
     "turning_points": [
         {
             "time": "4:00",
@@ -43,7 +46,7 @@ EN = {
         },
         {
             "time": "15:00",
-            "text": "A farm gap until 22:00: gold barely grew while the enemies took the middle of the map.",
+            "text": "A farm gap until 22:00: 3 last hits in 7 minutes.",
         },
         {
             "time": "26:00",
@@ -52,13 +55,16 @@ EN = {
     ],
     "mistakes": [
         {
-            "title": "The lane against Shadow Fiend and Anti-Mage",
-            "detail": "Two lane deaths handed over the tempo. By 10:00 you had 36 last hits, well below a good carry pace.",
-            "fix": "Against Shadow Fiend stay behind your creeps and step back when he walks up to hit. If the lane is lost, go to the jungle earlier: keep both the last hits and your life.",
+            "title": "Two lane deaths",
+            "detail": "You died in lane at 4:00 and 7:00. By 10:00 you had 36 last hits, well below a good carry pace.",
+            "fix": "When Shadow Fiend leaves the map, step back to the tower. If the wave is dangerous, go to the jungle earlier: keep both the last hits and your life.",
         },
     ],
     "strengths": [],
-    "next_game": ["Maelstrom by 20:00.", "No more than 2 lane deaths."],
+    "next_game": [
+        "No farm stall after 15:00: a wave or a camp between fights.",
+        "No more than 1 lane death.",
+    ],
 }
 
 CAREER_UK = {
@@ -233,6 +239,29 @@ PRO_SKILLS = {
 }
 
 
+# The names of the pool's heroes in a replay's kill logs.
+NPC = {
+    8: "juggernaut",
+    44: "phantom_assassin",
+    109: "terrorblade",
+    67: "spectre",
+    41: "faceless_void",
+    94: "medusa",
+    18: "sven",
+    12: "phantom_lancer",
+}
+
+
+def _agree(match: dict[str, Any]) -> None:
+    """The totals and the replay's logs of one match tell the same story: the last
+    hits end where their curve does, the kill logs name the hero that was played."""
+    me = match["players"][0]
+    me["last_hits"] = me["lh_t"][-1]
+    for player in match["players"][1:]:
+        for kill in player.get("kills_log") or []:
+            kill["key"] = f"npc_dota_hero_{NPC[me['hero_id']]}"
+
+
 def vary(recent: list[dict[str, Any]]) -> dict[int, dict[str, Any]]:
     """OpenDota matches for `recent` (edited in place to match): the first one stays
     the fixture the scripted AI review describes, the rest get other heroes,
@@ -276,6 +305,7 @@ def vary(recent: list[dict[str, Any]]) -> dict[int, dict[str, Any]]:
                 for x in range(150, 176, 2)
             }
             match["start_time"] = row["start_time"]
+            _agree(match)
             _inventory(me, 8, good)
             _lineup_items(match)
             matches[row["match_id"]] = match
@@ -299,6 +329,7 @@ def vary(recent: list[dict[str, Any]]) -> dict[int, dict[str, Any]]:
         for key in ("lh_t", "gold_t", "xp_t"):
             if key in me:
                 me[key] = [int(v * factor) for v in me[key]]
+        _agree(match)
         match["start_time"] = row["start_time"]
         _inventory(me, hero, good)
         _lineup_items(match)

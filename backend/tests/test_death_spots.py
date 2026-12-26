@@ -79,7 +79,7 @@ def test_the_enemy_half_finding_names_the_spot_instead():
         )
     )
     scattered = _finding(findings, "deaths_enemy_half")
-    assert render_finding(scattered, "en")["text"].endswith("where the enemies were.")
+    assert render_finding(scattered, "en")["text"].endswith("enemy half of the map.")
 
 
 def test_the_rendered_map_names_its_spots():

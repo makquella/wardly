@@ -58,7 +58,7 @@ Launcher:
 - `frontend/launcher/preload.js`, `frontend/launcher/renderer/app.js` - control panel window: status line, match / recent advice / overlay settings cards, collapsed developer section; uk/en texts. Shared design tokens in `frontend/launcher/assets/ui/tokens.css`.
 - `frontend/launcher/overlay-window.js` - the always-on-top overlay window and its hotkeys.
 - `frontend/launcher/overlay-placement.js` - pure geometry: position presets inside Dota's window / on its monitor, reachability of hand-placed positions.
-- `frontend/launcher/renderer/matches.js`, `renderer/charts.js` - Matches / match review / Progress tabs and their SVG charts.
+- `frontend/launcher/renderer/matches.js`, `renderer/match-story.js`, `renderer/charts.js` - Matches / match review / Progress tabs and their SVG charts.
 - `frontend/launcher/updater.js` - auto-update from GitHub Releases (electron-updater): background download, install on request, on quit or once Dota is closed.
 - `frontend/launcher/overlay-preload.js`, `frontend/launcher/overlay/app.js` - overlay renderer.
 - `frontend/launcher/dota-watcher.js`, `steam-locator.js`, `overlay-visibility.js` - dota2.exe/foreground tracking (plus Dota's window rect and exclusive-fullscreen detection), Steam library discovery, and the rules for when the overlay is on screen.

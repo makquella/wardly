@@ -175,7 +175,9 @@ def test_bad_parsed_match_names_the_problems_with_numbers():
     assert "gpm_low" in ids
     assert "core_item_slow" in ids
     assert "farm_stall" in ids
-    assert analysis["focus"] == ids[:3]
+    # Both say «farm between fights»: the one with the minutes takes the place.
+    assert analysis["focus"] == [name for name in ids if name != "gpm_low"][:3]
+    assert "farm_stall" in analysis["focus"]
     gpm = next(f for f in analysis["improvements"] if f["id"] == "gpm_low")
     assert "390" in gpm["text"] and "88%" in gpm["text"] and gpm["drill"]
     stall = next(f for f in analysis["improvements"] if f["id"] == "farm_stall")
@@ -538,8 +540,9 @@ def test_late_core_item_gets_a_winrate_backed_advice():
     ids = [f["id"] for f in analysis["improvements"]]
     late = next(f for f in analysis["improvements"] if f["id"] == "build_timing_late")
     # Compared with the usual timing (20:00, 50%), not the lucky early bucket (15:00, 55%).
-    assert "Maelstrom до 26:00" in late["text"] and "40%" in late["text"] and "50%" in late["text"]
-    assert "до 20:00" in late["text"] and "55%" not in late["text"]
+    # The win rates belong to the chart of the build, not to the advice.
+    assert "Maelstrom куплено о 26:00" in late["text"] and "%" not in late["text"]
+    assert "до 20:00" in late["text"]
     assert "до 20:00" in late["drill"]
     # The generic "late first item" finding is replaced by the specific one.
     assert "core_item_slow" not in ids
@@ -574,6 +577,7 @@ def test_rank_peers_compare_with_the_direct_opponent():
     assert peers["lobby_rank_label"] == "Легенда 4"
     assert [p["hero"] for p in peers["peers"]] == ["Anti-Mage"] and peers["peers"][0]["enemy"]
     assert peers["me"]["gpm"] == 390 and peers["avg"]["gpm"] == 600
+    from app.analysis_texts import render_finding
     from app.peer_analysis import peer_findings
 
     ids = {f["id"] for f in peer_findings(peers)}
@@ -583,8 +587,11 @@ def test_rank_peers_compare_with_the_direct_opponent():
     assert "peer_gpm_behind" in shown and "gpm_low" not in shown
     gpm = next(f for f in analysis["improvements"] if f["id"] == "peer_gpm_behind")
     assert "Anti-Mage" in gpm["text"] and "600" in gpm["text"]
-    deaths = next(f for f in analysis["improvements"] if f["id"] == "peer_deaths_more")
-    assert "9 смертей проти 5 у керрі" in deaths["text"]
+    # Six deaths to one hero and the death streak take the two survival places;
+    # the comparison keeps its wording for a match without them.
+    assert "killed_by_one" in shown and "peer_deaths_more" not in shown
+    deaths = next(f for f in peer_findings(peers) if f["id"] == "peer_deaths_more")
+    assert "9 смертей проти 5 у керрі" in render_finding(deaths, "uk")["text"]
     good = _analysis(opendota_match(good=True))
     assert "peer_gpm_ahead" in {f["id"] for f in peer_findings(good["peers"])}
 

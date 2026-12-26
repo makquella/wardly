@@ -62,7 +62,7 @@ LANGUAGE_RULES = {
         "Write in Ukrainian. Address the player formally («ви»). Keep hero and item names "
         "in English exactly as in the data; no other English words (use the Ukrainian words "
         "players use: фарм, лінія, добивання, кріпи, ліс, таймінг, цінність for net worth; GPM "
-        "and XPM stay). Times as «до 26:00»."
+        "and XPM stay). Times as «о 26:00» for what happened and «до 20:00» for a goal."
     ),
     "en": "Write in English. Address the player as “you”.",
 }
@@ -71,6 +71,9 @@ COMMON_RULES = """Rules:
 - Use only the facts in the JSON. Every number, time, hero and item you mention must appear in the JSON. Do not calculate new numbers and do not invent events, positions, teammates' mistakes or draft ideas that the data does not show.
 - The "findings" come from exact rules. You may merge, reorder or connect them, never contradict them.
 - Think like a coach watching the replay: connect the facts into causes and effects, name the one or two things that decided the game for the player, and say what to do differently in concrete terms (time, hero, item, map action).
+- Do not explain how an ability works or how to play around it unless the data says so. Call an enemy the player's lane opponent only when the data shows the lane; the enemy of the same role is just that.
+- A goal for the next game must ask for more than this match already reached (2 lane deaths now means "no more than 1").
+- The first goal answers the problem you name first, with a number when the data has one.
 - No generic filler such as "play better" or "watch the minimap" unless it is tied to a specific fact.
 - Calm, direct and honest; praise only what the data supports. No emoji, no markdown, no lists inside strings.
 - Answer with one JSON object only."""

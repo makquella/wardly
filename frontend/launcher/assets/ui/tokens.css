@@ -36,6 +36,10 @@
   --accent-text: #ffffff;
   /* The logo eye's cream: small brand details (the level, sparks). */
   --cream: #efe5d4;
+  /* The main button, as on the site and the overlay's card. */
+  --action: #f5ede5;
+  --action-hover: #ffffff;
+  --action-ink: #2a0d15;
 
   /* Status (small dots) */
   --ok: #4cc38a;
@@ -51,10 +55,10 @@
   --viz-axis: #36363c;
   --viz-muted: #3a3a42;
 
-  /* Type: sizes 12/13/14/16/20/28, weights 400/500/600; Montserrat (the
-     site's face) for page titles, hero names and big numbers. */
+  /* Type: sizes 12/13/14/16/20/28, weights 400/500/600; Geologica (the
+     site's and the overlay's face) for page titles, hero names and big numbers. */
   --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --display: "Montserrat", "Inter", "Segoe UI", system-ui, sans-serif;
+  --display: "Geologica", "Inter", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", Consolas, "Cascadia Mono", "DejaVu Sans Mono", monospace;
   --fs-12: 12px;
   --fs-13: 13px;
@@ -117,6 +121,7 @@
     --shadow: none;
     --accent: #c22f3b;
     --accent-fill: #c22f3b;
+    --cream: #7a6a55;
     --accent-soft: rgba(194, 47, 59, 0.08);
     --viz-grid: #ececef;
     --viz-axis: #d4d4d8;

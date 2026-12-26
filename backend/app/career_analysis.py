@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from statistics import mean
 from typing import Any
 
-from app.analysis_texts import FINDINGS, PEER_ROLES, rank_label, render_finding
+from app.analysis_texts import FINDINGS, ROLE_NAMES, rank_label, render_finding
 from app.career_deaths import death_map
 from app.dota_constants import hero_name
 from app.hero_build import hero_build
@@ -66,7 +66,7 @@ def analyze_career(
     rank = career_peers([m["analysis"] for m in analyzed], rank_tier)
     if rank:
         rank["rank_label"] = rank_label(rank.get("rank_tier"), lang)
-        rank["role_label"] = PEER_ROLES.get(rank["role"], {}).get(lang)
+        rank["role_label"] = ROLE_NAMES.get(rank["role"], {}).get(lang)
     bracket = rank["bracket"] if rank else rank_bracket(rank_tier)
     heroes = _heroes(matches, hero_stats, bracket)
     return {

@@ -1,0 +1,1444 @@
+/* A match review: the result, the match minute by minute, what to change, the
+   build and the comparisons. Flat panels; colour belongs to the game (the hero,
+   the map, red for behind the pace and deaths, green for ahead). */
+
+#match-root {
+  --behind: #f0666f;
+  --ahead: #4cc38a;
+  --you: #5b9cff;
+  /* Small notes stay readable: 4.5:1 on a panel. */
+  --text-3: #9395a0;
+  container: review / inline-size;
+}
+
+#match-root .card-head {
+  min-height: 0;
+  padding: var(--sp-5) var(--sp-6) 0;
+}
+
+#match-root .card-head > .icon {
+  display: none;
+}
+
+#match-root .card-head h2 {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+#match-root .card-body {
+  padding: var(--sp-4) var(--sp-6) var(--sp-6);
+}
+
+#match-root .zone-title {
+  font-size: 26px;
+  font-weight: 750;
+}
+
+/* One part at a time on screen; its name is already in the tabs. */
+@media screen {
+  #match-root .zone.is-off,
+  #match-root .zone > .zone-head {
+    display: none;
+  }
+}
+
+#match-root .zone,
+#match-root .zone + .zone {
+  margin-top: var(--sp-3);
+  scroll-margin-top: 68px;
+}
+
+.review-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  margin-top: var(--sp-3);
+  padding: 6px 0;
+  background: var(--bg);
+}
+
+.review-tabs.is-stuck .toolbar-match {
+  display: inline-flex;
+}
+
+.review-parts {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.review-parts button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--text-2);
+  font: 600 var(--fs-15) / 1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.review-parts button:hover {
+  background: var(--surface-1);
+  color: var(--text);
+}
+
+.review-parts button[aria-selected="true"] {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+#match-root :is(.muted.small, .chart-note, .tag, .btn-sm) {
+  font-size: var(--fs-13);
+}
+
+.review-pair {
+  display: grid;
+  gap: var(--sp-3);
+  align-items: start;
+}
+
+.review-pair > * {
+  min-width: 0;
+}
+
+/* The result ------------------------------------------------------------- */
+
+#match-root .review-toolbar {
+  position: static;
+  flex-wrap: wrap;
+}
+
+#match-root .review-head {
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface-1);
+}
+
+.review-banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1f2127;
+}
+
+[data-result="loss"] > .review-banner {
+  background: #391a21;
+}
+
+[data-result="win"] > .review-banner {
+  background: #173026;
+}
+
+.review-banner > .dota-hero-art {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease);
+  /* The art is cut at its own left edge; the cut fades instead of standing out. */
+  mask-image: linear-gradient(90deg, transparent, #000 48px);
+}
+
+.review-banner > .dota-hero-art.dota-pic-loaded {
+  opacity: 1;
+}
+
+.review-banner > .dota-hero-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 8%;
+}
+
+.review-banner {
+  display: grid;
+}
+
+.review-top {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-6);
+  padding: var(--sp-5) var(--sp-6) var(--sp-4);
+}
+
+.review-result {
+  font-family: var(--display);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+#match-root .review-meta {
+  display: block;
+  margin-top: var(--sp-1);
+  color: #d9d5d6;
+  font-size: var(--fs-15);
+}
+
+.review-title .review-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: var(--sp-2);
+}
+
+.review-top .score-block {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: #d9d5d6;
+  font-size: var(--fs-13);
+}
+
+#match-root .review-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) 26px;
+  max-width: calc(100% - 200px);
+  padding: 0 var(--sp-6) var(--sp-5);
+  border: 0;
+  background: none;
+}
+
+#match-root .review-stats dt {
+  color: #d0c9cb;
+  font-size: var(--fs-13);
+}
+
+#match-root .review-stats dd {
+  font-size: var(--fs-20);
+  line-height: 1.3;
+}
+
+.review-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-6);
+  padding: var(--sp-3) var(--sp-6);
+  background: var(--surface-1);
+}
+
+.review-foot > * {
+  margin: 0;
+}
+
+.review-foot:has(> .review-note:only-child) {
+  padding-top: var(--sp-2);
+  padding-bottom: var(--sp-2);
+}
+
+/* The end of the page: the player's note and what the review stands on. */
+.review-about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-6);
+  margin-top: var(--sp-3);
+  padding: var(--sp-2) var(--sp-6);
+}
+
+.review-about > .review-note {
+  margin: 0;
+}
+
+.review-basis[open] {
+  flex-basis: 100%;
+}
+
+.review-origin {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0;
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+/* The conclusion, and the chart that shows it --------------------------- */
+
+.verdict {
+  display: grid;
+  gap: var(--sp-3) var(--sp-8);
+  padding: var(--sp-5) var(--sp-6) 0;
+}
+
+.verdict-text {
+  display: grid;
+  gap: 6px;
+  max-width: 760px;
+}
+
+.verdict h2 {
+  font-family: var(--display);
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.verdict p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-15);
+  line-height: 1.5;
+}
+
+.verdict p b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.verdict-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.timeline-mark rect {
+  fill: var(--text);
+  fill-opacity: 0.06;
+}
+
+.timeline-mark path {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.timeline-mark text {
+  fill: var(--text);
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* The match minute by minute --------------------------------------------- */
+
+.story-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-5);
+  padding: var(--sp-4) var(--sp-6) 0;
+}
+
+.story-head .segmented {
+  border: 0;
+}
+
+.story-head .segmented button {
+  height: 32px;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-14);
+}
+
+.story-read {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--sp-3);
+  color: var(--text-2);
+  font-size: var(--fs-15);
+}
+
+.story-read time {
+  min-width: 44px;
+  color: var(--text);
+}
+
+.story-read b {
+  color: var(--text);
+  font-size: var(--fs-20);
+  font-weight: 700;
+}
+
+#match-root [data-state="good"] {
+  --state: var(--ahead);
+}
+
+#match-root [data-state="bad"] {
+  --state: var(--behind);
+}
+
+#match-root [data-state="warn"] {
+  --state: var(--warn);
+}
+
+.story-read b[data-state] {
+  color: var(--state);
+}
+
+.timeline-night {
+  fill: #4d73d9;
+  fill-opacity: 0.09;
+}
+
+.timeline-gap {
+  fill-opacity: 0.2;
+}
+
+.timeline-behind {
+  fill: var(--behind);
+}
+
+.timeline-ahead {
+  fill: var(--ahead);
+}
+
+.timeline-target,
+.timeline-best {
+  fill: none;
+  stroke: #a9adb7;
+  stroke-width: 2;
+}
+
+.timeline-best {
+  stroke: #7d818c;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.timeline-you {
+  fill: none;
+  stroke: var(--you);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.timeline-end {
+  fill: var(--text-2);
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.timeline-end-you {
+  fill: var(--you);
+}
+
+.timeline-drop {
+  fill: none;
+  stroke: #ffffff29;
+}
+
+.timeline-cursor {
+  pointer-events: none;
+}
+
+.timeline-cursor line {
+  stroke: #ffffff66;
+}
+
+.timeline-cursor circle {
+  fill: var(--text);
+  stroke: var(--surface-1);
+  stroke-width: 2;
+}
+
+.timeline-death {
+  cursor: pointer;
+}
+
+.timeline-death circle {
+  fill: transparent;
+}
+
+.timeline-death path {
+  stroke: var(--behind);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.timeline-death:hover circle,
+.timeline-death.is-selected circle {
+  fill: var(--surface-1);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+#match-root .chart-tick {
+  font-size: 13px;
+}
+
+#match-root .chart-legend {
+  font-size: var(--fs-13);
+}
+
+.chart-key-you {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--you);
+}
+
+.chart-key-pace {
+  width: 14px;
+  height: 2px;
+  background: #a9adb7;
+}
+
+.chart-key-best {
+  width: 14px;
+  height: 0;
+  border-top: 2px dashed #8d919c;
+}
+
+.chart-key-night {
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  background: #4d73d94d;
+}
+
+/* The moments and the map ------------------------------------------------- */
+
+.story-grid {
+  display: grid;
+  gap: var(--sp-5);
+  padding: var(--sp-4) var(--sp-6) var(--sp-5);
+}
+
+.story-list {
+  position: relative;
+  display: grid;
+  align-content: start;
+  max-height: 560px;
+  margin: 0 calc(-1 * var(--sp-3));
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+
+.story-list button {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-content: center;
+  align-items: baseline;
+  gap: var(--sp-2);
+  width: 100%;
+  min-height: 48px;
+  padding: 7px var(--sp-3);
+  border: 0;
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-14);
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.story-list button:hover {
+  background: var(--surface-2);
+}
+
+.story-list button[aria-pressed="true"] {
+  background: var(--surface-3);
+}
+
+.story-list :is(b, small) {
+  display: block;
+}
+
+.story-list b {
+  font-weight: 600;
+}
+
+.story-list small {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.story-list time {
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.story-list [data-type="death"] time {
+  color: var(--behind);
+}
+
+:is(.story-list button, .review-parts button):focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+#match-root .story-map .chart-legend {
+  justify-content: flex-start;
+}
+
+#match-root .map-image {
+  opacity: 0.62;
+}
+
+#match-root .map-real .map-path {
+  stroke: var(--you);
+  filter: none;
+}
+
+.map-focused .map-path,
+#match-root .map-focused.map-real .map-path {
+  opacity: 0.55;
+}
+
+#match-root .map-ward-sen circle:first-child {
+  fill: #0c0d10;
+  stroke: var(--viz-2);
+  stroke-width: 2.5;
+}
+
+#match-root .map-ward-obs circle:first-child {
+  fill: var(--viz-2);
+  stroke: #0c0d10;
+}
+
+.map-focused .map-heat {
+  opacity: 0.4;
+}
+
+.map-focused .map-death:not(.is-chosen) path {
+  opacity: 0.75;
+}
+
+.map-trace {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.map-chosen {
+  fill: #0c0d10b3;
+  stroke: var(--cream);
+  stroke-width: 2.5;
+}
+
+.map-chosen-place {
+  fill: var(--cream);
+}
+
+.map-death {
+  cursor: pointer;
+}
+
+.story-detail {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--sp-3);
+  min-width: 0;
+  font-size: var(--fs-15);
+  line-height: 1.5;
+}
+
+.story-detail > * {
+  margin: 0;
+}
+
+.story-time {
+  color: var(--text-2);
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.story-detail h3 {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.story-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.story-steps {
+  display: flex;
+  gap: 2px;
+}
+
+.story-steps .btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.story-lines {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  color: var(--text-2);
+  list-style: none;
+}
+
+.story-facts,
+.story-warned {
+  color: var(--text-2);
+}
+
+.story-detail .death-last {
+  display: grid;
+  gap: var(--sp-2);
+  width: 100%;
+  margin: 0;
+}
+
+.story-detail .death-hp {
+  width: 100%;
+  height: 72px;
+  border-radius: var(--r-md);
+}
+
+#match-root .death-last-text .muted {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.story-detail .watch-moment {
+  opacity: 1;
+}
+
+.story-map > .story-foot {
+  margin-top: var(--sp-3);
+  padding: 0;
+}
+
+.story-foot {
+  display: grid;
+  gap: var(--sp-1);
+  padding: 0 var(--sp-6) var(--sp-5);
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+/* The game by stages ------------------------------------------------------ */
+
+.stages .card-head {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-4);
+}
+
+.card-sub {
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+.stages > ol {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-6) var(--sp-4);
+  list-style: none;
+}
+
+.stage {
+  display: grid;
+  gap: var(--sp-3) var(--sp-6);
+  padding: var(--sp-4) 0;
+}
+
+.stage + .stage {
+  border-top: 1px solid var(--border);
+}
+
+.stage-name h3 {
+  font-family: var(--display);
+  font-size: var(--fs-16);
+  font-weight: 650;
+}
+
+.stage-name span,
+.stage-label,
+.stage-value > span {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.stage-pace,
+.stage-deaths {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.stage-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.stage :is(.stage-pace, .stage-deaths) b {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.stage-pace[data-state] b {
+  color: var(--state);
+}
+
+/* Full pace is the notch at 80% of the bar: a stage above it has room to show. */
+.stage-bar {
+  position: relative;
+  display: block;
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 3px;
+  background: var(--surface-3);
+}
+
+.stage-bar::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: 80%;
+  width: 2px;
+  background: var(--text);
+}
+
+.stage-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--state, var(--text-2));
+}
+
+.stage-notes {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  font-size: var(--fs-14);
+}
+
+.stage-notes p {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.stage-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px var(--sp-3);
+}
+
+.stage-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+
+/* What to change ---------------------------------------------------------- */
+
+#match-root :is(.coach-section-title, .coach-moments, .coach-goals) {
+  font-size: var(--fs-15);
+}
+
+#match-root .coach-section-title {
+  color: var(--text);
+  font-weight: 600;
+}
+
+#match-root .coach-goals li {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+}
+
+#match-root .finding-title {
+  font-size: var(--fs-16);
+}
+
+#match-root .finding-text,
+#match-root .finding-drill,
+#match-root .coach-summary {
+  font-size: var(--fs-15);
+  line-height: 1.5;
+}
+
+#match-root .finding-title {
+  min-height: 26px;
+}
+
+#match-root .story-detail .death-hp polyline {
+  stroke: var(--behind);
+}
+
+#match-root .story-detail .death-hp-area {
+  fill: var(--behind);
+  fill-opacity: 0.2;
+}
+
+/* The player's own row is a raised row; a bar in the brand red read as a loss. */
+#match-root .table tr.is-me td:first-child {
+  box-shadow: none;
+}
+
+#match-root .finding-drill {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+#match-root .finding-drill > .icon {
+  display: none;
+}
+
+#match-root .finding-drill strong {
+  display: block;
+  color: var(--ahead);
+  font-size: var(--fs-14);
+}
+
+#match-root .findings > .finding + .finding {
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--border);
+}
+
+#match-root .findings > .finding {
+  padding-bottom: var(--sp-5);
+}
+
+#match-root .findings > .finding:last-child {
+  padding-bottom: 0;
+}
+
+.finding-figure {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.finding-figure b {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.finding-figure span {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+  line-height: 1.35;
+}
+
+#match-root .findings-main {
+  gap: 0;
+}
+
+#match-root .findings-main .finding {
+  display: grid;
+  gap: var(--sp-3) var(--sp-5);
+  padding: var(--sp-5) 0;
+}
+
+#match-root .findings-main > .finding:first-child {
+  padding-top: 0;
+}
+
+@media screen {
+  #match-root .fold.is-folded .fold-extra {
+    display: none;
+  }
+}
+
+#match-root .finding {
+  align-items: start;
+}
+
+#match-root .finding-body {
+  row-gap: 6px;
+}
+
+#match-root .finding-text {
+  margin-top: 0;
+}
+
+.finding-figure.is-area b {
+  font-size: 17px;
+  line-height: 26px;
+}
+
+#match-root .skeleton {
+  height: 14px;
+  margin-top: 12px;
+  background: #2b2d35;
+}
+
+.finding-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: 6px;
+}
+
+#match-root :is(.goal-set, .review-about > .review-basis) {
+  margin-top: 0;
+}
+
+/* A quiet button starting a row lines up with the text above it. */
+#match-root :is(.finding-actions, .coach-actions, .story-detail, .fold) > .btn-ghost:first-child,
+#match-root :is(.fold > .fold-toggle, .story-detail > .watch-moment, .review-about .review-note .btn-ghost) {
+  margin-left: calc(-1 * var(--sp-3));
+}
+
+#match-root .findings-compact > .finding,
+#match-root .findings-compact > .finding + .finding {
+  padding: var(--sp-2) 0;
+  border: 0;
+}
+
+.coach-more > summary {
+  width: fit-content;
+  color: var(--text-2);
+  font-size: var(--fs-14);
+  cursor: pointer;
+}
+
+.coach-more > summary:hover {
+  color: var(--text);
+}
+
+.coach-more > .coach-section {
+  margin-top: var(--sp-5);
+}
+
+/* The build ---------------------------------------------------------------- */
+
+.review-stack {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+}
+
+#match-root .build-item-head {
+  justify-content: flex-start;
+}
+
+#match-root .build-item-line {
+  text-wrap: pretty;
+}
+
+.purchases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-6);
+  margin: 0;
+  padding: 0 0 var(--sp-2);
+  list-style: none;
+}
+
+.purchases li {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0 var(--sp-2);
+}
+
+.purchases .dota-item {
+  grid-row: span 2;
+}
+
+.purchases li > span:last-child {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+.purchases b {
+  font-size: var(--fs-16);
+}
+
+#match-root :is(.skills, .build-popular) > * + * {
+  margin-top: var(--sp-3);
+}
+
+#match-root .chip-warn {
+  border-color: var(--warn);
+  color: var(--text);
+}
+
+.chip-note {
+  color: var(--warn);
+}
+
+#match-root .build-phase {
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.chart-bar.is-usual {
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+/* The two teams ------------------------------------------------------------ */
+
+#match-root .teams {
+  grid-template-columns: 1fr;
+  gap: var(--sp-6);
+}
+
+#match-root .team .table {
+  width: 100%;
+  margin: 0;
+}
+
+#match-root .team .table :is(td, th) {
+  padding: 5px var(--sp-3);
+}
+
+#match-root .team-name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-1);
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-14);
+}
+
+.team-name h3 {
+  color: var(--text);
+  font-family: var(--display);
+  font-size: var(--fs-16);
+  font-weight: 650;
+}
+
+.team-name > .num {
+  color: var(--text-2);
+}
+
+.team-player {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.team-player b {
+  display: block;
+  font-weight: 600;
+}
+
+.team-player .player-sub {
+  color: var(--text-2);
+  font-size: var(--fs-13);
+}
+
+#match-root .team-items .player-items {
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 0;
+}
+
+#match-root .team-items .dota-item {
+  width: 33px;
+  height: 24px;
+}
+
+#match-root .table td.is-best {
+  color: var(--text);
+  font-weight: 700;
+}
+
+#match-root .draft-table {
+  max-width: 560px;
+}
+
+#match-root td[data-tone="good"] {
+  color: var(--ahead);
+}
+
+#match-root td[data-tone="bad"] {
+  color: var(--behind);
+}
+
+@container review (min-width: 860px) {
+  #match-root .team .table {
+    table-layout: fixed;
+  }
+
+  #match-root .team th:first-child {
+    width: 24%;
+  }
+
+  #match-root .team th:last-child {
+    width: 25%;
+  }
+}
+
+@container review (max-width: 859px) {
+  #match-root .team .hide-narrow {
+    display: none;
+  }
+
+  #match-root .team-items .player-items {
+    flex-wrap: wrap;
+  }
+
+  #match-root .team-items .dota-item {
+    width: 26px;
+    height: 19px;
+  }
+}
+
+@container review (min-width: 860px) {
+  .review-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .story-grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--sp-6);
+  }
+
+  .story-moments[data-map="false"] .story-grid,
+  .story-moments[data-moments="false"] .story-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .stage {
+    grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr) 64px minmax(0, 1.6fr);
+  }
+
+  /* The advice stands beside the mistake it answers, its number before both. */
+  .findings-main .finding {
+    grid-template-columns: 168px minmax(0, 1fr);
+  }
+
+  .findings-main .finding-body,
+  .coach-review .finding-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-content: start;
+    column-gap: var(--sp-8);
+  }
+
+  :is(.findings-main, .coach-review) .finding-body > * {
+    grid-column: 1;
+  }
+
+  :is(.findings-main, .coach-review) .finding-drill {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+  }
+
+  .findings-compact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-8);
+  }
+
+  .review-pair:has(> .review-stack) {
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  #zone-scores .review-pair {
+    align-items: stretch;
+  }
+
+  .verdict {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .verdict-actions {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .review-banner {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .review-top {
+    padding: var(--sp-4) var(--sp-8) var(--sp-4) var(--sp-6);
+  }
+
+  .review-head .review-title {
+    max-width: none;
+  }
+
+  #match-root .review-meta {
+    white-space: nowrap;
+  }
+
+  .review-banner > .dota-hero-art {
+    right: -36px;
+    width: 224px;
+  }
+
+  #match-root .review-stats {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: var(--sp-2) 20px;
+    justify-self: start;
+    max-width: none;
+    padding: var(--sp-4) 0;
+  }
+}
+
+@container review (min-width: 520px) and (max-width: 859px) {
+  #match-root .review-stats {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+  }
+
+  .stage {
+    grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1fr) 60px;
+  }
+
+  .stage-notes {
+    grid-column: 2 / -1;
+  }
+
+  .story-moments[data-map="true"][data-moments="true"] .story-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .story-moments[data-map="true"][data-moments="true"] .story-list {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    max-height: 330px;
+  }
+}
+
+@container review (max-width: 519px) {
+  .stage {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  :is(.stage-name, .stage-notes) {
+    grid-column: 1 / -1;
+  }
+
+  #match-root .review-stats {
+    max-width: none;
+  }
+
+  .review-banner > .dota-hero-art {
+    display: none;
+  }
+
+  .review-result {
+    font-size: 34px;
+  }
+}
+
+@media print {
+  #match-root {
+    container: none;
+  }
+
+  #match-root :is(.review-meta, .review-stats dt, .score-block) {
+    color: #444;
+  }
+
+  .review-banner {
+    background: none !important;
+  }
+
+  .story-list {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .story-grid {
+    display: block;
+  }
+
+  /* On paper every moment shows its facts, so the chosen one is not repeated. */
+  .story-grid > .story-detail {
+    display: none;
+  }
+
+  .story-print {
+    display: block;
+    padding: var(--sp-2) 0;
+    break-inside: avoid;
+  }
+
+  .story-print > .story-detail {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 2px var(--sp-3);
+  }
+
+  .story-print > .story-detail > * {
+    grid-column: 2;
+    margin: 0;
+  }
+
+  .story-print > .story-detail > .story-detail-head {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .story-print .story-time {
+    color: inherit;
+    font-size: var(--fs-15);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .story-print h3 {
+    grid-row: 1;
+    font-size: var(--fs-15);
+    line-height: 1.4;
+  }
+
+  #match-root tr {
+    break-inside: avoid;
+  }
+
+  /* On paper nothing can be opened, so the coach's full review is printed. */
+  .coach-more::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+
+  .coach-more > summary {
+    display: none;
+  }
+
+  .story-print .death-hp {
+    width: 160px;
+    height: 32px;
+  }
+
+  .stage {
+    grid-template-columns: 110px 1fr 1fr 50px 1.4fr;
+    break-inside: avoid;
+  }
+}

@@ -7,7 +7,6 @@
 // the tables around the chart. Labels are inserted with textContent only.
 (function () {
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const PAD = { top: 12, right: 44, bottom: 26, left: 40 };
 
   function el(name, attrs = {}, parent) {
     const node = document.createElementNS(SVG_NS, name);
@@ -113,165 +112,222 @@
     host.appendChild(list);
   }
 
+  // The game's day and night change every five minutes, day first.
+  const NIGHT_MINUTES = 5;
+  let timelineId = 0;
+
   /**
-   * Line chart over x = 0..n-1.
-   * options: { series: [{ label, values, color, area }], reference: { label, values },
-   *            markers: [{ x, label }], markerLabel, xLabel(i), yLabel, height, ariaLabel }
+   * A match minute by minute: the player's running total against a good pace,
+   * the room between the two filled (behind the pace or ahead of it), finished
+   * items above, deaths as crosses on the line.
+   * options: { values, target, best, deaths: [{ t, label }], items: [{ t, src, label }],
+   *            mark: { from, to, label } (the stretch the review is about), selected (seconds),
+   *            labels, xLabel(minute), onMinute(minute, seconds), onPick(t), ariaLabel }
    */
-  function line(host, options) {
+  function timeline(host, options) {
     host.replaceChildren();
-    host.classList.add("chart");
-    const series = (options.series || []).filter((s) => Array.isArray(s.values) && s.values.length);
-    if (!series.length) {
+    host.classList.add("chart", "timeline");
+    const values = options.values || [];
+    const target = Array.isArray(options.target) ? options.target : [];
+    const known = (v) => typeof v === "number" && Number.isFinite(v);
+    if (values.filter(known).length < 2) {
       return;
     }
-    const reference = options.reference && Array.isArray(options.reference.values) ? options.reference : null;
-    const count = Math.max(...series.map((s) => s.values.length));
+    const count = values.length;
     const width = Math.max(280, host.clientWidth || 560);
-    const height = options.height || 200;
-    const innerW = width - PAD.left - PAD.right;
-    const innerH = height - PAD.top - PAD.bottom;
-    // Item icons ([{x, src, label}]) get a strip of their own under the minutes.
-    const icons = (options.icons || []).filter((icon) => icon && icon.src && icon.x >= 0);
-    const ICON_W = 22;
-    const ICON_H = 16;
-    const strip = icons.length ? ICON_H + 10 : 0;
-    const all = series.flatMap((s) => s.values).concat(reference ? reference.values.slice(0, count) : []);
-    // 3-5 gridline steps, each a round number (0 / 50 / 100 / 150 / 200 / 250).
-    const dataMax = Math.max(0, ...all.filter((v) => typeof v === "number" && Number.isFinite(v)));
-    const yStep = niceMax(dataMax / 5);
-    const ySteps = Math.max(3, Math.ceil(dataMax / yStep));
-    const yMax = yStep * ySteps;
-    const x = (i) => PAD.left + (count <= 1 ? 0 : (i / (count - 1)) * innerW);
-    const y = (v) => PAD.top + innerH - (v / yMax) * innerH;
+    const wide = width >= 620;
+    const items = (options.items || []).filter((item) => item && item.src && item.t >= 0 && item.t / 60 <= count - 1);
+    const iconW = wide ? 38 : 28;
+    const iconH = Math.round((iconW * 64) / 88);
+    const pad = { top: items.length ? iconH + 18 : 14, right: 50, bottom: 28, left: 44 };
+    const height = (wide ? 226 : 200) + pad.top;
+    const innerW = width - pad.left - pad.right;
+    const innerH = height - pad.top - pad.bottom;
+    // The best match may have been longer: only its first `count` minutes compare.
+    const best = Array.isArray(options.best) ? options.best.slice(0, count) : [];
+    const top = Math.max(1, ...[...values, ...target.slice(0, count), ...best].filter(known));
+    const step = niceMax(top / 4);
+    const yMax = Math.max(step * 3, top * 1.04);
+    const x = (minute) => pad.left + (minute / (count - 1)) * innerW;
+    const y = (v) => pad.top + innerH - (v / yMax) * innerH;
+    const id = `timeline-${(timelineId += 1)}`;
+    const svg = el("svg", { viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": options.ariaLabel || "" });
 
-    const svg = el("svg", {
-      viewBox: `0 0 ${width} ${height + strip}`,
-      width,
-      height: height + strip,
-      role: "img",
-      "aria-label": options.ariaLabel || ""
-    });
-    // Grid + y ticks.
-    for (let step = 0; step <= ySteps; step += 1) {
-      const value = yStep * step;
-      const yy = y(value);
-      el("line", { x1: PAD.left, x2: width - PAD.right, y1: yy, y2: yy, class: step === 0 ? "chart-axis" : "chart-grid" }, svg);
-      const label = el("text", { x: PAD.left - 8, y: yy + 4, class: "chart-tick", "text-anchor": "end" }, svg);
+    for (let from = NIGHT_MINUTES; from < count - 1; from += 2 * NIGHT_MINUTES) {
+      const to = Math.min(from + NIGHT_MINUTES, count - 1);
+      el("rect", { x: x(from), y: pad.top, width: x(to) - x(from), height: innerH, class: "timeline-night" }, svg);
+    }
+    for (let value = 0; value <= yMax; value += step) {
+      el("line", { x1: pad.left, x2: width - pad.right, y1: y(value), y2: y(value), class: value === 0 ? "chart-axis" : "chart-grid" }, svg);
+      const label = el("text", { x: pad.left - 10, y: y(value) + 4, class: "chart-tick", "text-anchor": "end" }, svg);
       label.textContent = formatNumber(value);
     }
-    // X ticks: about 6 labels.
-    const every = Math.max(1, Math.ceil(count / 6 / 5) * 5);
-    for (let i = 0; i < count; i += every) {
-      const label = el("text", { x: x(i), y: height - 8, class: "chart-tick", "text-anchor": "middle" }, svg);
-      label.textContent = options.xLabel ? options.xLabel(i) : String(i);
+    const every = Math.max(5, Math.ceil(count / (wide ? 9 : 5) / 5) * 5);
+    for (let minute = 0; minute < count; minute += every) {
+      const label = el("text", { x: x(minute), y: height - 6, class: "chart-tick", "text-anchor": "middle" }, svg);
+      label.textContent = options.xLabel ? options.xLabel(minute) : String(minute);
     }
-    // Unknown intervals break the path instead of drawing an invented zero.
-    const segments = values => {
-      const groups = []; let group = [];
-      values.forEach((v, i) => {
-        if (typeof v === "number" && Number.isFinite(v)) group.push([x(i), y(v), i]);
-        else if (group.length) { groups.push(group); group = []; }
+
+    // Unknown minutes break a line instead of drawing an invented zero.
+    const runs = (list) => {
+      const groups = [];
+      let group = [];
+      list.slice(0, count).forEach((v, i) => {
+        if (known(v)) {
+          group.push(i);
+        } else if (group.length) {
+          groups.push(group);
+          group = [];
+        }
       });
-      if (group.length) groups.push(group);
+      if (group.length) {
+        groups.push(group);
+      }
       return groups;
     };
-    if (reference) {
-      for (const group of segments(reference.values.slice(0, count))) {
-        el("polyline", { points: group.map(p => `${p[0]},${p[1]}`).join(" "), class: "chart-reference" }, svg);
-      }
-    }
-    for (const s of series) {
-      const groups = segments(s.values);
-      for (const points of groups) {
-        if (s.area) {
-          const d = `M${points[0][0]},${y(0)} L${points.map(p => `${p[0]},${p[1]}`).join(" L")} L${points[points.length - 1][0]},${y(0)} Z`;
-          el("path", { d, fill: s.color, "fill-opacity": 0.1, stroke: "none" }, svg);
+    const draw = (list) => (group) => group.map((i, n) => `${n ? "L" : "M"}${x(i).toFixed(1)} ${y(list[i]).toFixed(1)}`).join("");
+    const between = values.map((v, i) => (known(v) && known(target[i]) ? v : null));
+    const targetRuns = runs(target);
+    if (targetRuns.length) {
+      const defs = el("defs", {}, svg);
+      for (const [side, edge] of [["ahead", pad.top], ["behind", pad.top + innerH]]) {
+        const clip = el("clipPath", { id: `${id}-${side}` }, defs);
+        for (const group of targetRuns) {
+          el("path", { d: `${draw(target)(group)}L${x(group.at(-1))} ${edge}L${x(group[0])} ${edge}Z` }, clip);
         }
-        el("polyline", { points: points.map(p => `${p[0]},${p[1]}`).join(" "), class: "chart-line", stroke: s.color, ...(s.dashed ? { "stroke-dasharray": "5 4" } : {}) }, svg);
-      }
-      const last = groups.at(-1)?.at(-1);
-      if (last) {
-        el("circle", { cx: last[0], cy: last[1], r: 4, fill: s.color, class: "chart-dot" }, svg);
-        const endLabel = el("text", { x: last[0] + 8, y: last[1] + 4, class: "chart-end" }, svg);
-        endLabel.textContent = formatNumber(s.values[last[2]]);
+        for (const run of runs(between)) {
+          const back = [...run].reverse().map((i) => `L${x(i).toFixed(1)} ${y(target[i]).toFixed(1)}`).join("");
+          el("path", { d: `${draw(values)(run)}${back}Z`, class: `timeline-gap timeline-${side}`, "clip-path": `url(#${id}-${side})` }, svg);
+        }
       }
     }
-    // Event markers (e.g. deaths) on the baseline.
-    for (const marker of options.markers || []) {
-      if (marker.x < 0 || marker.x > count - 1) {
-        continue;
-      }
-      el("path", { d: `M${x(marker.x)},${y(0) - 7} l4,6 l-8,0 z`, class: "chart-marker" }, svg);
+    for (const group of runs(best)) {
+      el("path", { d: draw(best)(group), class: "timeline-best" }, svg);
     }
-    // The items under the minutes, in time order; two close together are
-    // pushed apart so neither hides the other.
+    for (const group of targetRuns) {
+      el("path", { d: draw(target)(group), class: "timeline-target" }, svg);
+    }
+    for (const group of runs(values)) {
+      el("path", { d: draw(values)(group), class: "timeline-you" }, svg);
+    }
+
+    const mark = options.mark;
+    if (mark && mark.from / 60 < count - 1) {
+      const left = x(mark.from / 60);
+      const right = x(Math.min(count - 1, mark.to / 60));
+      const group = el("g", { class: "timeline-mark" }, svg);
+      el("rect", { x: left, y: pad.top, width: right - left, height: innerH }, group);
+      el("path", { d: `M${left} ${pad.top + innerH}V${pad.top}H${right}V${pad.top + innerH}` }, group);
+      // Named beside its top edge, on the side with more room.
+      const after = right + 160 < width - pad.right || left < 200;
+      el("text", { x: after && right - left < 130 ? right + 8 : after ? left + 8 : left - 8, y: pad.top + 18, "text-anchor": after ? "start" : "end" }, group).textContent = mark.label;
+    }
+
+    // The last known value of each line, pushed apart when they end close together.
+    const ends = [[target, "timeline-end"], [values, "timeline-end timeline-end-you"]]
+      .map(([list, className]) => {
+        const last = runs(list).at(-1)?.at(-1);
+        return last === undefined ? null : { x: x(last) + 8, y: y(list[last]) + 5, text: formatNumber(list[last]), className };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.y - b.y);
+    if (ends.length === 2 && ends[1].y - ends[0].y < 18) {
+      const middle = (ends[0].y + ends[1].y) / 2;
+      ends[0].y = middle - 9;
+      ends[1].y = middle + 9;
+    }
+    for (const end of ends) {
+      el("text", { x: end.x, y: end.y, class: end.className }, svg).textContent = end.text;
+    }
+
+    const valueAt = (seconds) => {
+      const at = Math.max(0, Math.min(count - 1, seconds / 60));
+      const low = Math.floor(at);
+      const a = values[low];
+      const b = values[Math.min(count - 1, low + 1)];
+      return known(a) ? a + ((known(b) ? b : a) - a) * (at - low) : 0;
+    };
+    // Items in time order; two bought close together are pushed apart.
     let lastRight = -Infinity;
-    for (const icon of [...icons].sort((a, b) => a.x - b.x)) {
-      if (icon.x > count - 1) {
-        continue;
-      }
-      const left = Math.max(x(icon.x) - ICON_W / 2, lastRight + 2);
-      lastRight = left + ICON_W;
-      const image = el("image", { x: left, y: height + 4, width: ICON_W, height: ICON_H, preserveAspectRatio: "xMidYMid slice", class: "chart-item" }, svg);
-      image.setAttribute("href", icon.src);
-      const title = el("title", {}, image);
-      title.textContent = icon.label || "";
+    for (const item of [...items].sort((a, b) => a.t - b.t)) {
+      const at = x(item.t / 60);
+      const left = Math.min(width - iconW, Math.max(at - iconW / 2, lastRight + 3));
+      lastRight = left + iconW;
+      el("path", { d: `M${left + iconW / 2} ${iconH + 4}L${at} ${pad.top}V${y(valueAt(item.t))}`, class: "timeline-drop" }, svg);
+      const image = el("image", { x: left, y: 2, width: iconW, height: iconH, preserveAspectRatio: "xMidYMid slice", class: "chart-item" }, svg);
+      image.setAttribute("href", item.src);
+      el("title", {}, image).textContent = item.label || "";
     }
-    const cross = el("line", { x1: 0, x2: 0, y1: PAD.top, y2: PAD.top + innerH, class: "chart-cross hidden" }, svg);
-    host.appendChild(svg);
 
-    const legendItems = series.map((s) => ({ label: s.label, color: s.color }));
-    if (reference) {
-      legendItems.push({ label: reference.label, kind: "reference" });
-    }
-    if ((options.markers || []).length && options.markerLabel) {
-      legendItems.push({ label: options.markerLabel, kind: "marker" });
-    }
-    legend(host, legendItems);
+    const cursor = el("g", { class: "timeline-cursor" }, svg);
+    el("line", { x1: 0, x2: 0, y1: pad.top, y2: pad.top + innerH }, cursor);
+    const dot = el("circle", { cx: 0, cy: 0, r: 5 }, cursor);
+    const move = (seconds) => {
+      cursor.setAttribute("transform", `translate(${x(Math.min(count - 1, seconds / 60)).toFixed(1)} 0)`);
+      dot.setAttribute("cy", y(valueAt(seconds)).toFixed(1));
+      options.onMinute?.(Math.max(0, Math.min(count - 1, Math.floor(seconds / 60))), seconds);
+    };
+    let resting = known(options.selected) ? options.selected : (count - 1) * 60;
 
-    const tip = tooltip(host);
-    const hit = el("rect", { x: PAD.left, y: PAD.top, width: innerW, height: innerH, fill: "transparent", tabindex: 0 }, svg);
-    const pick = (clientX) => {
+    const hit = el("rect", { x: pad.left, y: pad.top, width: innerW, height: innerH, fill: "transparent", tabindex: 0, role: "slider", "aria-label": options.ariaLabel || "", "aria-valuemin": 0, "aria-valuemax": count - 1 }, svg);
+    let minute = Math.min(count - 1, Math.round(resting / 60));
+    const settle = (value) => {
+      minute = value;
+      hit.setAttribute("aria-valuenow", String(value));
+      hit.setAttribute("aria-valuetext", `${options.xLabel ? options.xLabel(value) : value}, ${formatNumber(values[value])}`);
+      move(value * 60);
+    };
+    const rest = () => {
+      minute = Math.min(count - 1, Math.round(resting / 60));
+      hit.setAttribute("aria-valuenow", String(minute));
+      move(resting);
+    };
+    hit.addEventListener("pointermove", (event) => {
       const box = svg.getBoundingClientRect();
-      const scale = width / box.width;
-      const px = (clientX - box.left) * scale;
-      return Math.max(0, Math.min(count - 1, Math.round(((px - PAD.left) / innerW) * (count - 1))));
-    };
-    const show = (i) => {
-      cross.setAttribute("x1", x(i));
-      cross.setAttribute("x2", x(i));
-      cross.classList.remove("hidden");
-      const rows = series.map((s) => ({ label: s.label, value: formatNumber(s.values[i]), color: s.color }));
-      if (reference && reference.values[i] !== undefined) {
-        rows.push({ label: reference.label, value: formatNumber(reference.values[i]), kind: "reference" });
-      }
-      const events = (options.markers || []).filter((m) => Math.floor(m.x) === i);
-      for (const event of events) {
-        rows.push({ label: event.label, value: "", kind: "marker" });
-      }
-      for (const icon of icons.filter((item) => Math.floor(item.x) === i)) {
-        rows.push({ label: icon.label, value: "", kind: "item" });
-      }
-      const box = svg.getBoundingClientRect();
-      showTip(host, tip, (x(i) / width) * box.width, PAD.top, options.xLabel ? options.xLabel(i) : String(i), rows);
-    };
-    const hide = () => {
-      cross.classList.add("hidden");
-      tip.classList.add("hidden");
-    };
-    let focusIndex = count - 1;
-    hit.addEventListener("pointermove", (event) => show(pick(event.clientX)));
-    hit.addEventListener("pointerleave", hide);
-    hit.addEventListener("focus", () => show(focusIndex));
-    hit.addEventListener("blur", hide);
+      const px = ((event.clientX - box.left) * width) / box.width;
+      settle(Math.max(0, Math.min(count - 1, Math.round(((px - pad.left) / innerW) * (count - 1)))));
+    });
+    hit.addEventListener("pointerleave", rest);
+    hit.addEventListener("blur", rest);
     hit.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-        focusIndex = Math.max(0, Math.min(count - 1, focusIndex + (event.key === "ArrowLeft" ? -1 : 1)));
-        show(focusIndex);
+      const next = { ArrowLeft: minute - 1, ArrowRight: minute + 1, Home: 0, End: count - 1 }[event.key];
+      if (next !== undefined) {
+        settle(Math.max(0, Math.min(count - 1, next)));
         event.preventDefault();
       }
     });
+
+    const crosses = (options.deaths || []).filter((death) => death.t >= 0 && death.t / 60 <= count - 1).map((death) => {
+      const group = el("g", { class: "timeline-death", transform: `translate(${x(death.t / 60).toFixed(1)} ${y(valueAt(death.t)).toFixed(1)})` }, svg);
+      el("circle", { r: 11 }, group);
+      el("path", { d: "M-4.5-4.5L4.5 4.5M4.5-4.5L-4.5 4.5" }, group);
+      el("title", {}, group).textContent = death.label;
+      group.addEventListener("click", () => options.onPick?.(death.t));
+      return [group, death.t];
+    });
+    const select = (seconds) => {
+      resting = seconds;
+      crosses.forEach(([group, at]) => group.classList.toggle("is-selected", at === seconds));
+      rest();
+    };
+    host.appendChild(svg);
+    const labels = options.labels || {};
+    legend(host, [
+      { label: labels.you, kind: "you" },
+      targetRuns.length ? { label: labels.target, kind: "pace" } : null,
+      best.length ? { label: labels.best, kind: "best" } : null,
+      crosses.length ? { label: labels.death, kind: "cross" } : null,
+      count > NIGHT_MINUTES + 1 ? { label: labels.night, kind: "night" } : null
+    ].filter((entry) => entry && entry.label));
+    timelines.set(host, select);
+    select(resting);
+  }
+
+  const timelines = new WeakMap();
+
+  /** Another moment of the match was chosen: the resting cursor moves to it. */
+  function timelineSelect(host, seconds) {
+    timelines.get(host)?.(seconds);
   }
 
   /**
@@ -287,18 +343,20 @@
     }
     const width = Math.max(280, host.clientWidth || 560);
     const height = options.height || 180;
-    const pad = { top: options.valueLabels ? 20 : 16, right: 12, bottom: options.xLabels ? 20 : 26, left: 32 };
+    const pad = { top: options.valueLabels ? 20 : 16, right: 12, bottom: options.xLabels ? 20 : 26, left: options.bare ? 0 : 32 };
     const innerW = width - pad.left - pad.right;
     const innerH = height - pad.top - pad.bottom;
     const yMax = options.yMax || niceMax(Math.max(...items.map((i) => i.value || 0)));
     const band = innerW / items.length;
-    const barW = Math.min(24, Math.max(6, band - 4));
+    const barW = Math.min(options.bare ? 48 : 24, Math.max(6, band - 4));
     const y = (v) => pad.top + innerH - (Math.max(0, v) / yMax) * innerH;
 
     const svg = el("svg", { viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": options.ariaLabel || "" });
-    for (let step = 0; step <= 4; step += 1) {
+    // `bare`: few columns that carry their own values need no scale.
+    for (let step = 0; step <= (options.bare ? 0 : 4); step += 1) {
       const value = (yMax / 4) * step;
       el("line", { x1: pad.left, x2: width - pad.right, y1: y(value), y2: y(value), class: step === 0 ? "chart-axis" : "chart-grid" }, svg);
+      if (options.bare) continue;
       const label = el("text", { x: pad.left - 8, y: y(value) + 4, class: "chart-tick", "text-anchor": "end" }, svg);
       label.textContent = formatNumber(value);
     }
@@ -313,7 +371,7 @@
         const left = cx - barW / 2;
         const d = `M${left},${y(0)} L${left},${top + r} Q${left},${top} ${left + r},${top} L${left + barW - r},${top} Q${left + barW},${top} ${left + barW},${top + r} L${left + barW},${y(0)} Z`;
         // A muted column is context; the highlighted ones carry the series colour.
-        el("path", { d, fill: item.muted ? options.mutedColor || "var(--viz-muted)" : item.color || options.color, class: "chart-bar" }, group);
+        el("path", { d, fill: item.muted ? options.mutedColor || "var(--viz-muted)" : item.color || options.color, class: item.usual ? "chart-bar is-usual" : "chart-bar" }, group);
         if (options.valueLabels) {
           const value = el("text", { x: cx, y: top - 6, class: item.muted ? "chart-value" : "chart-value is-strong", "text-anchor": "middle" }, group);
           value.textContent = `${formatNumber(item.value)}${options.valueSuffix || ""}`;
@@ -382,7 +440,8 @@
    * ({ href, bounds }) the game's minimap art is the ground once it has loaded
    * (the map redraws itself then); until then, or without it, a schematic map
    * of lanes, river and bases.
-   * options: { bounds: [min, max], background, path, lane, wards, deaths, labels, clock(t), ariaLabel }
+   * options: { bounds: [min, max], background, path, lane, wards, deaths, labels, clock(t), ariaLabel,
+   *            focus: { t, trace, at } (the chosen moment: the walk to it, the place without a death), onDeath(t) }
    */
   function map(host, options) {
     host.replaceChildren();
@@ -403,6 +462,7 @@
     }
     const real = imageState === "ok";
     host.classList.toggle("map-real", real);
+    host.classList.toggle("map-focused", Boolean(options.focus?.trace?.length));
     const [min, max] = real ? background.bounds : options.bounds || [7000, 25800];
     const size = Math.max(240, Math.min(420, host.clientWidth || 360));
     const px = (x) => ((x - min) / (max - min)) * size;
@@ -484,18 +544,29 @@
       // minute (disconnect) or a jump no hero can walk (teleport).
       const deathTimes = (options.deaths || []).map((death) => death.t).filter((t) => typeof t === "number");
       const moved = (a, b) => Math.hypot(b.x - a.x, b.y - a.y) > MAP_WALK_SPEED * Math.max(1, b.t - a.t);
-      let d = "";
-      path.forEach((point, index) => {
-        const prev = path[index - 1];
-        const jump =
-          index === 0 ||
-          point.t - prev.t > 60 ||
-          deathTimes.some((t) => t > prev.t && t <= point.t) ||
-          moved(prev, point);
-        d += `${jump ? "M" : "L"}${px(point.x).toFixed(1)},${py(point.y).toFixed(1)} `;
-      });
-      el("path", { d: d.trim(), class: "map-path" }, svg);
+      const route = (points) => {
+        let d = "";
+        points.forEach((point, index) => {
+          const prev = points[index - 1];
+          const jump =
+            index === 0 ||
+            point.t - prev.t > 60 ||
+            deathTimes.some((t) => t > prev.t && t <= point.t) ||
+            moved(prev, point);
+          d += `${jump ? "M" : "L"}${px(point.x).toFixed(1)},${py(point.y).toFixed(1)} `;
+        });
+        return d.trim();
+      };
+      el("path", { d: route(path), class: "map-path" }, svg);
       legendItems.push({ label: labels.path || "", color: "var(--viz-1)", kind: "line" });
+      const chosen = options.focus?.trace || [];
+      // A step or two hides under the ring of the chosen death: then the legend must not promise one.
+      if (chosen.some((point) => Math.hypot(px(point.x) - px(chosen[0].x), py(point.y) - py(chosen[0].y)) > 24)) {
+        // The walk ends where the hero died, not at the last 15-second sample.
+        const end = (options.deaths || []).find((death) => death.t === options.focus.t);
+        el("path", { d: route(end ? [...chosen, { ...end, t: chosen.at(-1).t }] : chosen), class: "map-trace" }, svg);
+        legendItems.push({ label: labels.trace || "", color: "var(--cream)", kind: "line" });
+      }
     }
 
     const wards = options.wards || [];
@@ -520,7 +591,10 @@
     for (const spot of spots) {
       const x = px(spot.x);
       const y = py(spot.y);
-      const r = Math.min(34, 12 + 4 * spot.count) * (size / 360);
+      // Wide enough for the deaths it names, whatever their spread.
+      const members = (options.deaths || []).filter((death) => (spot.times || []).includes(death.t));
+      const spread = Math.max(0, ...members.map((death) => Math.hypot(px(death.x) - x, py(death.y) - y)));
+      const r = Math.max(16 * (size / 360), Math.min(size * 0.2, spread + 12));
       const group = el("g", { class: "map-spot" }, svg);
       el("circle", { cx: x, cy: y, r: r.toFixed(1) }, group);
       const count = el("text", { x: (x + r * 0.72).toFixed(1), y: (y - r * 0.72).toFixed(1), class: "map-spot-count", "text-anchor": "middle", "dominant-baseline": "central" }, group);
@@ -535,7 +609,12 @@
     for (const death of deaths) {
       const x = px(death.x);
       const y = py(death.y);
-      const group = el("g", { class: "map-death" }, svg);
+      const chosen = options.focus?.t === death.t;
+      const group = el("g", { class: chosen ? "map-death is-chosen" : "map-death" }, svg);
+      if (chosen) {
+        el("circle", { cx: x, cy: y, r: 12, class: "map-chosen" }, group);
+      }
+      group.addEventListener("click", () => options.onDeath?.(death.t));
       el("path", { d: `M${x - 4},${y - 4} L${x + 4},${y + 4} M${x + 4},${y - 4} L${x - 4},${y + 4}` }, group);
       el("circle", { cx: x, cy: y, r: 9, fill: "transparent", class: "map-hit" }, group);
       const rows = death.killer ? [{ label: death.killer, value: "", kind: "none" }] : [];
@@ -543,6 +622,10 @@
     }
     if (deaths.length) {
       legendItems.push({ label: labels.death || "", color: "var(--error)", kind: "cross" });
+    }
+    const place = options.focus?.at;
+    if (place) {
+      el("circle", { cx: px(place.x), cy: py(place.y), r: 7, class: "map-chosen map-chosen-place" }, svg);
     }
 
     host.appendChild(svg);
@@ -708,5 +791,5 @@
     });
   }
 
-  window.LauncherCharts = { line, columns, meter, map, rating, formatNumber };
+  window.LauncherCharts = { timeline, timelineSelect, columns, meter, map, rating, formatNumber };
 })();

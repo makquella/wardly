@@ -41,7 +41,8 @@
     matchesLoaded: false,
     matchId: null,
     match: null,
-    chartMetric: "lh",
+    chartMetric: null,
+    matchTab: "zone-story",
     career: null,
     profile: null,
     friends: null,
@@ -241,9 +242,8 @@
 
   // The letter next to the score ring: the ring already carries the colour, so
   // no third signal (a coloured dot) for the same value.
-  function gradeLetter(score) {
-    const letter = score >= 80 ? "A" : score >= 65 ? "B" : score >= 50 ? "C" : "D";
-    return h("span", { class: "grade", text: letter });
+  function gradeOf(score) {
+    return score >= 80 ? "A" : score >= 65 ? "B" : score >= 50 ? "C" : "D";
   }
 
   // --- navigation -------------------------------------------------------------
@@ -992,7 +992,7 @@
           h("td", { class: "num-col num", text: number(row.gpm) }),
           h("td", { class: "num-col num hide-narrow", text: number(row.lh_10) }),
           h("td", { class: "num-col num", text: clock(row.duration) }),
-          h("td", {}, h("span", { class: "score-cell" }, scoreRing(row.score, "sm"), row.score == null ? null : gradeLetter(row.score))),
+          h("td", {}, h("span", { class: "score-cell" }, scoreRing(row.score, "sm"), row.score == null ? null : h("span", { class: "grade", text: gradeOf(row.score) }))),
           itemsCell(row.items),
           h("td", { class: "muted hide-narrow when-col", text: relativeTime(row.start_time, "short") })
         )
@@ -1263,13 +1263,29 @@
     );
   }
 
+  // The game's minimap (patch 7.40 art, as OpenDota publishes it): positions in
+  // replay units 8192..24576 on both axes cover the whole picture.
+  const MAP_BACKGROUND = { href: "dota-asset://map/detailed_740", bounds: [8192, 24576] };
+
+  // The chart, the moments with the map and the stages of the open review.
+  const story = window.WardlyMatchStory.create({
+    h, t, tOptional, icon, clock, number, card, hydrate, itemPic, timingLine, deathLast,
+    watchButton, relativeTime, goalButton,
+    openPart: (id) => matchDetail.openPart(id),
+    mapBackground: MAP_BACKGROUND,
+    getDetail: () => state.match,
+    getMetric: () => state.chartMetric,
+    setMetric: (metric) => { state.chartMetric = metric; }
+  });
+
   const matchDetail = window.WardlyMatchDetail.create({
     reviewBackButton, h, neighbourButtons, shareButton, pdfButton, card, t,
-    skeletonRows, hydrate, tOptional, emptyState, openMatch, icon, reviewHeader,
-    toolbarMatch, zone, coachCard, focusCard, findingsCard, askCard, chartCard,
-    laneCard, deathsCard, adviceLogCard, sectionsCard, rankCard, draftCard, mapCard,
-    buildCard, skillsCard, momentsCard, twoColumns, scoreboardCard, sectionNav,
-    stickToolbar, watchSections, drawMatchCharts,
+    skeletonRows, hydrate, tOptional, emptyState, openMatch, icon, reviewHeader, reviewAbout,
+    toolbarMatch, zone, coachCard, focusCard, findingsCard, askCard, story,
+    laneCard, adviceLogCard, sectionsCard, rankCard, draftCard,
+    baselineCard, buildCard, popularCard, skillsCard, scoreboardCard, stickToolbar, drawMatchCharts,
+    getTab: () => state.matchTab,
+    setTab: (id) => { state.matchTab = id; },
     getMatchId: () => state.matchId
   });
 
@@ -1454,10 +1470,11 @@
     if (!root || !analysis) {
       return;
     }
-    root.querySelectorAll("[data-chart='match']").forEach((host) => drawChart(host, analysis));
-    root.querySelectorAll("[data-chart='timing']").forEach((host) => drawTimingChart(host, analysis));
-    root.querySelectorAll("[data-chart='map']").forEach((host) => drawMap(host, analysis.map));
-    root.querySelectorAll("[data-chart='map-empty']").forEach((host) => drawMap(host, {}));
+    // A part of the review that is not on the page keeps the charts it has.
+    const hosts = (kind) => Array.from(root.querySelectorAll(`[data-chart='${kind}']`)).filter((host) => host.clientWidth);
+    hosts("match").forEach((host) => story.drawChart(host, analysis));
+    hosts("timing").forEach((host) => drawTimingChart(host, analysis));
+    hosts("map").forEach((host) => story.drawMap(host, analysis.map));
   }
 
   // «OpenDota · Dotabuff · STRATZ»: the same match on the sites players use.
@@ -1477,9 +1494,9 @@
 
   // «На чому ґрунтується розбір?» (backend review_basis.py): the rules version, the
   // data it read and why it was built; a review from before 0.53.57 says so.
-  function reviewBasis(analysis, sources) {
+  function reviewBasis(analysis, sources, origin) {
     if (!analysis) {
-      return null;
+      return origin;
     }
     const basis = analysis.basis || null;
     const data = [];
@@ -1504,6 +1521,7 @@
       "details",
       { class: "review-basis no-print" },
       h("summary", { text: t("basisTitle") }),
+      origin,
       h("ul", { class: "muted small" }, lines.map((line) => h("li", { text: line }))),
       h("p", { class: "muted small", text: t("basisHint") })
     );
@@ -1556,9 +1574,9 @@
     const requestNote = h("span", { class: "muted" });
     const stats = [
       [t("stats.kda"), combatScore(headline)],
-      [t("stats.gpm"), `${number(headline.gpm)} / ${number(headline.xpm)}`],
       [t("stats.lh"), `${number(headline.last_hits)} / ${number(headline.denies)}`],
-      [t("stats.duration"), clock(headline.duration ?? summary.duration)]
+      [t("stats.gpm"), number(headline.gpm)],
+      [t("stats.xpm"), number(headline.xpm)]
     ];
     if (headline.net_worth) {
       stats.push([t("stats.nw"), number(headline.net_worth)]);
@@ -1571,59 +1589,68 @@
     if (art) {
       art.classList.add("no-print");
     }
-    const scoreBlock =
-      score !== null && score !== undefined
-        ? h("div", { class: "score-block", title: `${score} ${t("scoreOf")}` }, scoreRing(score, "lg"), gradeLetter(score))
-        : null;
+    const hero = headline.hero || summary.hero || "—";
+    // How much of the match the app recorded: up front only when a part is missing.
+    const coverage = window.WardlyFindingEvidence.renderCoverage(analysis?.recording_coverage, state.locale);
+    const role = analysis?.peers?.role_label || analysis?.role_label;
+    const footer = [
+      detail.focus
+        ? h(
+            "p",
+            { class: "review-goal", dataset: { met: String(detail.focus.met) } },
+            h("span", { class: "dot", "data-tone": detail.focus.met ? "good" : "bad" }),
+            h("span", { text: t("goalMatch", detail.focus.title, detail.focus.met) })
+          )
+        : null,
+      requestButton ? h("div", { class: "row" }, h("span", { text: sourceText }), requestButton, requestNote) : null,
+      statusText ? h("p", { class: "muted small", text: statusText }) : null,
+      coverage && !analysis.recording_coverage.complete ? coverage : null,
+      summary.note ? noteLine(detail, summary) : null
+    ].filter(Boolean);
     return h(
       "section",
-      { class: "review-head card art-card", dataset: { result: win === true ? "win" : win === false ? "loss" : "" } },
-      art,
-      h(
+      { class: "review-head card", dataset: { result: win === true ? "win" : win === false ? "loss" : "" } },
+      h("div", { class: "review-banner" }, art, h(
         "div",
-        { class: "card-body review-head-body" },
+        { class: "review-top" },
         // Without the hero art (offline, unknown hero, print) the small portrait stays.
         window.DotaIcons ? h("div", { class: art ? "review-portrait print-only-flex" : "review-portrait" }, window.DotaIcons.heroPicture(document, heroValue, "lg")) : null,
-        scoreBlock,
+        score !== null && score !== undefined
+          ? h("div", { class: "score-block" }, scoreRing(score, "lg"), h("span", { text: t("scoreGrade", gradeOf(score)) }))
+          : null,
         h(
           "div",
           { class: "review-title" },
-          h("h2", { class: "review-hero", text: headline.hero || summary.hero || "—" }),
-          h("p", { class: "review-meta" }, resultBadge(win), h("span", { class: "muted", text: `· ${relativeTime(summary.start_time)} · #${detail.match_id}` }), matchSiteLinks(detail.match_id)),
-          h("p", { class: "review-source" }, icon(analysis && analysis.parsed ? "circle-check" : "info"), h("span", { text: sourceText })),
-          reviewBasis(analysis, sources),
-          window.WardlyFindingEvidence.renderCoverage(analysis?.recording_coverage, state.locale),
-          statusText ? h("p", { class: "muted small", text: statusText }) : null,
-          baselineLine(detail.baseline),
-          detail.focus
-            ? h(
-                "p",
-                { class: "review-goal", dataset: { met: String(detail.focus.met) } },
-                h("span", { class: "dot", "data-tone": detail.focus.met ? "good" : "bad" }),
-                h("span", { text: t("goalMatch", detail.focus.title, detail.focus.met) })
-              )
-            : null,
-          requestButton ? h("div", { class: "row" }, requestButton, requestNote) : null,
-          noteLine(detail, summary)
+          h("h1", { class: "review-result", text: win === true ? t("win") : win === false ? t("loss") : hero }),
+          h("p", { class: "review-meta", text: [win === true || win === false ? hero : null, role, clock(headline.duration ?? summary.duration), relativeTime(summary.start_time)].filter(Boolean).join(", ") }),
+          // The final inventory (0.50), as the match table shows it.
+          Array.isArray(summary.items) && summary.items.length && window.DotaIcons
+            ? h("div", { class: "review-items items-cell", role: "group", "aria-label": t("stats.items"), title: t("stats.items") }, summary.items.slice(0, 6).map((key) => window.DotaIcons.itemPicture(document, key, "sm")))
+            : null
         )
       ),
       h(
         "dl",
         { class: "review-stats" },
         stats.map(([label, value]) => h("div", {}, h("dt", { text: label }), h("dd", { class: "num", text: value }))),
-        // The final inventory (0.50), as the match table shows it.
-        Array.isArray(summary.items) && summary.items.length && window.DotaIcons
-          ? h(
-              "div",
-              { class: "review-items" },
-              h("dt", { text: t("stats.items") }),
-              h(
-                "dd",
-                { class: "items-cell" },
-                summary.items.slice(0, 6).map((key) => window.DotaIcons.itemPicture(document, key, "sm"))
-              )
-            )
-          : null
+      )),
+      footer.length ? h("div", { class: "review-foot" }, footer) : null
+    );
+  }
+
+  // The end of the page: the player's note and what the review is based on.
+  function reviewAbout(detail, analysis, summary) {
+    const sources = detail.sources || [];
+    const coverage = window.WardlyFindingEvidence.renderCoverage(analysis?.recording_coverage, state.locale);
+    const source = analysis?.parsed ? "sourcesParsed" : sources.includes("opendota") ? "sourcesBasic" : "sourcesGsi";
+    return h(
+      "footer",
+      { class: "review-about" },
+      summary.note ? null : noteLine(detail, summary),
+      reviewBasis(
+        analysis,
+        sources,
+        h("div", { class: "review-origin" }, h("p", { text: t(source) }), coverage, h("p", { text: t("reviewNumber", detail.match_id) }), matchSiteLinks(detail.match_id))
       )
     );
   }
@@ -1696,29 +1723,38 @@
   }
 
   // "Against your 8 other matches on Juggernaut: score +17 · GPM +94 · deaths −2".
-  function baselineLine(baseline) {
-    if (!baseline || !baseline.metrics || !baseline.metrics.length) {
+  // This match against the player's usual ones on the hero (personal_baseline.py).
+  function baselineCard(baseline) {
+    if (!baseline?.metrics?.length) {
       return null;
     }
-    const format = (key, value) => {
-      const rounded = key === "deaths" ? Math.round(value * 10) / 10 : Math.round(value);
-      const text = Math.abs(rounded).toLocaleString(state.locale);
-      return `${rounded > 0 ? "+" : rounded < 0 ? "−" : ""}${text}`;
-    };
-    return h(
-      "p",
-      { class: "review-baseline" },
-      h("span", { class: "muted", text: t("baselineIntro", baseline.games, baseline.hero || "—") }),
-      baseline.metrics.map((metric) =>
+    const format = (key, value) => (key === "deaths" ? Math.round(value * 10) / 10 : Math.round(value)).toLocaleString(state.locale);
+    const rows = baseline.metrics.map((metric) =>
+      h(
+        "tr",
+        {},
+        h("td", { text: t(`baselineLabels.${metric.key}`) }),
+        h("td", { class: "num-col num", text: format(metric.key, metric.value) }),
+        h("td", { class: "num-col num", text: format(metric.key, metric.average) }),
+        h("td", { class: "num-col num", dataset: { tone: metric.tone }, text: metric.tone === "same" ? t("baselineSame") : `${metric.delta > 0 ? "+" : "−"}${format(metric.key, Math.abs(metric.delta))}` })
+      )
+    );
+    return card(
+      t("baselineTitle", baseline.hero || "—"),
+      "history",
+      h(
+        "div",
+        {},
+        h("p", { class: "muted small", text: t("baselineIntro", baseline.games) }),
         h(
-          "span",
-          {
-            class: "baseline-chip num",
-            dataset: { tone: metric.tone },
-            title: t("baselineTitle", metric.key === "deaths" ? metric.average.toLocaleString(state.locale) : Math.round(metric.average).toLocaleString(state.locale))
-          },
-          metric.tone === "same" ? null : h("span", { class: "dot", "data-tone": metric.tone }),
-          h("span", { text: `${t(`baselineLabels.${metric.key}`)} ${metric.tone === "same" ? t("baselineSame") : format(metric.key, metric.delta)}` })
+          "div",
+          { class: "table-wrap table-wrap-tight" },
+          h(
+            "table",
+            { class: "table baseline-table" },
+            h("thead", {}, h("tr", {}, h("th", { text: t("colMetric") }), h("th", { class: "num-col", text: t("baselineNow") }), h("th", { class: "num-col", text: t("baselineUsual") }), h("th", { class: "num-col", text: t("colDiff") }))),
+            h("tbody", {}, rows)
+          )
         )
       )
     );
@@ -1733,15 +1769,81 @@
     return h("p", { class: "finding-repeat" }, icon("repeat"), h("span", { text }));
   }
 
+  // The number a finding is about, big, with what it is compared to.
+  function findingFigure(finding) {
+    const p = finding.params || {};
+    const known = (...values) => values.every((value) => value !== null && value !== undefined);
+    let figure = null;
+    if (finding.id === "peer_gpm_behind" && known(p.gpm, p.peer_gpm)) figure = [number(p.gpm), t("figure.gpm", number(p.peer_gpm))];
+    else if (finding.id === "peer_lh10_behind" && known(p.lh10, p.peer_lh10)) figure = [number(p.lh10), t("figure.lh", number(p.peer_lh10))];
+    else if (finding.id === "lh10_low" && known(p.lh10, p.target)) figure = [number(p.lh10), t("figure.lhTarget", number(p.target))];
+    else if (finding.id === "peer_deaths_more" && known(p.deaths, p.peer_deaths)) figure = [number(p.deaths), t("figure.deaths", number(p.peer_deaths))];
+    else if (finding.id === "build_timing_late" && known(p.t, p.typical_t)) figure = [clock(p.t), t("figure.usually", clock(p.typical_t))];
+    else if (finding.id === "farm_stall" && known(p.last_hits, p.from, p.to)) figure = [number(p.last_hits), t("figure.stall", p.last_hits, p.to - p.from)];
+    else if (finding.id === "death_streak" && known(p.count, p.from, p.to)) figure = [number(p.count), t("figure.streak", p.count, p.minutes ?? Math.max(1, Math.ceil((p.to - p.from) / 60)))];
+    else if (["killed_by_one", "deaths_same_place", "burst_deaths", "died_with_saver_ready", "death_with_gold", "deaths_enemy_half"].includes(finding.id) && known(p.count)) {
+      figure = [number(p.count), t("figure.count", p.count)];
+    }
+    else if (finding.id === "lane_deaths" && known(p.count)) figure = [number(p.count), t("figure.laneDeaths", p.count)];
+    else if (finding.id === "gpm_low" && known(p.gpm, p.pct_rest)) figure = [number(p.gpm), t("figure.worse", p.pct_rest)];
+    else if (["kp_low", "lane_eff_low"].includes(finding.id) && known(p.kp ?? p.efficiency)) {
+      figure = [`${number(p.kp ?? p.efficiency)}%`, t(`figure.${finding.id}`)];
+    } else if (["core_item_slow", "save_item_slow"].includes(finding.id) && known(p.t)) figure = [clock(p.t), p.item || ""];
+    // Without a number of its own the area of the game leads the row.
+    return figure
+      ? h("div", { class: "finding-figure num" }, h("b", { text: figure[0] }), h("span", { text: figure[1] }))
+      : h("div", { class: "finding-figure is-area" }, h("b", { text: finding.section_label || "" }));
+  }
+
+  // «My goal for the next game»: the Progress page tracks the chosen finding.
+  // Every place of the review that offers the same goal changes together.
+  function goalButton(finding, primary = false) {
+    const detail = state.match;
+    if (!detail) {
+      return null;
+    }
+    const chosen = () => h("span", { class: "tag tag-accent goal-chosen", text: t("goalCurrent") });
+    if (detail.focus_id === finding.id) {
+      return chosen();
+    }
+    if (!(detail.focusable || []).includes(finding.id)) {
+      return null;
+    }
+    return h(
+      "button",
+      {
+        class: `btn btn-sm goal-set no-print ${primary ? "btn-primary" : ""}`,
+        type: "button",
+        dataset: { goal: finding.id },
+        onclick: async (event) => {
+          const button = event.currentTarget;
+          button.disabled = true;
+          const result = await call("focusSet", { findingId: finding.id });
+          if (!result.ok) {
+            button.disabled = false;
+            button.replaceChildren(icon("circle-alert"), h("span", { text: t("goalSetFailed") }));
+            hydrate(button);
+            return;
+          }
+          detail.focus_id = finding.id;
+          state.career = null;
+          document.querySelectorAll("#match-root [data-goal]").forEach((item) => item.dataset.goal === finding.id && item.replaceWith(chosen()));
+        }
+      },
+      icon("target"),
+      h("span", { text: t("goalSet") })
+    );
+  }
+
   function findingItem(finding, index, repeats) {
     return h(
       "li",
       { class: `finding finding-${finding.kind}` },
-      index !== undefined ? h("span", { class: "finding-index num", text: String(index + 1) }) : h("span", { class: "dot", "data-tone": finding.kind === "strength" ? "good" : finding.severity >= 3 ? "bad" : "warn" }),
+      index !== undefined ? findingFigure(finding) : h("span", { class: "dot", "data-tone": finding.kind === "strength" ? "good" : finding.severity >= 3 ? "bad" : "warn" }),
       h(
         "div",
         { class: "finding-body" },
-        h("p", { class: "finding-title" }, h("span", { text: finding.title }), finding.section_label ? h("span", { class: "tag", text: finding.section_label }) : null),
+        h("p", { class: "finding-title" }, h("span", { text: finding.title }), finding.section_label && index === undefined ? h("span", { class: "tag", text: finding.section_label }) : null),
         h("p", { class: "finding-text", text: finding.text }),
         window.WardlyFindingEvidence.render(finding, state.locale),
         repeatNote(repeats && repeats[finding.id]),
@@ -1750,53 +1852,44 @@
     );
   }
 
+  // Everything to change, in one list: the three that matter first, the rest
+  // folded. Each says when it happened (a click opens that moment on the map).
   function focusCard(analysis, detail) {
-    const focus = (analysis.improvements || []).filter((f) => (analysis.focus || []).includes(f.id));
-    if (!focus.length) {
+    const all = analysis.improvements || [];
+    // The match page and this list start with the same mistake.
+    const main = window.WardlyMatchStory.verdict(analysis)?.finding;
+    const first = all.filter((f) => (analysis.focus || []).includes(f.id)).sort((a, b) => (b === main) - (a === main));
+    if (!first.length) {
       return card(t("focusTitle"), "target", emptyState("circle-check", t("nothingToImprove"), ""));
     }
-    const list = h("ol", { class: "findings" });
-    const render = () =>
-      list.replaceChildren(
-        ...focus.map((finding, index) => {
-          const item = findingItem(finding, index, detail && detail.repeats);
-          const body = item.querySelector(".finding-body");
-          if (detail && detail.focus_id === finding.id) {
-            item.querySelector(".finding-title").append(h("span", { class: "tag tag-accent", text: t("goalCurrent") }));
-          } else if (detail && (detail.focusable || []).includes(finding.id)) {
-            // Work on it from the next game (the Progress page tracks it).
-            body.append(
-              h(
-                "button",
-                {
-                  class: "btn btn-ghost btn-sm goal-set no-print",
-                  type: "button",
-                  onclick: async (event) => {
-                    event.currentTarget.disabled = true;
-                    const button = event.currentTarget;
-                    const result = await call("focusSet", { findingId: finding.id });
-                    if (!result.ok) {
-                      button.disabled = false;
-                      button.replaceChildren(icon("circle-alert"), h("span", { text: t("goalSetFailed") }));
-                      hydrate(button);
-                      return;
-                    }
-                    detail.focus_id = finding.id;
-                    state.career = null;
-                    render();
-                    hydrate(list);
-                  }
-                },
-                icon("target"),
-                h("span", { text: t("goalSet") })
-              )
-            );
-          }
-          return item;
-        })
-      );
-    render();
-    return card(t("focusTitle"), "target", list);
+    const rest = all.filter((f) => !first.includes(f));
+    const rows = [...first, ...rest].map((finding, index) => {
+      const item = findingItem(finding, index, detail && detail.repeats);
+      const moment = story.momentOf(analysis, finding);
+      const actions = [
+        goalButton(finding),
+        moment
+          ? h(
+              "button",
+              {
+                type: "button",
+                class: "btn btn-ghost btn-sm no-print",
+                onclick: () => {
+                  matchDetail.openPart("story");
+                  story.choose(moment.key);
+                  document.querySelector(".story-moments")?.scrollIntoView({ block: "center" });
+                }
+              },
+              t("showMoment", clock(moment.t))
+            )
+          : null
+      ].filter(Boolean);
+      if (actions.length) {
+        item.querySelector(".finding-body").append(h("div", { class: "finding-actions" }, actions));
+      }
+      return item;
+    });
+    return card(t("focusTitle"), "target", foldList(h("ol", { class: "findings findings-main" }, rows), first.length));
   }
 
   function findingsCard(title, iconName, findings, emptyText, improve, repeats, fold) {
@@ -1814,7 +1907,7 @@
       .map((name) => {
         const section = analysis.sections[name];
         const factsFn = (TEXT[state.locale] || TEXT.en).sectionFacts[name];
-        const facts = factsFn ? factsFn(section).filter(Boolean).join(" · ") : "";
+        const facts = factsFn ? factsFn(section).filter(Boolean).join(", ") : "";
         return h(
           "div",
           { class: "section-row" },
@@ -1827,155 +1920,6 @@
     return card(t("sectionsTitle"), "gauge", h("div", {}, h("div", { class: "sections" }, rows), explain("explainScore")));
   }
 
-  // Schematic map: path and deaths from the app's own recording, laning
-  // position and wards from the parsed replay (either may be missing).
-  function mapCard(analysis) {
-    const data = analysis.map;
-    const hasData = Boolean(
-      data && ((data.deaths || []).length || (data.wards || []).length || (data.path || []).length > 1 || (data.lane || []).length)
-    );
-    if (!hasData) {
-      // No positions (an unparsed replay, no app during the game): the map
-      // itself and how to get the positions.
-      const body = h(
-        "div",
-        {},
-        h("p", { class: "muted small chart-note", text: t("mapEmpty") }),
-        h("div", { class: "map-layout" }, h("div", { class: "chart-host", dataset: { chart: "map-empty" } }))
-      );
-      return card(t("mapTitle"), "map", body);
-    }
-    const hasPath = (data.path || []).length > 1;
-    const hasReplay = (data.wards || []).length > 0 || (data.lane || []).length > 0;
-    const hintKey = hasPath && hasReplay ? "both" : hasPath ? "path" : "replay";
-    const facts = [];
-    const deaths = data.deaths || [];
-    if (deaths.length) {
-      const bySide = data.deaths_by_side || {};
-      facts.push(h("p", { class: "fact-line" }, h("strong", { text: t("mapDeaths") }), h("span", { class: "num", text: String(deaths.length) })));
-      for (const side of ["own", "river", "enemy"]) {
-        if (bySide[side]) {
-          facts.push(h("p", { class: "fact-line muted small" }, h("span", { text: t(`mapSide.${side}`) }), h("span", { class: "num", text: String(bySide[side]) })));
-        }
-      }
-      const spot = (data.spots || [])[0];
-      if (spot && spot.label) {
-        facts.push(h("p", { class: "fact-line map-spot-line" }, h("span", { text: t("mapSpotLine", spot.label, spot.count) })));
-      }
-    }
-    const wards = data.wards || [];
-    if (wards.length) {
-      const obs = wards.filter((w) => w.kind === "obs").length;
-      facts.push(h("p", { class: "fact-line" }, h("strong", { text: t("mapWards") }), h("span", { class: "num", text: String(wards.length) })));
-      facts.push(h("p", { class: "muted small", text: t("mapWardsLine", obs, wards.length - obs) }));
-    }
-    const body = h(
-      "div",
-      {},
-      h("p", { class: "muted small chart-note", text: t(`mapHint.${hintKey}`) }),
-      h("div", { class: "map-layout" }, h("div", { class: "chart-host", dataset: { chart: "map" } }), facts.length ? h("div", { class: "map-facts" }, facts) : null)
-    );
-    return card(t("mapTitle"), "map", body);
-  }
-
-  // The game's minimap (patch 7.40 art, as OpenDota publishes it): positions in
-  // replay units 8192..24576 on both axes cover the whole picture.
-  const MAP_BACKGROUND = { href: "dota-asset://map/detailed_740", bounds: [8192, 24576] };
-
-  function drawMap(host, data) {
-    window.LauncherCharts.map(host, {
-      background: MAP_BACKGROUND,
-      bounds: data.bounds,
-      path: data.path,
-      lane: data.lane,
-      wards: data.wards,
-      // Places where the deaths repeat (map_analysis.death_spots), with their times.
-      spots: (data.spots || []).map((spot) => ({
-        ...spot,
-        title: t("mapSpotTitle", spot.count, spot.label || ""),
-        detail: (spot.times || []).map(clock).join(", ")
-      })),
-      deaths: (data.deaths || []).map((death) => ({ ...death, killer: death.killer ? t("killedBy", death.killer) : "" })),
-      labels: t("mapLabels"),
-      clock,
-      ariaLabel: t("mapTitle")
-    });
-  }
-
-  function chartCard(analysis) {
-    const series = analysis.series || {};
-    const metrics = [
-      ["lh", t("chartLh"), series.last_hits],
-      ["gold", t("chartGold"), series.gold],
-      ["xp", t("chartXp"), series.xp]
-    ].filter(([, , values]) => Array.isArray(values) && values.length > 2);
-    if (!metrics.length) {
-      return null;
-    }
-    if (!metrics.some(([key]) => key === state.chartMetric)) {
-      state.chartMetric = metrics[0][0];
-    }
-    const host = h("div", { class: "chart-host", dataset: { chart: "match" } });
-    const toggle = h(
-      "div",
-      { class: "segmented segmented-sm", role: "radiogroup", "aria-label": t("chartTitle") },
-      metrics.map(([key, label]) =>
-        h("button", {
-          type: "button",
-          role: "radio",
-          "aria-checked": String(key === state.chartMetric),
-          text: label,
-          onclick: (event) => {
-            state.chartMetric = key;
-            for (const button of event.currentTarget.parentElement.children) {
-              button.setAttribute("aria-checked", String(button === event.currentTarget));
-            }
-            drawChart(host, analysis);
-          }
-        })
-      )
-    );
-    const best = state.match && state.match.best_on_hero;
-    let note = null;
-    if (best && best.self_best) {
-      note = h("p", { class: "muted small chart-note", text: t("bestOnHeroSelf", best.of) });
-    } else if (best && best.score) {
-      note = h("p", { class: "muted small chart-note", text: t("bestOnHeroNote", best.score, relativeTime(best.start_time)) });
-    }
-    return card(t("chartTitle"), "chart-line", note ? h("div", {}, host, note) : host, toggle);
-  }
-
-  function drawChart(host, analysis) {
-    const series = analysis.series || {};
-    const values = { lh: series.last_hits, gold: series.gold, xp: series.xp }[state.chartMetric] || [];
-    const label = { lh: t("chartLh"), gold: t("chartGold"), xp: t("chartXp") }[state.chartMetric];
-    const markers = (series.deaths || []).map((seconds) => ({ x: seconds / 60, label: `${t("deathsMarker")} ${clock(seconds)}` }));
-    // The player's best match on this hero, dashed (PlayerService._best_on_hero).
-    const best = state.match && state.match.best_on_hero;
-    const bestSeries = best && best.series ? { lh: best.series.last_hits, gold: best.series.gold, xp: best.series.xp }[state.chartMetric] : null;
-    const lines = [{ label: `${t("you")} · ${label}`, values, color: VIZ_1, area: true }];
-    if (Array.isArray(bestSeries) && bestSeries.length > 2) {
-      lines.push({ label: t("bestOnHeroLine", best.score), values: bestSeries, color: VIZ_2, dashed: true });
-    }
-    window.LauncherCharts.line(host, {
-      series: lines,
-      reference: (() => {
-        const target = { lh: series.last_hits_target, gold: series.gold_target, xp: series.xp_target }[state.chartMetric];
-        return Array.isArray(target) && target.length ? { label: t("target"), values: target } : null;
-      })(),
-      markers,
-      markerLabel: t("deathsMarker"),
-      // Each finished item at the minute it came (0.50, series.items).
-      icons: (series.items || []).map((item) => {
-        const name = window.DotaIcons?.itemName(item.key) || item.key;
-        return { x: item.t / 60, src: `dota-asset://item/${item.key}`, label: `${name} · ${clock(item.t)}` };
-      }),
-      xLabel: (i) => t("minuteLabel", i),
-      ariaLabel: label,
-      height: 210
-    });
-  }
-
   // --- build + rank (match) ---------------------------------------------------------
 
   function buildCard(analysis) {
@@ -1983,8 +1927,12 @@
     if (!build || !(build.items || []).length) {
       return null;
     }
-    const rows = build.items.map((item, index) => {
+    const marks = analysis.series?.items || [];
+    // An item with a win-rate chart has its own row; the rest stand in one line.
+    const own = build.items.filter((item) => item.timing || !marks.some((mark) => mark.key === item.key));
+    const rows = own.map((item) => {
       const timing = item.timing;
+      const index = build.items.indexOf(item);
       return h(
         "div",
         { class: "build-item" },
@@ -1992,7 +1940,8 @@
           "div",
           { class: "build-item-head" },
           h("span", { class: "build-item-name with-pic" }, itemPic(item.key || item.name, "md"), h("span", { text: item.name })),
-          h("span", { class: "muted num", text: t("buildBy", clock(item.t)) })
+          h("b", { class: "num", text: clock(item.t) }),
+          timing && timing.typical_bucket < item.t ? h("span", { class: "muted num", text: t("figure.usually", clock(timing.typical_bucket)) }) : null
         ),
         timing
           ? h(
@@ -2004,31 +1953,17 @@
           : null
       );
     });
-    const popular = build.popular || {};
-    const phases = ["mid", "late", "early"].filter((phase) => (popular[phase] || []).length);
-    const popularBlock = phases.length
+    const others = marks.filter((mark) => !own.some((item) => item.key === mark.key));
+    const purchases = others.length
       ? h(
-          "div",
-          { class: "build-popular" },
-          h("p", { class: "section-name", text: t("buildPopular") }),
-          phases.map((phase) =>
+          "ol",
+          { class: "purchases" },
+          others.map((mark) =>
             h(
-              "div",
-              { class: "build-phase" },
-              h("span", { class: "muted small build-phase-label", text: t(`buildPhase.${phase}`) }),
-              h(
-                "div",
-                { class: "chips" },
-                popular[phase].map((row) =>
-                  h(
-                    "span",
-                    { class: `chip ${row.bought ? "chip-on" : ""}`, title: row.bought ? t("buildBought") : "" },
-                    itemPic(row.key || row.name, "sm"),
-                    h("span", { text: row.name }),
-                    row.bought ? icon("circle-check") : null
-                  )
-                )
-              )
+              "li",
+              {},
+              itemPic(mark.key, "md"),
+              h("b", { class: "num", text: clock(mark.t) })
             )
           )
         )
@@ -2039,9 +1974,46 @@
       h(
         "div",
         { class: "build" },
-        build.has_timings ? h("p", { class: "muted small", text: t("buildTimingNote") }) : h("p", { class: "muted small", text: t("buildNoTimings") }),
+        purchases,
         rows,
-        popularBlock
+        build.has_timings ? h("p", { class: "muted small", text: t("buildTimingNote") }) : h("p", { class: "muted small", text: t("buildNoTimings") })
+      )
+    );
+  }
+
+  // What the hero usually buys, with a mark on what the player bought.
+  function popularCard(analysis) {
+    const popular = analysis.build?.popular || {};
+    const phases = ["early", "mid", "late"].filter((phase) => (popular[phase] || []).length);
+    if (!phases.length) {
+      return null;
+    }
+    return card(
+      t("buildPopular"),
+      "list-checks",
+      h(
+        "div",
+        { class: "build-popular" },
+        phases.map((phase) =>
+          h(
+            "div",
+            { class: "build-phase" },
+            h("span", { class: "muted small build-phase-label", text: t(`buildPhase.${phase}`) }),
+            h(
+              "div",
+              { class: "chips" },
+              popular[phase].map((row) =>
+                h(
+                  "span",
+                  { class: `chip ${row.bought ? "chip-on" : ""}`, title: row.bought ? t("buildBought") : "" },
+                  itemPic(row.key || row.name, "sm"),
+                  h("span", { text: row.name }),
+                  row.bought ? icon("circle-check") : null
+                )
+              )
+            )
+          )
+        )
       )
     );
   }
@@ -2141,10 +2113,11 @@
           skills.order.map((name, index) =>
             h(
               "span",
-              { class: `chip chip-skill ${name === skills.yours ? "chip-on" : ""}` },
+              { class: `chip chip-skill ${name === skills.yours ? (skills.same ? "chip-on" : "chip-warn") : ""}`, title: name === skills.yours ? t("skillsYoursFirst") : "" },
               h("span", { class: "num", text: `${index + 1}` }),
               abilityIcon((skills.keys || [])[index], name),
-              h("span", { text: name })
+              h("span", { text: name }),
+              name === skills.yours && !skills.same ? h("span", { class: "chip-note", text: t("skillsYoursFirst") }) : null
             )
           )
         ),
@@ -2154,7 +2127,7 @@
               "div",
               { class: "chips" },
               h("span", { class: "muted small", text: t("skillsYours") }),
-              h("span", { class: "chip chip-skill chip-on" }, abilityIcon(skills.yours_key, skills.yours), h("span", { text: skills.yours }))
+              h("span", { class: "chip chip-skill chip-warn" }, abilityIcon(skills.yours_key, skills.yours), h("span", { text: skills.yours }))
             )
           : null,
         h("p", { class: "muted small", text: t("skillsNote", skills.agree, skills.games) })
@@ -2169,10 +2142,14 @@
   }
 
   function timingLine(timing) {
-    if (timing.bucket === timing.typical_bucket) {
-      return t("buildItemTypical", timing.winrate, clock(timing.bucket));
-    }
-    return t("buildItemLine", timing.winrate, clock(timing.bucket), clock(timing.typical_bucket), timing.typical_winrate);
+    // A bucket counts the purchases since the one before it.
+    const range = (time) => {
+      const at = (timing.buckets || []).findIndex((bucket) => bucket.time === time);
+      return t("buildRange", at > 0 ? timing.buckets[at - 1].time / 60 : null, time / 60);
+    };
+    return timing.bucket === timing.typical_bucket
+      ? t("buildItemTypical", timing.winrate, range(timing.bucket))
+      : t("buildItemLine", timing.winrate, range(timing.bucket), range(timing.typical_bucket), timing.typical_winrate);
   }
 
   function drawTimingChart(host, analysis) {
@@ -2182,8 +2159,10 @@
       return;
     }
     window.LauncherCharts.columns(host, {
-      items: timing.buckets.map((bucket) => ({
-        label: clock(bucket.time),
+      items: timing.buckets.map((bucket, index) => ({
+        // Each column counts the purchases since the one before it.
+        label: index ? `${timing.buckets[index - 1].time / 60}–${bucket.time / 60}` : t("buildUpTo", bucket.time / 60),
+        usual: bucket.time === timing.typical_bucket,
         value: bucket.winrate,
         title: t("buildTimingTip", clock(bucket.time)),
         detail: `${number(bucket.games)} ${state.locale === "uk" ? "ігор" : "games"}`,
@@ -2192,11 +2171,12 @@
       // 0-based columns, but no taller than needed so a 10-point gap is visible.
       yMax: Math.min(100, Math.ceil((Math.max(...timing.buckets.map((b) => b.winrate)) + 10) / 20) * 20),
       valueLabels: true,
+      bare: true,
       valueSuffix: "%",
       color: VIZ_1,
       valueLabel: t("winrateLabel"),
       ariaLabel: `${item.name}: ${t("winrateLabel")}`,
-      height: 130,
+      height: 190,
       xLabels: true
     });
   }
@@ -2237,7 +2217,11 @@
     return `${value > 0 ? "+" : value < 0 ? "−" : ""}${percent1(Math.abs(value))}`;
   }
 
-  function winrateTone(winrate) {
+  // Inside the statistical error of its sample (two sigma) a win rate says nothing.
+  function winrateTone(winrate, games = null) {
+    if (games && Math.abs(winrate - 50) < 100 / Math.sqrt(games)) {
+      return "idle";
+    }
     return winrate >= 52 ? "good" : winrate <= 48 ? "bad" : "idle";
   }
 
@@ -2755,8 +2739,8 @@
           { class: "table-wrap table-wrap-tight" },
           h(
             "table",
-            { class: "table" },
-            h("thead", {}, h("tr", {}, h("th", { text: t("draftEnemy") }), h("th", { class: "num-col", text: t("draftWinrate") }), h("th", { class: "num-col hide-narrow", text: t("draftGames") }))),
+            { class: "table draft-table" },
+            h("thead", {}, h("tr", {}, h("th", { text: t("draftEnemy") }), h("th", { class: "num-col", text: t("draftWinrate", draft.hero) }), h("th", { class: "num-col hide-narrow", text: t("draftGames") }))),
             h(
               "tbody",
               {},
@@ -2767,7 +2751,7 @@
                   h("td", {}, heroLabel(row.hero_id || row.hero, row.hero)),
                   row.winrate == null
                     ? h("td", { class: "num-col num muted", text: "—" })
-                    : h("td", { class: "num-col num" }, h("span", { class: "dot", "data-tone": winrateTone(row.winrate) }), percent1(row.winrate)),
+                    : h("td", { class: "num-col num" }, h("span", { class: "dot", "data-tone": winrateTone(row.winrate, row.games) }), percent1(row.winrate)),
                   h("td", { class: "num-col num muted hide-narrow", text: row.games ? number(row.games) : "" })
                 )
               )
@@ -2844,9 +2828,10 @@
       return null;
     }
     const heroes = (peers.peers || []).map((p) => p.hero).filter(Boolean).slice(0, 2).join(", ");
+    const title = (peers.peers || []).length === 1 ? t("rankAgainst", peers.peers[0].hero) : t("rankTitle");
     const note = h("p", { class: "muted small", text: t("rankMatchNote", peers.lobby_rank_label, peers.role_label || "", heroes) });
     if (!(peers.peers || []).length) {
-      return card(t("rankTitle"), "swords", h("div", {}, note, h("p", { class: "muted", text: t("rankNoPeers") })));
+      return card(title, "swords", h("div", {}, note, h("p", { class: "muted", text: t("rankNoPeers") })));
     }
     const rows = RANK_METRICS.filter((key) => peers.me[key] !== null && peers.me[key] !== undefined).map((key) =>
       h(
@@ -2859,7 +2844,7 @@
       )
     );
     return card(
-      t("rankTitle"),
+      title,
       "swords",
       h(
         "div",
@@ -2916,53 +2901,6 @@
     );
   }
 
-  // Every death with what is known around it (app/death_review.py).
-  function deathsCard(analysis) {
-    const block = analysis.death_review;
-    const deaths = (block && block.deaths) || [];
-    if (!deaths.length) {
-      return null;
-    }
-    const notes = Object.entries(block.notes || {}).filter(([, count]) => count > 0);
-    const summary = notes.length
-      ? h(
-          "div",
-          { class: "death-summary" },
-          notes.map(([note, count]) => h("span", { class: "chip" }, h("span", { text: t(`deathNote.${note}`) }), h("span", { class: "num", text: ` · ${count}` })))
-        )
-      : h("p", { class: "muted small", text: t("deathsNoPattern") });
-    const rows = deaths.map((death) => {
-      const where = [
-        death.zone ? t(`deathZone.${death.zone}`) : null,
-        death.side ? t(`mapSide.${death.side}`) : null
-      ].filter(Boolean).join(" · ");
-      const facts = [
-        death.killer ? t("killedBy", death.killer) : null,
-        where || null,
-        Number.isFinite(death.gold) ? t("deathGold", number(death.gold)) : null,
-        Number.isFinite(death.after_respawn) ? t("deathAfterRespawn", death.after_respawn) : null
-      ].filter(Boolean);
-      return h(
-        "li",
-        { class: "moment death-row" },
-        h("span", { class: "moment-time num", text: clock(death.t) }),
-        h("span", { class: "moment-icon" }, icon("skull")),
-        h(
-          "span",
-          { class: "death-body" },
-          h("span", { text: facts.join(" · ") || t("deathNoFacts") }),
-          death.warning
-            ? h("span", { class: "muted small death-warning", text: t("deathWarned", clock(death.warning.t), death.warning.action || "") })
-            : null,
-          deathLast(death)
-        ),
-        watchButton(analysis, death.t)
-      );
-    });
-    const body = h("div", {}, summary, foldList(h("ol", { class: "moments deaths-list" }, rows), 3));
-    return card(t("deathsTitle", deaths.length), "skull", body);
-  }
-
   // «Watch this moment»: copies the Dota console command that jumps the replay
   // to REPLAY_LEAD seconds before it (analysis.replay: the recording's offset
   // between game time and the match clock; live-recorded matches only).
@@ -3007,10 +2945,10 @@
     if (!last || !Array.isArray(last.hp) || !last.hp.length) {
       return null;
     }
-    const W = 160;
+    const W = 168;
     const H = 32;
-    const x = (s) => ((20 + Math.max(-20, Math.min(0, s))) / 20) * W;
-    const y = (hp) => H - 2 - (Math.max(0, Math.min(100, hp)) / 100) * (H - 4);
+    const x = (s) => ((20 + Math.max(-20, Math.min(0, s))) / 20) * (W - 6);
+    const y = (hp) => H - 1 - (Math.max(0, Math.min(100, hp)) / 100) * (H - 3);
     const curve = [...last.hp, [0, 0]];
     const points = curve.map(([s, hp]) => `${x(s).toFixed(1)},${y(hp).toFixed(1)}`).join(" ");
     const NS = "http://www.w3.org/2000/svg";
@@ -3023,16 +2961,16 @@
     const half = document.createElementNS(NS, "line");
     Object.entries({ x1: 0, x2: W, y1: y(50), y2: y(50), class: "death-hp-half" }).forEach(([key, value]) => half.setAttribute(key, value));
     const area = document.createElementNS(NS, "polygon");
-    area.setAttribute("points", `${x(curve[0][0]).toFixed(1)},${H} ${points} ${W},${H}`);
+    area.setAttribute("points", `${x(curve[0][0]).toFixed(1)},${H} ${points} ${W - 6},${H}`);
     area.setAttribute("class", "death-hp-area");
     const line = document.createElementNS(NS, "polyline");
     line.setAttribute("points", points);
     const cross = document.createElementNS(NS, "path");
-    cross.setAttribute("d", `M${W - 7},${H - 9} l5,5 m0,-5 l-5,5`);
+    cross.setAttribute("d", `M${W - 8.5},${H - 6} l5,5 m0,-5 l-5,5`);
     cross.setAttribute("class", "death-hp-end");
     svg.append(half, area, line, cross);
     // What the line is, in words: a bare falling line meant nothing to a new player.
-    const lines = [h("span", { class: "muted small", text: t("deathLastTitle") })];
+    const lines = [h("span", { class: "muted small", text: t("deathLastFrom", Math.round(last.hp[0][1])) })];
     if (last.burst_s) {
       lines.push(h("span", { class: "muted small", text: t("deathBurst", last.burst_s) }));
     }
@@ -3062,44 +3000,6 @@
       );
     }
     return h("span", { class: "death-last", title: t("deathLastTitle") }, svg, h("span", { class: "death-last-text" }, lines));
-  }
-
-  function momentsCard(analysis) {
-    // Deaths have their own card when the review has one.
-    const moments = (analysis.moments || []).filter(
-      (moment) => moment.type !== "death" || !(analysis.death_review && analysis.death_review.deaths || []).length
-    );
-    if (!moments.length) {
-      return null;
-    }
-    const items = moments.slice(0, 16).map((moment) => {
-      let iconName = "info";
-      let text = "";
-      let sub = "";
-      if (moment.type === "death") {
-        iconName = "skull";
-        text = t("momentDeath", moment.killer);
-        sub = moment.gold ? t("momentGold", number(moment.gold)) : "";
-      } else if (moment.type === "item") {
-        iconName = "coins";
-        text = t("momentItem", moment.item);
-      } else if (moment.type === "buyback") {
-        iconName = "rotate-cw";
-        text = t("momentBuyback");
-      } else if (moment.type === "farm_stall") {
-        iconName = "hourglass";
-        text = t("momentStall", clock(moment.to));
-      }
-      return h(
-        "li",
-        { class: `moment moment-${moment.type}` },
-        h("span", { class: "moment-time num", text: clock(moment.t) }),
-        h("span", { class: "moment-icon" }, icon(iconName)),
-        h("span", { class: "moment-text" }, h("span", { text }), sub ? h("span", { class: "muted", text: ` · ${sub}` }) : null),
-        watchButton(analysis, moment.t)
-      );
-    });
-    return card(t("momentsTitle"), "clock", h("ol", { class: "moments" }, items));
   }
 
   // What the coach said during this match (the app's own recording).
@@ -3232,20 +3132,41 @@
     return group;
   }
 
-  function scoreboardCard(rows) {
+  function scoreboardCard(rows, win) {
+    const own = rows.find((row) => row.me)?.is_radiant;
+    const columns = [
+      ["colLh", (row) => row.last_hits, "hide-narrow"],
+      ["colNw", (row) => row.net_worth, ""],
+      ["colGpm", (row) => row.gpm, "hide-narrow"],
+      ["colDmg", (row) => row.hero_damage, "hide-narrow"]
+    ].filter(([, value]) => rows.some((row) => Number.isFinite(value(row))));
+    // The best of the match in each column; a tie marks nobody.
+    const best = columns.map(([, value]) => {
+      const top = Math.max(...rows.map((row) => value(row) || 0));
+      return rows.filter((row) => value(row) === top).length === 1 ? top : null;
+    });
+    const withItems = Boolean(window.DotaIcons) && rows.some((row) => row.items?.length);
     const teams = [true, false].map((radiant) => {
       const players = rows.filter((row) => row.is_radiant === radiant);
+      const kills = players.reduce((sum, row) => sum + (row.kills || 0), 0);
+      const won = typeof win === "boolean" && own !== undefined ? win === (own === radiant) : null;
       return h(
         "div",
         { class: "team" },
-        h("p", { class: "team-name", text: radiant ? t("radiant") : t("dire") }),
+        h(
+          "div",
+          { class: "team-name" },
+          h("h3", { text: radiant ? t("radiant") : t("dire") }),
+          won === null ? null : h("span", { class: "result", dataset: { result: won ? "win" : "loss" }, text: won ? t("win") : t("loss") }),
+          h("span", { class: "num", text: t("teamKills", kills) })
+        ),
         h(
           "table",
           { class: "table table-compact" },
           h(
             "thead",
             {},
-            h("tr", {}, h("th", { text: t("colHero") }), h("th", { class: "num-col", text: t("colKda") }), h("th", { class: "num-col", text: t("colNw") }), h("th", { class: "num-col hide-narrow", text: t("colGpm") }), h("th", { class: "num-col hide-narrow", text: t("colDmg") }))
+            h("tr", {}, h("th", { text: t("colHero") }), h("th", { class: "num-col", text: t("colKda") }), columns.map(([label, , hide]) => h("th", { class: `num-col ${hide}`, text: t(label) })), withItems ? h("th", { class: "num-col", text: t("stats.items") }) : null)
           ),
           h(
             "tbody",
@@ -3257,17 +3178,27 @@
                 h(
                   "td",
                   {},
-                  heroLabel(row.hero_id || row.hero, row.hero || "—"),
-                  row.name ? h("span", { class: "muted small player-sub", text: row.name }) : null,
-                  // Each player's items at the end, small, under the name.
-                  Array.isArray(row.items) && row.items.length && window.DotaIcons
-                    ? h("span", { class: "player-items", "aria-label": t("stats.items") }, row.items.slice(0, 6).map((key) => window.DotaIcons.itemPicture(document, key, "sm")))
-                    : null
+                  h(
+                    "div",
+                    { class: "team-player" },
+                    window.DotaIcons ? window.DotaIcons.heroPicture(document, row.hero_id || row.hero, "sm") : null,
+                    h(
+                      "span",
+                      {},
+                      h("b", { text: row.hero || "—" }),
+                      row.me || row.name ? h("span", { class: "player-sub", text: row.me ? t("colYou") : row.name }) : null
+                    )
+                  )
                 ),
                 h("td", { class: "num-col num", text: combatScore(row) }),
-                h("td", { class: "num-col num", text: number(row.net_worth) }),
-                h("td", { class: "num-col num hide-narrow", text: number(row.gpm) }),
-                h("td", { class: "num-col num hide-narrow", text: number(row.hero_damage) })
+                columns.map(([, value, hide], index) => h("td", { class: `num-col num ${hide} ${value(row) === best[index] ? "is-best" : ""}`, text: number(value(row)) })),
+                withItems
+                  ? h(
+                      "td",
+                      { class: "team-items" },
+                      h("span", { class: "player-items", "aria-label": t("stats.items") }, (row.items || []).slice(0, 6).map((key) => window.DotaIcons.itemPicture(document, key, "sm")))
+                    )
+                  : null
               )
             )
           )
@@ -3470,10 +3401,16 @@
     return null;
   }
 
+  // The findings above say what happened; the coach adds the story of the match
+  // and the goals. Its own list of moments and mistakes opens on demand.
   function matchReview(review) {
     const parts = [h("p", { class: "coach-summary", text: review.summary })];
+    if (review.next_game?.length) {
+      parts.push(coachSection(t("coachNextGame"), coachGoals(review.next_game)));
+    }
+    const more = [];
     if (review.turning_points?.length) {
-      parts.push(
+      more.push(
         coachSection(
           t("coachTurning"),
           h(
@@ -3485,16 +3422,16 @@
       );
     }
     if (review.mistakes?.length) {
-      parts.push(coachSection(t("coachMistakes"), coachBlocks(review.mistakes, t("coachFix"))));
+      more.push(coachSection(t("coachMistakes"), coachBlocks(review.mistakes, t("coachFix"))));
     }
     if (review.strengths?.length) {
-      parts.push(coachSection(t("coachStrengths"), coachList(review.strengths, "good")));
-    }
-    if (review.next_game?.length) {
-      parts.push(coachSection(t("coachNextGame"), coachGoals(review.next_game)));
+      more.push(coachSection(t("coachStrengths"), coachList(review.strengths, "good")));
     }
     const evidence = window.WardlyCoachEvidence.render(review, state.locale);
-    if (evidence) parts.push(evidence);
+    if (evidence) more.push(evidence);
+    if (more.length) {
+      parts.push(h("details", { class: "coach-more" }, h("summary", { text: t("coachMore") }), more));
+    }
     return h("div", { class: "coach-review" }, parts);
   }
 

@@ -8,12 +8,68 @@
     const {
       reviewBackButton, h, neighbourButtons, shareButton, pdfButton, card, t,
       skeletonRows, hydrate, tOptional, emptyState, openMatch, getMatchId, icon,
-      reviewHeader, toolbarMatch, zone, coachCard, focusCard, findingsCard, askCard,
-      chartCard, laneCard, deathsCard, adviceLogCard, sectionsCard, rankCard,
-      draftCard, mapCard, buildCard, skillsCard, momentsCard, twoColumns,
-      scoreboardCard, sectionNav, stickToolbar, watchSections, drawMatchCharts
+      reviewHeader, reviewAbout, toolbarMatch, zone, coachCard, focusCard, findingsCard, askCard,
+      story, laneCard, adviceLogCard, sectionsCard, rankCard,
+      draftCard, baselineCard, buildCard, popularCard, skillsCard, scoreboardCard, stickToolbar, drawMatchCharts, getTab, setTab
     } = ports;
+    // One part of the review at a time. The chosen part stays for the next match,
+    // so a player can go through the builds of several games in a row; the PDF
+    // prints every part (review.css).
+    function partTabs(root, match) {
+      const zones = Array.from(root.querySelectorAll("section.zone[data-nav]"));
+      if (zones.length < 2) {
+        return null;
+      }
+      const tabs = zones.map((zoneEl) =>
+        h("button", {
+          type: "button",
+          role: "tab",
+          id: `${zoneEl.id}-tab`,
+          "aria-controls": zoneEl.id,
+          text: zoneEl.dataset.nav,
+          onclick: () => show(zoneEl.id)
+        })
+      );
+      const list = h("div", { class: "review-parts", role: "tablist", "aria-label": t("sectionNav") }, tabs);
+      const bar = h("div", { class: "review-tabs no-print" }, match, list);
+      function show(id, {focus = false} = {}) {
+        const index = Math.max(0, zones.findIndex((zoneEl) => zoneEl.id === id));
+        setTab(zones[index].id);
+        zones.forEach((zoneEl, i) => {
+          zoneEl.classList.toggle("is-off", i !== index);
+          tabs[i].setAttribute("aria-selected", String(i === index));
+          tabs[i].tabIndex = i === index ? 0 : -1;
+        });
+        if (focus) tabs[index].focus();
+        // Scrolled deep into one part, the next one starts from its own top.
+        if (bar.isConnected && bar.classList.contains("is-stuck")) {
+          zones[index].scrollIntoView({ block: "start" });
+        }
+        drawMatchCharts(zones[index], detailShown?.analysis);
+      }
+      list.addEventListener("keydown", (event) => {
+        const at = tabs.indexOf(event.target);
+        const next = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (at >= 0 && next !== undefined) {
+          event.preventDefault();
+          show(zones[(next + zones.length) % zones.length].id, {focus: true});
+        }
+      });
+      for (const zoneEl of zones) {
+        zoneEl.setAttribute("role", "tabpanel");
+        zoneEl.setAttribute("aria-labelledby", `${zoneEl.id}-tab`);
+      }
+      return {bar, show};
+    }
+    let detailShown = null;
+    let shown = null;
+    function openPart(id) {
+      shown?.show(`zone-${id}`, {focus: true});
+    }
+
     function draw({root, detail}) {
+      detailShown = detail;
+      shown = null;
       const backButton = reviewBackButton();
       const sharePanel = h("section", { class: "card share-panel no-print", hidden: true });
       const back = h(
@@ -40,58 +96,52 @@
       const analysis = detail.analysis;
       const summary = detail.summary || {};
       const header = reviewHeader(detail, analysis, summary);
-      back.insertBefore(toolbarMatch(detail, analysis, summary), back.children[1] || null);
       const parts = [back, sharePanel, header];
       if (!analysis) {
         parts.push(card(t("reviewLoading"), "hourglass", emptyState("hourglass", t("reviewPending"), tOptional(`parseStatus.${detail.parse_status}`) || "")));
       } else {
-        // The story of the match on the left, the side facts on the right (one
-        // column in a narrow window, main first).
-        const main = [];
-        const side = [];
-        const add = (list, element) => {
-          if (element) {
-            list.push(element);
-          }
-        };
-        // Zones: what to fix first, then how the match went; on the side the
-        // scores and comparisons, then the map and the items.
-        const rest = (analysis.improvements || []).filter((f) => !(analysis.focus || []).includes(f.id));
-        add(main, zone(t("zoneFix"), t("zoneFixHint"), [
-          coachCard(detail.coach, "match"),
-          focusCard(analysis, detail),
-          // Past «what to fix first» the rest starts folded: a first review
-          // was a wall of lists.
-          rest.length ? findingsCard(t("improveTitle"), "target", rest, "", true, detail.repeats, 1) : null,
-          askCard(detail)
-        ], { id: "fix", label: t("navFix") }));
-        add(main, zone(t("zoneStory"), t("zoneStoryHint"), [chartCard(analysis), laneCard(analysis), deathsCard(analysis), adviceLogCard(analysis)], { id: "story", label: t("navStory") }));
-        add(side, zone(t("zoneScores"), t("zoneScoresHint"), [
-          sectionsCard(analysis),
-          findingsCard(t("strengthsTitle"), "sparkles", analysis.strengths, t("nothingStrong"), false),
-          rankCard(analysis),
-          draftCard(analysis)
-        ], { id: "scores", label: t("navScores") }));
-        add(side, zone(t("zoneMapItems"), t("zoneMapItemsHint"), [mapCard(analysis), buildCard(analysis), skillsCard(analysis), momentsCard(analysis)], { id: "map", label: t("navMap") }));
-        parts.push(twoColumns(main, side));
+        // The match as it went, then what to change, then the build and the
+        // comparisons. Two cards share a row only when both have something to say.
+        const pair = (first, second) => (first && second ? h("div", { class: "review-pair" }, first, second) : first || second);
+        const stack = (...cards) => (cards.some(Boolean) ? h("div", { class: "review-stack" }, cards.filter(Boolean)) : null);
+        const strengths = analysis.strengths || [];
+        parts.push(
+          zone(t("zoneStory"), "", [
+            story.chartCard(analysis),
+            story.momentsCard(analysis),
+            story.stagesCard(analysis),
+            laneCard(analysis)
+          ], { id: "story", label: t("navStory") }),
+          zone(t("zoneFix"), "", [
+            focusCard(analysis, detail),
+            coachCard(detail.coach, "match"),
+            strengths.length ? findingsCard(t("strengthsTitle"), "sparkles", strengths, "", false) : null,
+            adviceLogCard(analysis),
+            askCard(detail)
+          ], { id: "fix", label: t("navFix") }),
+          zone(t("zoneBuild"), "", [pair(buildCard(analysis), stack(skillsCard(analysis), popularCard(analysis)))], { id: "build", label: t("navBuild") }),
+          zone(t("zoneScores"), "", [pair(rankCard(analysis), baselineCard(detail.baseline)), pair(sectionsCard(analysis), draftCard(analysis))], { id: "scores", label: t("navScores") })
+        );
       }
       if (detail.scoreboard) {
-        parts.push(zone(t("zoneTeams"), "", [scoreboardCard(detail.scoreboard)], { id: "teams", label: t("navTeams") }));
+        parts.push(zone(t("zoneTeams"), "", [scoreboardCard(detail.scoreboard, analysis?.headline?.win ?? summary.win)], { id: "teams", label: t("navTeams") }));
       }
-      root.replaceChildren(...parts);
-      // The zone links sit in the sticky bar, before «Share · Save PDF».
-      const nav = sectionNav(root);
-      if (nav) {
-        back.insertBefore(nav, back.querySelector(".toolbar-actions"));
-      }
+      parts.push(reviewAbout(detail, analysis, summary));
+      root.replaceChildren(...parts.filter(Boolean));
       hydrate(root);
-      stickToolbar(back, header);
-      watchSections(nav);
-      // Charts measure their container, so draw after insertion.
+      // Charts measure their container: all of them are drawn while every part
+      // is still on the page (the PDF needs each), then again as a part opens.
       drawMatchCharts(root, analysis);
+      shown = partTabs(root, toolbarMatch(detail, analysis, summary));
+      if (shown) {
+        header.after(shown.bar);
+        hydrate(shown.bar);
+        stickToolbar(shown.bar, header);
+        shown.show(getTab());
+      }
     }
 
-    return {draw};
+    return {draw, openPart};
   }
   const api = {create};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
