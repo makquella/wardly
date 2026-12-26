@@ -5,12 +5,13 @@
     "support"
   ],
   "patch": "7.41",
-  "checked": "2026-11-07",
+  "checked": "2026-12-25",
   "sources": {
     "games": "1007 league games since 7.41 (data/heroes/item_stats), win 51.6%. STRATZ pos4/pos5 have no build for him (3050 games). Reproduce: python scripts/hero_item_stats.py clockwerk.",
     "items": "No item rule: the build is from the games; Valve /datafeed/itemdata not needed.",
     "hero": "Valve /datafeed/herodata hero_id 51 (Power Cogs, Hookshot), fetched 2026-11-07.",
-    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones."
+    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [],
   "build": [
@@ -59,12 +60,6 @@
       "rattletrap_hookshot": "Hookshot"
     },
     "talents": {
-      "10": {
-        "name": "special_bonus_mp_regen_150",
-        "label": "+1.5 Mana Regen",
-        "picked": 626,
-        "games": 980
-      },
       "15": {
         "name": "special_bonus_unique_clockwerk_5",
         "label": "Hookshot Cooldown",
@@ -84,7 +79,7 @@
         "games": 64
       }
     },
-    "basis": "1007 games since 7.41: maxed rattletrap_power_cogs > rattletrap_rocket_flare > rattletrap_battery_assault 676 (win 59.5%), rattletrap_power_cogs > rattletrap_rocket_flare 172 (win 29.7%), rattletrap_power_cogs > rattletrap_battery_assault > rattletrap_rocket_flare 48 (win 60.4%); talents 10: +1.5 Mana Regen 626/980 (56.2%), Hookshot Damage 354/980 (46.6%); 15: Hookshot Cooldown 666/713 (62.6%), Battery Assault Damage 47/713 (61.7%); 20: Rocket Flare True Sight 258/309 (67.8%), Power Cogs Mana Burn 51/309 (66.7%); 25: Rocket Flare Charges 57/64 (70.2%), Battery Assault Interval 7/64 (57.1%)."
+    "basis": "1007 games since 7.41: maxed rattletrap_power_cogs > rattletrap_rocket_flare > rattletrap_battery_assault 676 (win 59.5%), rattletrap_power_cogs > rattletrap_rocket_flare 172 (win 29.7%), rattletrap_power_cogs > rattletrap_battery_assault > rattletrap_rocket_flare 48 (win 60.4%); talents 10: +1.5 Mana Regen 626/980 (56.2%), Hookshot Damage 354/980 (46.6%); 15: Hookshot Cooldown 666/713 (62.6%), Battery Assault Damage 47/713 (61.7%); 20: Rocket Flare True Sight 258/309 (67.8%), Power Cogs Mana Burn 51/309 (66.7%); 25: Rocket Flare Charges 57/64 (70.2%), Battery Assault Interval 7/64 (57.1%). The talent of level 10 (+1.5 Mana Regen) is not in that row at 7.42a: no pick until the hero has enough 7.42 games."
   },
   "fight": [
     "rattletrap_hookshot",

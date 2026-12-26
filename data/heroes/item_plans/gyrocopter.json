@@ -5,11 +5,12 @@
     "carry"
   ],
   "patch": "7.41",
-  "checked": "2026-10-19",
+  "checked": "2026-12-25",
   "sources": {
     "games": "308 league games since 7.41 (data/heroes/item_stats), win 47.7%. Reproduce: python scripts/hero_item_stats.py gyrocopter.",
     "items": "Valve /datafeed/itemdata, 7.41f: Monkey King Bar, Silver Edge, Daedalus.",
-    "hero": "Valve /datafeed/herodata hero_id 72, 7.41f."
+    "hero": "Valve /datafeed/herodata hero_id 72, 7.41f.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -38,7 +39,7 @@
         "en": "{enemy} relies on {spell}: the hit out of the invisibility of {item} turns it off for 5 seconds",
         "uk": "{enemy} тримається на здатності {spell}: удар із невидимості {item} вимикає її на 5 секунд"
       },
-      "basis": "Valve 7.41f: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Gyrocopter players against Bristleback, Spectre or Huskar: 30% of 33 games against them (2% otherwise), won 90% against 35%."
+      "basis": "Valve 7.42a Silver Edge: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Gyrocopter players against Bristleback, Spectre or Huskar: 30% of 33 games against them (2% otherwise), won 90% against 35%."
     }
   ],
   "build": [
@@ -140,7 +141,7 @@
     }
   },
   "suppress": {
-    "illusions": "Valve 7.41f Flak Cannon: for 12 s his attacks (4-7 of them) hit every enemy unit within 1250 of him, so a group of illusions takes each attack. High-rank Gyrocopters against illusion heroes: Maelstrom 11% of 18 games against them (3% otherwise), won 50% against 62% (a thin sample)."
+    "illusions": "Valve 7.42a Flak Cannon: for 12 s his attacks (4-7 of them) hit every enemy unit within 1050 of him (1250 before 7.42), so a group of illusions takes each attack. High-rank Gyrocopters against illusion heroes: Maelstrom 11% of 18 games against them (3% otherwise), won 50% against 62% (a thin sample)."
   },
   "skills": {
     "order": [
@@ -160,18 +161,6 @@
       "gyrocopter_homing_missile": "Homing Missile"
     },
     "talents": {
-      "10": {
-        "name": "special_bonus_hp_150",
-        "label": "+150 Health",
-        "picked": 288,
-        "games": 307
-      },
-      "15": {
-        "name": "special_bonus_unique_gyrocopter_flak_cannon_bonus_damage",
-        "label": "Flak Cannon Damage",
-        "picked": 277,
-        "games": 287
-      },
       "20": {
         "name": "special_bonus_unique_gyrocopter_2",
         "label": "Flak Cannon Attacks",
@@ -185,6 +174,6 @@
         "games": 46
       }
     },
-    "basis": "308 games: maxed gyrocopter_flak_cannon > gyrocopter_rocket_barrage > gyrocopter_homing_missile 122 (win 48.4%), gyrocopter_rocket_barrage > gyrocopter_flak_cannon > gyrocopter_homing_missile 83 (win 51.8%), gyrocopter_flak_cannon > gyrocopter_homing_missile > gyrocopter_rocket_barrage 35 (win 34.3%); talents 10: +150 Health 288/307 (48.6%), Homing Missile Damage 19/307 (36.8%); 15: Flak Cannon Damage 277/287 (49.1%), Homing Missile Stun Duration 10/287 (80.0%); 20: Flak Cannon Attacks 199/205 (55.3%), Rocket Barrage Damage 6/205 (66.7%); 25: Flak Cannon Cooldown 45/46 (64.4%), Call Down Cooldown 1/46 (100.0%)."
+    "basis": "308 games: maxed gyrocopter_flak_cannon > gyrocopter_rocket_barrage > gyrocopter_homing_missile 122 (win 48.4%), gyrocopter_rocket_barrage > gyrocopter_flak_cannon > gyrocopter_homing_missile 83 (win 51.8%), gyrocopter_flak_cannon > gyrocopter_homing_missile > gyrocopter_rocket_barrage 35 (win 34.3%); talents 10: +150 Health 288/307 (48.6%), Homing Missile Damage 19/307 (36.8%); 15: Flak Cannon Damage 277/287 (49.1%), Homing Missile Stun Duration 10/287 (80.0%); 20: Flak Cannon Attacks 199/205 (55.3%), Rocket Barrage Damage 6/205 (66.7%); 25: Flak Cannon Cooldown 45/46 (64.4%), Call Down Cooldown 1/46 (100.0%). The talent of level 10 (+150 Health), 15 (Flak Cannon Damage) is not in that row at 7.42a: no pick until the hero has enough 7.42 games."
   }
 }

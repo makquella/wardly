@@ -5,12 +5,13 @@
     "carry"
   ],
   "patch": "7.41",
-  "checked": "2026-10-17",
+  "checked": "2026-12-25",
   "sources": {
     "games": "1129 league games since 7.41 (data/heroes/item_stats), win 48.4%. Reproduce: python scripts/hero_item_stats.py luna.",
     "items": "Valve /datafeed/itemdata, 7.41f: Monkey King Bar, Silver Edge, Bloodthorn, Butterfly, Black King Bar.",
     "hero": "Valve /datafeed/herodata hero_id 48, 7.41f.",
-    "player": "Player review, 2026-10-18: the 80% tempo line; Monkey King Bar against evasion stays: her low win rate there comes from the carry matchup, not the item."
+    "player": "Player review, 2026-10-18: the 80% tempo line; Monkey King Bar against evasion stays: her low win rate there comes from the carry matchup, not the item.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -25,7 +26,7 @@
         "en": "{enemy} relies on {spell}: the hit out of the invisibility of {item} turns it off for 5 seconds",
         "uk": "{enemy} тримається на здатності {spell}: удар із невидимості {item} вимикає її на 5 секунд"
       },
-      "basis": "Valve 7.41f: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Lunas buy it against Bristleback, Spectre or Huskar: 39% of 84 games against them (7% otherwise), won 61% against 41%."
+      "basis": "Valve 7.42a Silver Edge: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Lunas buy it against Bristleback, Spectre or Huskar: 39% of 84 games against them (7% otherwise), won 61% against 41%."
     }
   ],
   "build": [

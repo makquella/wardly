@@ -26,7 +26,7 @@ Know when your hero's power spike occurs. Anti-Mage spikes at Battle Fury comple
 
 ## Objective Timing
 
-Track Roshan timers (spawn at 0:00, respawn 8–11 minutes after death). A Roshan kill combined with a Barracks push can end games. Plan your farm route so you are at full HP and near Roshan when the window opens.
+Track Roshan timers (spawn at 0:00, respawn 8–11 minutes after his first death, a minute sooner after each next one, down to 5–8). A Roshan kill combined with a Barracks push can end games. Plan your farm route so you are at full HP and near Roshan when the window opens.
 
 ## Positioning in Fights
 

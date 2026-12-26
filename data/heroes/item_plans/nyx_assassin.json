@@ -5,12 +5,13 @@
     "support"
   ],
   "patch": "7.41",
-  "checked": "2026-11-07",
+  "checked": "2026-12-25",
   "sources": {
     "games": "494 league games since 7.41 (data/heroes/item_stats), win 55.7%. Reproduce: python scripts/hero_item_stats.py nyx_assassin.",
     "items": "Valve 7.41f: none (no item rule).",
     "hero": "Valve /datafeed/herodata hero_id 88 (abilities named in fight and skills), 7.41f.",
-    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones."
+    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [],
   "build": [
@@ -72,15 +73,9 @@
         "label": "Spiked Carapace Stun Duration",
         "picked": 132,
         "games": 164
-      },
-      "25": {
-        "name": "special_bonus_unique_nyx",
-        "label": "Mind Flare Radius",
-        "picked": 39,
-        "games": 45
       }
     },
-    "basis": "494 games since 7.41: maxed nyx_assassin_impale > nyx_assassin_spiked_carapace > nyx_assassin_jolt 272 (win 64.3%), nyx_assassin_impale > nyx_assassin_jolt > nyx_assassin_spiked_carapace 93 (win 59.1%), nyx_assassin_impale > nyx_assassin_spiked_carapace 43 (win 20.9%); talents 10: Impale Stun Duration 244/481 (57.4%), Spiked Carapace Damage Reflect 237/481 (57.0%); 15: Mind Flare Cooldown 312/380 (62.5%), Vendetta Damage 68/380 (76.5%); 20: Spiked Carapace Stun Duration 132/164 (78.0%), Impale Damage 32/164 (62.5%); 25: Mind Flare Radius 39/45 (82.1%), +80 Agility 6/45 (66.7%)."
+    "basis": "494 games since 7.41: maxed nyx_assassin_impale > nyx_assassin_spiked_carapace > nyx_assassin_jolt 272 (win 64.3%), nyx_assassin_impale > nyx_assassin_jolt > nyx_assassin_spiked_carapace 93 (win 59.1%), nyx_assassin_impale > nyx_assassin_spiked_carapace 43 (win 20.9%); talents 10: Impale Stun Duration 244/481 (57.4%), Spiked Carapace Damage Reflect 237/481 (57.0%); 15: Mind Flare Cooldown 312/380 (62.5%), Vendetta Damage 68/380 (76.5%); 20: Spiked Carapace Stun Duration 132/164 (78.0%), Impale Damage 32/164 (62.5%); 25: Mind Flare Radius 39/45 (82.1%), +80 Agility 6/45 (66.7%). The talent of level 25 (Mind Flare Radius) is not in that row at 7.42a: no pick until the hero has enough 7.42 games."
   },
   "fight": [
     "nyx_assassin_impale",

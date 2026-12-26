@@ -5,12 +5,13 @@
     "carry"
   ],
   "patch": "7.41",
-  "checked": "2026-10-19",
+  "checked": "2026-12-25",
   "sources": {
     "games": "530 league games since 7.41 (data/heroes/item_stats), win 55.3%. Reproduce: python scripts/hero_item_stats.py monkey_king.",
     "items": "Valve /datafeed/itemdata, 7.41f: Monkey King Bar, Silver Edge, Maelstrom, Mjollnir, Battle Fury.",
     "hero": "Valve /datafeed/herodata hero_id 114, 7.41f.",
-    "player": "Player review, 2026-10-19: no Maelstrom against illusions, maybe Battle Fury (a note). Eye of Skadi against heavy healing (it is in the build)."
+    "player": "Player review, 2026-10-19: no Maelstrom against illusions, maybe Battle Fury (a note). Eye of Skadi against heavy healing (it is in the build).",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -39,7 +40,7 @@
         "en": "{enemy} relies on {spell}: the hit out of the invisibility of {item} turns it off for 5 seconds",
         "uk": "{enemy} тримається на здатності {spell}: удар із невидимості {item} вимикає її на 5 секунд"
       },
-      "basis": "Valve 7.41f: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Monkey King players against Bristleback, Spectre or Huskar: 31% of 68 games against them (7% otherwise), won 67% against 45%."
+      "basis": "Valve 7.42a Silver Edge: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. High-rank Monkey King players against Bristleback, Spectre or Huskar: 31% of 68 games against them (7% otherwise), won 67% against 45%."
     },
     {
       "id": "healing",
@@ -53,7 +54,7 @@
         "en": "{enemy} heals a lot: your {item} halves their health restoration, so keep it in the build",
         "uk": "{enemy} багато лікується: ваш {item} удвічі ріже відновлення здоров'я, тож не пропускайте його"
       },
-      "basis": "Valve 7.41f Eye of Skadi: attacks cut health restoration by 50% for 3 s (+35 all attributes, the slow). It is in the build (32% of the won games, ~33 min); high-rank Monkey Kings against heavy healers: not among the 12 items bought more often in 76 games against them. The player review: Skadi against healing for every carry who has it in the build."
+      "basis": "Valve 7.42a Eye of Skadi: attacks, illusions' too, cut health restoration by 50% for 3 s (+32 all attributes, the slow). It is in the build (32% of the won games, ~33 min); high-rank Monkey Kings against heavy healers: not among the 12 items bought more often in 76 games against them. The player review: Skadi against healing for every carry who has it in the build."
     }
   ],
   "build": [

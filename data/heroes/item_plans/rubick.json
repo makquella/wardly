@@ -5,12 +5,13 @@
     "support"
   ],
   "patch": "7.41",
-  "checked": "2026-11-07",
+  "checked": "2026-12-25",
   "sources": {
     "games": "1943 league games since 7.41 (data/heroes/item_stats), win 47.1%. Reproduce: python scripts/hero_item_stats.py rubick.",
     "items": "Valve 7.41f: Eul's Scepter of Divinity.",
     "hero": "Valve /datafeed/herodata hero_id 86 (abilities named in fight and skills), 7.41f.",
-    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones."
+    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -21,7 +22,7 @@
       "name": "Eul's Scepter of Divinity",
       "enemy": "targeted_jumpers",
       "minute": 22,
-      "basis": "Valve 7.41f Eul's Scepter of Divinity: Cyclone on an enemy or on yourself (never an ally), 2.5 s of invulnerability, 23 s cooldown, 175 mana; cast on yourself it goes through spell immunity. Whether a jump cast on a cycloned hero is lost is not in the datafeed (asked). High-rank games against heroes that jump onto a target: 28% of 122 games (12% otherwise), won 59% with it against 43% without; STRATZ pos4 has it at 27 min (25%, won 58%).",
+      "basis": "Valve 7.42a Eul's Scepter of Divinity: Cyclone on an enemy or on yourself (never an ally), 2.5 s of invulnerability, 23 s cooldown, 175 mana; cast on yourself it goes through spell immunity. Whether a jump cast on a cycloned hero is lost is not in the datafeed (asked). High-rank games against heroes that jump onto a target: 28% of 122 games (12% otherwise), won 59% with it against 43% without; STRATZ pos4 has it at 27 min (25%, won 58%).",
       "reason": {
         "en": "{enemy} jumps onto a chosen target: {item} makes you invulnerable for 2.5 s or lifts the jumper out of the fight",
         "uk": "{enemy} стрибає на обрану ціль: {item} робить вас невразливим на 2,5 с або підхоплює стрибуна й забирає його з бійки"

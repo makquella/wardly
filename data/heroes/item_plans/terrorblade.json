@@ -5,13 +5,14 @@
     "carry"
   ],
   "patch": "7.41f",
-  "checked": "2026-10-17",
+  "checked": "2026-12-25",
   "sources": {
     "build": "STRATZ Divine-Immortal pos1, 2026-10-13 (data/meta/stratz_builds.json): Falcon Blade ~7 min, Manta Style ~17, Eye of Skadi ~28, Hurricane Pike ~29.",
     "items": "Valve /datafeed/itemdata, 7.41f: Monkey King Bar (135), Bloodthorn (250), Eye of Skadi (160), Butterfly (139), Hurricane Pike (263), Hydra's Breath (1858), Daedalus (141). Recipes: OpenDota constants (Hydra's Breath and Hurricane Pike are both built from Dragon Lance).",
     "hero": "Valve /datafeed/herodata hero_id 109: melee (150 range); Conjure Image and Metamorphosis illusions are Terrorblade's controlled units.",
     "player": "Player review, 2026-10-17: against illusions Butterfly, and Dragon Lance goes into Hydra's Breath instead of Hurricane Pike; Pike against heroes who jump on him; far ahead, the tempo build Manta, Skadi, Butterfly, Daedalus, then Aegis and the throne.",
-    "games": "OpenDota Explorer, 617 league games with Terrorblade in patch 7.41 (2026-03-24..2026-10-17), gold timelines: he wins 86-100% with 12.5k+ gold by 20:00 (52-56% at 10-12k), 94% with 17.5k+ by 25:00 (84.7% at 17k), 85% with 22k+ by 30:00; net worth is ~0.96 of that gold. Dragon Lance is his third item in 87% of games. Against Phantom Assassin or Windranger, Monkey King Bar in 45% (12% otherwise); with an escape hero too, Bloodthorn 12% (5%), won 67% against 50%. Against illusion heroes Butterfly 51% (38%), Hurricane Pike 18% (44%), Maelstrom 0%. Against healing heroes Eye of Skadi 70% (61%) at the same ~27 min. Against Bristleback, Spectre or Huskar Silver Edge 42% (7%), won 70% against 43%. Reproduce: python scripts/hero_item_stats.py terrorblade."
+    "games": "OpenDota Explorer, 617 league games with Terrorblade in patch 7.41 (2026-03-24..2026-10-17), gold timelines: he wins 86-100% with 12.5k+ gold by 20:00 (52-56% at 10-12k), 94% with 17.5k+ by 25:00 (84.7% at 17k), 85% with 22k+ by 30:00; net worth is ~0.96 of that gold. Dragon Lance is his third item in 87% of games. Against Phantom Assassin or Windranger, Monkey King Bar in 45% (12% otherwise); with an escape hero too, Bloodthorn 12% (5%), won 67% against 50%. Against illusion heroes Butterfly 51% (38%), Hurricane Pike 18% (44%), Maelstrom 0%. Against healing heroes Eye of Skadi 70% (61%) at the same ~27 min. Against Bristleback, Spectre or Huskar Silver Edge 42% (7%), won 70% against 43%. Reproduce: python scripts/hero_item_stats.py terrorblade.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -23,7 +24,7 @@
       "enemy": "evasion",
       "also": "escape",
       "minute": 15,
-      "basis": "Soul Rend silences for 5 s (no Blink, Ball Lightning...) and gives True Strike to your attacks and your controlled units' attacks on the silenced target; its passive pierces evasion on 40% of attacks. One item answers both heroes.",
+      "basis": "Soul Rend silences for 5 s (no Blink, Ball Lightning...) and gives True Strike to your attacks and your controlled units' attacks on the silenced target (Valve 7.42a; its own Pierce left it in 7.42). One item answers both heroes.",
       "reason": {
         "en": "{enemy} dodges attacks and {escape} escapes with {spell}: {item} silences the escape, and your attacks and illusions never miss the silenced target",
         "uk": "{enemy} ухиляється від атак, а {escape} тікає через {spell}: {item} накладає тишу, і по цілі під тишею ваші атаки й ілюзії не промахуються"
@@ -37,7 +38,7 @@
       "name": "Monkey King Bar",
       "enemy": "evasion",
       "minute": 15,
-      "basis": "Pierce: 80% of attacks go through evasion with 70 magic damage, nothing to cast. Against evasion alone it is cheaper (5000 against 6400) and always on.",
+      "basis": "Pierce: 80% of attacks go through evasion with 70 magic damage, nothing to cast. Against evasion alone it is cheaper (5000 against 6250) and always on.",
       "reason": {
         "en": "{enemy} dodges attacks: with {item} most of your attacks go through the evasion",
         "uk": "{enemy} ухиляється від атак: з {item} більшість ваших атак пробиває ухилення"
@@ -65,10 +66,10 @@
       "name": "Butterfly",
       "enemy": "illusions",
       "minute": 20,
-      "basis": "Butterfly: 35% evasion, so about a third of the illusions' attacks miss him; it is also in his tempo build.",
+      "basis": "Valve 7.42a Butterfly: 30% evasion (35% before 7.42), so nearly a third of the illusions' attacks miss him; it is also in his tempo build.",
       "reason": {
-        "en": "{enemy} fights with illusions: with the 35% evasion of {item} about a third of their attacks miss you",
-        "uk": "{enemy} б'ється ілюзіями: з 35 % ухилення від {item} приблизно третина їхніх атак по вас промахується"
+        "en": "{enemy} fights with illusions: with the 30% evasion of {item} nearly a third of their attacks miss you",
+        "uk": "{enemy} б'ється ілюзіями: з 30 % ухилення від {item} майже третина їхніх атак по вас промахується"
       }
     },
     {

@@ -139,16 +139,61 @@ Three layers, so the same detail scales past one hero:
 10. **A real match.** Replay a recording on the hero (Settings → Keep match
    recordings for a week) and read which counter the card names and when.
 
+## Patch 7.42 (7.42a, checked 2026-12-25)
+
+Every plan was read against `data/news/patches/2026-11-18-7.42.json` and
+`2026-11-24-7.42a.json`; the numbers that changed were read again from the Valve
+datafeed at 7.42a. A plan the patch touched carries `sources.patch_7_42`. No
+rule, priority, minute or item order changed: the league numbers behind them are
+still mostly 7.41 games.
+
+- **Items.** No plan names a removed item (Javelin, Khanda, Helm of the Overlord;
+  Revenant's Brooch is a neutral artifact now). Butterfly gives 30% evasion, not
+  35% (the reason of Morphling, Phantom Lancer and Terrorblade says so in both
+  languages). Bloodthorn lost its own pierce and costs 6250; its True Strike
+  against the silenced target stays, which is what the rules rest on. Monkey King
+  Bar's Pierce and Eye of Skadi's Cold Attack work on illusions.
+- **Skills.** 26 talent rows of 19 heroes named a talent that is no longer in
+  that row (Bounty Hunter, Lifestealer, Primal Beast, Slark and one row of Snapfire
+  since before 7.42). A row is filled again only from 50+ of the hero's own games since
+  7.42 with one pick in 65%+ of them: level 10 of Anti-Mage, Dazzle, Hoodwink,
+  Mars, Primal Beast and Witch Doctor. The others are left out, and the skill tip
+  then says only that a talent is due. The stats files count a talent by today's
+  rows, so for a hero read from 7.41 on a replaced row counts only half of the
+  old picks: never fill such a row from them.
+- **Heroes.** Juggernaut has no Swiftslash (its gameplay rule is gone) and Blade
+  Fury ends with a basic dispel. Nyx Assassin has Mind Flare, not Mana Burn.
+
+**Waits for 7.42 games** (`python scripts/hero_item_stats.py <hero>` once
+`since_patch` is 7.42):
+
+- the talent rows left out: Anti-Mage 15, Bounty Hunter 20 and 25, Clockwerk 10,
+  Dazzle 25, Gyrocopter 10 and 15, Legion Commander 10, Lifestealer 10, Naga
+  Siren 20 and 25, Nyx Assassin 25, Ogre Magi 20, Phantom Lancer 10 and 15,
+  Shadow Fiend 10, Slardar 15, Slark 25, Snapfire 15 and 20;
+- skill orders that look different in the first 50-250 games: Anti-Mage
+  (Counterspell second), Bounty Hunter (Shadow Walk first), Witch Doctor (Voodoo
+  Restoration second), the first point of Slark, Timbersaw and Warlock, Kez (his
+  damage was reworked);
+- Bloodthorn or Monkey King Bar for the illusion heroes (Naga Siren, Phantom
+  Lancer, Terrorblade), and Eye of Skadi for them now that illusions carry it;
+- Aghanim's Scepter for Juggernaut (it upgrades Blade Fury now), and whether he
+  still goes without Black King Bar against magic;
+- the new items (Bloodslinger, Caduceus, Ristul's Devotion, Sabatons of
+  Mordiggian, Skypiercer, Starforge): none is in a plan;
+- every tempo line: passive gold no longer grows with the game time and towers,
+  barracks and Roshan pay differently.
+
 ## Terrorblade (7.41f, checked 2026-10-17)
 
 Rules in order (the first that holds wins its family; one item per family):
 
 | Family | Enemy lineup | Item | Why |
 |---|---|---|---|
-| evasion | Phantom Assassin or Windranger, and Queen of Pain, Storm Spirit, Puck, Ember Spirit, Void Spirit, Weaver, Mirana, Morphling or Faceless Void | Bloodthorn | Soul Rend: 5 s silence stops the escape; True Strike for his attacks and his illusions against the silenced target; passive pierce 40% |
-| evasion | Phantom Assassin or Windranger alone (or with Anti-Mage) | Monkey King Bar | 80% pierce, nothing to cast, 1400 gold cheaper |
+| evasion | Phantom Assassin or Windranger, and Queen of Pain, Storm Spirit, Puck, Ember Spirit, Void Spirit, Weaver, Mirana, Morphling or Faceless Void | Bloodthorn | Soul Rend: 5 s silence stops the escape; True Strike for his attacks and his illusions against the silenced target (its passive pierce left it in 7.42) |
+| evasion | Phantom Assassin or Windranger alone (or with Anti-Mage) | Monkey King Bar | 80% pierce, nothing to cast, 1250 gold cheaper |
 | healing | Alchemist, Necrophos, Huskar, Oracle or Lifestealer | Eye of Skadi, from minute 20 | in his build; attacks cut health restoration by 50%; high-rank players buy it more often against them (70% vs 61%), at the same ~27 min |
-| illusions | Phantom Lancer, Naga Siren, Chaos Knight, Meepo, Terrorblade | Butterfly | 35% evasion: about a third of the illusions' attacks miss |
+| illusions | Phantom Lancer, Naga Siren, Chaos Knight, Meepo, Terrorblade | Butterfly | 30% evasion (35% before 7.42): nearly a third of the illusions' attacks miss |
 | lance | the same illusion heroes | Hydra's Breath | the Dragon Lance goes here, not into Pike: in Metamorphosis 30% of ranged attacks hit up to 3 more enemies, Miasma poisons them |
 | lance | Slark, Phantom Assassin, Spirit Breaker | Hurricane Pike | pushes the jumper 425 away, 5 attacks from range with +100 attack speed |
 | (generic) | Bristleback, Spectre, Huskar (after Skadi) | Silver Edge | the generic break counter, unchanged |
@@ -241,7 +286,7 @@ first maxed skill agreed in 18; he comes with the mid wave.
 | Hero | Rules | Suppressed generic | Tempo |
 |---|---|---|---|
 | Drow Ranger | break: Silver Edge (52% vs 25%, won 71% vs 48%; Shadow Blade in her build) | evasion (Marksmanship procs have true strike), illusions (Multishot: 12 arrows in a cone, no Maelstrom in her games) | 85%: 12.5k / 15.4k / 19.7k |
-| Gyrocopter | evasion: Monkey King Bar (33% vs 6%); break: Silver Edge (30% vs 2%, won 90% vs 35%) | illusions (Flak Cannon hits every enemy within 1250) | his 80%: 12.0k at 20:00, 19.7k at 30:00 |
+| Gyrocopter | evasion: Monkey King Bar (33% vs 6%); break: Silver Edge (30% vs 2%, won 90% vs 35%) | illusions (Flak Cannon hits every enemy within 1050, 1250 before 7.42) | his 80%: 12.0k at 20:00, 19.7k at 30:00 |
 | Kez | evasion: Monkey King Bar (36% vs 10%, won 59% vs 42%) | illusions (Echo Slash), break (Silver Edge 11% of 36 games, none won) | 85%: 11.0k / 14.9k / 18.7k |
 | Monkey King | evasion: Monkey King Bar (33% vs 9%, won 77% vs 46%); break: Silver Edge (31% vs 7%) | illusions (Maelstrom 17%, won 25%; Mjollnir 15%, won 14%), note from 12 min: Battle Fury if they are hard to kill | 85%: 10.6k / 14.4k / 17.8k |
 | Morphling | evasion: Monkey King Bar (19% vs 3%); break: Silver Edge (17% vs 3%); illusions: Butterfly, then Hydra's Breath from 22:00 | — | 85%: 15.8k at 25:00, 19.7k at 30:00 |

@@ -31,6 +31,8 @@ test("heroes are found by id, npc name, key or display name", () => {
   assert.equal(icons.hero("Anti-Mage").key, "antimage");
   assert.equal(icons.hero("  nature's prophet ").key, "furion");
   assert.equal(icons.hero("Largo").id, 155);
+  assert.equal(icons.hero("npc_dota_hero_bex").name, "Bex & Bogg");
+  assert.equal(icons.hero(150).key, "bex");
   assert.equal(icons.hero("Nobody"), null);
   assert.equal(icons.hero(null), null);
 });

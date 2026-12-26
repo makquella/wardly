@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Wardly — a Dota 2 coach right in your game</title>
     <meta name="description" content="A free Dota 2 coach: advice over the game and out loud during the match, and after it a review with the map, the build and a comparison with a player of your rank." />
-    <meta name="theme-color" content="#f5ede5" />
+    <meta name="theme-color" content="#0b0c0f" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Wardly — a Dota 2 coach right in your game" />
     <meta property="og:description" content="Advice during the match and an honest review after it. Free, for Windows, open source." />
@@ -14,15 +14,16 @@
     <link rel="alternate" hreflang="en" href="https://luhovyimvp.dev/en/" />
     <link rel="alternate" hreflang="x-default" href="https://luhovyimvp.dev/" />
     <meta property="og:url" content="https://luhovyimvp.dev/en/" />
-    <meta property="og:image" content="https://luhovyimvp.dev/assets/og.jpg?v=8" />
+    <meta property="og:image" content="https://luhovyimvp.dev/assets/og.jpg?v=9" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../assets/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="../assets/icon.png" />
     <link rel="preload" href="../assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="../assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../styles.css?v=29" />
+    <link rel="preload" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../assets/landing/juggernaut.webp" as="image" type="image/webp" />
+    <link rel="stylesheet" href="../landing.css?v=30" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -50,316 +51,383 @@
     <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
     <header class="nav" id="top">
-      <div class="wrap nav-inner">
-        <a class="brand" href="#top" aria-label="Wardly">
-          <img class="brand-mark" src="../assets/logo-mark.png" alt="" width="28" height="28" />
-          <span class="brand-name">Wardly</span>
-        </a>
-        <nav class="nav-links" id="site-menu" aria-label="Sections" data-i18n-aria="navLabel">
-          <a href="#ingame" data-i18n="navIngame">In game</a>
-          <a href="#how" data-i18n="navHow">How it works</a>
-          <a href="#review" data-i18n="navReview">Review</a>
-          <a href="#profile" data-i18n="navProfile">Profile</a>
-          <a href="heroes.html" data-i18n="navHeroes">Heroes</a>
-          <a href="../news.html" data-i18n="navNews">News</a>
-          <a href="#faq" data-i18n="navFaq">FAQ</a>
-        </nav>
-        <div class="nav-actions">
-          <div class="lang" role="group" aria-label="Language" data-i18n-aria="langLabel">
-            <button type="button" data-lang="uk" aria-pressed="true">UK</button>
-            <button type="button" data-lang="en" aria-pressed="false">EN</button>
-          </div>
-          <a class="btn btn-primary btn-sm js-download" href="https://github.com/makquella/wardly/releases/latest">
-            <svg class="i" aria-hidden="true"><use href="#i-windows" /></svg>
-            <span data-i18n="navDownload">Download</span>
-          </a>
-          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-i18n-aria="menuLabel">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
+      <a class="brand" href="#top" aria-label="Wardly"><img src="../assets/logo-mark.png" alt="" width="34" height="34" /><span>Wardly</span></a>
+      <nav class="nav-links" id="site-menu" aria-label="Sections" data-i18n-aria="navLabel">
+        <a href="#ingame" data-i18n="navIngame">In game</a>
+        <a href="#review" data-i18n="navReview">Review</a>
+        <a href="#profile" data-i18n="navProfile">Profile</a>
+        <a href="heroes.html" data-i18n="navHeroes">Heroes</a>
+        <a href="../news.html" data-i18n="navNews">News</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria="langLabel">
+        <button type="button" data-lang="uk" aria-pressed="true">UK</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
+      <a class="btn small js-download" href="https://github.com/makquella/wardly/releases/latest" data-i18n="navDownload">Download</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-i18n-aria="menuLabel"><span></span><span></span><span></span></button>
     </header>
 
-    <main id="main">
-      <!-- Hero: the promise, then one match with the real overlay cards by minute. -->
-      <section class="hero">
-        <div class="wrap hero-top">
-          <h1>
-            <span data-i18n="h1a">Die less.</span>
-            <span data-i18n="h1b">Farm more.</span>
-            <span data-i18n="h1c">In every game.</span>
-          </h1>
-          <div class="hero-side">
-            <p class="lead" data-i18n="lead">The coach watches the match with you and tells you what to do now, on screen and out loud. After the game it shows where the farm went and why you died.</p>
-            <a class="btn btn-primary btn-lg js-download" href="https://github.com/makquella/wardly/releases/latest">
-              <svg class="i" aria-hidden="true"><use href="#i-windows" /></svg>
-              <span data-i18n="ctaDownload">Download for Windows</span>
-            </a>
-            <p class="hero-facts"><span data-i18n="metaFree">Free.</span> <span class="js-release-meta" data-i18n="metaWin">Windows 10 and 11</span></p>
-            <p class="linux-dl">
-              <span data-i18n="linuxLabel">Linux (x86_64):</span>
-              <a data-os="linux" href="https://github.com/makquella/wardly/releases/latest">AppImage</a>
-              <a data-os="linux-pacman" href="https://github.com/makquella/wardly/releases/latest" data-i18n="linuxPacman">pacman (Arch, CachyOS)</a>
-              <a data-os="linux-deb" href="https://github.com/makquella/wardly/releases/latest">deb</a>
-              <a href="https://github.com/makquella/wardly/blob/main/docs/PACKAGING_LINUX.md" rel="noopener" data-i18n="linuxHelp">how to install</a>
-            </p>
-          </div>
-        </div>
-        <div class="wrap match" id="ingame">
-          <h2 class="visually-hidden" data-i18n="ingameTitle">Advice right in the game</h2>
-          <div class="match-stage" aria-live="polite">
-            <figure class="moment" id="moment-plan">
-              <img class="moment-frame" src="../assets/game/plan.webp" alt="" width="1484" height="835" loading="lazy" />
-              <img class="moment-card" src="../assets/overlay/en/plan.webp?v=29" data-ov="plan" alt="Plan for this game on the overlay" data-i18n-alt="planAlt" loading="lazy" />
-            </figure>
-            <figure class="moment is-on" id="moment-lowhp">
-              <img class="moment-frame" src="../assets/game/lowhp.webp" alt="" width="1484" height="835" />
-              <img class="moment-card" src="../assets/overlay/en/lowhp.webp?v=29" data-ov="lowhp" alt="Urgent advice: leave the wave and reset HP" data-i18n-alt="lowhpAlt" />
-            </figure>
-            <figure class="moment" id="moment-farm">
-              <img class="moment-frame" src="../assets/game/farm.webp" alt="" width="1484" height="835" loading="lazy" />
-              <img class="moment-card" src="../assets/overlay/en/farm.webp?v=29" data-ov="farm" alt="Farm advice with the last-hit pace" data-i18n-alt="farmAlt" loading="lazy" />
-            </figure>
-            <figure class="moment" id="moment-ward">
-              <img class="moment-frame" src="../assets/game/ward.webp" alt="" width="1484" height="835" loading="lazy" />
-              <img class="moment-card" src="../assets/overlay/en/ward.webp?v=29" data-ov="ward" alt="Advice to place a ward by the Roshan pit" data-i18n-alt="timerAlt" loading="lazy" />
-            </figure>
-            <figure class="moment" id="moment-tp">
-              <img class="moment-frame" src="../assets/game/tp.webp" alt="" width="1484" height="835" loading="lazy" />
-              <img class="moment-card" src="../assets/overlay/en/tp.webp?v=29" data-ov="tp" alt="Reminder to carry a TP scroll" data-i18n-alt="tpAlt" loading="lazy" />
-            </figure>
-            <figure class="moment" id="moment-spend">
-              <img class="moment-frame" src="../assets/game/spend.webp" alt="" width="1484" height="835" loading="lazy" />
-              <img class="moment-card" src="../assets/overlay/en/spend.webp?v=29" data-ov="spend" alt="Advice to spend gold while dead" data-i18n-alt="spendAlt" loading="lazy" />
-            </figure>
-          </div>
-          <ol class="ticks">
-            <li class="tick">
-              <button class="tick-pick" type="button" data-moment="plan" aria-pressed="false"><span class="tick-time">−0:40</span> <span class="tick-name" data-i18n="planTitle">Plan for this game</span></button>
-              <p data-i18n="planText">From the pick to 1:30: last hits you need by 10:00, the key item and your recurring mistake.</p>
-            </li>
-            <li class="tick is-on">
-              <button class="tick-pick" type="button" data-moment="lowhp" aria-pressed="true"><span class="tick-time">12:34</span> <span class="tick-name" data-i18n="lowhpTitle">Low HP</span></button>
-              <p data-i18n="lowhpText">Urgent advice at once, while you can still get away. The rest comes with pauses so it never distracts.</p>
-            </li>
-            <li class="tick">
-              <button class="tick-pick" type="button" data-moment="farm" aria-pressed="false"><span class="tick-time">18:01</span> <span class="tick-name" data-i18n="farmTitle">Behind on farm</span></button>
-              <p data-i18n="farmText">With numbers: your last hits and a good pace for this minute.</p>
-            </li>
-            <li class="tick">
-              <button class="tick-pick" type="button" data-moment="ward" aria-pressed="false"><span class="tick-time">21:03</span> <span class="tick-name" data-i18n="timerTitle">Wards and timers</span></button>
-              <p data-i18n="timerText">Where to put a ward right now. Runes, lotuses and the Tormentor are called 20 seconds ahead.</p>
-            </li>
-            <li class="tick">
-              <button class="tick-pick" type="button" data-moment="tp" aria-pressed="false"><span class="tick-time">23:11</span> <span class="tick-name" data-i18n="tpTitle">No TP</span></button>
-              <p data-i18n="tpText">After minute 10 it reminds you when you have gone a minute without a TP: without it you cannot join a fight or save a tower.</p>
-            </li>
-            <li class="tick">
-              <button class="tick-pick" type="button" data-moment="spend" aria-pressed="false"><span class="tick-time">27:01</span> <span class="tick-name" data-i18n="spendTitle">Gold after death</span></button>
-              <p data-i18n="spendText">Died with spare gold? Buy parts of your next item right away. After minute 30 it keeps the buyback gold.</p>
-            </li>
-          </ol>
-          <div class="match-foot">
-            <p data-i18n="voiceNote">Hear the in-game advice in the Windows voice. It works even in exclusive fullscreen, where the card cannot be shown.</p>
-            <a class="heroes-strip" href="heroes.html">
-              <span class="faces" aria-hidden="true"><img src="../assets/heroes/juggernaut.webp" alt="" width="256" height="144" loading="lazy" /><img src="../assets/heroes/queenofpain.webp" alt="" width="256" height="144" loading="lazy" /><img src="../assets/heroes/axe.webp" alt="" width="256" height="144" loading="lazy" /><img src="../assets/heroes/crystal_maiden.webp" alt="" width="256" height="144" loading="lazy" /></span>
-              <span class="strip-link" data-i18n="stripTitle">Full advice for 64 heroes</span>
-            </a>
-          </div>
-        </div>
-      </section>
+<main id="main">
 
-      <!-- How it works: three steps, then what Valve and Windows say about it. -->
-      <section class="section" id="how">
-        <div class="wrap">
-          <header class="section-head">
-            <h2 data-i18n="howTitle">Install it and play</h2>
-            <p class="sub" data-i18n="howSub">No accounts, no setup. The app connects to Dota by itself.</p>
-          </header>
-          <ol class="steps steps-numbered">
-            <li class="step">
-              <div class="step-shot crop-home"><img src="../assets/app/en/home.jpg?v=29" data-img="home" alt="The app sees the match: Juggernaut, 18:54" loading="lazy" width="1600" height="1000" data-i18n-alt="step1Alt" /></div>
-              <p data-i18n="step1">Start Dota. The coach sees the match by itself through Valve's official integration.</p>
-            </li>
-            <li class="step">
-              <div class="step-shot crop-game"><img src="../assets/game/ingame-en.jpg?v=29" data-game="ingame" alt="The plan for this game over a real Dota 2 match" loading="lazy" width="1600" height="900" data-i18n-alt="step2Alt" /></div>
-              <p data-i18n="step2">Play. Short advice shows over the game when you need it.</p>
-            </li>
-            <li class="step">
-              <div class="step-shot crop-review"><img src="../assets/app/en/review.jpg?v=29" data-img="review" alt="Match review" loading="lazy" width="1600" height="1000" data-i18n-alt="step3Alt" /></div>
-              <p data-i18n="step3">After the match open the review: the score, your mistakes and what to do next game.</p>
-            </li>
-          </ol>
-          <div class="trust">
-            <div>
-              <h3 data-i18n="badge">No risk for your account</h3>
-              <p data-i18n="trustText">Only Valve's official integration: the app does not read the game's memory or control your hero.</p>
-              <ul class="meta-row">
-                <li><a href="https://github.com/makquella/wardly" rel="noopener" data-i18n="metaOpen">Open source</a></li>
-                <li class="js-vt" hidden><a href="https://www.virustotal.com/" rel="noopener" data-i18n="metaVt">VirusTotal scan</a></li>
-                <li><a href="../code-signing.html" data-i18n="metaSigning">Code signing policy</a></li>
-              </ul>
-            </div>
-            <details class="install-help" id="install">
-              <summary>
-                <svg class="i" aria-hidden="true"><use href="#i-shield" /></svg>
-                <span data-i18n="installTitle">Windows warns during installation?</span>
-              </summary>
-              <div class="install-body">
-                <div class="install-grid">
-                  <ol class="install-steps">
-                    <li data-i18n-html="install1">Open <strong>Wardly-Setup.exe</strong> from your downloads.</li>
-                    <li data-i18n-html="install2">If a blue Windows window appears, click <strong>“More info”</strong>.</li>
-                    <li data-i18n-html="install3">A <strong>“Run anyway”</strong> button appears at the bottom. Then it's a normal install.</li>
-                  </ol>
-                  <div class="smartscreen" aria-hidden="true">
-                    <p class="ss-title" data-i18n="ssTitle">Windows protected your PC</p>
-                    <span class="ss-line"></span>
-                    <span class="ss-line short"></span>
-                    <p class="ss-more"><span class="ss-num">2</span><u data-i18n="ssMore">More info</u></p>
-                    <div class="ss-foot">
-                      <span class="ss-btn ss-run"><span class="ss-num">3</span><span data-i18n="ssRun">Run anyway</span></span>
-                      <span class="ss-btn" data-i18n="ssNo">Don't run</span>
-                    </div>
-                  </div>
-                </div>
-                <p class="install-why" data-i18n="installWhy">Windows greets every program without a paid code-signing certificate this way. Wardly's code is open, and you can check the file is genuine by its SHA-256.</p>
-                <div class="install-hash js-sha" hidden>
-                  <span class="install-hash-label">SHA-256</span>
-                  <code class="js-sha-value"></code>
-                  <button class="install-copy js-sha-copy" type="button" data-i18n="installCopy">Copy</button>
-                </div>
-                <p class="install-check js-sha" hidden data-i18n-html="installCheck">To check: PowerShell in your Downloads folder → <code>Get-FileHash .\Wardly-Setup-*.exe</code></p>
-              </div>
-            </details>
-          </div>
+<section class="stage" aria-label="Wardly">
+  <div class="stage-in" id="stage">
+    <div class="pitch">
+      <h1 data-i18n-html="h1">A Dota&nbsp;2 coach <span>in your game</span></h1>
+      <p class="lead" data-i18n="lead">It watches the match with you and tells you what to do now, on screen and out loud. After the game it shows where the farm went and why you died.</p>
+      <a class="btn js-download" href="https://github.com/makquella/wardly/releases/latest"><svg class="win" viewbox="0 0 20 20" aria-hidden="true"><path d="M0 0h9.3v9.3H0zM10.7 0H20v9.3h-9.3zM0 10.7h9.3V20H0zM10.7 10.7H20V20h-9.3z" /></svg><span data-i18n="ctaDownload">Download for Windows</span></a>
+      <p class="meta"><b data-i18n="metaFree">Free.</b> <span class="js-release-meta" data-i18n="metaWin">Windows 10 and 11</span></p>
+    </div>
+    <div class="scene">
+      <img class="jug" src="../assets/landing/juggernaut.webp" alt="Juggernaut holding the coach&#x27;s advice card" data-i18n-alt="heroAlt" width="1083" height="1309" fetchpriority="high" />
+      <div class="hpbox">
+        <p class="hp-t" aria-hidden="true"><b>HP <span id="hpn">18</span>%</b> <span data-i18n="hpHint">Drag it: under 35% it is time to leave</span></p>
+        <div class="hp"><i class="hp-v"></i><i class="hp-k"></i><i class="hp-g"></i></div>
+        <input id="hp" type="range" min="1" max="100" value="18" autocomplete="off" aria-label="Juggernaut&#x27;s health. Under 35% the coach tells you to leave" data-i18n-aria="hpAria" aria-valuetext="18%" />
+      </div>
+      <div class="hand" id="hand" data-s="low" aria-live="polite">
+        <div class="card urgent" data-c="low">
+          <p class="say" data-i18n-html="cardFury">Use Blade&nbsp;Fury now to get out, then reset&nbsp;HP.</p>
+          <p class="why" data-i18n-html="cardFuryWhy">Your HP is low and Blade&nbsp;Fury is ready: use it before the next hit, not after.</p>
         </div>
-      </section>
-
-      <!-- After the match: the review, on the app's own dark ground. -->
-      <section class="section dark" id="review">
-        <div class="wrap">
-          <header class="section-head">
-            <h2 data-i18n="reviewTitle">After the match you see where you lost it</h2>
-            <p class="sub" data-i18n="reviewText">Every match is recorded by itself and filled in with OpenDota data. Rules count everything in numbers, and the AI coach explains the match in plain words. Every number in its text is checked against the data.</p>
-          </header>
-          <figure class="win crop-ai"><img src="../assets/app/en/review-ai.jpg?v=29" data-img="review-ai" alt="A match review explained by the AI coach" data-i18n-alt="reviewAlt" loading="lazy" width="1600" height="1000" /></figure>
-          <ol class="ticks ticks-review">
-            <li class="tick is-on">
-              <span class="tick-time">4:00</span>
-              <h3 class="tick-name" data-i18n="r1Title">First death to Shadow Fiend</h3>
-              <p data-i18n="r1Text">The lane became dangerous and last hits dropped.</p>
-            </li>
-            <li class="tick is-on">
-              <span class="tick-time">15:00</span>
-              <h3 class="tick-name" data-i18n="r2Title">Farm stopped</h3>
-              <p data-i18n="r2Text">Gold barely grew until 22:00 while the enemies took the middle of the map.</p>
-            </li>
-            <li class="tick is-on">
-              <span class="tick-time">26:00</span>
-              <h3 class="tick-name" data-i18n="r3Title">Maelstrom came 6 minutes late</h3>
-              <p data-i18n="r3Text">With that timing the hero wins 40% of games instead of 50%.</p>
-            </li>
-          </ol>
-          <ul class="facts">
-            <li data-i18n="c5">One mistake in focus and a count of how often you avoid it</li>
-            <li data-i18n="c6">“Ask the coach” — your own question about the match</li>
-            <li data-i18n="c7">Compare with a friend on their public matches</li>
-            <li data-i18n="c8">Send a review to a friend by link, without your Steam ID or nickname</li>
-          </ul>
-          <div class="steps shots">
-            <figure class="step">
-              <div class="step-shot step-crop"><img src="../assets/shots/en/map.jpg?v=29" data-shot="map" alt="Match map with deaths and the hero&#x27;s path" loading="lazy" data-i18n-alt="mapAlt" /></div>
-              <figcaption data-i18n="mapCap">Match map: where you went and where you died.</figcaption>
-            </figure>
-            <figure class="step">
-              <div class="step-shot step-crop"><img src="../assets/shots/en/build.jpg?v=29" data-shot="build" alt="Item timings with win rates" loading="lazy" data-i18n-alt="buildAlt" /></div>
-              <figcaption data-i18n="buildCap">Win rate by the time each item was bought.</figcaption>
-            </figure>
-            <figure class="step">
-              <div class="step-shot step-crop"><img src="../assets/shots/en/chart.jpg?v=29" data-shot="chart" alt="Last hits by minute against a good pace" loading="lazy" data-i18n-alt="chartAlt" /></div>
-              <figcaption data-i18n="chartCap">Last hits by minute against a good pace.</figcaption>
-            </figure>
-          </div>
+        <div class="card tip" data-c="mid" hidden>
+          <p class="say" data-i18n-html="cardTpShort">Keep a TP scroll in its slot: buy one now.</p>
+          <p class="why" data-i18n-html="cardTpWhy">No TP scroll for 2&nbsp;minutes: without it you cannot join a fight or save a tower in time.</p>
         </div>
-      </section>
-
-      <!-- Profile: rating, level, achievements, looks and friends. -->
-      <section class="section" id="profile">
-        <div class="wrap split">
-          <div class="split-copy">
-            <h2 data-i18n="profileTitle">A profile worth showing off</h2>
-            <ul class="facts facts-one">
-            <li data-i18n="p1">A rating graph like on FACEIT: every ranked game moves it</li>
-            <li data-i18n="p2">Levels and achievements with tiers from bronze to legend for games with Wardly</li>
-            <li data-i18n="p3">Sparks for matches and wins buy avatar frames, banners, name colours and titles</li>
-            <li data-i18n="p4">Friends by code: one leaderboard with everyone's level, medal and looks</li>
-            </ul>
-          </div>
-          <figure class="win crop-profile"><img src="../assets/app/en/profile.jpg?v=29" data-img="profile" alt="Player profile: rating, level and achievements" data-i18n-alt="profileAlt" loading="lazy" width="1600" height="1000" /></figure>
+        <div class="card plan" data-c="full" hidden>
+          <p class="say" data-i18n-html="cardPlan">55&nbsp;last hits by 10:00 <span class="nb">(your average: 41)</span></p>
+          <p class="why" data-i18n="cardPlanWhy">Pros max Blade Fury first, then Blade Dance. Your focus: lane deaths</p>
         </div>
-      </section>
+      </div>
+      <div class="arm" aria-hidden="true"><span><img src="../assets/landing/juggernaut.webp" alt="" width="1083" height="1309" /></span></div>
+    </div>
+    <div class="strip" role="img" aria-label="The whole match: 38 minutes, 9 deaths, 115 last hits against 209 at a good pace" data-i18n-aria="stripAria"><div class="st-in"><div class="st-n"><i class="night" style="left:14.66%;width:12.93%"></i><i class="night" style="left:40.52%;width:12.93%"></i><i class="night" style="left:66.38%;width:12.93%"></i><i class="night" style="left:92.24%;width:7.76%"></i></div><div class="st-pl"><svg class="ln" viewbox="0 0 1000 212" preserveaspectratio="none"><polygon points="0.0,212.0 17.2,212.0 43.1,209.0 69.0,205.0 94.8,202.0 120.7,198.0 146.6,194.0 172.4,191.0 198.3,187.0 224.1,184.0 250.0,180.0 275.9,176.0 301.7,173.0 327.6,169.0 353.4,166.0 379.3,162.0 405.2,158.0 431.0,158.0 456.9,157.0 482.8,157.0 508.6,156.0 534.5,156.0 560.3,155.0 586.2,155.0 612.1,151.0 637.9,148.0 663.8,144.0 689.7,141.0 715.5,137.0 741.4,133.0 767.2,130.0 793.1,126.0 819.0,123.0 844.8,119.0 870.7,115.0 896.6,112.0 922.4,108.0 948.3,105.0 974.1,101.0 1000.0,97.0 1000.0,3.0 974.1,8.0 948.3,14.0 922.4,20.0 896.6,25.0 870.7,30.0 844.8,36.0 819.0,42.0 793.1,47.0 767.2,52.0 741.4,58.0 715.5,64.0 689.7,69.0 663.8,74.0 637.9,80.0 612.1,86.0 586.2,91.0 560.3,96.0 534.5,102.0 508.6,108.0 482.8,113.0 456.9,118.0 431.0,124.0 405.2,130.0 379.3,135.0 353.4,140.0 327.6,146.0 301.7,152.0 275.9,157.0 250.0,162.0 224.1,168.0 198.3,174.0 172.4,179.0 146.6,184.0 120.7,190.0 94.8,196.0 69.0,201.0 43.1,206.0 17.2,212.0 0.0,212.0" /><polyline class="g" points="0.0,212.0 17.2,212.0 43.1,206.0 69.0,201.0 94.8,196.0 120.7,190.0 146.6,184.0 172.4,179.0 198.3,174.0 224.1,168.0 250.0,162.0 275.9,157.0 301.7,152.0 327.6,146.0 353.4,140.0 379.3,135.0 405.2,130.0 431.0,124.0 456.9,118.0 482.8,113.0 508.6,108.0 534.5,102.0 560.3,96.0 586.2,91.0 612.1,86.0 637.9,80.0 663.8,74.0 689.7,69.0 715.5,64.0 741.4,58.0 767.2,52.0 793.1,47.0 819.0,42.0 844.8,36.0 870.7,30.0 896.6,25.0 922.4,20.0 948.3,14.0 974.1,8.0 1000.0,3.0" /><polyline class="m" points="0.0,212.0 17.2,212.0 43.1,209.0 69.0,205.0 94.8,202.0 120.7,198.0 146.6,194.0 172.4,191.0 198.3,187.0 224.1,184.0 250.0,180.0 275.9,176.0 301.7,173.0 327.6,169.0 353.4,166.0 379.3,162.0 405.2,158.0 431.0,158.0 456.9,157.0 482.8,157.0 508.6,156.0 534.5,156.0 560.3,155.0 586.2,155.0 612.1,151.0 637.9,148.0 663.8,144.0 689.7,141.0 715.5,137.0 741.4,133.0 767.2,130.0 793.1,126.0 819.0,123.0 844.8,119.0 870.7,115.0 896.6,112.0 922.4,108.0 948.3,105.0 974.1,101.0 1000.0,97.0" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:12.07%;top:93.40%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:19.83%;top:88.21%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:57.76%;top:73.11%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:62.93%;top:70.28%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:66.38%;top:67.92%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:87.93%;top:53.77%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:92.24%;top:50.94%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:96.55%;top:48.27%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:98.71%;top:46.70%"><path d="M-9-9 9 9M9-9-9 9" /></svg></div><p class="st-t"><b data-i18n="stripMatch">One lost match</b> <span data-i18n-html="stripFacts">115 last hits instead of 209, 9&nbsp;deaths</span></p><b class="st-v">209</b><b class="st-v st-me">115</b></div></div>
+    <p class="linux"><span data-i18n="linuxLabel">Linux (x86_64):</span> <a data-os="linux" href="https://github.com/makquella/wardly/releases/latest">AppImage</a> <a data-os="linux-pacman" href="https://github.com/makquella/wardly/releases/latest">pacman</a> <a data-os="linux-deb" href="https://github.com/makquella/wardly/releases/latest">deb</a> <a href="https://github.com/makquella/wardly/blob/main/docs/PACKAGING_LINUX.md" rel="noopener" data-i18n="linuxHelp">how to install</a></p>
+  </div>
+</section>
 
-      <!-- FAQ -->
-      <section class="section" id="faq">
-        <div class="wrap faq-grid">
-          <header>
-            <h2 data-i18n="faqTitle">FAQ</h2>
-          </header>
-          <div class="faq">
-            <details>
-              <summary data-i18n="q1">Can I get banned?</summary>
-              <p data-i18n="a1">No. Game State Integration is an official Dota 2 feature by Valve. The app doesn't inject into the game, read its memory or control your hero; the advice is like a friend's on Discord.</p>
-            </details>
-            <details>
-              <summary data-i18n="q2">Is it really free?</summary>
-              <p data-i18n="a2">Yes, completely. The AI review needs your own free Google Gemini key (takes a minute to get); everything else works the same without it.</p>
-            </details>
-            <details>
-              <summary data-i18n="q3">I can't see the advice over the game</summary>
-              <p data-i18n="a3">Windows doesn't draw windows over exclusive fullscreen. In Dota: Settings → Video → “Borderless window”. Or turn on the voice — it is heard in any mode.</p>
-            </details>
-            <details>
-              <summary data-i18n="q4">Which heroes get advice?</summary>
-              <p data-i18n-html="a4">Full advice (farm, items, objectives, abilities) for <a href="heroes.html">64 heroes</a>: carries, mids, offlaners and supports. On any other hero the coach helps you survive (low HP, death streaks, disables, mana, buyback) and gives map timers and tips for your role. Match reviews and progress work for every hero.</p>
-            </details>
-            <details>
-              <summary data-i18n="q5">Where does the match history come from?</summary>
-              <p data-i18n="a5">The app records every match by itself and fills it in with OpenDota data. For that, Expose Public Match Data must be on in Dota 2.</p>
-            </details>
-            <details>
-              <summary data-i18n="q6">Do I need the internet?</summary>
-              <p data-i18n="a6">Not for advice during the game. The internet is needed for the OpenDota history, the AI review and updates.</p>
-            </details>
-            <details>
-              <summary data-i18n="q7">Windows says it “protected your PC”</summary>
-              <p data-i18n="a7">The installer isn't code-signed yet. Click “More info” → “Run anyway”. The code is open, so you can check what's inside.</p>
-            </details>
-          </div>
+<section class="match38" id="ingame" aria-label="A Juggernaut match, 38 minutes" data-i18n-aria="matchAria">
+  <div class="match-in">
+  <div class="track" aria-hidden="true"><div class="tr-in"><i class="night" style="top:14.66%;height:12.93%"></i><i class="night" style="top:40.52%;height:12.93%"></i><i class="night" style="top:66.38%;height:12.93%"></i><i class="night" style="top:92.24%;height:7.76%"></i><i class="tk" style="top:14.66%"></i><i class="tk" style="top:27.59%"></i><i class="tk" style="top:40.52%"></i><i class="tk" style="top:53.45%"></i><i class="tk" style="top:66.38%"></i><i class="tk" style="top:79.31%"></i><i class="tk" style="top:92.24%"></i><span class="pl"><svg class="ln" viewbox="0 -0.667 212 38.667" preserveaspectratio="none"><polygon points="0.0,-0.667 0.0,0.000 3.0,1.000 7.0,2.000 10.0,3.000 14.0,4.000 18.0,5.000 21.0,6.000 25.0,7.000 28.0,8.000 32.0,9.000 36.0,10.000 39.0,11.000 43.0,12.000 46.0,13.000 50.0,14.000 54.0,15.000 54.0,16.000 55.0,17.000 55.0,18.000 56.0,19.000 56.0,20.000 57.0,21.000 57.0,22.000 61.0,23.000 64.0,24.000 68.0,25.000 71.0,26.000 75.0,27.000 79.0,28.000 82.0,29.000 86.0,30.000 89.0,31.000 93.0,32.000 97.0,33.000 100.0,34.000 104.0,35.000 107.0,36.000 111.0,37.000 115.0,38.000 209.0,38.000 204.0,37.000 198.0,36.000 192.0,35.000 187.0,34.000 182.0,33.000 176.0,32.000 170.0,31.000 165.0,30.000 160.0,29.000 154.0,28.000 148.0,27.000 143.0,26.000 138.0,25.000 132.0,24.000 126.0,23.000 121.0,22.000 116.0,21.000 110.0,20.000 104.0,19.000 99.0,18.000 94.0,17.000 88.0,16.000 82.0,15.000 77.0,14.000 72.0,13.000 66.0,12.000 60.0,11.000 55.0,10.000 50.0,9.000 44.0,8.000 38.0,7.000 33.0,6.000 28.0,5.000 22.0,4.000 16.0,3.000 11.0,2.000 6.0,1.000 0.0,0.000 0.0,-0.667" /><polyline class="g" points="0.0,-0.667 0.0,0.000 6.0,1.000 11.0,2.000 16.0,3.000 22.0,4.000 28.0,5.000 33.0,6.000 38.0,7.000 44.0,8.000 50.0,9.000 55.0,10.000 60.0,11.000 66.0,12.000 72.0,13.000 77.0,14.000 82.0,15.000 88.0,16.000 94.0,17.000 99.0,18.000 104.0,19.000 110.0,20.000 116.0,21.000 121.0,22.000 126.0,23.000 132.0,24.000 138.0,25.000 143.0,26.000 148.0,27.000 154.0,28.000 160.0,29.000 165.0,30.000 170.0,31.000 176.0,32.000 182.0,33.000 187.0,34.000 192.0,35.000 198.0,36.000 204.0,37.000 209.0,38.000" /><polyline class="m" points="0.0,-0.667 0.0,0.000 3.0,1.000 7.0,2.000 10.0,3.000 14.0,4.000 18.0,5.000 21.0,6.000 25.0,7.000 28.0,8.000 32.0,9.000 36.0,10.000 39.0,11.000 43.0,12.000 46.0,13.000 50.0,14.000 54.0,15.000 54.0,16.000 55.0,17.000 55.0,18.000 56.0,19.000 56.0,20.000 57.0,21.000 57.0,22.000 61.0,23.000 64.0,24.000 68.0,25.000 71.0,26.000 75.0,27.000 79.0,28.000 82.0,29.000 86.0,30.000 89.0,31.000 93.0,32.000 97.0,33.000 100.0,34.000 104.0,35.000 107.0,36.000 111.0,37.000 115.0,38.000" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:12.07%;left:6.60%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:19.83%;left:11.79%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:57.76%;left:26.89%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:62.93%;left:29.72%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:66.38%;left:32.08%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:87.93%;left:46.23%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:92.24%;left:49.06%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:96.55%;left:51.73%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:98.71%;left:53.30%"><path d="M-9-9 9 9M9-9-9 9" /></svg></span><span class="hr" style="top:27.59%">10:00</span><span class="hr" style="top:53.45%">20:00</span><span class="hr" style="top:79.31%">30:00</span><i class="mm" style="top:34.22%"></i><i class="mm far" style="top:48.32%"></i><i class="mm" style="top:56.16%"></i><i class="mm" style="top:61.68%"></i><i class="mm" style="top:71.59%"></i><span class="hr dt" style="top:12.07%">4:00</span><span class="hr dt" style="top:19.83%">7:00</span><span class="hr dt" style="top:57.76%">21:40</span><span class="hr dt" style="top:62.93%">23:40</span><span class="hr dt" style="top:66.38%">25:00</span><span class="hr dt" style="top:87.93%">33:20</span><span class="hr dt" style="top:92.24%">35:00</span><span class="hr dt" style="top:96.55%">36:40</span><span class="hr dt" style="top:98.71%">37:30</span><ul class="key"><li class="k-me" data-i18n="yourLast">Your last hits</li><li class="k-goal" data-i18n="goodPace">Good pace</li><li class="k-x" data-i18n="mapDeath">Death</li></ul><span class="v v1" style="top:27.59%">36</span><span class="v v2" style="top:27.59%">55</span><span class="ni" style="top:14.66%"><svg class="mn" viewbox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg></span><span class="ni" style="top:40.52%"><svg class="mn" viewbox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg></span><span class="ni" style="top:66.38%"><svg class="mn" viewbox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg></span><span class="ni" style="top:92.24%"><svg class="mn" viewbox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg></span><span class="v v3">115</span><span class="v v4">209</span></div><div class="play" id="play"><b>−0:40</b><i></i></div></div>
+  <article class="sc s-plan" style="--at:-.6667"><span class="rail" aria-hidden="true"><i class="night" style="top:82.52%;height:17.48%"></i><i class="tk" style="top:82.52%"></i><span class="pl"><svg class="ln" viewbox="0 -0.667 212 6.867" preserveaspectratio="none"><polygon points="0.0,-0.667 0.0,0.000 3.0,1.000 7.0,2.000 10.0,3.000 14.0,4.000 18.0,5.000 21.0,6.000 21.8,6.200 34.0,6.200 33.0,6.000 28.0,5.000 22.0,4.000 16.0,3.000 11.0,2.000 6.0,1.000 0.0,0.000 0.0,-0.667" /><polyline class="g" points="0.0,-0.667 0.0,0.000 6.0,1.000 11.0,2.000 16.0,3.000 22.0,4.000 28.0,5.000 33.0,6.000 34.0,6.200" /><polyline class="m" points="0.0,-0.667 0.0,0.000 3.0,1.000 7.0,2.000 10.0,3.000 14.0,4.000 18.0,5.000 21.0,6.000 21.8,6.200" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:67.96%;left:6.60%"><path d="M-9-9 9 9M9-9-9 9" /></svg></span><span class="hr" style="top:82.52%">5:00</span><span class="hr dt" style="top:67.96%">4:00</span></span>
+    <header><time>−0:40</time><h3 data-i18n="planTitle">Plan for this game</h3></header>
+    <div class="frame"><img src="../assets/landing/plan.webp" alt="Juggernaut at the river before the match starts" data-i18n-alt="planAlt" width="1376" height="774" /></div>
+    <div class="card plan">
+      <p class="top"><span data-i18n="planTitle">Plan for this game</span><span><img src="../assets/heroes/juggernaut.webp" alt="" width="256" height="144" />Juggernaut, 6–4</span></p>
+      <p class="say" data-i18n-html="cardPlan">55&nbsp;last hits by 10:00 <span class="nb">(your average: 41)</span></p>
+      <ul class="items"><li><img src="../assets/landing/items/bfury.webp" alt="Battle Fury" width="88" height="64" /><span>14′</span></li><li><img src="../assets/landing/items/manta.webp" alt="Manta Style" width="88" height="64" /><span>21′</span></li><li><img src="../assets/landing/items/butterfly.webp" alt="Butterfly" width="88" height="64" /><span>27′</span></li><li><img src="../assets/landing/items/monkey_king_bar.webp" alt="Monkey King Bar" width="88" height="64" /><span>31′</span></li><li><img src="../assets/landing/items/ultimate_scepter.webp" alt="Aghanim&#x27;s Scepter" width="88" height="64" /><span>31′</span></li><li><img src="../assets/landing/items/swift_blink.webp" alt="Swift Blink" width="88" height="64" /><span>38′</span></li></ul>
+      <p class="why" data-i18n="cardSkills">Pros max Blade Fury first, then Blade Dance</p>
+      <p class="why" data-i18n="cardFocus">Your focus: lane deaths</p>
+    </div>
+    <p class="note" data-i18n="planText">From the pick to 1:30: the last hits you need by 10:00, the key items and your recurring mistake.</p>
+  </article>
+
+  <div class="sc s-voice" style="--at:7.2"><span class="rail" aria-hidden="true"><i class="night" style="top:0.00%;height:100.00%"></i><span class="pl"><svg class="ln" viewbox="0 6.200 212 3.800" preserveaspectratio="none"><polygon points="21.8,6.200 25.0,7.000 28.0,8.000 32.0,9.000 36.0,10.000 55.0,10.000 50.0,9.000 44.0,8.000 38.0,7.000 34.0,6.200" /><polyline class="g" points="34.0,6.200 38.0,7.000 44.0,8.000 50.0,9.000 55.0,10.000" /><polyline class="m" points="21.8,6.200 25.0,7.000 28.0,8.000 32.0,9.000 36.0,10.000" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:21.05%;left:11.79%"><path d="M-9-9 9 9M9-9-9 9" /></svg></span><span class="hr dt" style="top:21.05%">7:00</span></span>
+    <h2 data-i18n-html="ingameTitle">Advice on&nbsp;screen and&nbsp;out&nbsp;loud</h2>
+    <p class="note" data-i18n="voiceNote">The card shows over Dota when you need it. You can also hear the in-game advice in the Windows voice: it works even in exclusive fullscreen, where the card cannot be shown.</p>
+  </div>
+
+  <div class="sc s-ten big" style="--at:10"><span class="rail" aria-hidden="true"><i class="tk" style="top:0.00%"></i><span class="pl"><svg class="ln" viewbox="0 10.000 212 2.567" preserveaspectratio="none"><polygon points="36.0,10.000 39.0,11.000 43.0,12.000 44.7,12.567 69.4,12.567 66.0,12.000 60.0,11.000 55.0,10.000" /><polyline class="g" points="55.0,10.000 60.0,11.000 66.0,12.000 69.4,12.567" /><polyline class="m" points="36.0,10.000 39.0,11.000 43.0,12.000 44.7,12.567" /></svg></span><span class="hr" style="top:0.00%">10:00</span><span class="v t36">36</span><span class="v t55">55</span></span><span data-i18n-html="tenText">The plan was 55&nbsp;last hits by 10:00. <b class="nb">You got 36.</b></span></div>
+
+  <article class="sc s-low" style="--at:12.5667"><span class="rail" aria-hidden="true"><span class="pl"><svg class="ln" viewbox="0 12.567 212 2.433" preserveaspectratio="none"><polygon points="44.7,12.567 46.0,13.000 50.0,14.000 54.0,15.000 82.0,15.000 77.0,14.000 72.0,13.000 69.4,12.567" /><polyline class="g" points="69.4,12.567 72.0,13.000 77.0,14.000 82.0,15.000" /><polyline class="m" points="44.7,12.567 46.0,13.000 50.0,14.000 54.0,15.000" /></svg></span></span>
+    <header><time>12:34</time><h3 data-i18n="lowhpTitle">Low HP</h3><p class="note" data-i18n="lowhpText">Urgent advice comes at once, while you can still get away. The rest comes with pauses so it never distracts.</p></header>
+    <div class="frame"><img src="../assets/landing/lowhp.webp" alt="Juggernaut in lane with less than a third of his HP" data-i18n-alt="lowhpAlt" width="1376" height="774" loading="lazy" /></div>
+    <div class="card urgent">
+      <p class="say" data-i18n-html="cardLeave">Leave the wave now and reset HP before rejoining.</p>
+      <p class="why" data-i18n="cardLeaveWhy">At this HP, one more trade or spell can kill you.</p>
+    </div>
+  </article>
+
+  <div class="sc s-stall big" style="--at:18.0167"><span class="rail" aria-hidden="true"><i class="night" style="top:0.00%;height:100.00%"></i><i class="tk" style="top:0.00%"></i><span class="pl"><svg class="ln" viewbox="0 15.000 212 3.017" preserveaspectratio="none"><polygon points="54.0,15.000 54.0,16.000 55.0,17.000 55.0,18.000 55.0,18.017 99.1,18.017 99.0,18.000 94.0,17.000 88.0,16.000 82.0,15.000" /><polyline class="g" points="82.0,15.000 88.0,16.000 94.0,17.000 99.0,18.000 99.1,18.017" /><polyline class="m" points="54.0,15.000 54.0,16.000 55.0,17.000 55.0,18.000 55.0,18.017" /></svg></span></span><span data-i18n-html="stallText">Only 3&nbsp;last hits from 15:00 to 22:00.</span></div>
+
+  <article class="sc s-farm" style="--at:18.0167"><span class="rail" aria-hidden="true"><i class="night" style="top:0.00%;height:65.38%"></i><i class="tk" style="top:65.38%"></i><span class="pl"><svg class="ln" viewbox="0 18.017 212 3.033" preserveaspectratio="none"><polygon points="55.0,18.017 56.0,19.000 56.0,20.000 57.0,21.000 57.0,21.050 116.2,21.050 116.0,21.000 110.0,20.000 104.0,19.000 99.1,18.017" /><polyline class="g" points="99.1,18.017 104.0,19.000 110.0,20.000 116.0,21.000 116.2,21.050" /><polyline class="m" points="55.0,18.017 56.0,19.000 56.0,20.000 57.0,21.000 57.0,21.050" /></svg></span><span class="hr" style="top:65.38%">20:00</span></span>
+    <header><time>18:01</time><h3 data-i18n="farmTitle">Behind on farm</h3></header>
+    <div class="frame"><img src="../assets/landing/farm.webp" alt="Juggernaut alone at a jungle camp" data-i18n-alt="farmAlt" width="1100" height="619" loading="lazy" /></div>
+    <div class="card tip">
+      <p class="say" data-i18n-html="cardFarm">Recover farm: 55&nbsp;last hits at minute&nbsp;18, a good pace is&nbsp;99+.</p>
+      <p class="why" data-i18n="cardFarmWhy">Take the safest waves and camps first: fights before that delay your next item.</p>
+    </div>
+  </article>
+
+  <article class="sc s-ward" style="--at:21.05"><span class="rail" aria-hidden="true"><span class="pl"><svg class="ln" viewbox="0 21.050 212 2.133" preserveaspectratio="none"><polygon points="57.0,21.050 57.0,22.000 61.0,23.000 61.5,23.183 127.1,23.183 126.0,23.000 121.0,22.000 116.2,21.050" /><polyline class="g" points="116.2,21.050 121.0,22.000 126.0,23.000 127.1,23.183" /><polyline class="m" points="57.0,21.050 57.0,22.000 61.0,23.000 61.5,23.183" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:28.91%;left:26.89%"><path d="M-9-9 9 9M9-9-9 9" /></svg></span><span class="hr dt" style="top:28.91%">21:40</span></span>
+    <header><time>21:03</time><h3 data-i18n="timerTitle">Wards and timers</h3></header>
+    <div class="frame"><img src="../assets/landing/ward.webp" alt="Juggernaut in the river by the stairs" data-i18n-alt="wardAlt" width="1100" height="619" loading="lazy" /></div>
+    <div class="card tip">
+      <p class="say" data-i18n="cardWard">Place your observer ward</p>
+      <p class="why" data-i18n-html="cardWardWhy">Roshan can be up now: put it by the Roshan pit so the enemy cannot take it unseen.</p>
+    </div>
+    <p class="note" data-i18n-html="timerText">Runes, lotuses and the&nbsp;Tormentor are called 20 seconds ahead.</p>
+  </article>
+
+  <article class="sc s-tp" style="--at:23.1833"><span class="rail" aria-hidden="true"><i class="night" style="top:47.39%;height:52.61%"></i><i class="tk" style="top:47.39%"></i><span class="pl"><svg class="ln" viewbox="0 23.183 212 3.833" preserveaspectratio="none"><polygon points="61.5,23.183 64.0,24.000 68.0,25.000 71.0,26.000 75.0,27.000 75.1,27.017 148.1,27.017 148.0,27.000 143.0,26.000 138.0,25.000 132.0,24.000 127.1,23.183" /><polyline class="g" points="127.1,23.183 132.0,24.000 138.0,25.000 143.0,26.000 148.0,27.000 148.1,27.017" /><polyline class="m" points="61.5,23.183 64.0,24.000 68.0,25.000 71.0,26.000 75.0,27.000 75.1,27.017" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:12.61%;left:29.72%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:47.39%;left:32.08%"><path d="M-9-9 9 9M9-9-9 9" /></svg></span><span class="hr dt" style="top:12.61%">23:40</span><span class="hr dt" style="top:47.39%">25:00</span></span>
+    <header><time>23:11</time><h3 data-i18n="tpTitle">No TP</h3></header>
+    <div class="frame"><img src="../assets/landing/tp.webp" alt="A night fight, Juggernaut standing on the stairs by the river" data-i18n-alt="tpAlt" width="1240" height="698" loading="lazy" /></div>
+    <div class="card tip">
+      <p class="say" data-i18n-html="cardTp">Keep a TP scroll in its slot: buy one now, the courier can bring it.</p>
+      <p class="why" data-i18n-html="cardTpWhy">No TP scroll for 2&nbsp;minutes: without it you cannot join a fight or save a tower in time.</p>
+    </div>
+  </article>
+
+  <article class="sc s-spend" style="--at:27.0167"><span class="rail" aria-hidden="true"><i class="night" style="top:0.00%;height:47.23%"></i><i class="tk" style="top:47.23%"></i><span class="pl"><svg class="ln" viewbox="0 27.017 212 6.317" preserveaspectratio="none"><polygon points="75.1,27.017 79.0,28.000 82.0,29.000 86.0,30.000 89.0,31.000 93.0,32.000 97.0,33.000 98.0,33.333 183.7,33.333 182.0,33.000 176.0,32.000 170.0,31.000 165.0,30.000 160.0,29.000 154.0,28.000 148.1,27.017" /><polyline class="g" points="148.1,27.017 154.0,28.000 160.0,29.000 165.0,30.000 170.0,31.000 176.0,32.000 182.0,33.000 183.7,33.333" /><polyline class="m" points="75.1,27.017 79.0,28.000 82.0,29.000 86.0,30.000 89.0,31.000 93.0,32.000 97.0,33.000 98.0,33.333" /></svg></span><span class="hr" style="top:47.23%">30:00</span></span>
+    <header><time>27:01</time><h3 data-i18n="spendTitle">Gold after death</h3></header>
+    <div class="frame"><img src="../assets/landing/spend.webp" alt="A fight in the fire without Juggernaut: he is dead" data-i18n-alt="spendAlt" width="1376" height="700" loading="lazy" /></div>
+    <div class="card tip">
+      <p class="say" data-i18n-html="cardSpend">Buy parts of your next item now with your 1800 gold: they wait for you at the fountain.</p>
+      <p class="why" data-i18n-html="cardSpendWhy">Unspent gold is partly lost on the next death<span class="wide">; then choose a safer route than the one you died on</span>.</p>
+    </div>
+    <p class="note" data-i18n="spendText">After minute 30 it keeps the buyback gold.</p>
+  </article>
+
+  <div class="sc s-end" style="--at:33.3333"><span class="rail" aria-hidden="true"><i class="night" style="top:35.71%;height:64.29%"></i><i class="tk" style="top:35.71%"></i><span class="pl"><svg class="ln" viewbox="0 33.333 212 4.667" preserveaspectratio="none"><polygon points="98.0,33.333 100.0,34.000 104.0,35.000 107.0,36.000 111.0,37.000 115.0,38.000 209.0,38.000 204.0,37.000 198.0,36.000 192.0,35.000 187.0,34.000 183.7,33.333" /><polyline class="g" points="183.7,33.333 187.0,34.000 192.0,35.000 198.0,36.000 204.0,37.000 209.0,38.000" /><polyline class="m" points="98.0,33.333 100.0,34.000 104.0,35.000 107.0,36.000 111.0,37.000 115.0,38.000" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:0.00%;left:46.23%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:35.71%;left:49.06%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:71.43%;left:51.73%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="top:89.29%;left:53.30%"><path d="M-9-9 9 9M9-9-9 9" /></svg></span><span class="hr dt" style="top:0.00%">33:20</span><span class="hr dt" style="top:35.71%">35:00</span><span class="hr dt" style="top:89.29%">37:30</span><span class="v v3">115</span><span class="v v4">209</span></span>
+    <div><p class="big" data-i18n-html="endText">Four more deaths in 5&nbsp;minutes.</p>
+    <p class="note" data-i18n="endWhen">From 33:20 to 37:30.</p></div>
+    <div class="frame"><img src="../assets/landing/fire.webp" alt="Juggernaut in the fire, almost no HP left" data-i18n-alt="fireAlt" width="1240" height="698" loading="lazy" /></div>
+  </div>
+  </div>
+</section>
+
+<section class="review" id="review">
+  <div class="wrap fin38">
+    <div class="over">
+      <p class="t38">38:00</p>
+      <p class="match"><b class="loss" data-i18n="lossWord">Defeat</b> <span>Juggernaut</span> <span>3 / 9 / 6</span></p>
+      <h2 data-i18n="reviewTitle">After the match you see where you lost it</h2>
+      <p class="soft" data-i18n-html="reviewText">Every match is recorded by itself. Rules count everything in numbers, and the AI coach explains it in plain words. <span class="wide">Every number in its text is checked against the data.</span></p>
+    </div>
+    <div class="ring" role="img" aria-label="Score 31 out of 100" data-i18n-aria="scoreAria">
+      <svg viewbox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" /><circle class="v" cx="100" cy="100" r="92" pathlength="100" stroke-dasharray="31 100" /></svg>
+      <span>31</span>
+    </div>
+    <ul class="parts"><li><b data-i18n="partLane">Lane</b><span class="bar"><i style="width:40%"></i></span><em>40</em><small data-i18n="partLaneText">36 last hits by 10:00, two deaths in lane</small></li><li><b data-i18n="partFarm">Farm</b><span class="bar"><i style="width:12%"></i></span><em>12</em><small data-i18n="partFarmText">390 gold per minute: better than 12% of players</small></li><li><b data-i18n="partLive">Survival</b><span class="bar"><i style="width:48%"></i></span><em>48</em><small data-i18n="partLiveText">9 deaths, 2.4 per 10 minutes</small></li><li><b data-i18n="partFight">Fights</b><span class="bar"><i style="width:37%"></i></span><em>37</em><small data-i18n="partFightText">In 47% of the team's kills</small></li><li><b data-i18n="partItems">Items</b><span class="bar"><i style="width:28%"></i></span><em>28</em><small data-i18n="partItemsText">Maelstrom only at 26:00</small></li></ul>
+  </div>
+
+  <div class="replay" id="replay">
+    <div class="mapbox"><div class="map">
+      <img class="ground" src="../assets/landing/map.webp" alt="" width="900" height="900" loading="lazy" />
+      <svg viewbox="0 0 900 900" role="img" aria-label="Match map: Juggernaut&#x27;s path, deaths and wards" data-i18n-aria="mapAria">
+        <path class="all" d="M274.2 804.3L358.7 802.2L443.1 800.2L507.1 798.0L530.2 795.5L553.3 793.0L576.3 790.6L559.9 792.7L543.4 794.7L538.4 795.2L556.6 792.8L574.7 790.3L592.8 787.8L580.0 789.6L567.2 791.5L554.4 793.3M113.5 814.6L185.7 809.5L257.7 804.3L354.5 802.2L451.4 800.2L527.6 797.4L562.6 793.3L597.7 789.2L620.3 785.7L636.8 782.7M112.2 814.6L182.2 809.5L252.2 804.3L342.9 802.2L433.5 800.2L504.9 797.8L537.9 794.7L570.8 791.6L568.1 791.9L547.5 794.0L526.9 796.1L508.8 774.6L490.6 753.2L472.5 731.8L453.3 714.8L433.5 699.9L413.7 685.1L394.1 671.5L374.9 660.6L355.7 649.6L336.5 638.6L320.0 636.8L309.0 653.2L298.0 669.7L287.0 686.2L286.6 700.4L307.2 710.0L327.8 719.6L348.4 729.2L369.3 729.1L390.7 709.3L412.1 689.5L433.5 669.7L428.0 650.5L422.5 631.3L417.0 612.0L411.5 592.8L434.6 581.3L457.7 569.8L480.8 558.2L496.7 545.2L509.1 531.5L521.4 517.7L533.8 504.0L543.4 486.3L551.6 466.5L559.9 446.7L569.9 430.8L583.6 422.5L597.4 414.3L611.1 406.1L620.3 395.1L620.3 378.6L620.3 362.1L620.3 345.6L630.6 358.0L640.9 370.3M65.5 818.0L114.9 776.8L164.4 735.6L211.0 694.4L252.2 653.2L293.4 612.0L325.0 580.5L351.8 553.7L378.6 526.9L419.8 466.5L461.0 406.1L491.2 334.6M113.5 813.9L185.7 807.7L257.7 801.6L340.1 799.9L422.5 798.3L504.9 796.6L558.3 794.9L597.2 793.1L636.0 791.3L674.8 789.6L713.7 787.8L732.9 774.8L752.1 761.7L771.4 748.7L790.6 735.6L791.9 709.6L793.3 683.5L794.7 657.4L796.1 631.3L776.8 625.8L757.6 620.3L738.4 614.8L719.2 609.3L705.4 625.8L691.7 642.3L678.0 658.7L664.2 675.2L648.9 669.3L633.6 663.5L618.3 657.6L603.0 651.7L591.4 643.6L587.3 631.3L583.2 618.9L579.1 606.6L578.8 596.1L586.2 589.5L593.6 582.9M113.5 813.9L185.7 807.7L257.7 801.6L383.4 798.5L509.1 795.4L624.0 787.4L717.4 769.5L783.7 661.5M65.5 818.0" /><path class="done-o" d="M274.2 804.3L358.7 802.2L443.1 800.2L507.1 798.0L530.2 795.5L553.3 793.0L576.3 790.6L559.9 792.7L543.4 794.7L538.4 795.2L556.6 792.8L574.7 790.3L592.8 787.8L580.0 789.6L567.2 791.5L554.4 793.3M113.5 814.6L185.7 809.5L257.7 804.3L354.5 802.2L451.4 800.2L527.6 797.4L562.6 793.3L597.7 789.2L620.3 785.7L636.8 782.7M112.2 814.6L182.2 809.5L252.2 804.3L342.9 802.2L433.5 800.2L504.9 797.8L537.9 794.7L570.8 791.6L568.1 791.9L547.5 794.0L526.9 796.1L508.8 774.6L490.6 753.2L472.5 731.8L453.3 714.8L433.5 699.9L413.7 685.1L394.1 671.5L374.9 660.6L355.7 649.6L336.5 638.6L320.0 636.8L309.0 653.2L298.0 669.7L287.0 686.2L286.6 700.4L307.2 710.0L327.8 719.6L348.4 729.2L369.3 729.1L390.7 709.3L412.1 689.5L433.5 669.7L428.0 650.5L422.5 631.3L417.0 612.0L411.5 592.8L434.6 581.3L457.7 569.8L480.8 558.2L496.7 545.2L509.1 531.5L521.4 517.7L533.8 504.0L543.4 486.3L551.6 466.5L559.9 446.7L569.9 430.8L583.6 422.5L597.4 414.3L611.1 406.1L620.3 395.1L620.3 378.6L620.3 362.1L620.3 345.6L630.6 358.0L640.9 370.3M65.5 818.0L114.9 776.8L164.4 735.6L211.0 694.4L252.2 653.2L293.4 612.0L325.0 580.5L351.8 553.7L378.6 526.9L419.8 466.5L461.0 406.1L491.2 334.6M113.5 813.9L185.7 807.7L257.7 801.6" /><path class="done" d="M274.2 804.3L358.7 802.2L443.1 800.2L507.1 798.0L530.2 795.5L553.3 793.0L576.3 790.6L559.9 792.7L543.4 794.7L538.4 795.2L556.6 792.8L574.7 790.3L592.8 787.8L580.0 789.6L567.2 791.5L554.4 793.3M113.5 814.6L185.7 809.5L257.7 804.3L354.5 802.2L451.4 800.2L527.6 797.4L562.6 793.3L597.7 789.2L620.3 785.7L636.8 782.7M112.2 814.6L182.2 809.5L252.2 804.3L342.9 802.2L433.5 800.2L504.9 797.8L537.9 794.7L570.8 791.6L568.1 791.9L547.5 794.0L526.9 796.1L508.8 774.6L490.6 753.2L472.5 731.8L453.3 714.8L433.5 699.9L413.7 685.1L394.1 671.5L374.9 660.6L355.7 649.6L336.5 638.6L320.0 636.8L309.0 653.2L298.0 669.7L287.0 686.2L286.6 700.4L307.2 710.0L327.8 719.6L348.4 729.2L369.3 729.1L390.7 709.3L412.1 689.5L433.5 669.7L428.0 650.5L422.5 631.3L417.0 612.0L411.5 592.8L434.6 581.3L457.7 569.8L480.8 558.2L496.7 545.2L509.1 531.5L521.4 517.7L533.8 504.0L543.4 486.3L551.6 466.5L559.9 446.7L569.9 430.8L583.6 422.5L597.4 414.3L611.1 406.1L620.3 395.1L620.3 378.6L620.3 362.1L620.3 345.6L630.6 358.0L640.9 370.3M65.5 818.0L114.9 776.8L164.4 735.6L211.0 694.4L252.2 653.2L293.4 612.0L325.0 580.5L351.8 553.7L378.6 526.9L419.8 466.5L461.0 406.1L491.2 334.6M113.5 813.9L185.7 807.7L257.7 801.6" />
+        <circle class="w obs" data-t="130" cx="379.7" cy="562.5" r="9" /><circle class="w sen" data-t="610" cx="471.1" cy="520.3" r="9" /><circle class="w obs" data-t="900" cx="604.7" cy="675.0" r="9" /><circle class="w obs" data-t="1500" cx="281.2" cy="365.6" r="9" /><g class="x" data-t="240" transform="translate(569.0 789.6)"><path class="o" d="M-11-11 11 11M11-11-11 11" /><path d="M-11-11 11 11M11-11-11 11" /></g><g class="x" data-t="420" transform="translate(647.8 780.6)"><path class="o" d="M-11-11 11 11M11-11-11 11" /><path d="M-11-11 11 11M11-11-11 11" /></g><g class="x" data-t="1300" transform="translate(644.3 374.5)"><path class="o" d="M-11-11 11 11M11-11-11 11" /><path d="M-11-11 11 11M11-11-11 11" /></g><g class="x" data-t="1420" transform="translate(342.9 562.6)"><path class="o" d="M-11-11 11 11M11-11-11 11" /><path d="M-11-11 11 11M11-11-11 11" /></g><g class="x" data-t="1500" transform="translate(511.4 287.0)"><path class="o" d="M-11-11 11 11M11-11-11 11" /><path d="M-11-11 11 11M11-11-11 11" /></g><g class="x" data-t="2000" transform="translate(590.1 639.5)"><path class="o" d="M-11-11 11 11M11-11-11 11" /><path d="M-11-11 11 11M11-11-11 11" /></g><g class="x" data-t="2100" transform="translate(598.6 578.5)"><path class="o" d="M-11-11 11 11M11-11-11 11" /><path d="M-11-11 11 11M11-11-11 11" /></g><g class="x" data-t="2200" transform="translate(585.8 790.1)"><path class="o" d="M-11-11 11 11M11-11-11 11" /><path d="M-11-11 11 11M11-11-11 11" /></g><g class="x" data-t="2250" transform="translate(791.9 469.2)"><path class="o" d="M-11-11 11 11M11-11-11 11" /><path d="M-11-11 11 11M11-11-11 11" /></g>
+      </svg>
+      <img class="me" src="../assets/heroes/juggernaut.webp" alt="" width="256" height="144" />
+      </div>
+      <ul class="legend"><li><i class="l-path"></i><span data-i18n="mapPath">Your path</span></li><li><svg viewbox="-13 -13 26 26" aria-hidden="true"><path d="M-9-9 9 9M9-9-9 9" /></svg><span data-i18n="mapDeath">Death</span></li><li><i class="l-w"></i><span data-i18n="mapWard">Ward</span></li><li><i class="l-w sen"></i><span data-i18n="mapSentry">Sentry</span></li></ul>
+    </div>
+    <div class="read">
+      <div class="now">
+        <output class="clock" id="clock" for="scrub">26:00</output>
+        <dl>
+          <div><dt data-i18n="last">Last hits</dt><dd id="v-lh">71</dd></div>
+          <div class="dim"><dt data-i18n="goodPace">Good pace</dt><dd id="v-goal">143</dd></div>
+          <div><dt data-i18n="deaths">Deaths</dt><dd id="v-d">5</dd></div>
+        </dl>
+      </div>
+      <p class="event" id="event" aria-live="polite" data-i18n-html="event26">Maelstrom is bought. With that timing the hero wins 40% of games instead of&nbsp;50%.</p>
+      <p class="farm-cap"><span class="k-me" data-i18n="you">You</span> <span class="k-goal" data-i18n="goodPace">Good pace</span> <span class="k-x" data-i18n="mapDeath">Death</span> <em data-i18n="scrubHint">Drag to play the match</em></p>
+      <div class="plot">
+        <div class="stall" style="left:39.47%;width:18.42%"><span>15:00–<br>22:00</span></div>
+        <div class="grid" aria-hidden="true"><i style="bottom:45.45%"><b>100</b></i><i style="bottom:90.9%"><b>200</b></i></div>
+        <svg viewbox="0 0 2280 220" preserveaspectratio="none" aria-hidden="true"><path class="goal" d="M0 220L60 214L120 209L180 204L240 198L300 192L360 187L420 182L480 176L540 170L600 165L660 160L720 154L780 148L840 143L900 138L960 132L1020 126L1080 121L1140 116L1200 110L1260 104L1320 99L1380 94L1440 88L1500 82L1560 77L1620 72L1680 66L1740 60L1800 55L1860 50L1920 44L1980 38L2040 33L2100 28L2160 22L2220 16L2280 11" /><path class="fill" d="M0 220L60 217L120 213L180 210L240 206L300 202L360 199L420 195L480 192L540 188L600 184L660 181L720 177L780 174L840 170L900 166L960 166L1020 165L1080 165L1140 164L1200 164L1260 163L1320 163L1380 159L1440 156L1500 152L1560 149L1620 145L1680 141L1740 138L1800 134L1860 131L1920 127L1980 123L2040 120L2100 116L2160 113L2220 109L2280 105L2280 220L0 220Z" /><path class="mine" d="M0 220L60 217L120 213L180 210L240 206L300 202L360 199L420 195L480 192L540 188L600 184L660 181L720 177L780 174L840 170L900 166L960 166L1020 165L1080 165L1140 164L1200 164L1260 163L1320 163L1380 159L1440 156L1500 152L1560 149L1620 145L1680 141L1740 138L1800 134L1860 131L1920 127L1980 123L2040 120L2100 116L2160 113L2220 109L2280 105" /></svg>
+        <span class="end e-goal">209</span><span class="end e-me">115</span>
+        <img class="mael" src="../assets/landing/items/maelstrom.webp" alt="Maelstrom at 26:00" data-i18n-alt="maelAlt" width="88" height="64" loading="lazy" style="left:68.42%" />
+        <div class="dx" aria-hidden="true"><svg class="dd" viewbox="-13 -13 26 26" style="left:10.53%;bottom:6.36%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:18.42%;bottom:11.36%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:57.02%;bottom:25.91%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:62.28%;bottom:27.73%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:65.79%;bottom:30.91%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:87.72%;bottom:44.09%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:92.11%;bottom:47.27%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:96.49%;bottom:48.64%"><path d="M-9-9 9 9M9-9-9 9" /></svg><svg class="dd" viewbox="-13 -13 26 26" style="left:98.68%;bottom:50.45%"><path d="M-9-9 9 9M9-9-9 9" /></svg></div>
+        <div class="head" id="head"><i></i></div>
+        <input id="scrub" type="range" min="0" max="2280" step="15" value="1560" autocomplete="off" aria-label="Minute of the match" data-i18n-aria="scrubAria" aria-valuetext="26:00" />
+      </div>
+      <div class="axis" aria-hidden="true"><span style="left:0">0:00</span><span style="left:26.32%">10:00</span><span style="left:52.63%">20:00</span><span style="left:78.95%">30:00</span><span style="left:100%">38:00</span></div>
+      <ol class="keys">
+        <li><button type="button" data-t="240"><b>4:00</b><strong data-i18n-html="r1Title">First death to Shadow&nbsp;Fiend</strong></button></li>
+        <li><button type="button" data-t="900"><b>15:00</b><strong data-i18n="r2Title">Farm stopped</strong></button></li>
+        <li><button type="button" data-t="1560" class="on"><b>26:00</b><strong data-i18n-html="r3Title">Maelstrom came 6&nbsp;minutes late</strong></button></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="wrap coach">
+    <blockquote>
+      <p data-i18n-html="coachQuote">The lane decided this match. At 10:00 you had 36 last hits against Anti-Mage's 65. Two deaths to Shadow&nbsp;Fiend (4:00 and 7:00) gave him the tempo, and the gap kept growing: almost no farm from 15:00 to 22:00, and Maelstrom came at 26:00 instead of the usual 20:00.</p>
+      <footer data-i18n="coachBy">The AI coach on this match</footer>
+    </blockquote>
+    <div class="next">
+      <h3 data-i18n="nextTitle">Goals for the next game</h3>
+      <ol><li data-i18n="next1">Maelstrom by 20:00.</li><li data-i18n="next2">No more than 2 deaths in lane.</li></ol>
+      <p class="soft" data-i18n="nextNote">You can ask the coach about this match, compare yourself with a friend and send the review by link, without your Steam ID or nickname.</p>
+    </div>
+  </div>
+</section>
+
+<section class="profile" id="profile">
+  <div class="wrap prof-top">
+    <h2 data-i18n-html="profileTitle">A profile worth showing&nbsp;off</h2>
+    <p class="mmr"><b>≈&nbsp;3&nbsp;619</b><span data-i18n="mmrGain">+150 in 20 games</span></p>
+  </div>
+  <div class="rate" role="img" aria-label="Rating over 20 games, now about 3619" data-i18n-aria="mmrAria">
+    <svg viewbox="0 0 1000 400" preserveaspectratio="none" aria-hidden="true"><path class="fill" d="M0.0 365.0L52.6 365.0L105.3 365.0L157.9 350.0L210.5 315.0L263.2 302.5L315.8 290.0L368.4 252.5L421.1 240.0L473.7 227.5L526.3 190.0L578.9 177.5L631.6 165.0L684.2 127.5L736.8 115.0L789.5 102.5L842.1 65.0L894.7 52.5L947.4 52.5L1000.0 52.5L1000 400L0 400Z" /><path class="line" d="M0.0 365.0L52.6 365.0L105.3 365.0L157.9 350.0L210.5 315.0L263.2 302.5L315.8 290.0L368.4 252.5L421.1 240.0L473.7 227.5L526.3 190.0L578.9 177.5L631.6 165.0L684.2 127.5L736.8 115.0L789.5 102.5L842.1 65.0L894.7 52.5L947.4 52.5L1000.0 52.5" /></svg>
+  </div>
+  <div class="wrap prof-low">
+    <ul class="plist">
+      <li data-i18n-html="p1"><b>A rating graph</b> like on FACEIT: every ranked game moves it.</li>
+      <li class="wide" data-i18n-html="p2"><b>Levels and achievements</b> with tiers from bronze to legend for games with Wardly.</li>
+      <li data-i18n-html="p3"><b>Sparks</b> for matches and wins. They buy avatar frames, banners, name colours and titles.</li>
+      <li data-i18n-html="p4"><b>Friends by code:</b> one leaderboard with everyone's level, medal and looks.</li>
+    </ul>
+    <ol class="friends">
+      <li style="--c:#f5c04a;--r:#e8743b"><i>MI</i><b>mid_or_feed</b><span data-i18n="friend1">Level 12, Ancient 2</span></li>
+      <li class="you" style="--c:#fff;--r:#e3b341"><i>FA</i><b>farm_or_die</b><span data-i18n="friend2">Level 6, Legend 4</span></li>
+      <li style="--c:#8fd3ff;--r:#5aa9e6"><i>PO</i><b>pos5_enjoyer</b><span data-i18n="friend3">Level 3, Ancient 2</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="heroes" id="heroes">
+  <div class="wrap her-in">
+    <div class="her-head">
+      <h2 data-i18n="stripTitle">Full advice for 64 heroes</h2>
+      <p data-i18n-html="heroesText">21 carries, 8 mids, 10 offlaners and 25 supports: farm, items, objectives, abilities. <span class="wide">On any other hero the coach still helps you survive and keeps the map timers.</span></p>
+      <a href="heroes.html" data-i18n="heroesAll">All heroes</a>
+    </div>
+    <div class="lineup" role="img" aria-label="Crystal Maiden, Anti-Mage and Axe" data-i18n-aria="lineupAria">
+      <img class="g-cm" src="../assets/landing/crystal_maiden.webp" alt="" width="948" height="980" loading="lazy" />
+      <img class="g-am" src="../assets/landing/antimage.webp" alt="" width="1096" height="1060" loading="lazy" />
+      <img class="g-ax" src="../assets/landing/axe.webp" alt="" width="1031" height="980" loading="lazy" />
+    </div>
+  </div>
+  <ul class="wall"><li><a href="heroes/anti-mage.html"><img src="../assets/heroes/antimage.webp" alt="Anti-Mage" title="Anti-Mage" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/drow-ranger.html"><img src="../assets/heroes/drow_ranger.webp" alt="Drow Ranger" title="Drow Ranger" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/ember-spirit.html"><img src="../assets/heroes/ember_spirit.webp" alt="Ember Spirit" title="Ember Spirit" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/gyrocopter.html"><img src="../assets/heroes/gyrocopter.webp" alt="Gyrocopter" title="Gyrocopter" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/juggernaut.html"><img src="../assets/heroes/juggernaut.webp" alt="Juggernaut" title="Juggernaut" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/kez.html"><img src="../assets/heroes/kez.webp" alt="Kez" title="Kez" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/lifestealer.html"><img src="../assets/heroes/life_stealer.webp" alt="Lifestealer" title="Lifestealer" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/luna.html"><img src="../assets/heroes/luna.webp" alt="Luna" title="Luna" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/medusa.html"><img src="../assets/heroes/medusa.webp" alt="Medusa" title="Medusa" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/monkey-king.html"><img src="../assets/heroes/monkey_king.webp" alt="Monkey King" title="Monkey King" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/morphling.html"><img src="../assets/heroes/morphling.webp" alt="Morphling" title="Morphling" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/muerta.html"><img src="../assets/heroes/muerta.webp" alt="Muerta" title="Muerta" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/naga-siren.html"><img src="../assets/heroes/naga_siren.webp" alt="Naga Siren" title="Naga Siren" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/phantom-assassin.html"><img src="../assets/heroes/phantom_assassin.webp" alt="Phantom Assassin" title="Phantom Assassin" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/phantom-lancer.html"><img src="../assets/heroes/phantom_lancer.webp" alt="Phantom Lancer" title="Phantom Lancer" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/slark.html"><img src="../assets/heroes/slark.webp" alt="Slark" title="Slark" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/sniper.html"><img src="../assets/heroes/sniper.webp" alt="Sniper" title="Sniper" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/spectre.html"><img src="../assets/heroes/spectre.webp" alt="Spectre" title="Spectre" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/sven.html"><img src="../assets/heroes/sven.webp" alt="Sven" title="Sven" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/terrorblade.html"><img src="../assets/heroes/terrorblade.webp" alt="Terrorblade" title="Terrorblade" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/ursa.html"><img src="../assets/heroes/ursa.webp" alt="Ursa" title="Ursa" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/dragon-knight.html"><img src="../assets/heroes/dragon_knight.webp" alt="Dragon Knight" title="Dragon Knight" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/outworld-destroyer.html"><img src="../assets/heroes/obsidian_destroyer.webp" alt="Outworld Destroyer" title="Outworld Destroyer" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/puck.html"><img src="../assets/heroes/puck.webp" alt="Puck" title="Puck" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/queen-of-pain.html"><img src="../assets/heroes/queenofpain.webp" alt="Queen of Pain" title="Queen of Pain" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/shadow-fiend.html"><img src="../assets/heroes/nevermore.webp" alt="Shadow Fiend" title="Shadow Fiend" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/storm-spirit.html"><img src="../assets/heroes/storm_spirit.webp" alt="Storm Spirit" title="Storm Spirit" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/templar-assassin.html"><img src="../assets/heroes/templar_assassin.webp" alt="Templar Assassin" title="Templar Assassin" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/void-spirit.html"><img src="../assets/heroes/void_spirit.webp" alt="Void Spirit" title="Void Spirit" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/axe.html"><img src="../assets/heroes/axe.webp" alt="Axe" title="Axe" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/bristleback.html"><img src="../assets/heroes/bristleback.webp" alt="Bristleback" title="Bristleback" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/centaur-warrunner.html"><img src="../assets/heroes/centaur.webp" alt="Centaur Warrunner" title="Centaur Warrunner" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/legion-commander.html"><img src="../assets/heroes/legion_commander.webp" alt="Legion Commander" title="Legion Commander" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/mars.html"><img src="../assets/heroes/mars.webp" alt="Mars" title="Mars" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/pangolier.html"><img src="../assets/heroes/pangolier.webp" alt="Pangolier" title="Pangolier" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/primal-beast.html"><img src="../assets/heroes/primal_beast.webp" alt="Primal Beast" title="Primal Beast" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/slardar.html"><img src="../assets/heroes/slardar.webp" alt="Slardar" title="Slardar" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/tidehunter.html"><img src="../assets/heroes/tidehunter.webp" alt="Tidehunter" title="Tidehunter" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/timbersaw.html"><img src="../assets/heroes/shredder.webp" alt="Timbersaw" title="Timbersaw" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/bounty-hunter.html"><img src="../assets/heroes/bounty_hunter.webp" alt="Bounty Hunter" title="Bounty Hunter" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/clockwerk.html"><img src="../assets/heroes/rattletrap.webp" alt="Clockwerk" title="Clockwerk" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/crystal-maiden.html"><img src="../assets/heroes/crystal_maiden.webp" alt="Crystal Maiden" title="Crystal Maiden" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/dazzle.html"><img src="../assets/heroes/dazzle.webp" alt="Dazzle" title="Dazzle" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/disruptor.html"><img src="../assets/heroes/disruptor.webp" alt="Disruptor" title="Disruptor" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/earth-spirit.html"><img src="../assets/heroes/earth_spirit.webp" alt="Earth Spirit" title="Earth Spirit" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/earthshaker.html"><img src="../assets/heroes/earthshaker.webp" alt="Earthshaker" title="Earthshaker" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/hoodwink.html"><img src="../assets/heroes/hoodwink.webp" alt="Hoodwink" title="Hoodwink" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/jakiro.html"><img src="../assets/heroes/jakiro.webp" alt="Jakiro" title="Jakiro" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/lich.html"><img src="../assets/heroes/lich.webp" alt="Lich" title="Lich" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/lion.html"><img src="../assets/heroes/lion.webp" alt="Lion" title="Lion" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/mirana.html"><img src="../assets/heroes/mirana.webp" alt="Mirana" title="Mirana" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/nyx-assassin.html"><img src="../assets/heroes/nyx_assassin.webp" alt="Nyx Assassin" title="Nyx Assassin" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/ogre-magi.html"><img src="../assets/heroes/ogre_magi.webp" alt="Ogre Magi" title="Ogre Magi" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/oracle.html"><img src="../assets/heroes/oracle.webp" alt="Oracle" title="Oracle" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/rubick.html"><img src="../assets/heroes/rubick.webp" alt="Rubick" title="Rubick" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/shadow-shaman.html"><img src="../assets/heroes/shadow_shaman.webp" alt="Shadow Shaman" title="Shadow Shaman" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/skywrath-mage.html"><img src="../assets/heroes/skywrath_mage.webp" alt="Skywrath Mage" title="Skywrath Mage" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/snapfire.html"><img src="../assets/heroes/snapfire.webp" alt="Snapfire" title="Snapfire" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/spirit-breaker.html"><img src="../assets/heroes/spirit_breaker.webp" alt="Spirit Breaker" title="Spirit Breaker" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/treant-protector.html"><img src="../assets/heroes/treant.webp" alt="Treant Protector" title="Treant Protector" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/tusk.html"><img src="../assets/heroes/tusk.webp" alt="Tusk" title="Tusk" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/vengeful-spirit.html"><img src="../assets/heroes/vengefulspirit.webp" alt="Vengeful Spirit" title="Vengeful Spirit" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/warlock.html"><img src="../assets/heroes/warlock.webp" alt="Warlock" title="Warlock" width="256" height="144" loading="lazy" /></a></li>
+          <li><a href="heroes/witch-doctor.html"><img src="../assets/heroes/witch_doctor.webp" alt="Witch Doctor" title="Witch Doctor" width="256" height="144" loading="lazy" /></a></li></ul>
+</section>
+
+<section class="install" id="how">
+  <div class="wrap">
+    <div class="inst-head"><h2 data-i18n-html="howTitle">Install it and&nbsp;play</h2><p data-i18n="howSub">No accounts, no setup. The app connects to Dota by itself.</p></div>
+    <ol class="steps">
+      <li><b>1</b><p data-i18n="step1">Start Dota. The coach sees the match by itself through Valve's official integration.</p></li>
+      <li><b>2</b><p data-i18n="step2">Play. Short advice shows over the game when you need it.</p></li>
+      <li><b>3</b><p data-i18n="step3">After the match open the review: the score, your mistakes and what to do next game.</p></li>
+    </ol>
+    <div class="safe">
+      <h3 data-i18n-html="badge">No risk for your&nbsp;account</h3>
+      <p data-i18n="trustText">Only Valve's official integration: the app does not read the game's memory or control your hero.</p>
+      <p class="links"><a href="https://github.com/makquella/wardly" rel="noopener" data-i18n="metaOpen">Open source</a> <span class="js-vt" hidden><a href="https://www.virustotal.com/" rel="noopener" data-i18n="metaVt">VirusTotal scan</a></span> <a href="../code-signing.html" data-i18n="metaSigning">Code signing policy</a></p>
+    </div>
+    <div class="ss" id="install">
+      <div class="ss-text">
+        <h3 data-i18n="installTitle">Does Windows warn you during installation?</h3>
+        <ol>
+          <li data-i18n-html="install1">Open <b>Wardly-Setup.exe</b> from your downloads.</li>
+          <li data-i18n-html="install2">In the blue window click <b>“More info”</b>.</li>
+          <li data-i18n-html="install3"><b>“Run anyway”</b> appears at the bottom. Then it is a normal install.</li>
+        </ol>
+        <p class="wide" data-i18n="installWhy">Windows greets every program without a paid code-signing certificate this way. Wardly's code is open, and you can check the file is genuine by its SHA-256.</p>
+        <div class="sha js-sha" hidden>
+          <p data-i18n-html="installCheck">To check it in PowerShell, in your Downloads folder: <code>Get-FileHash .\Wardly-Setup-*.exe</code></p>
+          <code class="js-sha-value"></code>
+          <button class="js-sha-copy" type="button" data-i18n="installCopy">Copy SHA-256</button>
         </div>
-      </section>
+      </div>
+      <div class="ss-win" id="sswin">
+        <p class="ss-t" data-i18n="ssTitle">Windows protected your PC</p>
+        <button type="button" class="ss-more" aria-expanded="false" aria-controls="ssx" data-i18n="ssMore">More info</button>
+        <p class="ss-x" id="ssx">Wardly-Setup.exe</p>
+        <div class="ss-b"><button type="button" class="ss-run" data-i18n="ssRun">Run anyway</button><button type="button" class="ss-no" data-i18n="ssNo">Don't run</button></div>
+        <p class="ss-hint" aria-live="polite" data-i18n="ssHint">Try it here: click “More info”</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <!-- Final CTA -->
-      <section class="final dark">
-        <div class="wrap final-inner">
-          <h2 data-i18n="finalTitle">Your next game, now with a coach</h2>
-          <p data-i18n="finalText">Two minutes to install. After that the app does everything by itself and updates without you.</p>
-          <a class="btn btn-primary btn-lg js-download" href="https://github.com/makquella/wardly/releases/latest">
-            <svg class="i" aria-hidden="true"><use href="#i-windows" /></svg>
-            <span data-i18n="ctaDownload">Download for Windows</span>
-          </a>
-          <a class="install-link js-install-link" href="#install" data-i18n="installLink">What to do if Windows warns you</a>
-        </div>
-      </section>
-    </main>
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 data-i18n="faqTitle">FAQ</h2>
+    <div class="qa">
+      <details open><summary data-i18n="q1">Can I get banned?</summary><p data-i18n="a1">No. Game State Integration is an official Dota 2 feature by Valve. The app doesn't inject into the game, read its memory or control your hero; the advice is like a friend's on Discord.</p></details>
+      <details><summary data-i18n="q2">Is it really free?</summary><p data-i18n="a2">Yes, completely. The AI review needs your own free Google Gemini key (takes a minute to get); everything else works the same without it.</p></details>
+      <details><summary data-i18n="q3">I can't see the advice over the game</summary><p data-i18n="a3">Windows doesn't draw windows over exclusive fullscreen. In Dota open Settings, Video and choose “Borderless window”. Or turn on the voice: it is heard in any mode.</p></details>
+      <details><summary data-i18n="q4">Which heroes get advice?</summary><p data-i18n-html="a4">Full advice (farm, items, objectives, abilities) is for <a href="heroes.html">64 heroes</a>: carries, mids, offlaners and supports. On any other hero the coach helps you survive (low HP, death streaks, disables, mana, buyback) and gives map timers and tips for your role. Match reviews and progress work for every hero.</p></details>
+      <details><summary data-i18n="q5">Where does the match history come from?</summary><p data-i18n="a5">The app records every match by itself and fills it in with OpenDota data. For that, Expose Public Match Data must be on in Dota 2.</p></details>
+      <details><summary data-i18n="q6">Do I need the internet?</summary><p data-i18n="a6">Not for advice during the game. The internet is needed for the OpenDota history, the AI review and updates.</p></details>
+      <details><summary data-i18n="q7">Windows says it “protected your PC”</summary><p data-i18n="a7">The installer isn't code-signed yet. Click “More info”, then “Run anyway”. The code is open, so you can check what's inside.</p></details>
+    </div>
+  </div>
+</section>
 
-    <footer class="footer">
-      <div class="wrap footer-inner">
-        <a class="brand" href="#top" aria-label="Wardly">
-          <img class="brand-mark" src="../assets/logo-mark.png" alt="" width="24" height="24" />
-          <span class="brand-name">Wardly</span>
-        </a>
-        <nav class="footer-links" aria-label="Links" data-i18n-aria="footerLabel">
+<section class="final" aria-label="Download" data-i18n-aria="finalAria">
+  <p class="t40" aria-hidden="true">−0:40</p>
+  <img class="fin-jug" src="../assets/landing/juggernaut.webp" alt="" width="1083" height="1309" loading="lazy" />
+  <div class="arm fin-arm" aria-hidden="true"><span><img src="../assets/landing/juggernaut.webp" alt="" width="1083" height="1309" loading="lazy" /></span></div>
+  <div class="card tip fin-card">
+    <h2 data-i18n-html="finalTitle">Your next game, now with a&nbsp;coach</h2>
+    <p class="why" data-i18n="finalText">Two minutes to install. After that the app does everything by itself and updates without you.</p>
+    <a class="btn dark js-download" href="https://github.com/makquella/wardly/releases/latest"><svg class="win" viewbox="0 0 20 20" aria-hidden="true"><path d="M0 0h9.3v9.3H0zM10.7 0H20v9.3h-9.3zM0 10.7h9.3V20H0zM10.7 10.7H20V20h-9.3z" /></svg><span data-i18n="ctaDownload">Download for Windows</span></a>
+    <a class="help" href="#install" data-i18n="installLink">What to do if Windows warns you</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Wardly"><img src="../assets/logo-mark.png" alt="" width="34" height="34" /><span>Wardly</span></a>
+    <nav aria-label="Links" data-i18n-aria="footerLabel">
           <a href="https://github.com/makquella/wardly" rel="noopener">GitHub</a>
           <a href="https://t.me/wardlydota" rel="noopener">Telegram</a>
           <a href="https://github.com/makquella/wardly/releases" rel="noopener" data-i18n="footerReleases">Releases</a>
@@ -371,19 +439,12 @@
           <a href="../terms.html" data-i18n="footerTerms">Terms of service</a>
           <a href="../code-signing.html" data-i18n="footerSigning">Code signing policy</a>
         </nav>
-        <p class="footer-legal" data-i18n="legal">Dota 2 is a trademark of Valve Corporation. This project is not affiliated with or endorsed by Valve. Game frames are from the Dota 2 Steam page; hero portraits are Valve's.</p>
-      </div>
-    </footer>
+        <p data-i18n="legal">Dota 2 is a trademark of Valve Corporation. This project is not affiliated with or endorsed by Valve. Heroes, portraits, icons and game frames belong to Valve.</p>
+  </div>
+</footer>
 
-    <!-- Icons: Lucide (ISC); Windows logo drawn as four squares. -->
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <defs>
-        <symbol id="i-windows" viewbox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z" fill="currentColor" stroke="none" /></symbol>
-        <symbol id="i-shield" viewbox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
-      </defs>
-    </svg>
-
-    <script src="../i18n-en.js?v=29" defer></script>
-    <script src="../app.js?v=29" defer></script>
+    <script src="../i18n-en.js?v=30" defer></script>
+    <script src="../app.js?v=30" defer></script>
+    <script src="../landing.js?v=30" defer></script>
   </body>
 </html>

@@ -5,12 +5,13 @@
     "carry"
   ],
   "patch": "7.41",
-  "checked": "2026-10-17",
+  "checked": "2026-12-25",
   "sources": {
     "games": "314 league games since 7.41 (data/heroes/item_stats), win 56.7%. Reproduce: python scripts/hero_item_stats.py juggernaut.",
     "items": "Valve /datafeed/itemdata, 7.41f: Monkey King Bar, Silver Edge, Bloodthorn, Butterfly, Black King Bar.",
     "hero": "Valve /datafeed/herodata hero_id 8, 7.41f.",
-    "player": "Player review, 2026-10-18: no Black King Bar against magic (Blade Fury)."
+    "player": "Player review, 2026-10-18: no Black King Bar against magic (Blade Fury).",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -39,7 +40,7 @@
         "en": "{enemy} relies on {spell}: the hit out of the invisibility of {item} turns it off for 5 seconds",
         "uk": "{enemy} тримається на здатності {spell}: удар із невидимості {item} вимикає її на 5 секунд"
       },
-      "basis": "Valve 7.41f: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. Against Bristleback, Spectre or Huskar: 14% of 21 games against them (2% otherwise), won 67% against 56% (a thin sample)."
+      "basis": "Valve 7.42a Silver Edge: Shadow Walk, the attack that ends the invisibility disables the target's passive abilities for 5 s, +300 physical damage and caps its movement speed at 200. Against Bristleback, Spectre or Huskar: 14% of 21 games against them (2% otherwise), won 67% against 56% (a thin sample)."
     }
   ],
   "build": [
@@ -147,6 +148,6 @@
   },
   "suppress": {
     "illusions": "Battle Fury (93% of his won games, ~13 min) already cleaves the illusions around his target; high-rank Juggernauts never add Maelstrom against illusion heroes.",
-    "magic": "Blade Fury makes him debuff immune with 80% magic resistance for 5 s (Valve 7.41f) and the strong dispel at its end removes what landed; against 3+ magic damage heroes his players buy Black King Bar no more often than otherwise."
+    "magic": "Blade Fury makes him debuff immune with 80% magic resistance for 5 s (Valve 7.42a) and applies a basic dispel at its start and end (the end's was a strong one before 7.42; since 7.42 he cannot attack during it without Aghanim's Scepter); against 3+ magic damage heroes his players bought Black King Bar no more often than otherwise."
   }
 }

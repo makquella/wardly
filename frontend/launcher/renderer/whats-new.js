@@ -9,6 +9,11 @@
 
   const TEXT = {
     en: {
+      "0.68.1": [
+        "Timers for patch 7.42. The Tormentor comes at 15:00, and its card says that the Shard drops only from the second kill. Neutral items have four tiers: 0:00, 15:00, 30:00 and 50:00. Roshan returns a minute sooner after each kill: 8–11 minutes after the first, 5–8 from the fourth on.",
+        "Item advice for 7.42. Butterfly now gives 30% evasion, and the reason on its card says so. Caduceus counts as a save item, like the Force Staff it is built from. Item costs are current, and the big new items count in match reviews.",
+        "Skill tips name only talents that are in the game. Where 7.42 replaced a talent, the tip names the new one if the hero already has enough games on the patch. If not, it only reminds you that a talent is due. The Juggernaut tip about Swiftslash is gone, because the ability is gone."
+      ],
       "0.68.0": [
         "The advice card has a new look: large dark words on a light card, so the action reads at a glance over any part of the map. Only urgent advice is red. The plan, the death screen and the match score stay dark. A light card left unchanged for 20 seconds turns dark and stays readable.",
         "A panel under the card with your next item and the minute it is usually bought, your last hits against a good pace for your role, and the next timers. Last hits are counted for cores from minute 3 to 30. While advice is on screen the panel's colours are muted.",
@@ -627,6 +632,11 @@
       ]
     },
     uk: {
+      "0.68.1": [
+        "Таймери патчу 7.42. Торментор з'являється о 15:00, і картка каже, що Shard випадає лише з другого вбивства. Рівнів нейтральних предметів чотири: 0:00, 15:00, 30:00 і 50:00. Рошан повертається на хвилину раніше після кожного вбивства: через 8–11 хвилин після першого, через 5–8 — від четвертого.",
+        "Поради щодо предметів для 7.42. Butterfly тепер дає 30 % ухилення, і причина на картці каже саме це. Caduceus рахується предметом порятунку, як і Force Staff, з якого його збирають. Ціни предметів актуальні, а великі нові предмети враховуються в розборах матчів.",
+        "Підказки прокачки називають лише таланти, які є в грі. Де 7.42 замінив талант, підказка називає новий, якщо герой уже має досить матчів на патчі. Якщо ні, вона лише нагадує, що час узяти талант. Порада Juggernaut про Swiftslash зникла, бо зникла сама здібність."
+      ],
       "0.68.0": [
         "Картка поради має новий вигляд: великі темні слова на світлому тлі, тож дію видно з одного погляду над будь-якою частиною мапи. Червона лише термінова порада. План, екран смерті й підсумок матчу лишилися темними. Світла картка, яка не змінюється 20 секунд, темніє, але її можна прочитати.",
         "Під карткою панель: наступний предмет і хвилина, до якої його зазвичай купують, ваші кріпи проти норми для вашої ролі й найближчі таймери. Кріпи рахуються для корів із 3-ї до 30-ї хвилини. Поки на екрані порада, кольори панелі приглушені.",

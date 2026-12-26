@@ -5,12 +5,13 @@
     "support"
   ],
   "patch": "7.41",
-  "checked": "2026-11-07",
+  "checked": "2026-12-25",
   "sources": {
     "games": "1427 league games since 7.41 (data/heroes/item_stats, support position: under 2.5 last hits a minute), win 50.2%. Eul's against magic damage lineups rests on 108 games; against targeted jumpers on 97 games with a small win gap (56% against 46%). Reproduce: python scripts/hero_item_stats.py tusk.",
     "items": "Valve /datafeed/itemdata, 7.41f: Eul's Scepter of Divinity.",
     "hero": "Valve /datafeed/herodata hero_id 100 (Snowball, Walrus Kick), 44 (Phantom Assassin: Phantom Strike is a unit-targeted jump) and 71 (Spirit Breaker: Charge of Darkness is unit-targeted), 7.41f.",
-    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones."
+    "player": "Player review, 2026-11-07 (support wave): the build follows the STRATZ high-rank order where it and the league games disagree; Eul's Scepter answers Phantom Strike and Charge of Darkness (Jakiro, Rubick, Skywrath Mage, Tusk); Rod of Atos against escapes (a root stops walking and blink escapes); Ghost Scepter against two physical carries stays on thin samples; the skill builds and talents are the most common ones.",
+    "patch_7_42": "Checked against the 7.42 and 7.42a notes (data/news/patches) and the Valve datafeed at 7.42a, 2026-12-25: what changed carries «7.42» in its text; the league numbers are from before 7.42 unless a line says otherwise."
   },
   "rules": [
     {
@@ -22,7 +23,7 @@
       "enemy": "magic",
       "count": 3,
       "minute": 24,
-      "basis": "Valve 7.41f Eul's Scepter of Divinity (2600 gold): Cyclone on yourself makes you invulnerable for 2.5 s, basic dispel, goes through spell immunity, 23 s cooldown, 550 cast range. It is 24% of the won games (29 min); against three or more magic damage heroes high-rank Tusks buy it in 33% of 108 games (20% otherwise), won 69% against 40%.",
+      "basis": "Valve 7.42a Eul's Scepter of Divinity (2600 gold): Cyclone on yourself makes you invulnerable for 2.5 s, basic dispel, goes through spell immunity, 23 s cooldown, 550 cast range. It is 24% of the won games (29 min); against three or more magic damage heroes high-rank Tusks buy it in 33% of 108 games (20% otherwise), won 69% against 40%.",
       "reason": {
         "en": "{enemy} and other magic damage heroes are in their team: {item} on yourself makes you invulnerable for 2.5 seconds and dispels some debuffs",
         "uk": "{enemy} та інші герої з магічною шкодою: {item} на себе робить вас невразливим на 2,5 секунди й знімає частину дебафів"
@@ -36,7 +37,7 @@
       "name": "Eul's Scepter of Divinity",
       "enemy": "targeted_jumpers",
       "minute": 24,
-      "basis": "Valve 7.41f Eul's Scepter of Divinity (2600 gold): Cyclone on yourself makes you invulnerable for 2.5 s, basic dispel, goes through spell immunity, 23 s cooldown, 550 cast range. Phantom Assassin's Phantom Strike and Spirit Breaker's Charge of Darkness are unit-targeted jumps (/herodata). High-rank Tusks against them buy it in 33% of 97 games (20% otherwise), won 56% against 46%.",
+      "basis": "Valve 7.42a Eul's Scepter of Divinity (2600 gold): Cyclone on yourself makes you invulnerable for 2.5 s, basic dispel, goes through spell immunity, 23 s cooldown, 550 cast range. Phantom Assassin's Phantom Strike and Spirit Breaker's Charge of Darkness are unit-targeted jumps (/herodata). High-rank Tusks against them buy it in 33% of 97 games (20% otherwise), won 56% against 46%.",
       "reason": {
         "en": "{enemy} jumps onto a hero with {spell}: {item} on yourself makes you invulnerable for 2.5 seconds and dispels some debuffs",
         "uk": "{enemy} стрибає на героя через {spell}: {item} на себе робить вас невразливим на 2,5 секунди й знімає частину дебафів"

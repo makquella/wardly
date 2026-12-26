@@ -1,29 +1,36 @@
 <!doctype html>
 <!-- The link preview (site/assets/og.jpg, 1200×630): open it from the repository
-     root over HTTP at 1200×630 and save the page as a JPEG (see README.md). -->
+     root over HTTP at 1200×630 and save the page as a JPEG (see README.md). The
+     hero and the card are the landing's first screen (site/landing.css). -->
 <html lang="uk">
   <meta charset="utf-8" />
-  <link rel="stylesheet" href="/site/styles.css" />
+  <link rel="stylesheet" href="/site/landing.css" />
   <style>
-    body { width: 1200px; height: 630px; overflow: hidden; display: grid; grid-template-columns: 520px 1fr; }
-    .side { display: flex; flex-direction: column; justify-content: space-between; padding: 56px 0 52px 60px; }
-    .brand-mark { border-radius: 10px; padding: 4px; }
-    .brand-name { font-size: 32px; }
-    h1 { font-size: 58px; white-space: nowrap; }
-    .side p { max-width: 15em; color: var(--muted); font-size: 27px; line-height: 1.35; }
-    .shot { position: relative; margin: 44px -80px 44px 40px; border-radius: 16px; overflow: hidden; }
-    .shot .moment-frame { object-position: 34% 50%; }
-    .shot .moment-card { top: 28px; left: 28px; width: 520px; }
+    :root { --u: 0.88px; }
+    body { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+    .brand { position: absolute; left: 56px; top: 44px; font-size: 32px; gap: 14px; }
+    .brand img { width: 48px; height: 48px; }
+    h1 { position: absolute; z-index: 4; left: 56px; top: 134px; font-size: 68px; }
+    .lead { position: absolute; z-index: 4; left: 56px; top: 290px; margin: 0; width: 300px; font-size: 26px; line-height: 1.35; }
+    .scene { --ct: 454px; }
+    .jug { clip-path: inset(0 0 52% 0); }
+    .stage-in { position: absolute; left: -46px; top: -50px; width: 1246px; height: 680px; }
   </style>
   <body>
-    <div class="side">
-      <div class="brand"><img class="brand-mark" src="/site/assets/logo-mark.png" width="52" height="52" alt="" /><span class="brand-name">Wardly</span></div>
-      <h1><span>Менше смертей.</span><span>Більше фарму.</span></h1>
-      <p>Безкоштовний тренер із Dota&nbsp;2 просто в грі</p>
-    </div>
-    <div class="shot">
-      <img class="moment-frame" src="/site/assets/game/lowhp.webp" alt="" />
-      <img class="moment-card" src="/site/assets/overlay/uk/lowhp.webp" alt="" />
+    <div class="brand"><img src="/site/assets/logo-mark.png" alt="" /><span>Wardly</span></div>
+    <h1>Тренер з&nbsp;Dota&nbsp;2 <span>просто в&nbsp;грі</span></h1>
+    <p class="lead">Безкоштовно, для Windows і Linux</p>
+    <div class="stage-in">
+      <div class="scene">
+        <img class="jug" src="/site/assets/landing/juggernaut.webp" alt="" />
+        <div class="hand">
+          <div class="card urgent">
+            <p class="say">Використайте Blade&nbsp;Fury зараз, щоб піти, потім відновіть&nbsp;HP.</p>
+            <p class="why">HP мало, а Blade&nbsp;Fury готовий: натисніть його до&nbsp;наступного удару, а не після.</p>
+          </div>
+        </div>
+        <div class="arm"><span><img src="/site/assets/landing/juggernaut.webp" alt="" /></span></div>
+      </div>
     </div>
   </body>
 </html>
