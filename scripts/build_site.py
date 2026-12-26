@@ -40,10 +40,10 @@ import news  # noqa: E402
 import news_hero  # noqa: E402
 import news_release  # noqa: E402
 
-# One version for styles.css, app.js and i18n-en.js on every page, hand-written
-# (index.html, heroes.html) and generated alike. Separate counters let one page
+# One version for the styles and scripts of every page, hand-written (index.html,
+# heroes.html) and generated alike. Separate counters let one page
 # reuse a URL that browsers had already cached with older files.
-ASSET_VERSION = "29"
+ASSET_VERSION = "30"
 POSITIONS = ("carry", "mid", "offlane", "support")
 POSITION_NAMES = {
     "uk": {"carry": "Керрі", "mid": "Мід", "offlane": "Хардлайн", "support": "Саппорт"},
@@ -734,7 +734,7 @@ def hero_page(hero: dict, all_heroes: list[dict], lang: str) -> str:
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{e(title)}</title>
     <meta name="description" content="{e(description)}" />
-    <meta name="theme-color" content="#f5ede5" />
+    <meta name="theme-color" content="#0b0c0f" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="{e(title)}" />
     <meta property="og:description" content="{e(description)}" />
@@ -743,7 +743,7 @@ def hero_page(hero: dict, all_heroes: list[dict], lang: str) -> str:
     <link rel="alternate" hreflang="en" href="{en_url}" />
     <link rel="alternate" hreflang="x-default" href="{uk_url}" />
     <meta property="og:url" content="{url}" />
-    <meta property="og:image" content="{BASE}/assets/og.jpg?v=8" />
+    <meta property="og:image" content="{BASE}/assets/og.jpg?v=9" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="{up}assets/favicon.png" type="image/png" />
     <link rel="stylesheet" href="{up}styles.css?v={ASSET_VERSION}" />
@@ -855,7 +855,7 @@ def _page(
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{e(title)}</title>
     <meta name="description" content="{e(description)}" />
-    <meta name="theme-color" content="#f5ede5" />
+    <meta name="theme-color" content="#0b0c0f" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="{e(title)}" />
     <meta property="og:description" content="{e(description)}" />
@@ -864,7 +864,7 @@ def _page(
     <link rel="alternate" hreflang="en" href="{en_url}" />
     <link rel="alternate" hreflang="x-default" href="{uk_url}" />
     <meta property="og:url" content="{url}" />
-    <meta property="og:image" content="{BASE}/assets/og.jpg?v=8" />
+    <meta property="og:image" content="{BASE}/assets/og.jpg?v=9" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="{up}assets/favicon.png" type="image/png" />
     <link rel="stylesheet" href="{up}styles.css?v={ASSET_VERSION}" />
@@ -1072,8 +1072,11 @@ def build() -> dict[Path, str]:
 
 def check_asset_versions() -> None:
     """Fail when a hand-written page loads shared assets with another version."""
-    assets = ("styles.css", "app.js", "i18n-en.js")
-    for name in ("index.html", "heroes.html"):
+    pages = {
+        "index.html": ("landing.css", "landing.js", "app.js", "i18n-en.js"),
+        "heroes.html": ("styles.css", "app.js", "i18n-en.js"),
+    }
+    for name, assets in pages.items():
         text = (SITE / name).read_text(encoding="utf-8")
         urls = re.findall(r'(?:href|src)="([^"]*)"', text)
         for asset in assets:

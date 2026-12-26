@@ -6,7 +6,7 @@
   const LANG_KEY = "dac.lang";
   const API = "https://api.luhovyimvp.dev";
   // Bump with every reshoot of the pictures (scripts/site-shots) and in index.html.
-  const SHOTS_VERSION = "29";
+  const SHOTS_VERSION = "30";
 
   const EN = Object.assign({}, window.WARDLY_EN || {}, {
     version: (v, mb) => `Version ${v}, Windows 10 and 11, ${mb}\u00a0MB`
@@ -344,69 +344,9 @@
     document.addEventListener("click", (event) => {
       if (nav.classList.contains("menu-open") && !nav.contains(event.target)) setMenu(false);
     });
-    window.matchMedia("(min-width: 1081px)").addEventListener("change", (event) => {
+    window.matchMedia("(min-width: 1160px)").addEventListener("change", (event) => {
       if (event.matches) setMenu(false);
     });
-  }
-
-  // --- one match by minute ----------------------------------------------------------
-  // A minute under the frame shows its moment. The other frames wait for the first
-  // sign of interest, so the page opens with one.
-
-  const ticks = document.querySelector(".ticks");
-  if (ticks) {
-    const loadFrames = () => document.querySelectorAll('.moment img[loading="lazy"]').forEach((img) => (img.loading = "eager"));
-    for (const type of ["pointerenter", "touchstart", "focusin"]) {
-      ticks.addEventListener(type, loadFrames, { once: true, passive: true });
-    }
-    ticks.addEventListener("click", (event) => {
-      const picked = event.target.closest("[data-moment]");
-      if (!picked) return;
-      loadFrames();
-      ticks.querySelectorAll("[data-moment]").forEach((button) => {
-        const on = button === picked;
-        button.setAttribute("aria-pressed", String(on));
-        button.closest(".tick").classList.toggle("is-on", on);
-        document.getElementById(`moment-${button.dataset.moment}`).classList.toggle("is-on", on);
-      });
-      picked.closest(".tick").scrollIntoView({ block: "nearest", inline: "nearest" });
-    });
-  }
-
-  // --- screenshots at full size ----------------------------------------------------
-  // The app windows on the page are scaled down; a click opens the real
-  // screenshot at full size (a <dialog>: Esc, a click or the button closes it).
-
-  const zoomable = document.querySelectorAll(".win img, .step-shot img");
-  if (zoomable.length && typeof HTMLDialogElement === "function") {
-    const dialog = document.createElement("dialog");
-    dialog.className = "lightbox";
-    const picture = document.createElement("img");
-    picture.alt = "";
-    const close = document.createElement("button");
-    close.type = "button";
-    close.className = "lightbox-close";
-    close.textContent = "×";
-    dialog.append(picture, close);
-    document.body.append(dialog);
-    dialog.addEventListener("click", () => dialog.close());
-    for (const img of zoomable) {
-      img.classList.add("zoomable");
-      img.tabIndex = 0;
-      const open = () => {
-        picture.src = img.currentSrc || img.src;
-        picture.alt = img.alt;
-        close.setAttribute("aria-label", document.documentElement.lang === "uk" ? "Закрити" : "Close");
-        dialog.showModal();
-      };
-      img.addEventListener("click", open);
-      img.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          open();
-        }
-      });
-    }
   }
 
   // --- folded patch notes ---------------------------------------------------------
