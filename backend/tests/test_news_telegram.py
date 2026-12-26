@@ -53,6 +53,8 @@ def test_the_caption_is_the_posts_words_and_one_line_of_links():
         ({"example": {"title": "Фарм зараз"}}, "example"),
         ({"scene": "../../etc/passwd"}, "scene"),
         ({"scene": "nowhere"}, "scene"),
+        ({"picture": "../0.61.0.jpg"}, "picture"),
+        ({"picture": "0.70.0.jpg"}, "picture"),
         ({"emoji": "🚀"}, "unknown fields"),
         ({"text": "[тут](https://example.com)"}, "links"),
     ],
@@ -103,6 +105,25 @@ def test_a_release_is_posted_only_with_its_own_post(monkeypatch, capsys):
     code, published = _run(monkeypatch, "telegram-release", "0.59.0")
     assert code == 0 and published == []
     assert "::warning::" in capsys.readouterr().out
+
+
+def test_a_posts_own_picture_is_sent_as_it_is(monkeypatch, tmp_path):
+    ready = news_telegram.POSTS / "0.69.0.jpg"
+    sent = []
+    monkeypatch.setattr(cards, "render", lambda *args: pytest.fail("the template was drawn"))
+    monkeypatch.setattr(build_news, "_telegram", lambda: ("token", "@channel"))
+    monkeypatch.setattr(build_news, "_post", lambda request: sent.append(request.data))
+    monkeypatch.setattr(sys, "argv", ["build_news.py", "telegram-release", "0.69.0", "--send"])
+    assert build_news.main() == 0 and len(sent) == 1
+    assert (
+        b'filename="card.jpg"\r\nContent-Type: image/jpeg\r\n\r\n' + ready.read_bytes() in sent[0]
+    )
+
+    monkeypatch.setattr(
+        sys, "argv", ["build_news.py", "telegram-release", "0.69.0", "--out", str(tmp_path)]
+    )
+    assert build_news.main() == 0 and len(sent) == 1
+    assert (tmp_path / "release-0.69.0.jpg").read_bytes() == ready.read_bytes()
 
 
 def test_a_broken_post_stops_the_release_post(monkeypatch, tmp_path):
