@@ -9,6 +9,14 @@
 
   const TEXT = {
     en: {
+      "0.69.0": [
+        "A new app window. The match review, Home, Matches, Progress, Profile and Settings are redrawn in one style. Long pages are split into tabs, so what you need is there without scrolling.",
+        "The review says what decided the match. One sentence at the top names the main reason of the win or the loss, and the chart marks that minute. Pick any moment and the map shows where you were. What to fix, the build, the comparison and the teams have their own tabs. Saved reviews are recalculated by themselves.",
+        "Home starts with your next game. The first thing you see is what to watch for in the next match. Below are your last hits, gold and deaths in wins and in losses, and each of the last matches shows its main mistake.",
+        "Progress shows what really goes with your losses. Each problem says in how many losses and in how many wins it was there. Any of them can become your goal. A change of a single game is no longer called a rise or a drop.",
+        "Profile. The rating graph shows every ranked game. Type in your MMR and it says how many more wins than losses take you to the next rank. You can try a look on before you buy it with sparks.",
+        "Settings with a live example. The card itself stands at the top over a game picture, at its real size. Change its place, size or contents and see at once how it will look in a match. “Map timers” is now called “Runes, stacks and wards”, and opacity became transparency."
+      ],
       "0.68.1": [
         "Timers for patch 7.42. The Tormentor comes at 15:00, and its card says that the Shard drops only from the second kill. Neutral items have four tiers: 0:00, 15:00, 30:00 and 50:00. Roshan returns a minute sooner after each kill: 8–11 minutes after the first, 5–8 from the fourth on.",
         "Item advice for 7.42. Butterfly now gives 30% evasion, and the reason on its card says so. Caduceus counts as a save item, like the Force Staff it is built from. Item costs are current, and the big new items count in match reviews.",
@@ -632,6 +640,14 @@
       ]
     },
     uk: {
+      "0.69.0": [
+        "Нове вікно застосунку. Розбір матчу, «Головна», «Матчі», «Прогрес», «Профіль» і «Налаштування» намальовано заново в одному стилі. Довгі сторінки поділено на вкладки, тому потрібне видно без прокручування.",
+        "Розбір каже, що вирішило матч. Угорі одне речення про головну причину перемоги чи поразки, а на графіку позначено цю хвилину. Виберіть будь-який момент, і мапа покаже, де ви були. Окремі вкладки: що виправити, збірка, порівняння, склади. Збережені розбори перерахуються самі.",
+        "«Головна» починається з наступної гри. Перше, що ви бачите: на що звернути увагу в наступному матчі. Нижче ваші кріпи, золото й смерті в перемогах і в поразках, а біля кожного з останніх матчів його головна помилка.",
+        "«Прогрес» показує, що справді пов'язане з поразками. Біля кожної проблеми видно, у скількох поразках і в скількох перемогах вона була. Будь-яку можна зробити своєю ціллю. Зміну на одну гру сторінка більше не називає ні зростанням, ні падінням.",
+        "Профіль. Графік рейтингу показує кожну рейтингову гру. Впишіть свій MMR, і побачите, на скільки більше перемог, ніж поразок, треба до наступного рангу. Оформлення можна приміряти, перш ніж купити за іскри.",
+        "Налаштування з живим прикладом. Угорі стоїть сама картка на тлі гри у справжньому розмірі. Змініть місце, розмір чи склад, і одразу побачите, як буде в матчі. «Таймери мапи» тепер називаються «Руни, стаки й варди», а замість непрозорості налаштовується прозорість."
+      ],
       "0.68.1": [
         "Таймери патчу 7.42. Торментор з'являється о 15:00, і картка каже, що Shard випадає лише з другого вбивства. Рівнів нейтральних предметів чотири: 0:00, 15:00, 30:00 і 50:00. Рошан повертається на хвилину раніше після кожного вбивства: через 8–11 хвилин після першого, через 5–8 — від четвертого.",
         "Поради щодо предметів для 7.42. Butterfly тепер дає 30 % ухилення, і причина на картці каже саме це. Caduceus рахується предметом порятунку, як і Force Staff, з якого його збирають. Ціни предметів актуальні, а великі нові предмети враховуються в розборах матчів.",
