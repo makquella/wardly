@@ -30,7 +30,7 @@ def test_a_save_item_on_time():
     assert block["score"] == 100
     assert _ids(findings) == ["save_item_fast"]
     text = render_finding(findings[0], "uk")
-    assert text["text"].startswith("Glimmer Cape уже до 13:00")
+    assert text["text"].startswith("Glimmer Cape уже о 13:00")
 
 
 def test_a_late_save_item_and_its_score():

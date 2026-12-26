@@ -88,13 +88,13 @@ FINDINGS: dict[str, dict[str, dict[str, str]]] = {
     "lane_deaths": {
         "uk": {
             "title": "Смерті на лінії",
-            "text": "У даних запису: {count} {count_deaths} до 10-ї хвилини ({times}).",
-            "drill": "Тримайтеся за своїми кріпами, коли у ворога готові здібності й поруч немає вашого саппорта; коли ворог зникає з мапи, відходьте до вежі.",
+            "text": "{count} {count_deaths} до 10-ї хвилини: {times}.",
+            "drill": "Після першої смерті на лінії грайте ближче до своєї вежі, доки не доженете рівень. Коли ворог зникає з мапи, відходьте одразу.",
         },
         "en": {
             "title": "Lane deaths",
-            "text": "Recorded events: {count} deaths before minute 10 ({times}).",
-            "drill": "Stay behind your creeps while enemy spells are up and your support is away; step back to the tower when an enemy goes missing.",
+            "text": "{count} deaths before minute 10: {times}.",
+            "drill": "After the first lane death play closer to your tower until you catch up in level. When an enemy leaves the map, step back at once.",
         },
     },
     "gpm_high": {
@@ -144,13 +144,13 @@ FINDINGS: dict[str, dict[str, dict[str, str]]] = {
     "farm_stall": {
         "uk": {
             "title": "Провал у фармі",
-            "text": "З {from_} по {to}-ту хвилину всього {last_hits} {last_hits_word}. У цей час герой не фармив і не приносив користі на мапі.",
-            "drill": "Якщо не знаєте, що робити, — фарміть найближчий безпечний табір. Раз на хвилину дивіться на мінімапу: де вільні хвилі?",
+            "text": "З {from_} по {to}-ту хвилину всього {last_hits} {last_hits_word}.",
+            "drill": "Якщо бійки немає, йдіть до найближчої безпечної хвилі або табору. Після кожного табору дивіться на мінімапу, яка лінія вільна.",
         },
         "en": {
             "title": "Farm stall",
-            "text": "Only {last_hits} last hits from minute {from_} to {to}. The hero neither farmed nor made plays in that window.",
-            "drill": "When unsure what to do, farm the nearest safe camp. Check the minimap every minute for free waves.",
+            "text": "Only {last_hits} last hits from minute {from_} to {to}.",
+            "drill": "Without a fight, go to the nearest safe wave or camp. After each camp check the minimap for a free lane.",
         },
     },
     "deaths_low": {
@@ -190,12 +190,12 @@ FINDINGS: dict[str, dict[str, dict[str, str]]] = {
     "death_streak": {
         "uk": {
             "title": "Серія смертей",
-            "text": "{count} {count_deaths} за 5 хвилин ({from_text}–{to_text}). Після смерті легко повторити ту саму помилку.",
+            "text": "{count} {count_deaths} з {from_text} по {to_text}.",
             "drill": "Після смерті подивіться на мінімапу й таймери та оберіть безпечну ціль — не повертайтеся одразу туди, де вас спіймали.",
         },
         "en": {
             "title": "Death streak",
-            "text": "{count} deaths within 5 minutes ({from_text}–{to_text}). It is easy to repeat the same mistake right after dying.",
+            "text": "{count} deaths from {from_text} to {to_text}.",
             "drill": "After dying, look at the minimap and timers and pick a safe target — don't walk straight back to where you were caught.",
         },
     },
@@ -250,12 +250,12 @@ FINDINGS: dict[str, dict[str, dict[str, str]]] = {
     "deaths_enemy_half": {
         "uk": {
             "title": "Смерті на половині суперника",
-            "text": "{count} з {total} смертей після 10-ї хвилини — на половині мапи суперника. Туди заходили, не знаючи, де вороги.{spot_suffix}",
+            "text": "{count} з {total} смертей після 10-ї хвилини — на половині мапи суперника.{spot_suffix}",
             "drill": "Перш ніж фармити за річкою, знайдіть на мапі хоча б трьох героїв суперника. Не видно — фарміть на своїй половині.",
         },
         "en": {
             "title": "Deaths on the enemy half",
-            "text": "{count} of {total} deaths after minute 10 were on the enemy half of the map, walked into without knowing where the enemies were.{spot_suffix}",
+            "text": "{count} of {total} deaths after minute 10 were on the enemy half of the map.{spot_suffix}",
             "drill": "Before farming across the river, find at least three enemy heroes on the map. If you can't, farm on your half.",
         },
     },
@@ -273,23 +273,23 @@ FINDINGS: dict[str, dict[str, dict[str, str]]] = {
     },
     "killed_by_one": {
         "uk": {
-            "title": "Головна загроза: {hero}",
+            "title": "Часто помирали від {hero}",
             "text": "{count} з {deaths} смертей — від {hero}.",
-            "drill": "Стежте, де {hero}, перш ніж виходити вперед, і заздалегідь продумайте захист від нього: предмет, позицію або здібність для втечі.",
+            "drill": "Перед виходом уперед знайдіть {hero} на мапі. Якщо його не видно, фарміть там, де поруч ваша вежа або союзники.",
         },
         "en": {
-            "title": "Main threat: {hero}",
+            "title": "{hero} killed you most",
             "text": "{hero} killed you {count} times out of {deaths}.",
-            "drill": "Know where {hero} is before stepping forward and plan a counter: an item, positioning or an escape spell.",
+            "drill": "Find {hero} on the map before stepping forward. While you cannot see them, farm next to your tower or allies.",
         },
     },
     "kp_high": {
         "uk": {
-            "title": "У кожній бійці",
+            "title": "Майже завжди в бійці",
             "text": "Участь у вбивствах {kp}% — ви були там, де вирішувалася гра.",
         },
         "en": {
-            "title": "In every fight",
+            "title": "Rarely missed a fight",
             "text": "{kp}% kill participation — you were where the game was decided.",
         },
     },
@@ -340,7 +340,7 @@ FINDINGS: dict[str, dict[str, dict[str, str]]] = {
     "core_item_fast": {
         "uk": {
             "title": "Швидкий перший предмет",
-            "text": "{item} до {t_text} — добрий таймінг, щоб починати впливати на гру.",
+            "text": "{item} о {t_text}: добрий час, щоб починати впливати на гру.",
         },
         "en": {
             "title": "Fast first item",
@@ -350,7 +350,7 @@ FINDINGS: dict[str, dict[str, dict[str, str]]] = {
     "core_item_slow": {
         "uk": {
             "title": "Пізній перший предмет",
-            "text": "Перший великий предмет ({item}) лише до {t_text}. На цей час суперники зазвичай уже з 2 предметами.",
+            "text": "Перший великий предмет ({item}) лише о {t_text}. На цей час суперники зазвичай уже з 2 предметами.",
             "drill": "Сплануйте збірку заздалегідь і не витрачайте золото на зайве до першого ключового предмета; фарміть між бійками.",
         },
         "en": {
@@ -362,7 +362,7 @@ FINDINGS: dict[str, dict[str, dict[str, str]]] = {
     "save_item_fast": {
         "uk": {
             "title": "Рятівний предмет вчасно",
-            "text": "{item} уже до {t_text}: з ним ви рятуєте кора в бійці, а не дивитеся, як він помирає.",
+            "text": "{item} уже о {t_text}: з ним ви рятуєте кора в бійці, а не дивитеся, як він помирає.",
         },
         "en": {
             "title": "A save item on time",
@@ -372,7 +372,7 @@ FINDINGS: dict[str, dict[str, dict[str, str]]] = {
     "save_item_slow": {
         "uk": {
             "title": "Пізній рятівний предмет",
-            "text": "Перший рятівний предмет ({item}) лише до {t_text}. Найважливіші бійки середини гри минули без нього.",
+            "text": "Перший рятівний предмет ({item}) лише о {t_text}. Найважливіші бійки середини гри минули без нього.",
             "drill": "Збирайте на Glimmer Cape або Force Staff одразу після чобіт і вардів: до 15-ї хвилини він має бути.",
         },
         "en": {
@@ -594,13 +594,13 @@ FINDINGS.update(
         "build_timing_late": {
             "uk": {
                 "title": "Пізній {item}",
-                "text": "{item} до {t_text}: з таким таймінгом {hero} виграє {winrate}% ігор. Зазвичай цей предмет купують до {typical_t_text}, і тоді перемог {typical_winrate}% (публічні матчі OpenDota).",
-                "drill": "Наступний матч на {hero}: мета — {item} до {typical_t_text}. Не відволікайтеся на зайві предмети до нього й фарміть між бійками.",
+                "text": "{item} куплено о {t_text}, а зазвичай його купують до {typical_t_text}.",
+                "drill": "У наступній грі на {hero} купіть {item} до {typical_t_text}: відкладайте золото на нього й фарміть між бійками.",
             },
             "en": {
                 "title": "Late {item}",
-                "text": "{item} at {t_text}: with that timing {hero} wins {winrate}% of games. It is usually bought by {typical_t_text}, which wins {typical_winrate}% (OpenDota public matches).",
-                "drill": "Next {hero} game: aim for {item} by {typical_t_text}. Skip extras before it and farm between fights.",
+                "text": "{item} was bought at {t_text}; it is usually bought by {typical_t_text}.",
+                "drill": "Next {hero} game: aim for {item} by {typical_t_text}. Save gold for it and farm between fights.",
             },
         },
         "build_timing_good": {
@@ -635,13 +635,13 @@ FINDINGS.update(
         "peer_gpm_behind": {
             "uk": {
                 "title": "Фарм нижчий, ніж у суперника",
-                "text": "{gpm} золота за хвилину проти {peer_gpm} у {role_label} у цьому матчі ({heroes}). Гра підбирає суперників вашого рівня, отже такий фарм вам до снаги.",
-                "drill": "Порівняйте маршрути: поки немає бійки, у кора завжди має бути хвиля або табір. Дивіться, де фармить {heroes}, і не віддавайте йому вільних хвиль.",
+                "text": "{gpm} золота за хвилину проти {peer_gpm} у {role_label} у цьому матчі ({heroes}).",
+                "drill": "Поки немає бійки, бийте кріпів: хвилю на лінії або найближчий табір у лісі. Подивіться в повторі, куди {heroes} ходить між бійками.",
             },
             "en": {
                 "title": "Farming less than your opponent",
-                "text": "{gpm} gold per minute vs {peer_gpm} for the {role_label} of this match ({heroes}). Matchmaking pairs you with players of your level, so that farm is within reach.",
-                "drill": "Compare routes: without a fight a core always has a wave or a camp. Watch where {heroes} farms and don't leave free waves to them.",
+                "text": "{gpm} gold per minute vs {peer_gpm} for the {role_label} of this match ({heroes}).",
+                "drill": "While there is no fight, hit creeps: a lane wave or the nearest camp. Watch the replay for where {heroes} goes between fights.",
             },
         },
         "peer_gpm_ahead": {
@@ -658,12 +658,12 @@ FINDINGS.update(
             "uk": {
                 "title": "Програли лінію за добиваннями",
                 "text": "{lh10} добивань до 10:00 проти {peer_lh10} у {role_label} у цьому матчі ({heroes}).",
-                "drill": "На лінії стежте за HP кріпів і бийте, коли вистачить одного удару; тримайте суперника під тиском, коли він добиває.",
+                "drill": "Тримайте хвилю ближче до своєї вежі: бийте кріпа лише на добивання, тоді хвиля не йде вперед. Якщо біля неї небезпечно, забирайте найближчий лісовий табір.",
             },
             "en": {
                 "title": "Lost the last-hit race",
                 "text": "{lh10} last hits by 10:00 vs {peer_lh10} for the {role_label} of this match ({heroes}).",
-                "drill": "Watch creep HP and hit when one attack is enough; pressure your opponent when they go for last hits.",
+                "drill": "Keep the wave near your tower: attack creeps only for the last hit, then it does not push out. If it is dangerous there, take the nearest jungle camp.",
             },
         },
         "peer_deaths_more": {
@@ -681,11 +681,18 @@ FINDINGS.update(
     }
 )
 
+# In the sentences «проти 600 у керрі»; ROLE_NAMES is the same role on its own.
 PEER_ROLES = {
     "carry": {"uk": "керрі", "en": "carry"},
     "mid": {"uk": "мідера", "en": "mid"},
     "offlane": {"uk": "хардлайнера", "en": "offlaner"},
     "support": {"uk": "саппорта", "en": "support"},
+}
+ROLE_NAMES = {
+    **PEER_ROLES,
+    "mid": {"uk": "мідер", "en": "mid"},
+    "offlane": {"uk": "хардлайнер", "en": "offlaner"},
+    "support": {"uk": "саппорт", "en": "support"},
 }
 
 RANK_MEDALS = {
@@ -732,7 +739,7 @@ SELF_COMPARE = {
         "deaths": "Смертей за матч: {best} у найкращих проти {worst} у найгірших.",
         "lane_deaths": "Смертей на лінії: {best} у найкращих матчах проти {worst} у найгірших.",
         "kill_participation": "Участь у вбивствах: {best} у найкращих матчах проти {worst} у найгірших.",
-        "first_item_t": "Перший великий предмет: {item_best} до {best} у найкращих матчах, {item_worst} до {worst} у найгірших.",
+        "first_item_t": "Перший великий предмет: {item_best} о {best} у найкращих матчах, {item_worst} о {worst} у найгірших.",
     },
     "en": {
         "lh_10": "By 10:00 you have {best} last hits in your best games and {worst} in your worst.",
@@ -740,22 +747,18 @@ SELF_COMPARE = {
         "deaths": "Deaths per game: {best} in your best games against {worst} in your worst.",
         "lane_deaths": "Lane deaths: {best} in your best games against {worst} in your worst.",
         "kill_participation": "Kill participation: {best} in your best games against {worst} in your worst.",
-        "first_item_t": "First big item: {item_best} by {best} in your best games, {item_worst} by {worst} in your worst.",
+        "first_item_t": "First big item: {item_best} at {best} in your best games, {item_worst} at {worst} in your worst.",
     },
 }
 
 # The player's own build on a hero (hero_build.py): one line per clear gap.
 HERO_BUILD = {
     "uk": {
-        "timing": "{item} у перемогах у вас до {win}, у поразках — до {loss}.",
-        "with_better": "З {item} ви виграєте {winrate}% ({games_text}), без нього — {without}% ({without_text}).",
-        "without_better": "З {item} у вас {winrate}% перемог ({games_text}), без нього — {without}% ({without_text}): перевірте, коли він потрібен.",
+        "timing": "{item} у перемогах у вас о {win}, у поразках о {loss}.",
         "first": "Перший великий предмет у перемогах — частіше {win}, у поразках — {loss}.",
     },
     "en": {
-        "timing": "{item} comes by {win} in your wins and by {loss} in your losses.",
-        "with_better": "With {item} you win {winrate}% ({games_text}), without it {without}% ({without_text}).",
-        "without_better": "With {item} you win {winrate}% ({games_text}), without it {without}% ({without_text}): check when you need it.",
+        "timing": "{item} comes at {win} in your wins and at {loss} in your losses.",
         "first": "Your first big item in wins is most often {win}, in losses {loss}.",
     },
 }
@@ -972,6 +975,38 @@ def render_finding(finding: dict[str, Any], lang: str) -> dict[str, Any]:
     return rendered
 
 
+# A stretch of the game says where the match was lost: it leads the review.
+STRETCH_FINDINGS = ("farm_stall", "death_streak")
+
+
+def lead_finding(analysis: dict[str, Any]) -> dict[str, Any] | None:
+    """The one problem to name first: the review's verdict, Home and the match list."""
+    improvements = {f.get("id"): f for f in analysis.get("improvements") or []}
+    focus = [name for name in analysis.get("focus") or list(improvements) if name in improvements]
+    lead = next((name for name in focus if name in STRETCH_FINDINGS), focus[0] if focus else None)
+    return improvements[lead] if lead else None
+
+
+def finding_line(finding: dict[str, Any], lang: str) -> dict[str, Any]:
+    """A finding in one table row: its title, the sentence for the tooltip and the
+    stretch of the match it covers (seconds; None when it is about all of it)."""
+    shown = render_finding(finding, lang)
+    params = finding.get("params") or {}
+    # A farm stall counts minutes, a death streak seconds.
+    unit = {"farm_stall": 60, "death_streak": 1}.get(finding["id"])
+    start, end = params.get("from"), params.get("to")
+    stretch = None
+    if unit is not None and start is not None and end is not None:
+        stretch = (start * unit, end * unit)
+    return {
+        "id": finding["id"],
+        "title": shown.get("title"),
+        "text": shown.get("text"),
+        "from": stretch[0] if stretch else None,
+        "to": stretch[1] if stretch else None,
+    }
+
+
 def render_analysis(analysis: dict[str, Any], lang: str) -> dict[str, Any]:
     """Copy of a stored analysis with titles/texts in `lang` (uk or en)."""
     lang = "uk" if lang == "uk" else "en"
@@ -979,12 +1014,14 @@ def render_analysis(analysis: dict[str, Any], lang: str) -> dict[str, Any]:
     rendered["lang"] = lang
     rendered["strengths"] = [render_finding(f, lang) for f in analysis.get("strengths") or []]
     rendered["improvements"] = [render_finding(f, lang) for f in analysis.get("improvements") or []]
+    lead = lead_finding(analysis)
+    rendered["lead"] = lead["id"] if lead else None
     rendered["role_label"] = ROLES.get(analysis.get("role", ""), {}).get(lang)
     peers = analysis.get("peers")
     if peers:
         rendered["peers"] = {
             **peers,
-            "role_label": PEER_ROLES.get(peers.get("role", ""), {}).get(lang),
+            "role_label": ROLE_NAMES.get(peers.get("role", ""), {}).get(lang),
             "lobby_rank_label": rank_label(peers.get("lobby_rank_tier"), lang),
         }
     spots = (analysis.get("map") or {}).get("spots")

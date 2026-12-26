@@ -109,7 +109,7 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  color: var(--text-3);
+  color: var(--text-2);
   font-size: var(--fs-12);
   font-variant-numeric: tabular-nums;
 }
@@ -203,13 +203,11 @@ h1 {
   gap: var(--sp-3);
 }
 
-/* A card is a raised surface: a light top edge and a soft drop instead of a
-   heavy outline; its title sits on the card without a rule under it. */
+/* A card is one flat surface: no outline, no drop; its title sits on it
+   without a rule under it. */
 .card {
-  border: 1px solid var(--border);
   border-radius: var(--r-lg);
   background: var(--surface-1);
-  box-shadow: var(--edge), var(--shadow);
 }
 
 .card-head {
@@ -495,7 +493,8 @@ label.setting {
 }
 
 /* Match recordings: the switch beside the text, the week's matches under the row. */
-.records-row .setting-text {
+.records-row .setting-text,
+.auto-backup-row .setting-text {
   flex: 1 1 0;
   min-width: 0;
 }
@@ -561,57 +560,6 @@ label.setting {
   color: var(--text-3);
   font-size: var(--fs-12);
   font-variant-numeric: tabular-nums;
-}
-
-/* «Ще налаштування» at the end of Settings: rarely needed rows, folded. */
-.settings-more {
-  margin-top: var(--sp-3);
-}
-
-/* A folded row like «For developers»: chevron, title, what is inside. */
-.settings-more > summary {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-3) var(--sp-4);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  color: var(--text-2);
-  font-size: var(--fs-14);
-  font-weight: var(--fw-medium);
-  list-style: none;
-  cursor: pointer;
-  user-select: none;
-  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
-}
-
-.settings-more > summary::-webkit-details-marker {
-  display: none;
-}
-
-.settings-more > summary:hover {
-  background: var(--surface-1);
-  color: var(--text);
-}
-
-.settings-more .chevron {
-  color: var(--text-3);
-  transition: transform var(--dur) var(--ease);
-}
-
-.settings-more[open] .chevron {
-  transform: rotate(90deg);
-}
-
-.settings-more > summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: var(--r-sm);
-}
-
-.settings-more[open] > summary {
-  margin-bottom: var(--sp-3);
 }
 
 .report-preview > summary {
@@ -714,14 +662,14 @@ label.setting {
 
 .btn-primary {
   border-color: transparent;
-  background: var(--accent-fill);
-  color: var(--accent-text);
+  background: var(--action);
+  color: var(--action-ink);
   font-weight: var(--fw-semibold);
 }
 
 .btn-primary:hover:not(:disabled) {
   border-color: transparent;
-  background: var(--accent-hover);
+  background: var(--action-hover);
 }
 
 .btn-sm {
@@ -790,12 +738,12 @@ label.setting {
 }
 
 .switch:checked {
-  border-color: var(--accent-fill);
-  background: var(--accent-fill);
+  border-color: var(--cream);
+  background: var(--cream);
 }
 
 .switch:checked::after {
-  background: var(--accent-text);
+  background: var(--surface-1);
   transform: translateX(12px);
 }
 
@@ -1188,7 +1136,7 @@ label.setting:has(.switch:disabled) {
 /* A zone (or the two-column part) after another one starts a new area: the
    room of .zone + .zone, which the rule above (an id wins) cut to 12 px —
    «Цілі» sat right under the tiles of «Підсумки». */
-:is(.view, #matches-root, #match-root, #progress-root, #profile-root) > :is(.zone, .layout-2) + :is(.zone, .layout-2) {
+:is(.view, #matches-root, #match-root, #progress-root) > :is(.zone, .layout-2) + :is(.zone, .layout-2) {
   margin-top: var(--sp-8);
 }
 
@@ -1361,9 +1309,6 @@ span.setup-mark {
   font-size: var(--fs-12);
 }
 
-
-
-
 .tilt-line {
   display: flex;
   align-items: flex-start;
@@ -1386,24 +1331,6 @@ span.setup-mark {
   border-radius: 50%;
   background: var(--warn);
 }
-
-.goals-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  margin: 0 0 var(--sp-3);
-}
-
-.goal-chip[data-met="true"] {
-  border-color: var(--ok);
-  color: var(--text);
-}
-
-.goal-chip .goal-count {
-  color: var(--text);
-}
-
-
 
 /* Link account */
 .link-head {
@@ -1550,21 +1477,6 @@ span.setup-mark {
   margin-left: auto;
 }
 
-/* Player bar */
-.player-bar {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  padding: var(--sp-3) var(--sp-4);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface-1);
-}
-
-.player-bar-wrap > * + * {
-  margin-top: var(--sp-2);
-}
-
 /* Saved profiles: two people on one computer (matches.js profilesRow). */
 .profiles {
   padding: var(--sp-2) var(--sp-3);
@@ -1654,30 +1566,12 @@ span.setup-mark {
   font-weight: var(--fw-semibold);
 }
 
-.player-info {
-  flex: 1;
-  min-width: 0;
-}
-
 .player-name {
   overflow: hidden;
   font-size: var(--fs-14);
   font-weight: var(--fw-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.player-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  color: var(--text-3);
-  font-size: var(--fs-12);
-}
-
-.player-actions {
-  display: flex;
-  gap: var(--sp-1);
 }
 
 /* Tables */
@@ -1774,17 +1668,6 @@ span.setup-mark {
   border-radius: var(--r-sm);
   background: var(--surface-2);
   opacity: 0.5;
-}
-
-/* A rare long date may take two lines: the items fit at the window's
-   default 1280 px without a sideways scroll. */
-.table td.when-col {
-  white-space: normal;
-}
-
-/* The pill's colour says win or loss; in the table its dot is room for the items. */
-.table .result[data-tone] .dot {
-  display: none;
 }
 
 /* The default 1280 px window: a size smaller, so the row fits. */
@@ -1965,72 +1848,11 @@ span.setup-mark {
   display: inline;
 }
 
-/* «Fix · The match · Scores · Map · Teams»: the zones of a long page. */
-.section-nav {
-  display: flex;
-  flex: 1 1 auto;
-  flex-wrap: nowrap;
-  justify-content: safe center;
-  gap: 2px;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.section-nav::-webkit-scrollbar {
-  display: none;
-}
-
-.page-toolbar .section-nav {
-  justify-content: flex-start;
-}
-
-/* Links scrolled sideways fade out at the cut edge, so more are to be found. */
-.section-nav.fade-start {
-  mask-image: linear-gradient(to right, transparent, #000 24px);
-}
-
-.section-nav.fade-end {
-  mask-image: linear-gradient(to left, transparent, #000 24px);
-}
-
-.section-nav.fade-start.fade-end {
-  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
-}
-
 /* A narrower window: the stuck bar keeps the hero's portrait, not the name. */
 @media (max-width: 1239px) {
   .review-toolbar.is-stuck .toolbar-hero {
     display: none;
   }
-}
-
-.section-link {
-  padding: 5px 10px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--text-2);
-  font: inherit;
-  font-size: var(--fs-13);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-
-.section-link:hover {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.section-link.is-current {
-  background: var(--surface-3);
-  color: var(--text);
-}
-
-.section-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
 }
 
 /* A zone scrolled to stops under the sticky bar, not behind it. */
@@ -2126,12 +1948,6 @@ span.setup-mark {
   margin-bottom: 0;
 }
 
-.review-head-body {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-4);
-}
-
 .review-title {
   flex: 1;
   min-width: 0;
@@ -2139,12 +1955,6 @@ span.setup-mark {
 
 .review-title > * + * {
   margin-top: var(--sp-1);
-}
-
-.review-hero {
-  font-size: var(--fs-20);
-  font-weight: var(--fw-semibold);
-  letter-spacing: -0.01em;
 }
 
 .review-meta {
@@ -2208,18 +2018,6 @@ span.setup-mark {
   display: grid;
   justify-items: center;
   gap: var(--sp-1);
-}
-
-.score-value {
-  font-size: 48px;
-  font-weight: var(--fw-semibold);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.score-of {
-  color: var(--text-3);
-  font-size: var(--fs-12);
 }
 
 .review-stats {
@@ -2303,23 +2101,6 @@ span.setup-mark {
   isolation: isolate;
 }
 
-.art-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--result, var(--cream)) 14%, transparent), transparent 60%);
-  pointer-events: none;
-}
-
-.art-card[data-result="win"] {
-  --result: var(--ok);
-}
-
-.art-card[data-result="loss"] {
-  --result: var(--error);
-}
-
 .art-card > .dota-hero-art {
   position: absolute;
   top: 0;
@@ -2346,23 +2127,8 @@ span.setup-mark {
   object-position: 70% 15%;
 }
 
-.review-head .review-head-body {
-  align-items: center;
-  gap: var(--sp-5);
-  min-height: 150px;
-  padding: var(--sp-5) var(--sp-6);
-}
-
 .review-head .review-title {
   max-width: 62%;
-}
-
-.review-head .review-hero {
-  font-family: var(--display);
-  font-size: var(--fs-28);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
 }
 
 .print-only-flex {
@@ -2559,10 +2325,6 @@ span.setup-mark {
 .moment-icon {
   display: inline-flex;
   color: var(--text-3);
-}
-
-.moment-death .moment-icon {
-  color: var(--error);
 }
 
 .advice-log .moment {
@@ -2801,19 +2563,6 @@ span.setup-mark {
   stroke-linecap: round;
 }
 
-.chart-reference {
-  fill: none;
-  stroke: var(--text-3);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  opacity: 0.8;
-}
-
-.chart-dot {
-  stroke: var(--surface-1);
-  stroke-width: 2;
-}
-
 .chart-end {
   fill: var(--text);
   font: var(--fw-medium) 12px var(--font);
@@ -2829,12 +2578,6 @@ span.setup-mark {
   height: 8px;
   border-radius: 2px;
   background: var(--text-3);
-}
-
-.chart-marker {
-  fill: var(--error);
-  stroke: var(--surface-1);
-  stroke-width: 1;
 }
 
 .chart-cross {
@@ -2895,21 +2638,6 @@ span.setup-mark {
   height: 2px;
   border-radius: 1px;
   background: var(--key, var(--viz-1));
-}
-
-.chart-key-reference {
-  width: 14px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--text-3);
-}
-
-.chart-key-marker {
-  width: 0;
-  height: 0;
-  border-right: 4px solid transparent;
-  border-bottom: 6px solid var(--error);
-  border-left: 4px solid transparent;
 }
 
 .chart-key-dot {
@@ -2997,10 +2725,6 @@ span.setup-mark {
 @media (max-width: 600px) {
   .hide-narrow {
     display: none;
-  }
-
-  .score-value {
-    font-size: 40px;
   }
 }
 
@@ -3860,7 +3584,6 @@ span.setup-mark {
   .service,
   .tabs,
   .no-print,
-  .art-card::before,
   button,
   input,
   select,
@@ -4069,14 +3792,6 @@ kbd {
   line-height: 1.5;
 }
 
-/* Goals zone on Progress: the focus next to the streak goals --------------- */
-.goals-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: var(--sp-5);
-  align-items: start;
-}
-
 .streaks {
   display: grid;
   gap: var(--sp-3);
@@ -4124,17 +3839,6 @@ kbd {
 
 .table-wrapping .with-pic > span:last-child {
   white-space: normal;
-}
-
-.goal-make {
-  justify-self: start;
-  max-width: 100%;
-}
-
-@media (max-width: 720px) {
-  .goals-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* Focus goal: the one problem the player works on --------------------------- */
@@ -4204,31 +3908,8 @@ kbd {
 }
 
 /* This match against the player's own average on the hero. */
-.review-baseline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-1) var(--sp-2);
-  margin: 0;
-  font-size: var(--fs-12);
-}
-
 /* The intro on its own line, the chips in one row under it (they used to
    break mid-row after the intro). */
-.review-baseline > .muted:first-child {
-  flex-basis: 100%;
-}
-
-.baseline-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 1px 6px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-sm);
-  color: var(--text-2);
-}
-
 /* Ask the coach ------------------------------------------------------------- */
 .ask-form {
   display: flex;
@@ -4545,16 +4226,6 @@ kbd {
   margin-bottom: var(--sp-3);
 }
 
-.death-row {
-  align-items: flex-start;
-}
-
-.death-body {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
 .death-last {
   display: flex;
   flex-wrap: wrap;
@@ -4618,10 +4289,6 @@ kbd {
   color: var(--text);
 }
 
-.death-warning {
-  overflow-wrap: anywhere;
-}
-
 /* Progress: the key item's timing game by game, under the hero's build table. */
 .item-trend {
   margin-top: var(--sp-4);
@@ -4639,152 +4306,6 @@ kbd {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.summary-card {
-  margin-bottom: var(--sp-4);
-}
-.summary-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: var(--sp-4);
-}
-.summary-last {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
-  width: 100%;
-  padding: var(--sp-3);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--border-strong);
-  border-radius: var(--r-md);
-  background: var(--surface-2);
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
-}
-.summary-last[data-result="win"] {
-  border-left-color: var(--ok);
-}
-.summary-last[data-result="loss"] {
-  border-left-color: var(--error);
-}
-.summary-last:hover {
-  background: var(--surface-hover);
-}
-.summary-last:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.summary-last-head {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-}
-.summary-last-text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.summary-label {
-  margin: 0;
-  color: var(--text-3);
-  font-size: var(--fs-12);
-}
-/* The result tag goes under a long name in a narrow column instead of over
-   the score ring. */
-.summary-hero {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px var(--sp-2);
-  min-width: 0;
-  font-size: var(--fs-16);
-  font-weight: var(--fw-semibold);
-}
-.result-tag {
-  padding: 1px var(--sp-2);
-  border-radius: var(--r-sm);
-  background: var(--surface-1);
-  color: var(--text-2);
-  font-size: var(--fs-12);
-  font-weight: var(--fw-medium);
-}
-.result-tag.result-win {
-  color: var(--ok);
-}
-.result-tag.result-loss {
-  color: var(--error);
-}
-.summary-tip {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-top: var(--sp-3);
-  border-top: 1px solid var(--border);
-}
-.summary-tip-label {
-  color: var(--text-3);
-  font-size: var(--fs-12);
-}
-.summary-tip-title {
-  font-size: var(--fs-14);
-  font-weight: var(--fw-medium);
-}
-.summary-open {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  color: var(--accent);
-  font-size: var(--fs-13);
-  font-weight: var(--fw-medium);
-}
-.summary-side {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-  min-width: 0;
-}
-.summary-block {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-2);
-}
-.summary-value {
-  margin: 0;
-  font-size: var(--fs-14);
-  font-weight: var(--fw-medium);
-}
-.summary-block .goals-line,
-.summary-block .tilt-line {
-  margin: 0;
-}
-.summary-block .goals-line {
-  flex-direction: column;
-  flex-wrap: nowrap;
-  gap: var(--sp-1);
-}
-.summary-block .goal-chip {
-  justify-content: flex-start;
-  width: 100%;
-  border-radius: var(--r-md);
-}
-.summary-block .goal-chip > span:not(.goal-count) {
-  flex: 1;
-  min-width: 0;
-}
-.summary-block .goal-count {
-  flex: none;
-  white-space: nowrap;
-}
-@media (max-width: 720px) {
-  .summary-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* Home: «Підсумок вечора», the latest sitting (shown once Dota is closed). */
 .session-card {
   margin-bottom: var(--sp-3);
@@ -4864,20 +4385,9 @@ kbd {
   gap: var(--sp-1);
 }
 
-.week-plan-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  margin-bottom: var(--sp-1);
-}
-
 .goal-mark[data-met="none"] {
   border: 1px dashed var(--border-strong);
   background: transparent;
-}
-
-.week-plan .goal-mark {
-  cursor: default;
 }
 
 /* Wide window: the brand, the tabs and the service status become a side
@@ -5006,20 +4516,7 @@ kbd {
   }
 
   .tabs button[aria-selected="true"] {
-    background: var(--surface-2);
-    box-shadow: var(--edge);
-  }
-
-  /* The active section: a short red bar at the left edge of the sidebar. */
-  .tabs button[aria-selected="true"]::before {
-    content: "";
-    position: absolute;
-    top: 10px;
-    bottom: 10px;
-    left: calc(-1 * var(--sp-3));
-    width: 3px;
-    border-radius: 0 3px 3px 0;
-    background: var(--accent);
+    background: var(--surface-3);
   }
 
   .view {
@@ -5050,39 +4547,9 @@ kbd {
   min-width: 0;
 }
 
-.col > .summary-card {
-  margin: 0;
-}
-
-/* Home while Dota runs: the current match first (after the first-run
-   checklist), the last match's summary under it. */
-#setup-card {
-  order: -2;
-}
-
-#now-zone {
-  order: -1;
-}
-
-/* Under «Now» the summary is the past: the room between zones, not cards. */
-.col-main:has(> #now-zone:not(.hidden)) > .summary-card {
-  margin-top: var(--sp-5);
-}
-
 /* A zone heading after a lone card (Home: «Now» under the summary) needs the
    room a zone gets after another zone, not the gap between two cards. */
 .col > .card:not(.hidden) + .zone {
-  margin-top: var(--sp-5);
-}
-
-/* «Now» follows the summary in the markup but is drawn first: no room above
-   it, so its heading lines up with «Last matches» — unless the checklist is
-   drawn above it. */
-.col-main > #now-zone {
-  margin-top: 0;
-}
-
-.col-main:has(> #setup-card:not(.hidden)) > #now-zone {
   margin-top: var(--sp-5);
 }
 
@@ -5130,105 +4597,6 @@ kbd {
     grid-template-columns: 1fr 1fr;
     gap: var(--sp-6);
   }
-
-  /* Settings: two fixed columns (the game on the left, the app on the right);
-     developer tools stay full width below. */
-  .settings-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
-
-/* Match table: a result stripe on each row, the score as a ring and letter. */
-/* A stripe shorter than the row, so the stripes of two rows never join. */
-tr.row-link > td:first-child {
-  --stripe: var(--idle);
-  background-image: linear-gradient(var(--stripe), var(--stripe));
-  background-position: left center;
-  background-repeat: no-repeat;
-  background-size: 3px calc(100% - 8px);
-}
-
-tr.row-link[data-result="win"] > td:first-child {
-  --stripe: var(--ok);
-}
-
-tr.row-link[data-result="loss"] > td:first-child {
-  --stripe: var(--error);
-}
-
-.score-cell {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-}
-
-.score-cell .score-ring {
-  width: 30px;
-  height: 30px;
-}
-
-.score-cell .score-ring-value {
-  font-size: 11px;
-}
-
-/* «Останні матчі» on Home. */
-.recent-list {
-  display: grid;
-  gap: var(--sp-1);
-  margin: 0;
-  padding: var(--sp-2);
-  list-style: none;
-}
-
-.recent-item {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  width: 100%;
-  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-2);
-  border: 0;
-  border-left: 3px solid var(--idle);
-  border-radius: var(--r-md);
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease);
-}
-
-.recent-item[data-result="win"] {
-  border-left-color: var(--ok);
-}
-
-.recent-item[data-result="loss"] {
-  border-left-color: var(--error);
-}
-
-.recent-item:hover {
-  background: var(--surface-2);
-}
-
-.recent-item:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-.recent-text {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-}
-
-.recent-hero {
-  overflow: hidden;
-  font-weight: var(--fw-semibold);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.recent-facts {
-  font-size: var(--fs-12);
 }
 
 /* Score ring: the review's 0–100 as an arc in the grade's tone. */
@@ -5369,10 +4737,6 @@ tr.row-link[data-result="loss"] > td:first-child {
   font-size: var(--fs-13);
 }
 
-.zone-head .zone-extra {
-  margin-left: auto;
-}
-
 .zone > :empty {
   display: none;
 }
@@ -5382,13 +4746,6 @@ tr.row-link[data-result="loss"] > td:first-child {
   display: none;
 }
 
-.settings-grid {
-  display: grid;
-  gap: var(--sp-8) var(--sp-6);
-  align-items: start;
-}
-
-.settings-grid > .col,
 .col:has(> .zone) {
   gap: 0;
 }
@@ -5396,8 +4753,7 @@ tr.row-link[data-result="loss"] > td:first-child {
 /* A page's zones and column pairs: the same room between them (ids: the
    page roots' own "* + *" spacing is an id rule too). */
 #match-root > .layout-2 + .zone,
-#progress-root > .zone + .layout-2,
-#view-settings > .settings-grid + * {
+#progress-root > .zone + .layout-2 {
   margin-top: var(--sp-8);
 }
 
@@ -5419,29 +4775,9 @@ tr.row-link[data-result="loss"] > td:first-child {
   }
 }
 
-/* «Ваш тиждень»: the score of every match under the tiles. */
-.week-chart-title {
-  margin: var(--sp-5) 0 var(--sp-1);
-}
-
-.week-chart {
-  min-height: 132px;
-}
-
 /* The App card sits alone under the «Застосунок» zone heading: no second title. */
 #app-card > .card-head {
   display: none;
-}
-
-/* A zone heading with a button: the hint goes under the title, the button
-   stays on the title's line. */
-.zone-head:has(> .zone-extra) .zone-hint {
-  flex-basis: 100%;
-  order: 3;
-}
-
-.zone-head .zone-extra {
-  flex: none;
 }
 
 /* The page's buttons stay on one line next to the title (Chrome measures a
@@ -5471,768 +4807,31 @@ tr.row-link[data-result="loss"] > td:first-child {
 }
 
 @media print {
-  .tilt-line,
-  .goals-line {
+  .tilt-line {
     display: none;
   }
-}
-
-/* --- Profile tab (player_profile.py) ---------------------------------------
-   The profile card is the one place with a little show: a banner, the avatar
-   ring and tier medals. Cosmetics from the shop (0.34) restyle these parts. */
-#profile-root {
-  display: grid;
-  gap: var(--sp-5);
-}
-
-/* A grid adds its gap to the title's margin: the same room as on the other tabs. */
-#profile-root > .page-head {
-  margin-bottom: calc(var(--sp-6) - var(--sp-5));
-}
-
-.pf-header {
-  position: relative;
-  overflow: hidden;
-  padding: 0;
-}
-
-.pf-banner {
-  height: 84px;
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--accent) 28%, transparent), transparent 60%),
-    repeating-linear-gradient(-45deg, var(--surface-2) 0 10px, var(--surface-1) 10px 20px);
-  border-bottom: 1px solid var(--border);
-}
-
-.pf-identity {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--sp-4);
-  padding: 0 var(--sp-5) var(--sp-4);
-  margin-top: -36px;
-  flex-wrap: wrap;
-}
-
-/* The avatar sits in a ring (::before) that the frame cosmetics restyle. */
-.pf-avatar-wrap {
-  --frame: var(--accent);
-  position: relative;
-  width: 96px;
-  height: 96px;
-  flex: none;
-  display: grid;
-  place-items: center;
-}
-
-.pf-avatar-wrap::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--frame);
-}
-
-.pf-avatar {
-  position: relative;
-  width: 86px;
-  height: 86px;
-  border-radius: 50%;
-  background: var(--surface-2);
-  box-shadow: 0 0 0 3px var(--surface-1);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-
-.pf-avatar img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.pf-initials {
-  font-size: var(--fs-20);
-  font-weight: var(--fw-semibold);
-  color: var(--text-2);
-}
-
-.pf-initials .icon {
-  width: 28px;
-  height: 28px;
-}
-
-.pf-name-block {
-  display: grid;
-  gap: var(--sp-1);
-  padding-top: 44px; /* under the banner, beside the avatar that overlaps it */
-  min-width: 200px;
-  flex: 1 1 260px;
-}
-
-.pf-name {
-  font-family: var(--display);
-  font-size: var(--fs-28);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-
-.pf-meta {
-  display: flex;
-  gap: var(--sp-2);
-  flex-wrap: wrap;
-  font-size: var(--fs-13);
-}
-
-.pf-level,
-.pf-rank {
-  padding: 2px var(--sp-2);
-  border-radius: var(--r-sm);
-  border: 1px solid var(--border-strong);
-  color: var(--text-2);
-}
-
-.pf-level {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--text);
-}
-
-.pf-xp {
-  display: grid;
-  gap: var(--sp-1);
-  max-width: 360px;
-  font-size: var(--fs-12);
-}
-
-.pf-xp-bar {
-  display: block;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--border-strong);
-  overflow: hidden;
-}
-
-.pf-xp-bar > span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--accent);
-}
-
-.pf-sparks {
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: center;
-  column-gap: var(--sp-2);
-  padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-lg);
-  background: var(--surface-2);
-}
-
-/* Sparks are the currency: the eye's cream, not the red of the brand bar. */
-.pf-sparks [data-icon],
-.pf-sparks svg {
-  grid-row: span 2;
-  color: var(--cream);
-}
-
-.pf-sparks-value {
-  font-family: var(--display);
-  font-size: var(--fs-20);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.pf-sparks-label {
-  color: var(--text-3);
-  font-size: var(--fs-12);
-}
-
-.pf-rating-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--sp-3);
-  flex-wrap: wrap;
-}
-
-.pf-rating-now {
-  display: grid;
-}
-
-.pf-rating-value {
-  font-family: var(--display);
-  font-size: var(--fs-36);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-.pf-rating-side {
-  display: grid;
-  justify-items: end;
-  gap: 2px;
-  font-size: var(--fs-13);
-  font-variant-numeric: tabular-nums;
-}
-
-.pf-rating-change {
-  font-size: var(--fs-16);
-  font-weight: var(--fw-semibold);
-}
-
-.pf-rating-change.up {
-  color: var(--ok);
-}
-
-.pf-rating-change.down {
-  color: var(--error);
-}
-
-.pf-rating-chart {
-  margin: var(--sp-3) 0;
-}
-
-/* The rating is data, not the brand: the charts' blue (red would read as a loss). */
-.rating-line {
-  stroke: var(--viz-1);
-}
-
-.rating-area {
-  fill: var(--viz-1);
-  fill-opacity: 0.08;
-}
-
-.rating-dot-win {
-  fill: var(--ok);
-}
-
-.rating-dot-loss {
-  fill: var(--error);
-}
-
-.rating-dot-anchor {
-  fill: var(--surface-1);
-  stroke: var(--viz-1);
-  stroke-width: 2;
-}
-
-.pf-mmr-form {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  flex-wrap: wrap;
-  margin-top: var(--sp-3);
-}
-
-.pf-mmr-form .input {
-  width: 140px;
-}
-
-.pf-mmr-label {
-  font-size: var(--fs-13);
-  color: var(--text-2);
-}
-
-.pf-mmr-error {
-  flex-basis: 100%;
-  font-size: var(--fs-12);
-}
-
-.pf-mmr-error:empty {
-  display: none;
-}
-
-.pf-next {
-  margin-top: var(--sp-5);
-}
-
-.pf-next-label {
-  margin: 0 0 var(--sp-2);
-  color: var(--text-3);
-  font-size: var(--fs-12);
-  font-weight: var(--fw-medium);
-}
-
-.pf-badges.pf-badges-one {
-  grid-template-columns: 1fr;
-}
-
-.pf-badges {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: var(--sp-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pf-badge {
-  display: flex;
-  gap: var(--sp-3);
-  padding: var(--sp-3);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface-1);
-}
-
-.pf-badge-medal {
-  --medal: var(--border-strong);
-  width: 44px;
-  height: 44px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 2px solid var(--medal);
-  color: var(--medal);
-  font-weight: var(--fw-semibold);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Tier colours: bronze, silver, gold, platinum, diamond, legend. */
-.pf-badge.tier-1 .pf-badge-medal { --medal: #c08457; }
-.pf-badge.tier-2 .pf-badge-medal { --medal: #b8bcc6; }
-.pf-badge.tier-3 .pf-badge-medal { --medal: #e3b341; }
-.pf-badge.tier-4 .pf-badge-medal { --medal: #6fc7c2; }
-.pf-badge.tier-5 .pf-badge-medal { --medal: #7aa7ff; }
-.pf-badge.tier-6 .pf-badge-medal { --medal: #b48cff; }
-
-.pf-badge.tier-0 {
-  opacity: 0.75;
-}
-
-.pf-badge.tier-0 .pf-badge-medal {
-  border-style: dashed;
-  color: var(--text-3);
-}
-
-.pf-badge-body {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-  flex: 1;
-}
-
-.pf-badge-title {
-  font-weight: var(--fw-semibold);
-}
-
-.pf-badge-tier,
-.pf-badge-text {
-  font-size: var(--fs-13);
-}
-
-.pf-badge-progress {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  column-gap: var(--sp-2);
-  row-gap: 2px;
-  margin-top: var(--sp-1);
-  font-size: var(--fs-12);
-  font-variant-numeric: tabular-nums;
-}
-
-.pf-badge-progress .pf-xp-bar {
-  grid-column: 1 / -1;
-}
-
-/* A tier under way in cream (a red bar would read as failing), its spark
-   reward too. */
-.pf-badge-progress .pf-xp-bar > span {
-  background: var(--cream);
-}
-
-.pf-badge-reward {
-  color: var(--cream);
-}
-
-
-/* --- Profile looks (cosmetics.py ids → cos-<id>) ----------------------------
-   Bought with sparks. The rest of the app stays calm; only the profile card
-   and the shop previews wear these. Motion stops with prefers-reduced-motion. */
-@keyframes cos-spin {
-  to { transform: rotate(1turn); }
-}
-
-@keyframes cos-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes cos-glow {
-  0%, 100% { opacity: 0.55; }
-  50% { opacity: 1; }
-}
-
-.cos-frame_bronze { --frame: #b8753f; }
-.cos-frame_silver { --frame: linear-gradient(135deg, #e7eaf0, #8f96a3 60%, #dfe3ea); }
-.cos-frame_gold { --frame: linear-gradient(135deg, #fff1b8, #e3b341 45%, #9a6b12 70%, #f6d77a); }
-.cos-frame_gold::before { box-shadow: 0 0 14px rgba(227, 179, 65, 0.45); }
-.cos-frame_ice { --frame: linear-gradient(160deg, #e6fbff, #7fd3ff 40%, #3a7bd5 75%, #c9f3ff); }
-.cos-frame_ice::before { box-shadow: 0 0 18px rgba(127, 211, 255, 0.5); }
-.cos-frame_fire { --frame: conic-gradient(#ffcf5c, #ff7a1a, #e8361e, #ffb03a, #ff5a1f, #ffcf5c); }
-.cos-frame_fire::before { animation: cos-spin 3s linear infinite; box-shadow: 0 0 22px rgba(255, 106, 26, 0.55); }
-.cos-frame_arcana { --frame: conic-gradient(#ff5f6d, #ffc371, #f9f871, #3ddc97, #3ab0ff, #8a63ff, #ff5f6d); }
-.cos-frame_arcana::before { animation: cos-spin 5s linear infinite; box-shadow: 0 0 26px rgba(138, 99, 255, 0.55); }
-.cos-frame_champion { --frame: conic-gradient(from 45deg, #e3b341, #f05560, #e3b341, #f05560, #e3b341); }
-.cos-frame_champion::before { animation: cos-spin 8s linear infinite; }
-
-.cos-banner_dusk { background: linear-gradient(115deg, #1f1735, #5b2a5c 45%, #c45a5a 80%, #e8945e); }
-.cos-banner_radiant {
-  background:
-    radial-gradient(circle at 80% 20%, rgba(255, 236, 160, 0.55), transparent 45%),
-    linear-gradient(120deg, #123b2a, #2f7d4f 55%, #a8c95a);
-}
-.cos-banner_dire {
-  background:
-    radial-gradient(circle at 20% 80%, rgba(255, 80, 60, 0.45), transparent 50%),
-    linear-gradient(120deg, #120607, #4a0e12 55%, #8f1d1d);
-}
-.cos-banner_aurora {
-  background: linear-gradient(120deg, #06121f, #0f5e5c, #3ddc97, #3a6bd6, #6b3fd6, #06121f);
-  background-size: 300% 300%;
-  animation: cos-shift 14s ease-in-out infinite;
-}
-.cos-banner_ember {
-  position: relative;
-  background:
-    radial-gradient(circle at 15% 85%, rgba(255, 122, 26, 0.6), transparent 30%),
-    radial-gradient(circle at 55% 100%, rgba(232, 54, 30, 0.55), transparent 35%),
-    radial-gradient(circle at 90% 70%, rgba(255, 176, 58, 0.45), transparent 30%),
-    #160806;
-}
-.cos-banner_ember::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 40% 60%, rgba(255, 200, 120, 0.35), transparent 40%);
-  animation: cos-glow 3.5s ease-in-out infinite;
-}
-.cos-banner_climb {
-  background:
-    repeating-linear-gradient(60deg, rgba(240, 85, 96, 0.22) 0 14px, transparent 14px 28px),
-    linear-gradient(0deg, #1a0d10, #3a1720 60%, #7a2a36);
-}
-
-.cos-name_gold { color: #f2c94c; }
-.cos-name_ice { color: #8fd8ff; }
-.cos-name_toxic { color: #8be36b; }
-.cos-name_prism {
-  background: linear-gradient(90deg, #ff5f6d, #ffc371, #3ddc97, #3ab0ff, #8a63ff, #ff5f6d);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: cos-shift 6s linear infinite;
-}
-
-.pf-title {
-  font-size: var(--fs-12);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-2);
-}
-.cos-title_immortal,
-.cos-title_coached { color: var(--ok); }
-.cos-title_legend {
-  background: linear-gradient(90deg, #f2c94c, #f05560, #f2c94c);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: cos-shift 5s linear infinite;
-}
-
-/* The shop grid. */
-.pf-shop {
-  display: grid;
-  gap: var(--sp-5);
-}
-
-.pf-shop-kind {
-  margin-bottom: var(--sp-2);
-  font-size: var(--fs-14);
-  font-weight: var(--fw-semibold);
-}
-
-.pf-shop-items {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: var(--sp-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* A column: the button sits at the bottom, so a row of items lines up its
-   buttons whatever the length of the condition above them. */
-.pf-shop-item {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-  padding: var(--sp-3);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface-1);
-}
-
-.pf-shop-item.worn {
-  border-color: var(--accent);
-}
-
-.pf-shop-item.locked .pf-preview {
-  opacity: 0.55;
-}
-
-.pf-shop-name {
-  font-weight: var(--fw-medium);
-}
-
-.pf-shop-condition {
-  font-size: var(--fs-12);
-}
-
-.pf-preview {
-  position: relative;
-  height: 64px;
-  display: grid;
-  place-items: center;
-  /* A title that wraps to two lines stays centred too. */
-  text-align: center;
-  padding: 0 var(--sp-2);
-  margin-bottom: var(--sp-1);
-  border-radius: var(--r-md);
-  overflow: hidden;
-}
-
-/* A banner preview is the banner itself (its cos- class paints it). */
-.pf-preview:not(.pf-banner) {
-  background: var(--surface-2);
-}
-
-.pf-banner.mini {
-  height: 64px;
-  border-bottom: 0;
-}
-
-.pf-avatar-wrap.mini {
-  width: 48px;
-  height: 48px;
-}
-
-.pf-avatar-wrap.mini .pf-avatar {
-  width: 42px;
-  height: 42px;
-  box-shadow: 0 0 0 2px var(--surface-2);
-}
-
-.pf-name.mini {
-  font-size: var(--fs-16);
-}
-
-.pf-shop-message:empty {
-  display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [class*="cos-"],
-  [class*="cos-"]::before,
-  [class*="cos-"]::after {
-    animation: none !important;
-  }
-}
-
-@media print {
-  [class*="cos-"],
-  [class*="cos-"]::before,
-  [class*="cos-"]::after {
-    animation: none !important;
-  }
-}
-
-.pf-shop-item > .btn {
-  margin-top: auto;
-}
-
-.pf-shop-item .btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-/* Not open yet / not enough sparks: a quiet outline, never the primary colour. */
-.pf-shop-item .btn.pf-shop-closed:disabled {
-  border-color: var(--border);
-  background: transparent;
-  color: var(--text-3);
-  opacity: 1;
-}
-
-
-/* «Друзі»: the own code, the add form and the leaderboard. */
-.pf-friends {
-  display: grid;
-  gap: var(--sp-3);
-}
-
-/* A button of its own row keeps its width, not the card's. */
-.pf-friends > .btn {
-  justify-self: start;
-}
-
-.pf-code-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--sp-3);
-  flex-wrap: wrap;
-}
-
-.pf-code {
-  font-size: var(--fs-20);
-  font-weight: var(--fw-semibold);
-  font-family: var(--mono);
-  letter-spacing: 0.06em;
-}
-
-.pf-code-actions {
-  display: flex;
-  gap: var(--sp-2);
-  flex-wrap: wrap;
-}
-
-.pf-check {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  font-size: var(--fs-13);
-}
-
-.pf-add-form {
-  display: flex;
-  gap: var(--sp-2);
-}
-
-.pf-add-form .input {
-  flex: 1 1 auto;
-  max-width: 320px;
-}
-
-.pf-board {
-  display: grid;
-  gap: var(--sp-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pf-board-row {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  padding: var(--sp-2) var(--sp-3);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface-1);
-}
-
-.pf-board-row.me {
-  border-color: var(--accent);
-}
-
-.pf-place {
-  width: 24px;
-  text-align: center;
-  font-weight: var(--fw-semibold);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-2);
-}
-
-.pf-board-who {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-  flex: 1;
-}
-
-.pf-board-who p {
-  margin: 0;
-}
-
-.pf-you {
-  margin-left: var(--sp-2);
-  padding: 1px var(--sp-2);
-  border-radius: var(--r-sm);
-  background: var(--accent-soft);
-  font-size: var(--fs-12);
-}
-
-.pf-initials.small {
-  font-size: var(--fs-13);
-}
-
-.pf-friends-note:empty {
-  display: none;
-}
-
-.pf-hide {
-  justify-self: start;
 }
 
 @media print {
   .print-only-flex {
     display: block;
   }
-
-  .review-head .review-hero {
-    text-shadow: none;
-  }
 }
 
 /* The current match on Home: the hero's art behind the hero, clock and stage. */
 #match-card.art-card > .dota-hero-art {
+  right: -40px;
   width: 300px;
   height: 100%;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 50%);
   mask-image: linear-gradient(to right, transparent 0%, #000 50%);
 }
 
-/* The facts keep clear of the art. */
-#match-card.art-card #match-body {
-  padding-right: 230px;
-}
-
 #match-card.art-card .stat dd {
   white-space: normal;
 }
 
-#match-card.art-card .stats {
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  column-gap: var(--sp-10);
-  row-gap: var(--sp-4);
-}
-
-@media (max-width: 720px) {
-  #match-card.art-card #match-body {
-    padding-right: var(--sp-5);
-  }
-}
-
 #match-card.art-card #stat-clock {
-  font-family: var(--display);
-  font-size: var(--fs-28);
-  font-weight: 700;
-}
-
-.summary-last .summary-hero {
   font-family: var(--display);
   font-weight: 700;
 }
@@ -6263,8 +4862,9 @@ tr.row-link[data-result="loss"] > td:first-child {
 }
 
 .search-field .input:focus-visible {
-  outline: none;
-  border-color: var(--accent);
+  outline: 2px solid var(--text-2);
+  outline-offset: -1px;
+  border-color: transparent;
 }
 
 .search-field .input::-webkit-search-cancel-button {
@@ -6390,12 +4990,6 @@ tr.row-link[data-result="loss"] > td:first-child {
   max-width: 340px;
   height: 30px;
   font-size: var(--fs-13);
-}
-
-.hero-note-cell {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
 }
 
 .row-note {
@@ -6640,19 +5234,6 @@ tr.row-link[data-result="loss"] > td:first-child {
   .setting.flash {
     animation: none;
   }
-}
-
-/* Home's last matches: the note's icon after the hero (0.53). */
-.recent-hero {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-}
-
-.recent-hero > span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* «Автоматичні копії»: the list of copies under the switch (renderBackups). */

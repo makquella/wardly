@@ -219,7 +219,7 @@ def test_the_focus_comes_before_the_matchups():
         hero="Juggernaut", history=history, all_recent=[], meta=None, lang="en", focus="Die less"
     )
     focus_line, matchups = plan["lines"][-2:]
-    assert focus_line == "Your focus: die less"
+    assert focus_line == "Your goal: die less"
     assert (
         matchups.startswith("Hard matchups: ") and "Axe 0–3" in matchups and "Lina 0–3" in matchups
     )

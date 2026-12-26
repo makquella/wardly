@@ -37,6 +37,9 @@ MMR_ANCHORS_MAX = 50
 # One star of a medal is about this much MMR (Herald 1 starts at 0, Immortal at 5620).
 MMR_PER_STAR = 154
 IMMORTAL_MMR = 5620
+# Divine stars are wider than the others.
+DIVINE_MMR = 30 * MMR_PER_STAR
+DIVINE_STAR = (IMMORTAL_MMR - DIVINE_MMR) // 5
 
 XP_GAME = 100
 XP_WIN = 50
@@ -179,6 +182,41 @@ def medal_mmr(rank_tier: Any) -> int | None:
     return ((medal - 1) * 5 + stars - 1) * MMR_PER_STAR + MMR_PER_STAR // 2
 
 
+def medal_range(rank_tier: Any, lang: str) -> dict[str, Any] | None:
+    """What a medal alone tells about the MMR: {label, low, high}; Immortal has
+    no upper end (high None)."""
+    middle = medal_mmr(rank_tier)
+    if middle is None:
+        return None
+    label = rank_label(rank_tier, lang)
+    if middle >= IMMORTAL_MMR:
+        return {"label": label, "low": IMMORTAL_MMR, "high": None}
+    if middle >= DIVINE_MMR:
+        low = DIVINE_MMR + (int(rank_tier) % 10 - 1) * DIVINE_STAR
+        return {"label": label, "low": low, "high": low + DIVINE_STAR}
+    low = middle - MMR_PER_STAR // 2
+    return {"label": label, "low": low, "high": low + MMR_PER_STAR}
+
+
+def next_rank(mmr: int, lang: str) -> dict[str, Any] | None:
+    """The next star of a medal and how many more wins than losses it takes:
+    {label, mmr, wins}; None for an Immortal. A rough scale, the page says so."""
+    if mmr >= IMMORTAL_MMR:
+        return None
+    if mmr < DIVINE_MMR:
+        star = mmr // MMR_PER_STAR + 1
+        start = star * MMR_PER_STAR
+    else:
+        star = 30 + (mmr - DIVINE_MMR) // DIVINE_STAR + 1
+        start = DIVINE_MMR + (star - 30) * DIVINE_STAR
+    tier = 80 if star >= 35 else (star // 5 + 1) * 10 + star % 5 + 1
+    return {
+        "label": rank_label(tier, lang),
+        "mmr": start,
+        "wins": -((mmr - start) // MMR_STEP),
+    }
+
+
 def rating(
     rows: list[dict[str, Any]], anchors: list[dict[str, Any]], rank_tier: Any, now: float
 ) -> dict[str, Any] | None:
@@ -236,8 +274,13 @@ def rating(
     values = [p["mmr"] for p in shown]
     current = points[-1]["mmr"]
     lowest = min(values)
+    typed = anchors[-1]
     return {
         "source": source,
+        # The player's last own number and how many games moved it since.
+        "typed": {**typed, "games": sum(1 for p in games if p["t"] >= typed["at"])}
+        if source == "manual"
+        else None,
         "current": current,
         "peak": max(values),
         "lowest": lowest,
@@ -382,6 +425,11 @@ def build_profile(
     xp = len(app_rows) * XP_GAME + app_wins * XP_WIN + good * XP_GOOD
     rank_tier = (player or {}).get("rank_tier")
     graph = rating(rows, load_anchors(mmr_raw), rank_tier, now)
+    if graph and graph["source"] == "manual":
+        graph["next"] = next_rank(graph["current"], lang)
+    elif graph:
+        # A medal is a range: the page names it and draws only the change.
+        graph["medal"] = medal_range(rank_tier, lang)
     badges, tier_sparks = achievements(app_rows, graph["gain_from_lowest"] if graph else 0, lang)
     earned = len(app_rows) * SPARKS_GAME + app_wins * SPARKS_WIN + tier_sparks
     looks = cosmetics.load(cosmetics_raw)
@@ -390,6 +438,11 @@ def build_profile(
     level = level_of(xp)
     tiers = {badge["id"]: badge["tier"] for badge in badges}
     minutes = sum((_int(r.get("duration")) or 0) for r in app_rows) // 60
+    shop = cosmetics.shop(looks, balance=balance, level=level["level"], tiers=tiers, lang=lang)
+    for item in shop:
+        if need := item["achievement"]:
+            # Which metal opens it: having the bronze of an award is not enough.
+            need["tier_name"] = TIER_NAMES["uk" if lang == "uk" else "en"][need["tier"] - 1]
     return {
         "player": {
             "name": (player or {}).get("persona_name"),
@@ -402,9 +455,7 @@ def build_profile(
         "achievements": badges,
         "sparks": {"balance": balance, "earned": earned, "spent": spent},
         "equipped": cosmetics.equipped(looks, level["level"], tiers),
-        "shop": cosmetics.shop(
-            looks, balance=balance, level=level["level"], tiers=tiers, lang=lang
-        ),
+        "shop": shop,
         "stats": {
             "app_games": len(app_rows),
             "app_wins": app_wins,

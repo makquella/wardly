@@ -92,6 +92,11 @@ def death_map(matches: list[dict[str, Any]], lang: str) -> dict[str, Any] | None
         "per_match": round(len(deaths) / len(games), 1),
         "deaths": deaths,
         "by_side": {side: sum(1 for d in deaths if d["side"] == side) for side in SIDES},
+        # Deaths of those matches, also the ones without a place on the map.
+        "played": sum(
+            max(match.get("deaths") or 0, len(block["deaths"])) for match, block in games
+        ),
+        "late": {"enemy": sum(1 for d in later if d["side"] == "enemy"), "total": len(later)},
         "enemy_share_late": (
             round(100 * sum(1 for d in later if d["side"] == "enemy") / len(later))
             if later

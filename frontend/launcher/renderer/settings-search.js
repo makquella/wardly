@@ -1,5 +1,5 @@
 // «Знайти налаштування»: a search field over Settings. Every row (`.setting`, the
-// AI coach card, the hotkey list, the developer sections) is matched with its
+// AI coach card, a hotkey, the developer sections) is matched with its
 // card title, its zone title and the folded section it sits in, plus the
 // row's `data-search` keywords (both languages, so «звук» finds «Голос»).
 // Rows without a match are hidden (class `search-out`; a zone whose cards are
@@ -92,7 +92,7 @@
 
   // --- the page ----------------------------------------------------------------
 
-  const ROWS = ".setting, details.hotkeys, #ai-settings-root > .card, #dev-tools .facts, #dev-tools .dev-section";
+  const ROWS = ".setting, .hotkeys .hotkeys-list > div, #ai-settings-root > .card, #dev-tools .facts, #dev-tools .dev-section";
   const SKIP = "script, style, option, pre, textarea";
   const HIGHLIGHT = "settings-search";
 
@@ -179,7 +179,7 @@
       applying = true;
       try {
         const rows = [...view.querySelectorAll(ROWS)];
-        const groups = [...view.querySelectorAll(".card, #ai-settings-root, details.settings-more, details.dev")];
+        const groups = [...view.querySelectorAll(".card, #ai-settings-root, .set-stage, .set-stack, .set-columns, details.dev")];
         if (!words.length) {
           for (const element of view.querySelectorAll(".search-out")) {
             element.classList.remove("search-out");
@@ -210,12 +210,6 @@
           if (inside && group.tagName === "DETAILS" && !group.open) {
             group.open = true;
             opened.add(group);
-          }
-        }
-        for (const row of shown) {
-          if (row.tagName === "DETAILS" && !row.open) {
-            row.open = true;
-            opened.add(row);
           }
         }
         if (empty) {

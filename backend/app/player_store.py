@@ -592,6 +592,27 @@ class PlayerStore:
             ).fetchone()
         return int(row["n"]) if row else 0
 
+    def match_findings(self, account_id: int, match_ids: list[int]) -> dict[int, dict[str, Any]]:
+        """{match_id: {focus, improvements}} of the reviewed ones: the two lists a
+        table row needs, without reading the minute-by-minute series."""
+        if not match_ids:
+            return {}
+        marks = ", ".join("?" * len(match_ids))
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT match_id, json_extract(analysis_json, '$.focus') AS focus, "
+                "json_extract(analysis_json, '$.improvements') AS improvements FROM matches "
+                f"WHERE account_id = ? AND match_id IN ({marks}) AND analysis_json IS NOT NULL",
+                (int(account_id), *match_ids),
+            ).fetchall()
+        return {
+            int(row["match_id"]): {
+                "focus": json.loads(row["focus"] or "[]"),
+                "improvements": json.loads(row["improvements"] or "[]"),
+            }
+            for row in rows
+        }
+
     def match_stats(
         self, account_id: int, *, hero_id: int | None = None, win: bool | None = None
     ) -> dict[str, Any]:

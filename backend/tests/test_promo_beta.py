@@ -367,7 +367,7 @@ def test_the_carry_beta_pairs_say_what_the_app_says(creative):
     screens = carry_beta.review("uk")
     assert screens["score"] == ("62", "C", "Оцінка")
     assert screens["finding"][1].startswith("31 добивань до 10:00 проти 44 у керрі")
-    assert screens["focus"][0] == "Головне на наступну гру"
+    assert screens["focus"][0] == "Що змінити"
     cards = carry_beta.cards("uk")
     assert cards["aegis"][0] == "Аегіс у ворогів до 30:03"
     assert "не вистачає 530" in cards["death"][1]
@@ -438,7 +438,7 @@ def test_the_hook_format_test_says_what_the_app_says():
         assert f"ref=shorts-whothrew-{language}" in package["caption"]
     uk = hook_review.screens("uk")
     assert uk["finding"] == (
-        "Головна загроза: Phantom Assassin",
+        "Часто помирали від Phantom Assassin",
         "5 з 9 смертей — від Phantom Assassin.",
     )
     assert uk["labels"]["loading"] == "Завантажую матч з OpenDota…"

@@ -52,7 +52,7 @@ TEXT = {
         "item": "{item} до {time}, як у більшості: перемог {winrate}%",
         "item_plain": "Ключовий предмет: {item}",
         "reminder": "Часта помилка: {title}",
-        "focus": "Ваш фокус: {title}",
+        "focus": "Ваша ціль: {title}",
         "hard": "Важко проти: {heroes}",
         "skills": "Прокачка в про: спершу {first}, потім {second}",
     },
@@ -63,7 +63,7 @@ TEXT = {
         "item": "{item} by {time}, like most players: {winrate}% wins",
         "item_plain": "Key item: {item}",
         "reminder": "Common mistake: {title}",
-        "focus": "Your focus: {title}",
+        "focus": "Your goal: {title}",
         "hard": "Hard matchups: {heroes}",
         "skills": "Pros max {first} first, then {second}",
     },
@@ -238,7 +238,9 @@ def _hard_opponents(
     """The enemy heroes with the worst record (met 3+ times, under 50 % wins):
     on this hero when it has such records, else on any hero."""
     for rows in (on_hero, all_recent):
-        found = (opponents([m for m in rows if m.get("analysis")]) or {}).get("hard") or []
+        found = (opponents([m for m in rows if m.get("analysis")], against_usual=False) or {}).get(
+            "hard"
+        ) or []
         if found:
             return found[:HARD_OPPONENTS_SHOWN]
     return []

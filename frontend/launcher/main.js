@@ -1961,7 +1961,8 @@ const PLAYER_OPS = {
       (/^\d{1,4}$/.test(String(args.heroId ?? "")) ? `&hero_id=${args.heroId}` : "") +
       (["win", "loss"].includes(args.result) ? `&result=${args.result}` : "") +
       (["score", "gpm", "lh_10", "duration", "kda"].includes(args.sort) ? `&sort=${args.sort}` : "") +
-      (args.order === "asc" ? "&order=asc" : "")
+      (args.order === "asc" ? "&order=asc" : "") +
+      `&lang=${uiLocale()}`
   ],
   // Reviews may be rebuilt on read after an update (new analysis version): allow time.
   match: (args) => ["GET", `/player/matches/${matchIdArg(args)}?lang=${uiLocale()}`, undefined, 15000],

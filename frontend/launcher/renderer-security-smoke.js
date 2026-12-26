@@ -68,19 +68,19 @@ async function runRendererSecuritySmoke({ mainWindow, overlayWindow, skillArrows
       const linkedRows = await until(() => main.executeJavaScript("document.querySelectorAll('#matches-root tbody .row-link').length >= 30"), 10000);
       const partial = linkedRows && await main.executeJavaScript(`(() => {
         const rows = [...document.querySelectorAll('#matches-root tbody .row-link')];
-        return rows.every(row => row.cells[2].textContent === '0 / — / 5' && row.querySelector('.row-note')?.title === '<b>Тест / Test</b>' && !row.querySelector('b'))
+        return rows.every(row => row.cells[2].textContent === '0 / — / 5' && row.querySelector('.row-note')?.title === '<b>Тест / Test</b>' && ![...row.querySelectorAll('b')].some(b => b.textContent.includes('Test')))
           && rows.some(row => row.dataset.result === 'unknown');
       })()`);
       const canceledStatus = await main.executeJavaScript(`(async () => {
         const a = window.PlayerViews.refreshPlayer(), b = window.PlayerViews.refreshPlayer();
         await Promise.resolve();
-        document.querySelector('#matches-root .player-actions .btn-ghost').click();
+        document.querySelector('#matches-root .page-actions .btn-ghost').click();
         const applied = await Promise.all([a,b]);
         return applied.every(value => value === false);
       })()`);
       const unlinked = await until(() => main.executeJavaScript("Boolean(document.querySelector('#matches-root .link-form')) && document.querySelectorAll('#matches-root tbody .row-link').length === 0"));
       await main.executeJavaScript("(() => { const form = document.querySelector('#matches-root .link-form'); form.querySelector('input').value = '12345'; form.requestSubmit(); })()");
-      const relinked = await until(() => main.executeJavaScript("document.querySelectorAll('#matches-root tbody .row-link').length === 30 && !document.querySelector('#matches-root .link-form') && Boolean(document.querySelector('#matches-root .player-actions .btn-ghost'))"));
+      const relinked = await until(() => main.executeJavaScript("document.querySelectorAll('#matches-root tbody .row-link').length === 30 && !document.querySelector('#matches-root .link-form') && Boolean(document.querySelector('#matches-root .page-actions .btn-ghost'))"));
       step(`shared status invalidation and genuine unlink/relink UI (${lang})`, canceledStatus && unlinked && relinked, JSON.stringify({canceledStatus,unlinked,relinked}));
       await main.executeJavaScript("(() => { const more = document.querySelector('#matches-root .table-wrap + .btn-block'); more?.click(); more?.click(); })(); true");
       const paged = await until(() => main.executeJavaScript("document.querySelectorAll('#matches-root tbody .row-link').length === 32"));
@@ -90,7 +90,7 @@ async function runRendererSecuritySmoke({ mainWindow, overlayWindow, skillArrows
         sorted = sorted && await until(() => main.executeJavaScript(`document.querySelector('#matches-root thead th:nth-child(4)')?.getAttribute('aria-sort') === '${direction}' && document.querySelector('#matches-root tbody tr')?.cells[3].textContent === '${direction === "ascending" ? 400 : 431}'`));
       }
       await main.executeJavaScript("(() => { const select = document.querySelector('#matches-root .filter-bar select'); select.value = '8'; select.dispatchEvent(new Event('change', {bubbles:true})); })()");
-      const filtered = await until(() => main.executeJavaScript("(() => { const rows = [...document.querySelectorAll('#matches-root tbody .row-link')]; return rows.length === 16 && rows.every(row => row.cells[1].textContent.includes('Juggernaut')); })()"));
+      const filtered = await until(() => main.executeJavaScript("(() => { const rows = [...document.querySelectorAll('#matches-root tbody .row-link')]; return rows.length === 16 && rows.every(row => row.cells[0].textContent.includes('Juggernaut')); })()"));
       await main.executeJavaScript("(() => { const select = document.querySelector('#matches-root .filter-bar select'); select.value = ''; select.dispatchEvent(new Event('change', {bubbles:true})); })()");
       const cleared = await until(() => main.executeJavaScript("document.querySelectorAll('#matches-root tbody .row-link').length === 30 && Boolean(document.querySelector('#matches-root .table-wrap + .btn-block'))"));
       step(`linked match table paging, sorting, filter and partial counters (${lang})`, partial && paged && sorted && filtered && cleared, JSON.stringify({partial,paged,sorted,filtered,cleared}));
@@ -101,7 +101,7 @@ async function runRendererSecuritySmoke({ mainWindow, overlayWindow, skillArrows
           select.value = hero; select.dispatchEvent(new Event('change', {bubbles:true}));
         }
       })()`);
-      const rapidFilter = await until(() => main.executeJavaScript("(() => { const rows = [...document.querySelectorAll('#matches-root tbody .row-link')]; return rows.length === 16 && rows.every(row => row.cells[1].textContent.includes('Juggernaut')) && !document.querySelector('#matches-root .table-wrap + .btn-block'); })()"));
+      const rapidFilter = await until(() => main.executeJavaScript("(() => { const rows = [...document.querySelectorAll('#matches-root tbody .row-link')]; return rows.length === 16 && rows.every(row => row.cells[0].textContent.includes('Juggernaut')) && !document.querySelector('#matches-root .table-wrap + .btn-block'); })()"));
       const revisitedList = await main.executeJavaScript(`(async () => {
         const old = window.PlayerViews.loadMatches();
         window.PlayerViews.setView('home', {remember:false});
@@ -117,14 +117,15 @@ async function runRendererSecuritySmoke({ mainWindow, overlayWindow, skillArrows
       const progress = await until(() => main.executeJavaScript(`(() => {
         const root = document.querySelector('#progress-root');
         const rows = [...root.querySelectorAll('.table-wrapping tbody tr')];
-        const tiles = root.querySelectorAll('.tiles .tile-value');
+        // Win rate first, deaths last: the fixture's deaths are unknown, not zero.
+        const tiles = root.querySelectorAll('.progress-numbers dd > b');
         return !document.querySelector('#view-progress').classList.contains('hidden') && root.textContent.includes(${JSON.stringify(lang === "uk" ? "Прогрес" : "Progress")})
-          && rows.length === 2 && tiles[0]?.textContent === '52%' && tiles[1]?.textContent === '—';
+          && rows.length === 2 && tiles[0]?.textContent === '52%' && tiles.length === 5 && tiles[4].textContent === '—';
       })()`));
       await main.executeJavaScript("(() => { const select = document.querySelector('#progress-root select'); select.value = '8'; select.dispatchEvent(new Event('change', {bubbles:true})); })()");
-      const progressFiltered = await until(() => main.executeJavaScript("(() => { const rows = [...document.querySelectorAll('#progress-root .table-wrapping tbody tr')]; return rows.length === 1 && rows[0].cells[0].textContent.includes('Juggernaut') && rows[0].cells[1].textContent === '16' && document.querySelector('#progress-root .tiles .tile-value')?.textContent === '100%'; })()"));
+      const progressFiltered = await until(() => main.executeJavaScript("(() => { const rows = [...document.querySelectorAll('#progress-root .table-wrapping tbody tr')]; return rows.length === 1 && rows[0].cells[0].textContent.includes('Juggernaut') && rows[0].cells[1].textContent === '16' && document.querySelector('#progress-root .progress-numbers dd > b')?.textContent === '100%'; })()"));
       await main.executeJavaScript("(() => { const select = document.querySelector('#progress-root select'); select.value = ''; select.dispatchEvent(new Event('change', {bubbles:true})); })()");
-      const progressCleared = await until(() => main.executeJavaScript("document.querySelectorAll('#progress-root .table-wrapping tbody tr').length === 2 && document.querySelector('#progress-root .tiles .tile-value')?.textContent === '52%'"));
+      const progressCleared = await until(() => main.executeJavaScript("document.querySelectorAll('#progress-root .table-wrapping tbody tr').length === 2 && document.querySelector('#progress-root .progress-numbers dd > b')?.textContent === '52%'"));
       step(`Progress contract, unknown averages and hero filter (${lang})`, progress && progressFiltered && progressCleared, JSON.stringify({progress,progressFiltered,progressCleared}));
       await main.executeJavaScript(`(async () => {
         const select = document.querySelector('#progress-root select');
@@ -133,7 +134,7 @@ async function runRendererSecuritySmoke({ mainWindow, overlayWindow, skillArrows
           await Promise.resolve();
         }
       })()`);
-      const rapidProgress = await until(() => main.executeJavaScript("document.querySelectorAll('#progress-root .table-wrapping tbody tr').length === 1 && document.querySelector('#progress-root select')?.value === '8' && document.querySelector('#progress-root .tiles .tile-value')?.textContent === '100%'"));
+      const rapidProgress = await until(() => main.executeJavaScript("document.querySelectorAll('#progress-root .table-wrapping tbody tr').length === 1 && document.querySelector('#progress-root select')?.value === '8' && document.querySelector('#progress-root .progress-numbers dd > b')?.textContent === '100%'"));
       const revisitedProgress = await main.executeJavaScript(`(async () => {
         const old = window.PlayerViews.loadCareer();
         await Promise.resolve();
@@ -147,11 +148,11 @@ async function runRendererSecuritySmoke({ mainWindow, overlayWindow, skillArrows
       await main.executeJavaScript("(() => { const select = document.querySelector('#progress-root select'); select.value = ''; select.dispatchEvent(new Event('change', {bubbles:true})); })()");
       await until(() => main.executeJavaScript("document.querySelectorAll('#progress-root .table-wrapping tbody tr').length === 2"));
       await main.executeJavaScript("window.PlayerViews.setView('profile', {remember:false}); true");
-      const profileDrawn = await until(() => main.executeJavaScript("document.querySelector('#profile-root .pf-name')?.textContent === 'Smoke' && document.querySelector('#profile-root .tiles-compact .tile-value')?.textContent === '32' && Boolean(document.querySelector('#pf-friends .pf-board'))"));
+      const profileDrawn = await until(() => main.executeJavaScript("document.querySelector('#profile-root .pf-name')?.textContent === 'Smoke' && document.querySelector('#profile-root .pf-with dd')?.textContent === '32' && Boolean(document.querySelector('#pf-friends .pf-board'))"));
       await main.executeJavaScript("(() => { const form = document.querySelector('#profile-root .pf-mmr-form'); form.querySelector('input').value = '3200'; form.requestSubmit(); })()");
-      const mmrSaved = await until(() => main.executeJavaScript("Boolean(document.querySelector('#profile-root [data-mmr-clear]')) && document.querySelector('#profile-root .pf-rating-value')?.textContent === '≈ ' + (3200).toLocaleString(document.documentElement.lang)"));
-      await main.executeJavaScript("document.querySelector('#profile-root [data-mmr-clear]')?.click(); true");
-      const mmrCleared = await until(() => main.executeJavaScript("!document.querySelector('#profile-root [data-mmr-clear]') && Boolean(document.querySelector('#profile-root .pf-mmr-form'))"));
+      const mmrSaved = await until(() => main.executeJavaScript("Boolean(document.querySelector('#profile-root .pf-mmr-form .btn-ghost')) && document.querySelector('#profile-root .pf-rating-value')?.textContent === '≈ ' + (3200).toLocaleString(document.documentElement.lang)"));
+      await main.executeJavaScript("document.querySelector('#profile-root .pf-mmr-form .btn-ghost')?.click(); true");
+      const mmrCleared = await until(() => main.executeJavaScript("!document.querySelector('#profile-root .pf-mmr-form .btn-ghost') && Boolean(document.querySelector('#profile-root .pf-mmr-form'))"));
       step(`linked profile, local friends card and genuine MMR save/clear (${lang})`, profileDrawn && mmrSaved && mmrCleared, JSON.stringify({profileDrawn,mmrSaved,mmrCleared}));
       const profileOwnership = await main.executeJavaScript(`(async () => {
         const oldProfile = window.PlayerViews.loadProfile(), oldFriends = window.PlayerViews.loadFriends();
@@ -170,28 +171,28 @@ async function runRendererSecuritySmoke({ mainWindow, overlayWindow, skillArrows
       const profileRestoredLanguage = await until(() => main.executeJavaScript(`document.documentElement.lang === '${lang}' && document.querySelector('#profile-root .pf-level')?.textContent.startsWith(${JSON.stringify(lang === 'uk' ? 'Рівень' : 'Level')})`));
       step(`profile/friends tab ownership and visible locale reload (${lang})`, profileOwnership && profileTranslated && profileRestoredLanguage, JSON.stringify({profileOwnership,profileTranslated,profileRestoredLanguage}));
       await main.executeJavaScript("window.PlayerViews.setView('matches', {remember:false}); true");
-      await until(() => main.executeJavaScript("Boolean(document.querySelector('#matches-root .player-actions .btn-ghost'))"));
-      await main.executeJavaScript("document.querySelector('#matches-root .player-actions .btn-ghost').click(); true");
+      await until(() => main.executeJavaScript("Boolean(document.querySelector('#matches-root .page-actions .btn-ghost'))"));
+      await main.executeJavaScript("document.querySelector('#matches-root .page-actions .btn-ghost').click(); true");
       await until(() => main.executeJavaScript("Boolean(document.querySelector('#matches-root .link-form'))"));
       await main.executeJavaScript("window.PlayerViews.setView('profile', {remember:false}); true");
       const profileUnlinked = await until(() => main.executeJavaScript("Boolean(document.querySelector('#profile-root .link-form')) && !document.querySelector('#profile-root .pf-header') && !document.querySelector('#pf-friends .pf-board')"));
       await main.executeJavaScript("(() => { const form = document.querySelector('#profile-root .link-form'); form.querySelector('input').value = '54321'; form.requestSubmit(); })()");
-      const emptyAccount = await until(() => main.executeJavaScript("document.querySelector('#profile-root .tiles-compact .tile-value')?.textContent === '0' && document.querySelector('#profile-root .pf-name')?.textContent !== 'Smoke' && !document.querySelector('#profile-root .link-form') && !document.querySelector('#pf-friends')?.textContent.includes('Smoke')"));
+      const emptyAccount = await until(() => main.executeJavaScript("document.querySelector('#profile-root .pf-with dd')?.textContent === '0' && document.querySelector('#profile-root .pf-name')?.textContent !== 'Smoke' && !document.querySelector('#profile-root .link-form') && !document.querySelector('#pf-friends')?.textContent.includes('Smoke')"));
       step(`linking from profile shows the new account without the previous cache (${lang})`, profileUnlinked && emptyAccount, JSON.stringify({profileUnlinked,emptyAccount}));
       await main.executeJavaScript("window.PlayerViews.setView('matches', {remember:false}); true");
-      await until(() => main.executeJavaScript("Boolean(document.querySelector('#matches-root .player-actions .btn-ghost'))"));
-      await main.executeJavaScript("document.querySelector('#matches-root .player-actions .btn-ghost').click(); true");
+      await until(() => main.executeJavaScript("Boolean(document.querySelector('#matches-root .page-actions .btn-ghost'))"));
+      await main.executeJavaScript("document.querySelector('#matches-root .page-actions .btn-ghost').click(); true");
       await until(() => main.executeJavaScript("Boolean(document.querySelector('#matches-root .link-form'))"));
       await main.executeJavaScript("window.PlayerViews.setView('profile', {remember:false}); true");
       await until(() => main.executeJavaScript("Boolean(document.querySelector('#profile-root .link-form'))"));
       await main.executeJavaScript("(() => { const form = document.querySelector('#profile-root .link-form'); form.querySelector('input').value = '12345'; form.requestSubmit(); })()");
-      const historyPreserved = await until(() => main.executeJavaScript("document.querySelector('#profile-root .pf-name')?.textContent === 'Smoke' && document.querySelector('#profile-root .tiles-compact .tile-value')?.textContent === '32' && document.querySelector('#pf-friends')?.textContent.includes('Smoke')"));
+      const historyPreserved = await until(() => main.executeJavaScript("document.querySelector('#profile-root .pf-name')?.textContent === 'Smoke' && document.querySelector('#profile-root .pf-with dd')?.textContent === '32' && document.querySelector('#pf-friends')?.textContent.includes('Smoke')"));
       await main.executeJavaScript("window.PlayerViews.setView('home', {remember:false}); window.PlayerViews.setView('matches', {remember:false}); true");
       const historyTableRestored = await until(() => main.executeJavaScript("document.querySelectorAll('#matches-root tbody .row-link').length === 30"));
       step(`relinking from profile restores the account's stored history (${lang})`, historyPreserved && historyTableRestored);
       const matchId = await main.executeJavaScript("(() => { const row = document.querySelector('#matches-root tbody .row-link'); const id = row.dataset.matchId; row.click(); return id; })()");
       const review = await until(() => main.executeJavaScript("!document.querySelector('#view-match').classList.contains('hidden') && Boolean(document.querySelector('#match-root .back')) && !document.querySelector('#match-root .skeleton')"));
-      const fullReview = await until(() => main.executeJavaScript("Boolean(document.querySelector('#match-root .finding-evidence')) && Boolean(document.querySelector('#match-root .chart-line')) && document.querySelector('#match-root .review-stats').textContent.includes('0 / — / 5')"));
+      const fullReview = await until(() => main.executeJavaScript("Boolean(document.querySelector('#match-root .finding-evidence')) && Boolean(document.querySelector('#match-root .timeline-you')) && document.querySelector('#match-root .review-stats').textContent.includes('0 / — / 5')"));
       step(`extracted detail renders generated source review and evidence (${lang})`, review && fullReview);
       await main.executeJavaScript("document.body.dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowLeft',altKey:true,bubbles:true,cancelable:true})); true");
       const back = await until(() => main.executeJavaScript("!document.querySelector('#view-matches').classList.contains('hidden') && document.querySelector('#view-match').classList.contains('hidden')"));
@@ -337,13 +338,15 @@ async function runRendererSecuritySmoke({ mainWindow, overlayWindow, skillArrows
   }
   const gaps = await main.executeJavaScript(`(() => {
     const host = document.createElement('div'); document.body.append(host);
-    window.LauncherCharts.line(host,{series:[{label:'LH',values:[null,0,10,null,20,30,null],color:'#fff',area:true}],reference:{values:[0,1,null,3,4,null,6],label:'Target'}});
-    const lines = [...host.querySelectorAll('.chart-line')];
-    const valid = lines.length === 2 && lines.every(line => line.getAttribute('points').split(' ').length === 2)
-      && host.querySelectorAll('.chart-reference').length === 3 && !/NaN|Infinity/.test(host.innerHTML)
-      && host.querySelector('.chart-end').textContent === '30';
-    window.LauncherCharts.line(host,{series:[{values:[null,null,null],label:'Unknown',color:'#fff'}]});
-    const unknown = host.querySelectorAll('.chart-line').length === 0 && !/NaN|Infinity/.test(host.innerHTML);
+    window.LauncherCharts.timeline(host, {values:[null,0,10,null,20,30,null],target:[0,1,null,3,4,null,6],labels:{you:'LH',target:'Target'}});
+    const lines = [...host.querySelectorAll('.timeline-you')];
+    const valid = lines.length === 2 && lines.every(line => line.getAttribute('d').split('L').length === 2)
+      && host.querySelectorAll('.timeline-target').length === 3 && !/NaN|Infinity/.test(host.innerHTML)
+      && host.querySelector('.timeline-end-you').textContent === '30'
+      // The last minute is unknown: the cursor rests there without a point at zero.
+      && host.querySelector('.timeline-cursor circle').style.display === 'none';
+    window.LauncherCharts.timeline(host, {values:[null,null,null],labels:{you:'Unknown'}});
+    const unknown = host.querySelectorAll('.timeline-you').length === 0 && !/NaN|Infinity/.test(host.innerHTML);
     host.remove(); return valid && unknown;
   })()`);
   step("unknown chart intervals break paths without invented zero", gaps);

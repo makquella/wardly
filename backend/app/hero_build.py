@@ -4,13 +4,12 @@ and losses on the hero they play most (or the one Progress is filtered to).
 
 From the reviewed matches with a known result and a purchase log
 (sections.items.big_items: the first purchase of every meaningful item):
-- every item bought in MIN_ITEM_GAMES+ of those matches: games, win rate when
-  bought, win rate when not bought (MIN_WITHOUT+ games without it), and the
-  median timing in wins and in losses;
+- every item bought in MIN_ITEM_GAMES+ of those matches: in how many wins and
+  losses it was bought and the median timing in each. No win rate "with the
+  item": a late item is only bought in the games that go well;
 - the most common first big item in wins and in losses;
 - up to MAX_HIGHLIGHTS plain lines, only for clear gaps: an item that comes
-  TIMING_GAP+ seconds later in losses, an item whose win rate with and without
-  differs by WINRATE_GAP+ points;
+  TIMING_GAP+ seconds later in losses;
 - the key item's timing game by game and its last games against the ones before
   (`timing_trend`): is the player getting it sooner.
 
@@ -24,13 +23,11 @@ from collections import Counter
 from statistics import median
 from typing import Any
 
-from app.analysis_texts import HERO_BUILD, _plural_uk, clock
+from app.analysis_texts import HERO_BUILD, clock
 
 MIN_MATCHES = 6
 MIN_ITEM_GAMES = 3
-MIN_WITHOUT = 3
 TIMING_GAP = 120
-WINRATE_GAP = 20
 MAX_ITEMS = 8
 MAX_HIGHLIGHTS = 3
 # The key item's timing trend: a core item, not boots or a wand.
@@ -48,10 +45,6 @@ def _items(match: dict[str, Any]) -> list[dict[str, Any]]:
         for item in section.get("big_items") or []
         if isinstance(item, dict) and item.get("item") and isinstance(item.get("t"), int)
     ]
-
-
-def _winrate(games: list[dict[str, Any]]) -> int | None:
-    return round(100 * sum(1 for g in games if g["win"]) / len(games)) if games else None
 
 
 def hero_build(matches: list[dict[str, Any]], lang: str) -> dict[str, Any] | None:
@@ -74,17 +67,14 @@ def hero_build(matches: list[dict[str, Any]], lang: str) -> dict[str, Any] | Non
     for name, entries in bought.items():
         if len(entries) < MIN_ITEM_GAMES:
             continue
-        with_item = [game for game, _ in entries]
-        without = [g for g in games if g not in with_item]
         win_times = [t for game, t in entries if game["win"]]
         loss_times = [t for game, t in entries if not game["win"]]
         rows.append(
             {
                 "item": name,
                 "games": len(entries),
-                "winrate": _winrate(with_item),
-                "without_games": len(without),
-                "winrate_without": _winrate(without) if len(without) >= MIN_WITHOUT else None,
+                "in_wins": len(win_times),
+                "in_losses": len(loss_times),
                 "t_win": round(median(win_times)) if win_times else None,
                 "t_loss": round(median(loss_times)) if loss_times else None,
             }
@@ -104,6 +94,7 @@ def hero_build(matches: list[dict[str, Any]], lang: str) -> dict[str, Any] | Non
         "hero_id": next((g.get("hero_id") for g in games if g.get("hero_id")), None),
         "matches": len(games),
         "wins": sum(1 for g in games if g["win"]),
+        "losses": sum(1 for g in games if not g["win"]),
         "items": rows,
         "first_items": first_items,
         "highlights": _highlights(rows, first_items, lang),
@@ -162,30 +153,8 @@ def _highlights(
                         ),
                     )
                 )
-        if row["winrate_without"] is not None and row["winrate"] is not None:
-            gap = row["winrate"] - row["winrate_without"]
-            if abs(gap) >= WINRATE_GAP:
-                key = "with_better" if gap > 0 else "without_better"
-                candidates.append(
-                    (
-                        abs(gap) / 10,
-                        text[key].format(
-                            item=row["item"],
-                            winrate=row["winrate"],
-                            without=row["winrate_without"],
-                            games_text=_games(row["games"], lang),
-                            without_text=_games(row["without_games"], lang),
-                        ),
-                    )
-                )
     win_first, loss_first = first_items.get("win"), first_items.get("loss")
     if win_first and loss_first and win_first != loss_first:
         candidates.append((2.5, text["first"].format(win=win_first, loss=loss_first)))
     candidates.sort(key=lambda c: -c[0])
     return [line for _, line in candidates[:MAX_HIGHLIGHTS]]
-
-
-def _games(count: int, lang: str) -> str:
-    if lang == "uk":
-        return f"{count} {_plural_uk(count, 'гра', 'гри', 'ігор')}"
-    return f"{count} game{'' if count == 1 else 's'}"

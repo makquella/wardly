@@ -9,7 +9,9 @@
   box-sizing: border-box;
 }
 
-:root {
+/* :host: Settings draws the same card in a shadow root (renderer/settings-view.js). */
+:root,
+:host {
   --panel: #1e1519;
   --panel-ink: #f5ede5;
   --panel-soft: #dccac6;
@@ -126,9 +128,9 @@ body.idle.locked .overlay-shell.tip {
 }
 
 /* Compact card (Settings → Overlay): only what to do. */
-body.compact .reason,
-body.compact .also,
-body.compact .status-row {
+.compact .reason,
+.compact .also,
+.compact .status-row {
   display: none;
 }
 

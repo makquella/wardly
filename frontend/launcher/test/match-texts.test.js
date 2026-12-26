@@ -21,7 +21,7 @@ test("match copy binds the view's number/decimal/clock formatters", () => {
 test("Ukrainian plurals keep using the supplied function", () => {
   const calls = [];
   const text = create({ plural: (...args) => { calls.push(args); return "chosen-form"; } });
-  assert.equal(text.uk.pfNeedSparks(3), "Ще 3 chosen-form");
+  assert.equal(text.uk.pfPrice(3), "3 chosen-form");
   assert.deepEqual(calls, [[3, "іскра", "іскри", "іскор"]]);
 });
 

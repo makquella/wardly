@@ -175,7 +175,9 @@ def test_bad_parsed_match_names_the_problems_with_numbers():
     assert "gpm_low" in ids
     assert "core_item_slow" in ids
     assert "farm_stall" in ids
-    assert analysis["focus"] == ids[:3]
+    # Both say «farm between fights»: the one with the minutes takes the place.
+    assert analysis["focus"] == [name for name in ids if name != "gpm_low"][:3]
+    assert "farm_stall" in analysis["focus"]
     gpm = next(f for f in analysis["improvements"] if f["id"] == "gpm_low")
     assert "390" in gpm["text"] and "88%" in gpm["text"] and gpm["drill"]
     stall = next(f for f in analysis["improvements"] if f["id"] == "farm_stall")
@@ -237,6 +239,82 @@ def test_every_finding_has_both_languages_and_formats_cleanly():
 
 
 # --- career ---------------------------------------------------------------------------
+
+
+def _reviewed(index: int, win: bool, *improvements: dict) -> dict:
+    return {
+        "match_id": MATCH_ID - index,
+        "win": win,
+        "start_time": 1790000000 - index * 3600,
+        "analysis": {"improvements": list(improvements), "strengths": []},
+    }
+
+
+def test_a_problem_of_several_enemies_is_not_named_after_the_latest_one():
+    def killed_by(hero: str) -> dict:
+        return {"id": "killed_by_one", "section": "survival", "params": {"hero": hero, "n": 4}}
+
+    career = analyze_career(
+        [_reviewed(i, False, killed_by(h)) for i, h in enumerate(("Lion", "Pudge", "Lion"))], "en"
+    )
+    row = career["recurring"][0]
+    assert row["title"] == "The same enemy keeps killing you"
+    assert "Lion" not in row["drill"] and "Pudge" not in row["drill"]
+    same = analyze_career([_reviewed(i, False, killed_by("Lion")) for i in range(3)], "en")
+    assert "Lion" in same["recurring"][0]["title"]
+
+
+def test_the_plan_starts_with_what_sets_the_losses_apart():
+    farm = {"id": "gpm_low", "section": "farm", "params": {}}
+    streak = {"id": "death_streak", "section": "survival", "params": {}}
+    # Slow farm comes in every match, the death streaks only in the losses.
+    matches = [_reviewed(i, False, farm, streak) for i in range(3)]
+    matches += [_reviewed(i, True, farm) for i in range(3, 6)]
+    career = analyze_career(matches, "en")
+    for rows in (career["recurring"], career["focus_plan"]):
+        assert [item["id"] for item in rows] == ["death_streak", "gpm_low"]
+    first = career["focus_plan"][0]
+    assert (first["in_losses"], first["losses"], first["in_wins"], first["wins"]) == (3, 3, 0, 3)
+
+
+def test_the_plan_takes_one_problem_of_each_part_of_the_game_first():
+    farm = {"id": "gpm_low", "section": "farm", "params": {}}
+    items = {"id": "net_worth_low", "section": "farm", "params": {}}
+    deaths = {"id": "deaths_high", "section": "survival", "params": {}}
+    matches = [_reviewed(i, False, farm, items, deaths) for i in range(2)]
+    matches += [_reviewed(i, False, farm, items) for i in range(2, 4)]
+    plan = analyze_career(matches, "en")["focus_plan"]
+    assert len({item["section"] for item in plan[:2]}) == 2
+
+
+def test_the_kda_of_many_games_is_counted_from_their_sums():
+    # 22 in a calm win and 0.17 in a bad loss: 11 as a mean of the two, 1.85 in fact.
+    matches = []
+    for index, (kills, deaths, assists) in enumerate([(10, 1, 12), (0, 12, 2)]):
+        match = _reviewed(index, index == 0)
+        matches.append({**match, "kills": kills, "deaths": deaths, "assists": assists})
+    career = analyze_career(matches, "en")
+    assert career["averages"]["kda"] == round(24 / 13, 2)
+
+
+def test_one_win_more_is_not_a_better_win_rate():
+    # 7 of the last 10 against 6 of the 10 before: shown, but not called better.
+    matches = [_reviewed(i, i % 10 < (7 if i < 10 else 6)) for i in range(20)]
+    trend = analyze_career(matches, "en")["trend"]["winrate"]
+    assert trend["delta"] == 10 and trend["better"] is None
+
+
+def test_a_score_known_in_two_matches_is_not_a_trend():
+    matches = []
+    for index in range(20):
+        match = _reviewed(index, True)
+        match["analysis"]["score"] = {"value": 90 if index < 10 else 40}
+        match["gpm"] = 500
+        if index >= 12:
+            match["analysis"] = None
+        matches.append(match)
+    trend = analyze_career(matches, "en")["trend"]
+    assert trend["score"]["delta"] is None and trend["gpm"]["delta"] == 0
 
 
 def test_career_trend_heroes_and_recurring_problems():
@@ -538,8 +616,9 @@ def test_late_core_item_gets_a_winrate_backed_advice():
     ids = [f["id"] for f in analysis["improvements"]]
     late = next(f for f in analysis["improvements"] if f["id"] == "build_timing_late")
     # Compared with the usual timing (20:00, 50%), not the lucky early bucket (15:00, 55%).
-    assert "Maelstrom до 26:00" in late["text"] and "40%" in late["text"] and "50%" in late["text"]
-    assert "до 20:00" in late["text"] and "55%" not in late["text"]
+    # The win rates belong to the chart of the build, not to the advice.
+    assert "Maelstrom куплено о 26:00" in late["text"] and "%" not in late["text"]
+    assert "до 20:00" in late["text"]
     assert "до 20:00" in late["drill"]
     # The generic "late first item" finding is replaced by the specific one.
     assert "core_item_slow" not in ids
@@ -574,6 +653,7 @@ def test_rank_peers_compare_with_the_direct_opponent():
     assert peers["lobby_rank_label"] == "Легенда 4"
     assert [p["hero"] for p in peers["peers"]] == ["Anti-Mage"] and peers["peers"][0]["enemy"]
     assert peers["me"]["gpm"] == 390 and peers["avg"]["gpm"] == 600
+    from app.analysis_texts import render_finding
     from app.peer_analysis import peer_findings
 
     ids = {f["id"] for f in peer_findings(peers)}
@@ -583,8 +663,11 @@ def test_rank_peers_compare_with_the_direct_opponent():
     assert "peer_gpm_behind" in shown and "gpm_low" not in shown
     gpm = next(f for f in analysis["improvements"] if f["id"] == "peer_gpm_behind")
     assert "Anti-Mage" in gpm["text"] and "600" in gpm["text"]
-    deaths = next(f for f in analysis["improvements"] if f["id"] == "peer_deaths_more")
-    assert "9 смертей проти 5 у керрі" in deaths["text"]
+    # Six deaths to one hero and the death streak take the two survival places;
+    # the comparison keeps its wording for a match without them.
+    assert "killed_by_one" in shown and "peer_deaths_more" not in shown
+    deaths = next(f for f in peer_findings(peers) if f["id"] == "peer_deaths_more")
+    assert "9 смертей проти 5 у керрі" in render_finding(deaths, "uk")["text"]
     good = _analysis(opendota_match(good=True))
     assert "peer_gpm_ahead" in {f["id"] for f in peer_findings(good["peers"])}
 
@@ -870,7 +953,7 @@ def test_best_matches_are_compared_with_the_worst(client, tmp_path):
     assert rows["lh_10"]["best"] == 70 and rows["lh_10"]["worst"] == 36
     assert all(row["best_is_better"] for row in compare["rows"])
     assert (
-        "Перший великий предмет: Battle Fury до 12:00 у найкращих матчах, Maelstrom до 26:00 у найгірших."
+        "Перший великий предмет: Battle Fury о 12:00 у найкращих матчах, Maelstrom о 26:00 у найгірших."
         in compare["highlights"]
     )
     assert len(compare["highlights"]) == 3

@@ -1,0 +1,434 @@
+/* Progress: the numbers of the last matches in one strip, then one part at a
+   time (part-tabs.js, review.css). The bars set the losses beside the wins. */
+
+#progress-root > * + * {
+  margin-top: var(--sp-3);
+}
+
+.progress-numbers {
+  padding: var(--sp-5) var(--sp-6);
+}
+
+.progress-numbers dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5) var(--sp-6);
+  margin: 0;
+}
+
+.progress-number {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.progress-number dt {
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+.progress-number dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin-block: auto 0;
+  gap: 2px 10px;
+  margin-inline: 0;
+}
+
+.progress-number dd > b {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.progress-number .delta {
+  margin: 0;
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.progress-number .delta-good {
+  color: var(--ahead);
+}
+
+.progress-number .delta-bad {
+  color: var(--behind);
+}
+
+.progress-number .delta-idle {
+  color: var(--text-3);
+}
+
+.progress-number :is(.spark-wrap, .result-strip) {
+  flex: 0 0 100%;
+  align-self: end;
+  margin: 0;
+  padding-top: 6px;
+}
+
+.progress-number .result-strip {
+  align-items: end;
+  height: 30px;
+}
+
+.progress-number .result-strip > span {
+  height: 10px;
+  background: var(--behind);
+}
+
+.progress-number .result-strip > span[data-win="true"] {
+  height: 24px;
+  background: var(--ahead);
+}
+
+.progress-verdict {
+  margin: 0 0 var(--sp-4);
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.progress-about {
+  margin: var(--sp-4) 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+/* What to fix ------------------------------------------------------------- */
+
+.problems {
+  display: grid;
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.problem {
+  display: grid;
+  gap: var(--sp-4) var(--sp-8);
+  align-items: start;
+  padding: var(--sp-5) 0;
+}
+
+.problem.is-main {
+  margin: var(--sp-2) calc(-1 * var(--sp-4)) var(--sp-2);
+  padding: var(--sp-5) var(--sp-4);
+  border-radius: var(--r-md);
+  background: #202126;
+}
+
+.is-main .problem-text h3 {
+  font-size: 19px;
+}
+
+.is-main .problem-bar {
+  background: #32343c;
+}
+
+.problem:not(.is-main) + .problem {
+  border-top: 1px solid var(--border);
+}
+
+.problem:last-child {
+  padding-bottom: 0;
+}
+
+/* Without the line above the list the heading is close enough. */
+.problems:first-child {
+  margin-top: 0;
+}
+
+.problems:first-child > .problem:first-child {
+  padding-top: var(--sp-2);
+}
+
+.problem-text h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.problem-text p {
+  max-width: 68ch;
+  margin: 6px 0 0;
+  color: var(--text-2);
+  font-size: var(--fs-15);
+  line-height: 1.5;
+}
+
+.problem.goal-now.is-main {
+  padding-bottom: var(--sp-5);
+  margin: 0 calc(-1 * var(--sp-4)) calc(-1 * var(--sp-2));
+}
+
+.build-lines {
+  display: grid;
+  gap: var(--sp-1);
+  font-size: var(--fs-15);
+}
+
+.goal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-5);
+  margin-top: var(--sp-3);
+}
+
+.goal-actions > * {
+  margin: 0;
+}
+
+.goal-result {
+  display: grid;
+  gap: var(--sp-2);
+  font-size: var(--fs-15);
+}
+
+.goal-result .goal-marks {
+  margin: 0;
+}
+
+.problem-sides {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+}
+
+.problem-sides > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: center;
+  font-size: var(--fs-14);
+}
+
+.problem-sides dt {
+  color: var(--text-2);
+}
+
+.problem-sides dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px;
+  gap: var(--sp-3);
+  align-items: center;
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.problem-bar {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.problem-bar > i {
+  display: block;
+  height: 100%;
+  background: var(--behind);
+}
+
+[data-side="win"] .problem-bar > i {
+  background: var(--ahead);
+}
+
+.progress-strengths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--sp-4) var(--sp-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progress-strengths li {
+  display: grid;
+  gap: 2px;
+}
+
+.progress-strengths b {
+  font-size: var(--fs-15);
+  font-weight: 600;
+}
+
+.progress-strengths span {
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+/* Cards ------------------------------------------------------------------- */
+
+#progress-root .card-body {
+  padding-top: var(--sp-3);
+}
+
+/* Rows start and end where the text of the card does. */
+#progress-root .table-wrap {
+  margin: 0;
+}
+
+.friend-ready > .friend-note {
+  margin-top: var(--sp-3);
+}
+
+#progress-root .table :is(th, td):first-child {
+  padding-left: 0;
+}
+
+#progress-root .table :is(th, td):last-child {
+  padding-right: 0;
+}
+
+#progress-root .table tr:last-child td {
+  padding-bottom: 0;
+}
+
+.heroes-once {
+  margin-top: var(--sp-4);
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+.compare-grid,
+.friend-ready,
+.compare-side,
+.friend-side {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-3);
+}
+
+.compare-ahead {
+  margin-top: var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-15);
+}
+
+#progress-root .is-few .chart-host {
+  flex: 0 1 290px;
+}
+
+#progress-root .map-layout {
+  gap: var(--sp-6);
+}
+
+#progress-root .map-facts {
+  gap: var(--sp-3);
+}
+
+.map-lead {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.map-advice {
+  max-width: 60ch;
+  color: var(--text-2);
+  font-size: var(--fs-15);
+  line-height: 1.5;
+}
+
+.death-sides {
+  margin-top: var(--sp-3);
+}
+
+.death-sides > div {
+  grid-template-columns: 160px minmax(0, 1fr);
+}
+
+.death-sides dd {
+  grid-template-columns: minmax(0, 1fr) 28px;
+}
+
+.coach-pair {
+  align-items: start;
+}
+
+.coach-pair .coach-section {
+  align-content: start;
+  margin: 0;
+}
+
+.coach-pair {
+  display: grid;
+  gap: var(--sp-5) var(--sp-8);
+}
+
+@container review (min-width: 680px) {
+  .coach-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .progress-numbers dl {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .problem {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .progress-numbers dl {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .problem {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    break-inside: avoid;
+  }
+}
+
+@container review (min-width: 860px) {
+  #progress-root .review-pair:has(> .review-stack) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@container review (min-width: 760px) {
+  .compare-grid,
+  .friend-ready {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    column-gap: var(--sp-8);
+  }
+
+  :is(.compare-note, .friend-head, .friend-few, .friend-note) {
+    grid-column: 1 / -1;
+  }
+
+  .compare-side {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: var(--sp-3);
+  }
+
+  .friend-side {
+    align-content: start;
+    margin-top: var(--sp-3);
+  }
+}
+
+.friend-side {
+  padding-top: var(--sp-3);
+}
+
+/* In a narrow window every change takes its own line, so the numbers stay level. */
+@container review (max-width: 859px) {
+  .progress-number .delta {
+    flex: 0 0 100%;
+  }
+}
+
+/* The advice of the AI review starts where the column under it does; 17px is half
+   of the number before the mistake. */
+@container review (min-width: 860px) {
+  #progress-root .coach-review .finding-body {
+    grid-template-columns: calc(50% - var(--sp-8) / 2 - 17px) minmax(0, 1fr);
+  }
+}

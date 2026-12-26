@@ -1,0 +1,830 @@
+/* The Profile page (profile-view.js): the card friends see, then the rating, the
+   awards, friends and the looks. Panels, tabs and headings come from review.css. */
+
+/* The card on top ---------------------------------------------------------- */
+
+.pf-header {
+  overflow: hidden;
+  padding: 0;
+}
+
+.pf-banner {
+  position: relative;
+  height: 96px;
+  background: repeating-linear-gradient(-45deg, #1d1e24 0 14px, #18191e 14px 28px);
+}
+
+.pf-identity {
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr) minmax(190px, 280px) auto;
+  align-items: end;
+  gap: var(--sp-4) var(--sp-6);
+  padding: 0 var(--sp-6) var(--sp-5);
+}
+
+/* The avatar sits in a ring (::before) that the frame looks restyle. */
+.pf-avatar-wrap {
+  --frame: #5d606b;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 104px;
+  height: 104px;
+}
+
+.pf-identity .pf-avatar-wrap {
+  margin-top: -44px;
+}
+
+.pf-avatar-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--frame);
+}
+
+.pf-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  box-shadow: 0 0 0 3px var(--surface-1);
+}
+
+.pf-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pf-initials {
+  color: var(--text-2);
+  font-size: var(--fs-20);
+  font-weight: var(--fw-semibold);
+}
+
+.pf-initials .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.pf-avatar-wrap.mini {
+  width: 44px;
+  height: 44px;
+}
+
+.mini > .pf-avatar {
+  width: 36px;
+  height: 36px;
+  box-shadow: 0 0 0 1px var(--surface-1);
+}
+
+.pf-initials.small {
+  font-size: 13px;
+}
+
+.pf-who {
+  min-width: 0;
+  padding-top: var(--sp-4);
+}
+
+.pf-name {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.pf-name.mini {
+  font-size: 16px;
+}
+
+.pf-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-4);
+  margin-top: 2px;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.pf-title {
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pf-level p {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: 7px;
+  color: var(--text-3);
+  font-size: 14px;
+}
+
+.pf-level b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.pf-bar {
+  overflow: hidden;
+  height: 6px;
+  border-radius: 3px;
+  background: #2b2d34;
+}
+
+.pf-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--cream);
+}
+
+.pf-sparks {
+  display: grid;
+  justify-items: end;
+  color: var(--text-3);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.pf-sparks b {
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 22px;
+}
+
+/* Rating ------------------------------------------------------------------- */
+
+.pf-rating {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.pf-rating-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-5);
+}
+
+.pf-rating-value {
+  font-family: var(--display);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.pf-rating-change {
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.pf-rating-change b {
+  margin-right: var(--sp-2);
+  font-size: 17px;
+}
+
+.pf-lead {
+  max-width: 62ch;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+/* The rating is data, not the brand: the charts' blue (red would read as a loss). */
+.rating-line {
+  stroke: var(--viz-1);
+}
+
+.rating-area {
+  fill: var(--viz-1);
+  fill-opacity: 0.08;
+}
+
+.rating-dot {
+  fill: var(--viz-1);
+}
+
+.rating-dot-picked {
+  fill: var(--surface-1);
+  stroke: var(--viz-1);
+  stroke-width: 2;
+}
+
+/* The next medal: a level to reach. */
+.rating-mark {
+  stroke: var(--text-3);
+  stroke-dasharray: 4 4;
+}
+
+.rating-mark-label {
+  fill: var(--text-2);
+}
+
+.pf-mmr-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  margin-top: var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.pf-mmr-form .input {
+  flex: none;
+  width: 170px;
+  height: 36px;
+  font-size: 15px;
+}
+
+.pf-mmr-form .btn-ghost {
+  margin-left: calc(-1 * var(--sp-3));
+}
+
+.pf-note {
+  flex-basis: 100%;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.pf-note:empty {
+  display: none;
+}
+
+.pf-with {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.pf-with dl {
+  display: grid;
+  gap: 0;
+}
+
+.pf-with dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pf-with dl > div:first-child {
+  padding-top: 0;
+}
+
+.pf-with dt {
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.pf-with dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* A narrow card: the tier under the title in every row, not beside some. */
+.pf-next .pf-award-head {
+  display: grid;
+}
+
+.pf-next .pf-award + .pf-award {
+  margin-top: var(--sp-5);
+}
+
+.pf-next > h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: var(--sp-3);
+}
+
+/* Awards ------------------------------------------------------------------- */
+
+.pf-awards {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-award {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-content: start;
+  gap: var(--sp-4);
+}
+
+.pf-medal {
+  --medal: #3a3c45;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--medal);
+  border-radius: 50%;
+  color: var(--medal);
+  font-weight: 700;
+}
+
+/* Tier colours: bronze, silver, gold, platinum, diamond, legend. */
+.pf-award.tier-1 .pf-medal { --medal: #c08457; }
+.pf-award.tier-2 .pf-medal { --medal: #b8bcc6; }
+.pf-award.tier-3 .pf-medal { --medal: #e3b341; }
+.pf-award.tier-4 .pf-medal { --medal: #6fc7c2; }
+.pf-award.tier-5 .pf-medal { --medal: #7aa7ff; }
+.pf-award.tier-6 .pf-medal { --medal: #b48cff; }
+
+.pf-award.tier-0 .pf-medal {
+  color: var(--text-3);
+}
+
+.pf-award-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--sp-3);
+}
+
+.pf-award-head b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pf-award-head span {
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.pf-award-text > p {
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.pf-award .pf-bar {
+  margin: var(--sp-2) 0 6px;
+}
+
+.pf-award-text > .pf-award-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-4);
+  color: var(--text-3);
+  font-size: 14px;
+}
+
+.pf-reward {
+  margin-left: auto;
+  color: var(--cream);
+}
+
+.pf-awards.is-grid {
+  column-gap: var(--sp-8);
+  margin-top: var(--sp-2);
+}
+
+.is-grid > .pf-award {
+  padding: var(--sp-5) 0;
+  border-top: 1px solid var(--border);
+}
+
+.is-grid > .pf-award:first-child {
+  border-top: 0;
+}
+
+/* Friends ------------------------------------------------------------------ */
+
+.pf-friends {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.pf-board-key {
+  font-weight: 700;
+}
+
+.pf-friends-off {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-4);
+}
+
+.pf-friends-off p {
+  max-width: 70ch;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+#profile-root .table-wrap {
+  margin: 0;
+}
+
+#profile-root .table :is(th, td) {
+  padding-block: 10px;
+  font-size: 15px;
+}
+
+#profile-root .table th {
+  font-size: 13px;
+}
+
+.pf-board td:first-child {
+  width: 40px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+/* The player's own row: lighter, so it is found at once. */
+.pf-board tr.is-me td {
+  background: #202126;
+}
+
+.pf-friend {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.pf-you {
+  margin-left: var(--sp-2);
+  color: var(--text-3);
+  font-size: 14px;
+}
+
+.pf-friend .pf-title {
+  font-size: 14px;
+}
+
+.pf-friend-end {
+  width: 48px;
+  text-align: right;
+}
+
+.pf-friend-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-5) var(--sp-8);
+}
+
+.pf-friend-tools :is(label, .pf-code > p) {
+  display: block;
+  margin-bottom: var(--sp-2);
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.pf-friend-tools > * > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.pf-add .input {
+  flex: none;
+  width: 200px;
+  height: 36px;
+  font-size: 15px;
+}
+
+.pf-code b {
+  margin-right: var(--sp-3);
+  font-size: 18px;
+  letter-spacing: 0.03em;
+}
+
+.pf-privacy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--border);
+}
+
+.pf-privacy label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-right: auto;
+  font-size: 15px;
+}
+
+/* Looks -------------------------------------------------------------------- */
+
+.pf-looks {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+.pf-looks h3 {
+  margin-bottom: var(--sp-3);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* What is tried on and what it costs: in reach however far the list is scrolled. */
+.pf-try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  min-height: 58px;
+  margin: 0 calc(-1 * var(--sp-4));
+  padding: var(--sp-2) var(--sp-4);
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.pf-try.is-on {
+  position: sticky;
+  z-index: 5;
+  top: 68px;
+  border-radius: var(--r-md);
+  background: #202126;
+}
+
+.pf-try b {
+  margin-right: var(--sp-3);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.pf-try > p:first-child {
+  margin-right: auto;
+}
+
+.pf-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  align-items: start;
+  gap: 6px 0;
+  margin-inline: -11px;
+}
+
+.pf-swatches:is(.is-banner, .is-name, .is-title) {
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+}
+
+.pf-look {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 2px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pf-look:hover {
+  background: #1b1c21;
+}
+
+.pf-look:focus-visible {
+  outline: 2px solid var(--focus, #5b9cff);
+  outline-offset: 1px;
+}
+
+.pf-look[aria-pressed="true"] {
+  border-color: var(--cream);
+  background: #202126;
+}
+
+.pf-look-pic {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: var(--sp-1);
+  overflow: hidden;
+}
+
+.pf-look-pic.is-name {
+  min-height: 30px;
+}
+
+.pf-look-pic.is-title {
+  min-height: 24px;
+}
+
+.pf-look-pic .pf-banner {
+  width: 100%;
+  height: 48px;
+  border-radius: 6px;
+}
+
+.pf-look-name {
+  font-size: 15px;
+}
+
+.pf-look-state {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: var(--text-3);
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.pf-look-more {
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* Within reach now: the price is as bright as the name. */
+.pf-look.is-open > .pf-look-state {
+  color: var(--text);
+}
+
+.pf-look-state .icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+}
+
+.is-worn > .pf-look-state {
+  color: var(--ahead);
+}
+
+/* In the list nothing moves: the card on top shows the motion. */
+.pf-look :is([class*="cos-"], [class*="cos-"]::before, [class*="cos-"]::after) {
+  animation: none;
+}
+
+/* --- Profile looks (cosmetics.py ids → cos-<id>) ----------------------------
+   Bought with sparks. The rest of the app stays calm; only the profile card
+   and the shop previews wear these. Only the card on top moves, and
+   not with prefers-reduced-motion. */
+@keyframes cos-spin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes cos-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes cos-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.cos-frame_bronze { --frame: #b8753f; }
+.cos-frame_silver { --frame: linear-gradient(135deg, #e7eaf0, #8f96a3 60%, #dfe3ea); }
+.cos-frame_gold { --frame: linear-gradient(135deg, #fff1b8, #e3b341 45%, #9a6b12 70%, #f6d77a); }
+.cos-frame_ice { --frame: linear-gradient(160deg, #e6fbff, #7fd3ff 40%, #3a7bd5 75%, #c9f3ff); }
+.cos-frame_fire { --frame: conic-gradient(#ffcf5c, #ff7a1a, #e8361e, #ffb03a, #ff5a1f, #ffcf5c); }
+.cos-frame_fire::before { animation: cos-spin 3s linear infinite; }
+.cos-frame_arcana { --frame: conic-gradient(#ff5f6d, #ffc371, #f9f871, #3ddc97, #3ab0ff, #8a63ff, #ff5f6d); }
+.cos-frame_arcana::before { animation: cos-spin 5s linear infinite; }
+.cos-frame_champion { --frame: conic-gradient(from 45deg, #e3b341, #f05560, #e3b341, #f05560, #e3b341); }
+.cos-frame_champion::before { animation: cos-spin 8s linear infinite; }
+
+.cos-banner_dusk { background: linear-gradient(115deg, #1f1735, #5b2a5c 45%, #c45a5a 80%, #e8945e); }
+.cos-banner_radiant {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255, 236, 160, 0.55), transparent 45%),
+    linear-gradient(120deg, #123b2a, #2f7d4f 55%, #a8c95a);
+}
+.cos-banner_dire {
+  background:
+    radial-gradient(circle at 20% 80%, rgba(255, 80, 60, 0.45), transparent 50%),
+    linear-gradient(120deg, #120607, #4a0e12 55%, #8f1d1d);
+}
+.cos-banner_aurora {
+  background: linear-gradient(120deg, #06121f, #0f5e5c, #3ddc97, #3a6bd6, #6b3fd6, #06121f);
+  background-size: 300% 300%;
+  animation: cos-shift 14s ease-in-out infinite;
+}
+.cos-banner_ember {
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 85%, rgba(255, 122, 26, 0.6), transparent 30%),
+    radial-gradient(circle at 55% 100%, rgba(232, 54, 30, 0.55), transparent 35%),
+    radial-gradient(circle at 90% 70%, rgba(255, 176, 58, 0.45), transparent 30%),
+    #160806;
+}
+.cos-banner_ember::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 40% 60%, rgba(255, 200, 120, 0.35), transparent 40%);
+  animation: cos-glow 3.5s ease-in-out infinite;
+}
+.cos-banner_climb {
+  background:
+    repeating-linear-gradient(60deg, rgba(240, 85, 96, 0.22) 0 14px, transparent 14px 28px),
+    linear-gradient(0deg, #1a0d10, #3a1720 60%, #7a2a36);
+}
+
+.cos-name_gold { color: #f2c94c; }
+.cos-name_ice { color: #8fd8ff; }
+.cos-name_toxic { color: #8be36b; }
+.cos-name_prism {
+  background: linear-gradient(90deg, #ff5f6d, #ffc371, #3ddc97, #3ab0ff, #8a63ff, #ff5f6d);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cos-shift 6s linear infinite;
+}
+
+.cos-title_immortal,
+.cos-title_coached { color: var(--ok); }
+.cos-title_legend {
+  background: linear-gradient(90deg, #f2c94c, #f05560, #f2c94c);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: cos-shift 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="cos-"],
+  [class*="cos-"]::before,
+  [class*="cos-"]::after {
+    animation: none !important;
+  }
+}
+
+@media print {
+  [class*="cos-"],
+  [class*="cos-"]::before,
+  [class*="cos-"]::after {
+    animation: none !important;
+  }
+}
+
+/* Room --------------------------------------------------------------------- */
+
+@container review (min-width: 860px) {
+  .review-pair.pf-pair {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .pf-awards.is-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .is-grid > .pf-award:nth-child(2) {
+    border-top: 0;
+  }
+
+  /* As many columns as there are looks: one row for each kind. */
+  .pf-swatches {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .pf-swatches:is(.is-banner, .is-name, .is-title) {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+@container review (max-width: 859px) {
+  .pf-identity {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .pf-level {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+
+@container review (max-width: 560px) {
+  .pf-board :is(th, td):nth-child(6) {
+    display: none;
+  }
+}

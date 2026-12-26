@@ -147,6 +147,13 @@ class PlayerStatusResponse(ExtensibleResponse):
     opendota_key: bool
 
 
+class MatchMainFinding(ExtensibleResponse):
+    # Also `from` / `to`, seconds: the stretch of the match it covers.
+    id: str
+    title: str | None = None
+    text: str | None = None
+
+
 class MatchListItem(CombatCounters):
     match_id: StoredMatchId
     hero_id: Count | None = None
@@ -158,6 +165,8 @@ class MatchListItem(CombatCounters):
     has_timeline: bool
     items: list[str] | None = None
     note: str | None = None
+    # The problem its review names first (None: no review, or nothing to fix).
+    main: MatchMainFinding | None = None
 
 
 class MatchListStats(ExtensibleResponse):

@@ -47,24 +47,6 @@
       "count": 1
     },
     {
-      "path": "app/career_analysis.py",
-      "message": "Unsupported operand type for unary - (\"object\")",
-      "code": "operator",
-      "count": 2
-    },
-    {
-      "path": "app/career_analysis.py",
-      "message": "Unsupported operand types for <= (\"int\" and \"object\")",
-      "code": "operator",
-      "count": 1
-    },
-    {
-      "path": "app/career_analysis.py",
-      "message": "Unsupported operand types for > (\"int\" and \"object\")",
-      "code": "operator",
-      "count": 1
-    },
-    {
       "path": "app/cosmetics.py",
       "message": "Item \"None\" of \"Any | dict[Any, Any] | None\" has no attribute \"items\"",
       "code": "union-attr",

@@ -37,8 +37,11 @@ from app.role_analysis import analyze_role
 from app.skill_build import review_skills
 from app.usage_stats import advice_counts
 
+# Findings answered by the same advice, the most precise one first.
+SAME_ADVICE = ("farm_stall", "peer_gpm_behind", "gpm_low", "gpm_low_static")
+
 # Bump when the rules change: stored reviews of an older version are rebuilt on read.
-ANALYSIS_VERSION = 23
+ANALYSIS_VERSION = 24
 # Dota replays run at 30 ticks a second.
 REPLAY_TICK_RATE = 30
 # Last seconds before deaths (last_moments.py, via death_review.py).
@@ -254,7 +257,7 @@ def analyze_match(
         "sections": sections,
         "strengths": strengths[:5],
         "improvements": improvements[:6],
-        "focus": [f["id"] for f in improvements[:3]],
+        "focus": _focus(improvements[:6]),
         # Every problem found, before the per-section cap (focus_goal.py checks it).
         "problems": sorted({f["id"] for f in findings if f["kind"] == "improve"}),
         "series": {**_series(facts, targets), "items": _item_marks(facts, meta)},
@@ -344,6 +347,13 @@ def _per_section(findings: list[dict[str, Any]], limit: int = 2) -> list[dict[st
         if counts[section] <= limit:
             result.append(finding)
     return result
+
+
+def _focus(improvements: list[dict[str, Any]]) -> list[str]:
+    """Three things to work on: the same advice takes one place, not two."""
+    ids = [finding["id"] for finding in improvements]
+    same = [name for name in SAME_ADVICE if name in ids][1:]
+    return ([name for name in ids if name not in same] + same)[:3]
 
 
 # A comparison with the same-role player of this match says the same as a
@@ -638,7 +648,8 @@ def _survival(facts, role, targets, findings) -> dict[str, Any] | None:
                 "killed_by_one",
                 "improve",
                 "survival",
-                severity=1,
+                # Five deaths to one hero decide more than a late item.
+                severity=2 if count >= 5 else 1,
                 weight=count,
                 hero=hero,
                 count=count,

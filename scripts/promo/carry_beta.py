@@ -153,8 +153,8 @@ def review(language: str) -> dict[str, tuple[str, ...]]:
 
     texts = (RENDERER / "match-texts.js").read_text(encoding="utf-8")
     labels = {
-        "uk": ("Оцінка", "Головне на наступну гру", "можна програти з 80 і виграти з 30"),
-        "en": ("Score", "Focus for the next game", "you can lose with 80 and win with 30"),
+        "uk": ("Оцінка", "Що змінити", "можна програти з 80 і виграти з 30"),
+        "en": ("Score", "What to change", "you can lose with 80 and win with 30"),
     }[language]
     assert all(label in texts for label in labels), "review labels changed in match-texts.js"
     finding = FINDINGS["peer_lh10_behind"][language]

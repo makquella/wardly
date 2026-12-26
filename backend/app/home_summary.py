@@ -2,8 +2,12 @@
 home_summary.py - the one card at the top of Home: the last match, the day, the
 goals and the focus, from the stored match table and reviews (no network).
 
-- last: the newest analysed match — hero, result, score, K/D/A, when, its top tip
-  (the first thing to improve, with its drill) and its top strength;
+- last: the newest analysed match — hero, result, score, K/D/A, when, its main
+  problem (the one its review names first) and its top strength;
+- tip: the problem for the next game, with the drill: the one that comes first in
+  at least half of the last reviewed losses (`repeat`: {count, of}), else the
+  last match's own. `match_id` / `hero`: the match its numbers are from;
+  `focusable`: it can become the focus;
 - today: matches since local midnight (PlayerService._today), with the tilt
   warning and the streak goals of the status;
 - focus: the problem the player works on, its last results as marks and how
@@ -16,23 +20,21 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.analysis_texts import render_finding
-from app.focus_goal import focus_summary
+from app.analysis_texts import lead_finding, render_finding
+from app.focus_goal import can_focus, focus_summary
+from app.weekly_summary import repeated_problem
 
 FOCUS_MARKS = 5
+# The reviewed losses a repeated problem is looked for in.
+PATTERN_LOSSES = 10
 
 
-def _top(analysis: dict[str, Any], key: str, lang: str) -> dict[str, Any] | None:
-    findings = analysis.get(key) or []
-    if not findings:
-        return None
-    rendered = render_finding(findings[0], lang)
-    return {
-        "id": rendered.get("id"),
-        "title": rendered.get("title"),
-        "text": rendered.get("text"),
-        "drill": rendered.get("drill"),
-    }
+def _picked(rendered: dict[str, Any]) -> dict[str, Any]:
+    return {key: rendered.get(key) for key in ("id", "title", "text", "drill")}
+
+
+def _shown(finding: dict[str, Any] | None, lang: str) -> dict[str, Any] | None:
+    return None if finding is None else _picked(render_finding(finding, lang))
 
 
 def last_match(matches: list[dict[str, Any]], lang: str) -> dict[str, Any] | None:
@@ -53,8 +55,30 @@ def last_match(matches: list[dict[str, Any]], lang: str) -> dict[str, Any] | Non
         "deaths": match.get("deaths"),
         "assists": match.get("assists"),
         "role": analysis.get("role"),
-        "tip": _top(analysis, "improvements", lang),
-        "strength": _top(analysis, "strengths", lang),
+        "tip": _shown(lead_finding(analysis), lang),
+        "strength": _shown(next(iter(analysis.get("strengths") or []), None), lang),
+    }
+
+
+def next_tip(
+    matches: list[dict[str, Any]], last: dict[str, Any], lang: str
+) -> dict[str, Any] | None:
+    losses = [m for m in matches if m.get("analysis") and m.get("win") is False]
+    pattern = repeated_problem(losses[:PATTERN_LOSSES], lang)
+    if pattern and pattern["count"] * 2 >= pattern["of"]:
+        tip = _picked(pattern["shown"])
+        tip["repeat"] = {"count": pattern["count"], "of": pattern["of"]}
+        match = pattern["match"]
+    elif last["tip"]:
+        tip, match = {**last["tip"], "repeat": None}, last
+    else:
+        return None
+    return {
+        **tip,
+        "match_id": match["match_id"],
+        "hero": match.get("hero"),
+        "hero_id": match.get("hero_id"),
+        "focusable": can_focus(tip["id"]),
     }
 
 
@@ -90,6 +114,7 @@ def home_summary(
         return None
     return {
         "last": last,
+        "tip": next_tip(matches, last, lang),
         "today": today,
         "goals": goals,
         "tilt": tilt,

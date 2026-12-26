@@ -101,7 +101,7 @@
 
   /**
    * Starts the tour. options: { steps: [{ id, target?, view?, title, text, image? }],
-   * labels: { next, back, skip, done, count(i, n) }, openView(view), viewSelector, onClose(completed) }.
+   * labels: { next, back, skip, done, count(i, n) }, openView(view, step), viewSelector, onClose(completed) }.
    * A step whose element is hidden (other than by its closed view) is skipped; a
    * step without `target` never is.
    */
@@ -191,7 +191,7 @@
       index = i;
       const step = steps[i];
       if (step.view) {
-        options.openView?.(step.view);
+        options.openView?.(step.view, step);
       }
       const first = nextIndex(steps, -1, 1, available);
       const last = steps.length - 1 - [...steps].reverse().findIndex(available);

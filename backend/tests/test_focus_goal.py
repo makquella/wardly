@@ -55,7 +55,7 @@ def test_summary_counts_matches_after_the_focus_was_set():
     summary = focus_summary(focus, matches, "uk")
     assert [r["match_id"] for r in summary["results"]] == [2, 3, 4]
     assert (summary["met"], summary["total"], summary["streak"]) == (2, 3, 2)
-    assert summary["title"] == "Серія смертей"
+    assert summary["title"] == "Не помирати кілька разів поспіль"
 
 
 def _next_second():
@@ -79,7 +79,7 @@ def test_focus_end_to_end(client, tmp_path):
     bad = client.post("/player/focus", json={"finding_id": "nope"})
     assert bad.status_code == 400 and bad.json()["code"] == "bad_focus"
     focus = client.post("/player/focus?lang=uk", json={"finding_id": "death_streak"}).json()
-    assert focus["title"] == "Серія смертей" and focus["total"] == 0
+    assert focus["title"] == "Не помирати кілька разів поспіль" and focus["total"] == 0
 
     # Played after the focus was set: one with the death streak, one clean.
     _play(client, MATCH_ID + 1, (7, 18, 19, 20))
@@ -92,7 +92,7 @@ def test_focus_end_to_end(client, tmp_path):
     assert client.get("/player").json()["last_review"]["focus_met"] is True
 
     detail = client.get(f"/player/matches/{MATCH_ID + 2}?lang=en").json()
-    assert detail["focus"] == {"id": "death_streak", "title": "Death streak", "met": True}
+    assert detail["focus"] == {"id": "death_streak", "title": "No deaths in a row", "met": True}
     assert detail["focus_id"] == "death_streak"
     # The match before the focus is not judged.
     assert client.get(f"/player/matches/{MATCH_ID}?lang=en").json()["focus"] is None
@@ -102,7 +102,7 @@ def test_focus_end_to_end(client, tmp_path):
     payload["map"]["clock_time"] = -15
     client.post("/gsi", json=payload)
     plan = client.get("/overlay/recommendation?lang=uk").json()["game_plan"]
-    assert plan["lines"][-1] == "Ваш фокус: серія смертей"
+    assert plan["lines"][-1] == "Ваша ціль: не помирати кілька разів поспіль"
 
     assert client.delete("/player/focus").json() == {"status": "ok"}
     assert client.get("/player/career").json()["focus"] is None
@@ -122,12 +122,13 @@ def test_today_summary_on_the_home_screen(client, tmp_path):
     assert (today["focus_met"], today["focus_total"]) == (1, 1)
 
 
-def test_item_and_hero_findings_get_a_general_focus_title():
+def test_a_goal_is_something_to_do_and_names_no_single_item():
     focus = new_focus("build_timing_late", "items", {"item": "Battle Fury", "t": 1500})
     summary = focus_summary(focus, [], "uk")
-    assert summary["title"] == "Пізні ключові предмети" and summary["drill"] is None
+    assert summary["title"] == "Ключовий предмет вчасно"
+    assert summary["drill"] and "Battle Fury" not in summary["drill"]
     assert focus_summary(new_focus("killed_by_one", "survival", {}), [], "en")["title"] == (
-        "The same enemy keeps killing you"
+        "No repeat deaths to the same enemy"
     )
 
 
@@ -142,3 +143,12 @@ def test_lineup_advice_cannot_become_a_focus(client, tmp_path):
     detail = client.get(f"/player/matches/{MATCH_ID}?lang=en").json()
     assert set(detail["focusable"]) <= set(detail["analysis"]["focus"])
     assert "draft_better_pick" not in detail["focusable"]
+
+
+def test_every_problem_that_can_be_a_goal_has_its_own_wording():
+    from app.analysis_texts import FINDINGS
+    from app.focus_goal import GOAL_TITLES, can_focus
+
+    drills = [key for key, words in FINDINGS.items() if words["en"].get("drill") and can_focus(key)]
+    assert not [key for key in drills if key not in GOAL_TITLES and key != "lane_won"]
+    assert all(set(words) == {"uk", "en"} for words in GOAL_TITLES.values())

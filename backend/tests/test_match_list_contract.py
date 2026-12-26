@@ -154,3 +154,23 @@ def test_openapi_publishes_list_item_stats_and_filter_contracts(client: TestClie
         {"type": "null"},
     ]
     assert models["MatchListStats"]["properties"]["winrate"]["anyOf"][0]["maximum"] == 100
+
+
+def test_each_reviewed_match_names_the_problem_its_review_leads_with(client: TestClient) -> None:
+    _store_matches()
+    stall = {"id": "farm_stall", "severity": 2, "params": {"from": 15, "to": 22, "last_hits": 3}}
+    deaths = {"id": "deaths_high", "severity": 3, "params": {"value": 9, "minutes": 30}}
+    review = {"focus": ["deaths_high", "farm_stall"], "improvements": [deaths, stall]}
+    store = PLAYER_SERVICE.store
+    clean = {"focus": [], "improvements": [], "strengths": []}
+    store.upsert_match(ME, MATCH_ID, source="gsi", analysis={**review, "strengths": []})
+    store.upsert_match(ME, MATCH_ID + 1, source="gsi", analysis=clean)
+    rows = {row["match_id"]: row for row in client.get("/player/matches?lang=uk").json()["items"]}
+    # A stretch of the game beats a verdict on the whole match; seconds for the page.
+    main = rows[MATCH_ID]["main"]
+    assert (main["id"], main["from"], main["to"]) == ("farm_stall", 900, 1320)
+    assert main["title"] and main["title"] != "farm_stall"
+    # A clean review and a match without one have no problem to name.
+    assert rows[MATCH_ID + 1]["main"] is None and rows[MATCH_ID + 2]["main"] is None
+    english = client.get("/player/matches").json()["items"]
+    assert {row["match_id"]: row for row in english}[MATCH_ID]["main"]["title"] != main["title"]
