@@ -245,7 +245,7 @@
       const low = Math.floor(at);
       const a = values[low];
       const b = values[Math.min(count - 1, low + 1)];
-      return known(a) ? a + ((known(b) ? b : a) - a) * (at - low) : 0;
+      return known(a) ? a + ((known(b) ? b : a) - a) * (at - low) : null;
     };
     // Items in time order; two bought close together are pushed apart.
     let lastRight = -Infinity;
@@ -253,7 +253,7 @@
       const at = x(item.t / 60);
       const left = Math.min(width - iconW, Math.max(at - iconW / 2, lastRight + 3));
       lastRight = left + iconW;
-      el("path", { d: `M${left + iconW / 2} ${iconH + 4}L${at} ${pad.top}V${y(valueAt(item.t))}`, class: "timeline-drop" }, svg);
+      el("path", { d: `M${left + iconW / 2} ${iconH + 4}L${at} ${pad.top}V${y(valueAt(item.t) ?? 0)}`, class: "timeline-drop" }, svg);
       const image = el("image", { x: left, y: 2, width: iconW, height: iconH, preserveAspectRatio: "xMidYMid slice", class: "chart-item" }, svg);
       image.setAttribute("href", item.src);
       el("title", {}, image).textContent = item.label || "";
@@ -264,7 +264,10 @@
     const dot = el("circle", { cx: 0, cy: 0, r: 5 }, cursor);
     const move = (seconds) => {
       cursor.setAttribute("transform", `translate(${x(Math.min(count - 1, seconds / 60)).toFixed(1)} 0)`);
-      dot.setAttribute("cy", y(valueAt(seconds)).toFixed(1));
+      // An unknown minute has no point on the line: not a zero.
+      const value = valueAt(seconds);
+      dot.style.display = value === null ? "none" : "";
+      dot.setAttribute("cy", y(value ?? 0).toFixed(1));
       options.onMinute?.(Math.max(0, Math.min(count - 1, Math.floor(seconds / 60))), seconds);
     };
     let resting = known(options.selected) ? options.selected : (count - 1) * 60;
@@ -298,7 +301,7 @@
     });
 
     const crosses = (options.deaths || []).filter((death) => death.t >= 0 && death.t / 60 <= count - 1).map((death) => {
-      const group = el("g", { class: "timeline-death", transform: `translate(${x(death.t / 60).toFixed(1)} ${y(valueAt(death.t)).toFixed(1)})` }, svg);
+      const group = el("g", { class: "timeline-death", transform: `translate(${x(death.t / 60).toFixed(1)} ${y(valueAt(death.t) ?? 0).toFixed(1)})` }, svg);
       el("circle", { r: 11 }, group);
       el("path", { d: "M-4.5-4.5L4.5 4.5M4.5-4.5L-4.5 4.5" }, group);
       el("title", {}, group).textContent = death.label;
