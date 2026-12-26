@@ -217,3 +217,45 @@ def test_the_public_card_keeps_only_the_steam_avatar_hash():
     assert avatar_hash(f"https://evil.example/{image}_full.jpg") is None
     assert avatar_hash(f"http://avatars.steamstatic.com/{image}_full.jpg") is None
     assert avatar_hash(None) is None
+
+
+def test_the_next_rank_is_named_only_from_the_players_own_number():
+    from app.player_profile import next_rank
+
+    # Legend 4 starts at 23 stars × 154: 3542 → Legend 5 at 3696, 96 more in 4 wins.
+    assert next_rank(3600, "en") == {"label": "Legend 5", "mmr": 3696, "wins": 4}
+    assert next_rank(3696, "en")["label"] == "Ancient 1"
+    assert next_rank(4619, "en") == {"label": "Divine 1", "mmr": 4620, "wins": 1}
+    assert next_rank(4620, "en") == {"label": "Divine 2", "mmr": 4820, "wins": 8}
+    assert next_rank(5500, "uk")["mmr"] == 5620 and next_rank(5620, "uk") is None
+
+    rows, player = [_row(i) for i in range(3)], {"rank_tier": 54}
+    common = {"player": player, "lang": "en", "now": T0 + 9 * DAY}
+    assert "next" not in build_profile(rows, mmr_raw=None, **common)["rating"]
+    typed = add_anchor(None, 3000, T0)
+    graph = build_profile(rows, mmr_raw=typed, **common)["rating"]
+    assert graph["next"]["mmr"] > 3000 and "medal" not in graph
+    assert graph["typed"] == {"at": T0, "mmr": 3000, "games": 3}
+    # The page says «counted from 3000, 3 games since»: the sum has to match.
+    since = graph["points"][-graph["typed"]["games"] :]
+    moved = sum(graph["step"] if p["win"] else -graph["step"] for p in since)
+    assert graph["current"] == graph["typed"]["mmr"] + moved
+
+
+def test_a_look_for_an_award_names_the_tier_that_opens_it():
+    profile = build_profile([_row(1)], player=None, mmr_raw=None, lang="uk", now=T0 + DAY)
+    need = {item["id"]: item["achievement"] for item in profile["shop"]}
+    assert need["frame_champion"]["tier_name"] == "Золото"
+    assert need["frame_ice"] is None
+
+
+def test_a_medal_is_shown_as_a_range_of_mmr():
+    from app.player_profile import medal_range
+
+    assert medal_range(54, "en") == {"label": "Legend 4", "low": 3542, "high": 3696}
+    assert medal_range(72, "en") == {"label": "Divine 2", "low": 4820, "high": 5020}
+    assert medal_range(80, "uk")["high"] is None and medal_range(None, "uk") is None
+    graph = build_profile(
+        [_row(1)], player={"rank_tier": 54}, mmr_raw=None, lang="en", now=T0 + 9 * DAY
+    )["rating"]
+    assert graph["medal"]["low"] == 3542 and graph["typed"] is None

@@ -634,70 +634,13 @@
   }
 
   /**
-   * Rating over matches (the profile's FACEIT-like graph): the y axis hugs the
-   * values (not from 0), one dot per match — a win in --ok, a loss in --error,
-   * an anchor (the player's own number) hollow — and one tooltip.
-   * options: { points: [{ mmr, win, anchor, title, detail }], height, ariaLabel }
+   * Rating over matches: the y axis hugs the values (not from 0) and every game
+   * is on the line, so a loss is a step down; up to DOTTED games also get a dot
+   * each. One tooltip.
+   * options: { points: [{ mmr, title, detail }], format, mark: {value, label},
+   * height, ariaLabel }; `mark` is a level worth reaching (the next medal).
    */
-  const SMOOTH_WINDOW = 5;
-
-  /** A centred moving average; the first and the last value stay exact. */
-  function smoothed(values) {
-    const half = Math.floor(SMOOTH_WINDOW / 2);
-    return values.map((value, i) => {
-      if (i === 0 || i === values.length - 1) {
-        return value;
-      }
-      const from = Math.max(0, i - half);
-      const to = Math.min(values.length - 1, i + half);
-      let sum = 0;
-      for (let k = from; k <= to; k += 1) {
-        sum += values[k];
-      }
-      return sum / (to - from + 1);
-    });
-  }
-
-  /** A monotone cubic (Fritsch–Carlson) path through the points: smooth,
-   * and it never overshoots between two of them. */
-  function smoothPath(pts) {
-    const n = pts.length;
-    if (n < 3) {
-      return `M${pts.map((p) => p.join(",")).join(" L")}`;
-    }
-    const dx = [];
-    const slope = [];
-    for (let i = 0; i < n - 1; i += 1) {
-      dx.push(pts[i + 1][0] - pts[i][0]);
-      slope.push((pts[i + 1][1] - pts[i][1]) / (dx[i] || 1));
-    }
-    const tangent = [slope[0]];
-    for (let i = 1; i < n - 1; i += 1) {
-      tangent.push(slope[i - 1] * slope[i] <= 0 ? 0 : (slope[i - 1] + slope[i]) / 2);
-    }
-    tangent.push(slope[n - 2]);
-    for (let i = 0; i < n - 1; i += 1) {
-      if (slope[i] === 0) {
-        tangent[i] = 0;
-        tangent[i + 1] = 0;
-        continue;
-      }
-      const a = tangent[i] / slope[i];
-      const b = tangent[i + 1] / slope[i];
-      const h = a * a + b * b;
-      if (h > 9) {
-        const t = 3 / Math.sqrt(h);
-        tangent[i] = t * a * slope[i];
-        tangent[i + 1] = t * b * slope[i];
-      }
-    }
-    let d = `M${pts[0][0]},${pts[0][1]}`;
-    for (let i = 0; i < n - 1; i += 1) {
-      const third = dx[i] / 3;
-      d += ` C${pts[i][0] + third},${pts[i][1] + tangent[i] * third} ${pts[i + 1][0] - third},${pts[i + 1][1] - tangent[i + 1] * third} ${pts[i + 1][0]},${pts[i + 1][1]}`;
-    }
-    return d;
-  }
+  const DOTTED = 30;
 
   function rating(host, options) {
     host.replaceChildren();
@@ -706,50 +649,52 @@
     if (!points.length) {
       return;
     }
+    const format = options.format || formatNumber;
     const width = Math.max(280, host.clientWidth || 560);
     const height = options.height || 220;
-    const pad = { top: 16, right: 56, bottom: 16, left: 48 };
+    const pad = { top: 16, right: 56, bottom: 30, left: 52 };
     const innerW = width - pad.left - pad.right;
     const innerH = height - pad.top - pad.bottom;
     const values = points.map((p) => p.mmr);
-    const step = niceMax(Math.max(25, (Math.max(...values) - Math.min(...values)) / 4));
-    const low = Math.floor(Math.min(...values) / step) * step;
-    const high = Math.max(low + step, Math.ceil(Math.max(...values) / step) * step);
+    const mark = options.mark;
+    const scale = mark ? [...values, mark.value] : values;
+    const step = niceMax(Math.max(25, (Math.max(...scale) - Math.min(...scale)) / 4));
+    const low = Math.floor(Math.min(...scale) / step) * step;
+    const high = Math.max(low + step, Math.ceil(Math.max(...scale) / step) * step);
     const count = points.length;
     const x = (i) => pad.left + (count <= 1 ? innerW / 2 : (i / (count - 1)) * innerW);
     const y = (v) => pad.top + innerH - ((v - low) / (high - low)) * innerH;
     const svg = el("svg", { viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": options.ariaLabel || "" });
     for (let value = low; value <= high; value += step) {
-      el("line", { x1: pad.left, x2: width - pad.right, y1: y(value), y2: y(value), class: "chart-grid" }, svg);
-      const label = el("text", { x: pad.left - 8, y: y(value) + 4, class: "chart-tick", "text-anchor": "end" }, svg);
-      label.textContent = formatNumber(value);
-    }
-    // Every game moves the rating by ±25, so the raw line is a saw: the curve
-    // shows the trend (a moving average over SMOOTH_WINDOW games, the first and
-    // the last point kept exact) drawn as a smooth monotone curve. The real
-    // value of each game stays in the tooltip.
-    const coords = points.map((p, i) => [x(i), y(p.mmr)]);
-    const trend = smoothed(values).map((v, i) => [x(i), y(v)]);
-    const curve = smoothPath(trend);
-    el("path", { d: `${curve} L${trend[count - 1][0]},${y(low)} L${trend[0][0]},${y(low)} Z`, class: "rating-area" }, svg);
-    el("path", { d: curve, class: "chart-line rating-line" }, svg);
-    points.forEach((p, i) => {
-      if (!p.anchor) {
-        return;
+      // Next to the mark's dashes a grid line would read as a second one.
+      if (!mark || Math.abs(y(mark.value) - y(value)) >= 8) {
+        el("line", { x1: pad.left, x2: width - pad.right, y1: y(value), y2: y(value), class: "chart-grid" }, svg);
       }
-      el("circle", { cx: trend[i][0], cy: trend[i][1], r: 3.5, class: "rating-dot rating-dot-anchor" }, svg);
-    });
-    const lastPoint = points[count - 1];
-    el("circle", {
-      cx: coords[count - 1][0],
-      cy: coords[count - 1][1],
-      r: 4,
-      class: `rating-dot ${lastPoint.win ? "rating-dot-win" : "rating-dot-loss"}`
-    }, svg);
-    const marker = el("circle", { cx: 0, cy: 0, r: 4, class: "rating-dot rating-dot-anchor hidden" }, svg);
+      const label = el("text", { x: pad.left - 8, y: y(value) + 4, class: "chart-tick", "text-anchor": "end" }, svg);
+      label.textContent = format(value);
+    }
+    // The first and the last day under the line.
+    for (const [at, anchor] of count > 1 ? [[0, "start"], [count - 1, "end"]] : [[0, "middle"]]) {
+      const label = el("text", { x: x(at), y: height - 8, class: "chart-tick", "text-anchor": anchor }, svg);
+      label.textContent = points[at].title || "";
+    }
+    if (mark) {
+      el("line", { x1: pad.left, x2: width - pad.right, y1: y(mark.value), y2: y(mark.value), class: "rating-mark" }, svg);
+      const label = el("text", { x: pad.left + 6, y: y(mark.value) + (y(mark.value) - pad.top < 16 ? 16 : -7), class: "chart-tick rating-mark-label" }, svg);
+      label.textContent = mark.label;
+    }
+    const coords = points.map((p, i) => [x(i), y(p.mmr)]);
+    const line = coords.map(([cx, cy], i) => `${i ? "L" : "M"}${cx},${cy}`).join(" ");
+    el("path", { d: `${line} L${coords[count - 1][0]},${y(low)} L${coords[0][0]},${y(low)} Z`, class: "rating-area" }, svg);
+    el("path", { d: line, class: "chart-line rating-line" }, svg);
+    if (count <= DOTTED) {
+      coords.forEach(([cx, cy]) => el("circle", { cx, cy, r: 2.5, class: "rating-dot" }, svg));
+    }
+    el("circle", { cx: coords[count - 1][0], cy: coords[count - 1][1], r: 4.5, class: "rating-dot" }, svg);
+    const marker = el("circle", { cx: 0, cy: 0, r: 5, class: "rating-dot rating-dot-picked hidden" }, svg);
     const last = coords[count - 1];
     const end = el("text", { x: last[0] + 8, y: last[1] + 4, class: "chart-end" }, svg);
-    end.textContent = formatNumber(points[count - 1].mmr);
+    end.textContent = format(points[count - 1].mmr);
     const cross = el("line", { x1: 0, x2: 0, y1: pad.top, y2: pad.top + innerH, class: "chart-cross hidden" }, svg);
     host.appendChild(svg);
 
@@ -761,14 +706,14 @@
       return Math.max(0, Math.min(count - 1, Math.round(((px - pad.left) / innerW) * (count - 1))));
     };
     const show = (i) => {
-      marker.setAttribute("cx", trend[i][0]);
-      marker.setAttribute("cy", trend[i][1]);
+      marker.setAttribute("cx", coords[i][0]);
+      marker.setAttribute("cy", coords[i][1]);
       marker.classList.remove("hidden");
       cross.setAttribute("x1", coords[i][0]);
       cross.setAttribute("x2", coords[i][0]);
       cross.classList.remove("hidden");
       const p = points[i];
-      const rows = [{ label: p.detail || "", value: formatNumber(p.mmr), color: "var(--viz-1)" }];
+      const rows = [{ label: p.detail || "", value: format(p.mmr), color: "var(--viz-1)" }];
       const box = svg.getBoundingClientRect();
       showTip(host, tip, (coords[i][0] / width) * box.width, pad.top, p.title || "", rows);
     };

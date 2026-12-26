@@ -44,6 +44,7 @@
     chartMetric: null,
     matchTab: "zone-story",
     careerTab: "zone-career-fix",
+    profileTab: "zone-profile-rating",
     career: null,
     profile: null,
     friends: null,
@@ -1347,11 +1348,6 @@
       h("header", { class: "zone-head" }, h("h2", { class: "zone-title", text: title }), hint ? h("p", { class: "zone-hint", text: hint }) : null),
       items
     );
-  }
-
-  // Main and side cards as two columns (styles.css .layout-2).
-  function twoColumns(main, side) {
-    return h("div", { class: "layout-2" }, h("div", { class: "col col-main" }, main), h("div", { class: "col col-side" }, side));
   }
 
   // Each chart host by its kind (also on window resize).
@@ -3691,6 +3687,7 @@
     if (clear) {
       state.profile = null;
       state.friends = null;
+      profileView.reset();
     }
   }
 
@@ -3715,429 +3712,36 @@
   function loadFriends(request = { op: "status" }) {
     return friendsRequests.load(result => {
       if (result) state.friends = result;
-      const host = document.getElementById("pf-friends");
-      if (host) {
-        host.replaceWith(friendsCard());
-        hydrate(document.getElementById("profile-root"));
-      }
+      profileView.drawFriends(state.friends);
     }, request);
   }
 
+  // The page itself is profile-view.js; the data and the requests stay here.
+  const applyProfile = (failed) => (result) => {
+    if (result?.ok) {
+      state.profile = result.data.profile;
+      renderProfile();
+    } else {
+      failed?.(result?.code);
+    }
+  };
+  const profileView = window.WardlyProfileView.create({
+    h, t, tOptional, icon, number, decimal, hydrate, card, zone, pageHead, skeletonRows, emptyState, stickToolbar,
+    getLocale: () => state.locale,
+    act: (op, id, failed) => profileRequests.load(applyProfile(failed), { op, args: { id } }),
+    saveMmr: (mmr, failed) => profileRequests.load(applyProfile(failed), { op: "profileMmr", args: { mmr } }),
+    clearMmr: () => profileRequests.load(applyProfile(), { op: "profileMmrClear" }),
+    // Copying a code or opening the page changes nothing on the card.
+    friends: (request, plain) => (plain ? api.friends(request) : loadFriends(request)),
+    getTab: () => state.profileTab,
+    setTab: (id) => { state.profileTab = id; }
+  });
+
   function renderProfile() {
     const root = document.getElementById("profile-root");
-    const profile = state.profile;
-    if (!root || state.view !== "profile") {
-      return;
+    if (root && state.view === "profile") {
+      profileView.draw({ root, profile: state.profile, friends: state.friends });
     }
-    if (!profile) {
-      root.replaceChildren(pageHead(t("pfTitle"), t("pfSub")), card(t("pfTitle"), "user", emptyState("user", t("pfTitle"), t("pfEmpty"))));
-      hydrate(root);
-      return;
-    }
-    root.replaceChildren(
-      pageHead(t("pfTitle"), t("pfSub")),
-      profileHeader(profile),
-      twoColumns([ratingCard(profile.rating)], [statsCard(profile)]),
-      zone(t("pfAchievements"), t("pfAchievementsHint"), [achievementsCard(profile.achievements || [])]),
-      zone(t("pfFriends"), t("pfFriendsHint"), [friendsCard()]),
-      zone(t("pfShop"), t("pfShopHint"), [shopCard(profile)])
-    );
-    hydrate(root);
-    root.querySelectorAll("[data-chart='rating']").forEach((host) => drawRating(host, profile.rating));
-  }
-
-  function profileHeader(profile) {
-    const player = profile.player || {};
-    const level = profile.level || { level: 1, into: 0, need: 300 };
-    // No Steam name yet (the account was linked by hand and OpenDota has not
-    // answered): a plain «Player» and the person icon, never the app's name.
-    const name = player.name || t("pfNoName");
-    const initials = player.name ? h("span", { class: "pf-initials", text: name.trim().slice(0, 2).toUpperCase() }) : h("span", { class: "pf-initials" }, h("i", { "data-icon": "user", "data-size": "28", "aria-hidden": "true" }));
-    const worn = profile.equipped || {};
-    const shopItem = (id) => (profile.shop || []).find((item) => item.id === id);
-    const avatar = h("div", { class: "pf-avatar" }, initials);
-    if (player.avatar_url && /^https:\/\//.test(player.avatar_url)) {
-      const img = h("img", { src: player.avatar_url, alt: "", referrerpolicy: "no-referrer" });
-      img.addEventListener("error", () => img.remove());
-      avatar.append(img);
-    }
-    const percent = Math.max(0, Math.min(100, Math.round((100 * level.into) / Math.max(1, level.need))));
-    const title = worn.title && worn.title !== "title_none" ? shopItem(worn.title)?.name : null;
-    return h(
-      "section",
-      { class: "card pf-header" },
-      h("div", { class: `pf-banner cos-${worn.banner || "banner_plain"}`, "aria-hidden": "true" }),
-      h(
-        "div",
-        { class: "pf-identity" },
-        h("div", { class: `pf-avatar-wrap cos-${worn.frame || "frame_plain"}` }, avatar),
-        h(
-          "div",
-          { class: "pf-name-block" },
-          h("p", { class: `pf-name cos-${worn.name || "name_plain"}`, text: name }),
-          title ? h("p", { class: `pf-title cos-${worn.title}`, text: title }) : null,
-          h(
-            "p",
-            { class: "pf-meta" },
-            h("span", { class: "pf-level", text: t("pfLevel", level.level) }),
-            player.rank_label ? h("span", { class: "pf-rank", text: player.rank_label }) : null
-          ),
-          h(
-            "div",
-            { class: "pf-xp", title: t("pfXp", level.into, level.need) },
-            h("div", { class: "pf-xp-bar" }, h("span", { style: `width: ${percent}%` })),
-            h("span", { class: "pf-xp-text muted", text: t("pfXp", level.into, level.need) })
-          )
-        ),
-        h(
-          "div",
-          { class: "pf-sparks", title: t("pfSparksHint") },
-          icon("sparkles"),
-          h("span", { class: "pf-sparks-value", text: String(profile.sparks?.balance ?? 0) }),
-          h("span", { class: "pf-sparks-label", text: t("pfSparks") })
-        )
-      )
-    );
-  }
-
-  function statsCard(profile) {
-    const stats = profile.stats || {};
-    return card(
-      t("pfWithApp"),
-      "trophy",
-      [
-        h(
-          "div",
-          { class: "tiles tiles-compact" },
-          tile(t("pfGames"), String(stats.app_games ?? 0)),
-          tile(t("pfWinrate"), stats.app_winrate === null || stats.app_winrate === undefined ? "—" : `${stats.app_winrate}%`),
-          tile(t("pfHours"), hoursText(stats.app_hours))
-        ),
-        nextBadge(profile.achievements || [])
-      ]
-    );
-  }
-
-  // The unfinished award closest to its next tier, so the side column says
-  // what to play for next.
-  function nextBadge(list) {
-    const open = list.filter((badge) => !badge.done && badge.target > 0);
-    if (!open.length) {
-      return null;
-    }
-    const share = (badge) => badge.value / badge.target;
-    const next = open.reduce((best, badge) => (share(badge) > share(best) ? badge : best));
-    return h("div", { class: "pf-next" }, h("p", { class: "pf-next-label", text: t("pfNextBadge") }), h("ul", { class: "pf-badges pf-badges-one" }, badgeItem(next)));
-  }
-
-  // 0 → «0», 2.5 → «2,5», 37.4 → «37».
-  function hoursText(value) {
-    const hours = Number(value) || 0;
-    if (hours <= 0) {
-      return "0";
-    }
-    return hours >= 10 ? number(Math.round(hours)) : decimal(hours);
-  }
-
-  function ratingCard(rating) {
-    const form = h(
-      "form",
-      { class: "pf-mmr-form no-print" },
-      h("label", { class: "pf-mmr-label", for: "pf-mmr", text: t("pfMmrLabel") }),
-      h("input", { id: "pf-mmr", class: "input", type: "number", min: "0", max: "15000", step: "1", inputmode: "numeric", placeholder: t("pfMmrPlaceholder") }),
-      h("button", { class: "btn", type: "submit", text: t("pfMmrSave") }),
-      rating && rating.source === "manual" ? h("button", { class: "btn btn-ghost", type: "button", "data-mmr-clear": "1", text: t("pfMmrClear") }) : null,
-      h("p", { class: "pf-mmr-error muted", role: "status", "aria-live": "polite" })
-    );
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const input = form.querySelector("input");
-      const value = Number.parseInt(input.value, 10);
-      const error = form.querySelector(".pf-mmr-error");
-      if (!Number.isFinite(value) || value < 0 || value > 15000) {
-        error.textContent = t("pfMmrBad");
-        return;
-      }
-      await profileRequests.load(result => {
-        if (result?.ok) {
-          state.profile = result.data.profile;
-          renderProfile();
-        } else {
-          error.textContent = t("pfMmrBad");
-        }
-      }, { op: "profileMmr", args: { mmr: value } });
-    });
-    form.querySelector("[data-mmr-clear]")?.addEventListener("click", async () => {
-      await profileRequests.load(result => {
-        if (result?.ok) {
-          state.profile = result.data.profile;
-          renderProfile();
-        }
-      }, { op: "profileMmrClear" });
-    });
-    if (!rating) {
-      return card(t("pfRating"), "chart-line", [h("p", { class: "muted", text: t("pfRatingNone") }), form]);
-    }
-    const change = rating.change_20 || 0;
-    const sign = change > 0 ? "+" : "";
-    const head = h(
-      "div",
-      { class: "pf-rating-head" },
-      h("div", { class: "pf-rating-now" }, h("span", { class: "pf-rating-label muted", text: t("pfNow") }), h("span", { class: "pf-rating-value", text: `≈ ${number(rating.current)}` })),
-      h(
-        "div",
-        { class: "pf-rating-side" },
-        h("span", { class: `pf-rating-change ${change > 0 ? "up" : change < 0 ? "down" : ""}`, text: `${sign}${change}` }),
-        h("span", { class: "muted", text: `${t("pfLast20")} · ${t("pfRecord", rating.wins_20, rating.losses_20)}` }),
-        h("span", { class: "muted", text: `${t("pfPeak")} ${number(rating.peak)}` })
-      )
-    );
-    const note = rating.source === "medal" ? t("pfRatingMedal") : t("pfRatingManual", rating.step);
-    return card(t("pfRating"), "chart-line", [head, h("div", { class: "chart-host pf-rating-chart", "data-chart": "rating" }), h("p", { class: "muted small", text: note }), form]);
-  }
-
-  function drawRating(host, rating) {
-    if (!rating || !window.LauncherCharts?.rating) {
-      return;
-    }
-    const dateFormat = { day: "numeric", month: "short" };
-    const points = rating.points.map((point) => {
-      const date = point.t ? new Date(point.t * 1000).toLocaleDateString(state.locale === "uk" ? "uk-UA" : "en-GB", dateFormat) : "";
-      const hero = point.hero_id ? window.DotaIcons?.hero(point.hero_id)?.name : null;
-      const what = point.anchor ? t("pfAnchor") : point.win ? t("pfWin") : t("pfLoss");
-      return { ...point, title: date, detail: [what, hero].filter(Boolean).join(" · ") };
-    });
-    window.LauncherCharts.rating(host, { points, ariaLabel: t("pfRating") });
-  }
-
-  // «Друзі»: the own code (or the button that shows the profile), the add form
-  // and the leaderboard of the player and the friends.
-  function friendsCard() {
-    const data = state.friends;
-    const note = h("p", { class: "pf-friends-note muted", role: "status", "aria-live": "polite" });
-    const errorText = (code) => tOptional(`pfFriendsErrors.${code}`) || code;
-    if (data?.addError) {
-      note.textContent = errorText(data.addError);
-    } else if (data?.error) {
-      note.textContent = errorText(data.error);
-    }
-    const parts = [];
-    if (!data) {
-      parts.push(skeletonRows(2));
-    } else if (!data.enabled) {
-      parts.push(
-        h("p", { class: "muted", text: t("pfFriendsOff") }),
-        h("button", { class: "btn btn-primary", type: "button", onclick: () => loadFriends({ op: "enable" }) }, icon("users"), h("span", { text: t("pfFriendsShow") }))
-      );
-    } else {
-      const copied = (what) => async () => {
-        await api.friends({ op: "copy", what });
-        note.textContent = t("pfFriendsCopied");
-      };
-      parts.push(
-        h(
-          "div",
-          { class: "pf-code-row" },
-          h("div", {}, h("p", { class: "muted small", text: t("pfFriendsCode") }), h("p", { class: "pf-code", text: data.code || "—" })),
-          h(
-            "div",
-            { class: "pf-code-actions" },
-            h("button", { class: "btn", type: "button", onclick: copied("code") }, icon("copy"), h("span", { text: t("pfFriendsCopy") })),
-            data.url ? h("button", { class: "btn btn-ghost", type: "button", onclick: copied("link") }, icon("link"), h("span", { text: t("pfFriendsCopyLink") })) : null,
-            data.url ? h("button", { class: "btn btn-ghost", type: "button", onclick: () => api.friends({ op: "open" }) }, icon("external-link"), h("span", { text: t("pfFriendsOpen") })) : null
-          )
-        ),
-        h(
-          "label",
-          { class: "pf-check" },
-          h("input", { type: "checkbox", class: "switch", role: "switch", checked: data.showMmr ? true : null, onchange: (event) => loadFriends({ op: "showMmr", value: event.target.checked }) }),
-          h("span", { text: t("pfFriendsShowMmr") })
-        )
-      );
-    }
-    const input = h("input", { class: "input", type: "text", maxlength: "20", spellcheck: "false", autocomplete: "off", placeholder: t("pfFriendsAddPlaceholder"), "aria-label": t("pfFriendsAddPlaceholder") });
-    const form = h("form", { class: "pf-add-form" }, input, h("button", { class: "btn", type: "submit", text: t("pfFriendsAdd") }));
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (input.value.trim()) {
-        loadFriends({ op: "add", code: input.value.trim() });
-      }
-    });
-    parts.push(form);
-    const rows = data?.rows || [];
-    if (data && rows.filter((row) => !row.me).length === 0) {
-      parts.push(h("p", { class: "muted", text: t("pfFriendsEmpty") }));
-    }
-    if (rows.length) {
-      parts.push(h("ol", { class: "pf-board" }, rows.map((row) => boardRow(row))));
-    }
-    if (data?.missing?.length) {
-      parts.push(h("p", { class: "muted small", text: t("pfFriendsMissing", data.missing.join(", ")) }));
-    }
-    parts.push(note);
-    if (data?.enabled) {
-      parts.push(h("button", { class: "btn btn-ghost btn-sm pf-hide", type: "button", text: t("pfFriendsHide"), onclick: () => loadFriends({ op: "disable" }) }));
-    }
-    return h("section", { class: "card", id: "pf-friends" }, h("div", { class: "card-body pf-friends" }, parts));
-  }
-
-  // A friend's Steam avatar from its image hash (the card keeps nothing else of it).
-  function friendAvatar(hash, initials) {
-    const avatar = h("div", { class: "pf-avatar" }, h("span", { class: "pf-initials small", text: initials }));
-    if (/^[0-9a-f]{40}$/.test(String(hash || ""))) {
-      const img = h("img", { src: `https://avatars.steamstatic.com/${hash}_full.jpg`, alt: "", referrerpolicy: "no-referrer" });
-      img.addEventListener("error", () => img.remove());
-      avatar.append(img);
-    }
-    return avatar;
-  }
-
-  function boardRow(row) {
-    const card = row.card || {};
-    const worn = card.equipped || {};
-    const initials = String(card.name || "?").trim().slice(0, 2).toUpperCase();
-    const meta = [t("pfLevel", card.level || 1), card.rank_label, Number.isFinite(card.mmr) ? `≈ ${number(card.mmr)}` : null, t("pfFriendsWeek", card.stats?.week_games || 0)].filter(Boolean).join(" · ");
-    return h(
-      "li",
-      { class: `pf-board-row${row.me ? " me" : ""}` },
-      h("span", { class: "pf-place", text: String(row.place) }),
-      h("div", { class: `pf-avatar-wrap mini cos-${worn.frame || "frame_plain"}` }, friendAvatar(card.avatar, initials)),
-      h(
-        "div",
-        { class: "pf-board-who" },
-        h("p", {}, h("span", { class: `pf-name mini cos-${worn.name || "name_plain"}`, text: card.name || "—" }), row.me ? h("span", { class: "pf-you", text: t("pfFriendsYou") }) : null),
-        card.title ? h("p", { class: `pf-title cos-${worn.title || ""}`, text: card.title }) : null,
-        h("p", { class: "muted small", text: meta })
-      ),
-      row.me
-        ? null
-        : h("button", { class: "btn btn-ghost btn-sm", type: "button", text: t("pfFriendsRemove"), onclick: () => loadFriends({ op: "remove", code: row.id }) })
-    );
-  }
-
-  // The shop: every look by kind with a preview, its price or condition and
-  // one button (buy, wear, or worn).
-  function shopCard(profile) {
-    const badges = Object.fromEntries((profile.achievements || []).map((badge) => [badge.id, badge.title]));
-    const message = h("p", { class: "pf-shop-message muted", role: "status", "aria-live": "polite" });
-    const act = async (op, id) => {
-      await profileRequests.load(result => {
-        if (result?.ok) {
-          state.profile = result.data.profile;
-          renderProfile();
-        } else {
-          message.textContent = tOptional(`pfShopErrors.${result?.code}`) || "";
-        }
-      }, { op, args: { id } });
-    };
-    const groups = ["frame", "banner", "name", "title"].map((kind) => {
-      const items = (profile.shop || []).filter((item) => item.kind === kind);
-      return h(
-        "section",
-        { class: "pf-shop-group" },
-        h("h3", { class: "pf-shop-kind", text: t(`pfKinds.${kind}`) }),
-        h(
-          "ul",
-          { class: "pf-shop-items" },
-          items.map((item) => {
-            let condition = null;
-            if (!item.owned && item.locked === "level") {
-              condition = t("pfNeedLevel", item.level);
-            } else if (!item.owned && item.locked === "achievement" && item.achievement) {
-              condition = t("pfNeedAchievement", badges[item.achievement.id] || item.achievement.id, item.achievement.tier);
-            }
-            let button;
-            if (item.equipped) {
-              button = h("button", { class: "btn btn-sm", type: "button", disabled: true, text: t("pfWorn") });
-            } else if (item.owned) {
-              button = h("button", { class: "btn btn-sm", type: "button", text: t("pfWear"), onclick: () => act("shopEquip", item.id) });
-            } else if (item.locked) {
-              // Closed by a level or an achievement: a lock with the price, not a «Buy» that does nothing.
-              button = h(
-                "button",
-                { class: "btn btn-sm pf-shop-closed", type: "button", disabled: true, title: t("pfLockedHint") },
-                icon("lock"),
-                h("span", { text: item.price ? String(item.price) : t("pfFree") })
-              );
-            } else if (!item.affordable) {
-              // How many sparks are missing, instead of a dimmed «Buy».
-              const missing = Math.max(1, (item.price || 0) - (profile.sparks?.balance ?? 0));
-              button = h("button", { class: "btn btn-sm pf-shop-closed", type: "button", disabled: true, text: t("pfNeedSparks", missing) });
-            } else {
-              button = h("button", {
-                class: "btn btn-sm btn-primary",
-                type: "button",
-                text: item.price ? t("pfBuy", item.price) : t("pfFree"),
-                onclick: () => act("shopBuy", item.id)
-              });
-            }
-            return h(
-              "li",
-              { class: `pf-shop-item${item.equipped ? " worn" : ""}${item.locked && !item.owned ? " locked" : ""}` },
-              shopPreview(item, profile),
-              h("p", { class: "pf-shop-name", text: item.name }),
-              condition ? h("p", { class: "pf-shop-condition muted", text: condition }) : null,
-              button
-            );
-          })
-        )
-      );
-    });
-    return h("section", { class: "card" }, h("div", { class: "card-body pf-shop" }, groups, message));
-  }
-
-  function shopPreview(item, profile) {
-    const cls = `cos-${item.id}`;
-    if (item.kind === "frame") {
-      return h("div", { class: "pf-preview" }, h("div", { class: `pf-avatar-wrap mini ${cls}` }, h("div", { class: "pf-avatar" })));
-    }
-    if (item.kind === "banner") {
-      return h("div", { class: `pf-preview pf-banner mini ${cls}` });
-    }
-    if (item.kind === "name") {
-      return h("div", { class: "pf-preview" }, h("span", { class: `pf-name mini ${cls}`, text: profile.player?.name || t("pfNoName") }));
-    }
-    return h("div", { class: "pf-preview" }, h("span", { class: `pf-title ${cls}`, text: item.id === "title_none" ? "—" : item.name }));
-  }
-
-  function achievementsCard(list) {
-    // Alone under the «Нагороди» zone heading: no second title on the card.
-    return h(
-      "section",
-      { class: "card" },
-      h("div", { class: "card-body" }, h(
-        "ul",
-        { class: "pf-badges" },
-        list.map(badgeItem)
-      )
-      )
-    );
-  }
-
-  function badgeItem(badge) {
-    const percent = badge.done ? 100 : Math.max(0, Math.min(100, Math.round((100 * badge.value) / Math.max(1, badge.target))));
-    return h(
-      "li",
-      { class: `pf-badge tier-${badge.tier}${badge.done ? " done" : ""}` },
-      // No tier yet: an empty medal slot with a dim cup, not a stray dot.
-      h("div", { class: "pf-badge-medal", "aria-hidden": "true" }, badge.tier ? h("span", { text: String(badge.tier) }) : icon("trophy")),
-      h(
-        "div",
-        { class: "pf-badge-body" },
-        h("p", { class: "pf-badge-title", text: badge.title }),
-        h("p", { class: "pf-badge-tier muted", text: badge.tier ? t("pfTier", badge.tier_name, badge.tier, badge.tiers) : t("pfTierNone") }),
-        h("p", { class: "pf-badge-text", text: badge.done ? t("pfDone") : badge.text }),
-        badge.done
-          ? null
-          : h(
-              "div",
-              { class: "pf-badge-progress" },
-              h("div", { class: "pf-xp-bar" }, h("span", { style: `width: ${percent}%` })),
-              h("span", { class: "muted", text: t("pfProgress", badge.value, badge.target) }),
-              badge.reward ? h("span", { class: "pf-badge-reward", text: t("pfReward", badge.reward) }) : null
-            )
-      )
-    );
   }
 
   const careerRequests = window.WardlyCareerRequests.create({
@@ -5137,7 +4741,7 @@
         } else if (state.view === "progress" && state.career) {
           renderCareer();
         } else if (state.view === "profile" && state.profile) {
-          renderProfile();
+          profileView.redraw();
         }
       }, 150);
     });
