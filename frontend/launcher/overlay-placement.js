@@ -69,11 +69,61 @@ function customOrigin(saved, size) {
 
 // A hand-placed card must stay reachable after a monitor is unplugged or the
 // resolution changes: at least a 48x48 piece of it has to be on some display.
+const REACHABLE = 48;
+
 function isReachable(bounds, displayAreas) {
   return displayAreas.some((area) => {
     const visible = intersect(bounds, area);
-    return Boolean(visible && visible.width >= 48 && visible.height >= 48);
+    return Boolean(visible && visible.width >= REACHABLE && visible.height >= REACHABLE);
   });
+}
+
+// Where the window goes while the card is dragged in Move mode. The cards stand
+// at the bottom of a taller window whose top part is transparent. A native drag
+// (-webkit-app-region) cannot work with that on Windows: it keeps the window's
+// top on the screen, so the card never got closer to the top than the empty
+// band above it. The window follows the cursor instead (overlay-window.js), and
+// only what is drawn, from contentTop (DIP from the window's top) to its bottom,
+// has to stay inside the work area of the display under the cursor; the empty
+// band may go above that display. A card moved to the top stays reachable
+// (isReachable) because the whole card is still on the display.
+function dragBounds({ cursor, grab, size, contentTop, areas }) {
+  const { width, height } = size;
+  const top = Math.min(Math.max(Math.round(Number(contentTop) || 0), 0), Math.max(height - REACHABLE, 0));
+  let x = cursor.x - grab.x;
+  let y = cursor.y - grab.y;
+  const area = areaAt(cursor, areas || []);
+  if (area) {
+    x = clampTo(x, area.x, area.x + area.width - width);
+    y = clampTo(y, area.y - top, area.y + area.height - height);
+  }
+  return { x: Math.round(x), y: Math.round(y), width, height };
+}
+
+// A value inside [min, max]; when the area is smaller than the window, its
+// start wins, as for presets.
+function clampTo(value, min, max) {
+  return Math.max(min, Math.min(value, Math.max(min, max)));
+}
+
+// The area holding the point, else the nearest one (the cursor can be in a gap
+// between monitors of different sizes).
+function areaAt(point, areas) {
+  let best = null;
+  let bestDistance = Infinity;
+  for (const area of areas) {
+    if (!area) {
+      continue;
+    }
+    const dx = Math.max(area.x - point.x, 0, point.x - (area.x + area.width - 1));
+    const dy = Math.max(area.y - point.y, 0, point.y - (area.y + area.height - 1));
+    const distance = dx * dx + dy * dy;
+    if (distance < bestDistance) {
+      best = area;
+      bestDistance = distance;
+    }
+  }
+  return best;
 }
 
 // Linux/X11: the watcher reports X pixels, Electron places windows in DIP and
@@ -110,4 +160,4 @@ function sameBounds(a, b) {
   return Boolean(a && b) && a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
 }
 
-module.exports = { MARGIN, PRESETS, anchorArea, customOrigin, intersect, isReachable, physicalRectToDip, presetBounds, sameBounds };
+module.exports = { MARGIN, PRESETS, anchorArea, customOrigin, dragBounds, intersect, isReachable, physicalRectToDip, presetBounds, sameBounds };

@@ -142,10 +142,14 @@ body.idle.locked .overlay-shell.tip {
   }
 }
 
-/* Unlocked (Ctrl+Alt+L / "Move"): make it obvious the card can be dragged. */
+/* Unlocked (Ctrl+Alt+L / "Move"): make it obvious the card can be dragged. The
+   drag itself is card-drag.js: a native drag region (-webkit-app-region) would
+   keep the window's top on the screen on Windows, so the card could not reach
+   the top. */
 body:not(.locked) .overlay-shell,
 body:not(.locked) .info-panel {
-  -webkit-app-region: drag;
+  user-select: none;
+  touch-action: none;
   outline: 2px dashed var(--close);
   outline-offset: -2px;
   cursor: move;

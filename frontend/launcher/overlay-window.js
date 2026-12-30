@@ -1,7 +1,7 @@
 const { BrowserWindow, globalShortcut, screen } = require("electron");
 const path = require("node:path");
 
-const { anchorArea, customOrigin, isReachable, physicalRectToDip, presetBounds, sameBounds } = require("./overlay-placement");
+const { anchorArea, customOrigin, dragBounds, isReachable, physicalRectToDip, presetBounds, sameBounds } = require("./overlay-placement");
 const { protectWindow } = require("./renderer-security");
 
 // Always-on-top advice card. It used to be a separate Electron app
@@ -19,6 +19,8 @@ const WINDOW_HEIGHT = 300;
 const ALWAYS_ON_TOP_LEVEL = "screen-saver";
 const ENFORCE_ALWAYS_ON_TOP_MS = 2500;
 const MUTE_MS = 5 * 60 * 1000;
+// Move mode: how often the dragged window catches up with the cursor (~60 fps).
+const DRAG_FRAME_MS = 16;
 // Card size presets (zoom of the whole card, window grows with it).
 const OVERLAY_SCALES = { small: 0.85, normal: 1, large: 1.25 };
 
@@ -68,6 +70,8 @@ function createOverlayController({
   let wantVisible = false;
   let ignoreMovesUntil = 0;
   let lastDotaDisplayId = null;
+  // The drag in Move mode: { grab, contentTop, moved, timer } (startDrag).
+  let drag = null;
 
   const windowShortcuts = [
     ["CommandOrControl+Alt+M", muteAdvice],
@@ -200,8 +204,7 @@ function createOverlayController({
         if (!isOpen()) {
           return;
         }
-        const bounds = overlayWindow.getBounds();
-        updateConfig({ positionPreset: "custom", customBounds: { x: bounds.x, y: bounds.y, height: bounds.height } });
+        saveCustomBounds();
       }, 250);
     });
 
@@ -210,7 +213,77 @@ function createOverlayController({
     return overlayWindow;
   }
 
+  function saveCustomBounds() {
+    const bounds = overlayWindow.getBounds();
+    updateConfig({ positionPreset: "custom", customBounds: { x: bounds.x, y: bounds.y, height: bounds.height } });
+  }
+
+  // Move mode: the page reports a press on the card (overlay/app.js) and the
+  // window follows the cursor from here, with setBounds, until the button is
+  // released. A native drag would keep the window's top on the screen and the
+  // card, standing at its bottom, could never reach the top of the screen
+  // (overlay-placement.js dragBounds). contentTop / viewportHeight is where the
+  // drawn part starts, in the page's own pixels.
+  function startDrag(payload) {
+    if (!isOpen() || config().locked) {
+      return false;
+    }
+    stopDrag(true);
+    const size = windowSize();
+    const viewportHeight = Number(payload?.viewportHeight);
+    const top = Number(payload?.contentTop);
+    const contentTop =
+      viewportHeight > 0 && Number.isFinite(top) ? Math.round((Math.min(Math.max(top, 0), viewportHeight) / viewportHeight) * size.height) : 0;
+    const cursor = screen.getCursorScreenPoint();
+    const bounds = overlayWindow.getBounds();
+    drag = { grab: { x: cursor.x - bounds.x, y: cursor.y - bounds.y }, contentTop, moved: false, timer: null };
+    drag.timer = setInterval(dragStep, DRAG_FRAME_MS);
+    return true;
+  }
+
+  function dragStep() {
+    if (!drag) {
+      return;
+    }
+    if (!isOpen() || config().locked) {
+      stopDrag(false);
+      return;
+    }
+    const next = dragBounds({
+      cursor: screen.getCursorScreenPoint(),
+      grab: drag.grab,
+      size: windowSize(),
+      contentTop: drag.contentTop,
+      areas: screen.getAllDisplays().map((item) => item.workArea)
+    });
+    if (!sameBounds(overlayWindow.getBounds(), next)) {
+      drag.moved = true;
+      applyBounds(next);
+    }
+  }
+
+  // The button is up (or the card is locked again): the last position becomes
+  // the hand-placed one, negative y included.
+  function stopDrag(save = true) {
+    if (!drag) {
+      return false;
+    }
+    if (save) {
+      dragStep();
+    }
+    const current = drag;
+    clearInterval(current.timer);
+    drag = null;
+    if (save && current.moved && isOpen()) {
+      clearTimeout(moveSaveTimer);
+      saveCustomBounds();
+      onChange();
+    }
+    return current.moved;
+  }
+
   function close() {
+    stopDrag(false);
     unregisterWindowShortcuts();
     clearTimeout(moveSaveTimer);
     if (isOpen()) {
@@ -446,6 +519,7 @@ function createOverlayController({
   }
 
   function toggleLocked() {
+    stopDrag(true);
     updateConfig({ locked: !config().locked });
     applyLockedMode();
     log(`Overlay ${config().locked ? "locked (click-through)" : "unlocked (draggable, shown until locked again)"}.`);
@@ -558,6 +632,8 @@ function createOverlayController({
     size: sizeName,
     refreshPlacement,
     setLocked,
+    startDrag,
+    stopDrag: () => stopDrag(true),
     window: () => (isOpen() ? overlayWindow : null),
     enforceAlwaysOnTop,
     publicConfig,

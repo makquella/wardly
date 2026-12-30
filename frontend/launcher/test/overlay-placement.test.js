@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 
-const { MARGIN, anchorArea, customOrigin, isReachable, physicalRectToDip, presetBounds } = require("../overlay-placement");
+const { MARGIN, anchorArea, customOrigin, dragBounds, isReachable, physicalRectToDip, presetBounds } = require("../overlay-placement");
 
 const SIZE = { width: 420, height: 140 };
 const PRIMARY = { id: 1, bounds: { x: 0, y: 0, width: 1920, height: 1080 }, workArea: { x: 0, y: 0, width: 1920, height: 1040 } };
@@ -86,4 +86,58 @@ test("a card placed by hand keeps its bottom edge when the window grows", () => 
   // Saved since: the height is known.
   assert.deepEqual(customOrigin({ x: 40, y: 412, height: 300 }, size), { x: 40, y: 412 });
   assert.deepEqual(customOrigin(null, size), { x: 0, y: -88 });
+});
+
+// R-PSYUXB: 2560x1440 at 125% is 2048x1152 DIP; the 420x300 window has its card
+// at the bottom (here the drawn part starts 180 px from the window's top).
+const SCALED = { x: 0, y: 0, width: 2048, height: 1112 };
+const WINDOW = { width: 420, height: 300 };
+
+test("a dragged card reaches the top of the screen, the empty band goes above it", () => {
+  const grab = { x: 200, y: 240 };
+  // The cursor at the very top: the card's top lands on the screen's top edge.
+  const top = dragBounds({ cursor: { x: 1835, y: 0 }, grab, size: WINDOW, contentTop: 180, areas: [SCALED] });
+  assert.deepEqual(top, { x: 1628, y: -180, ...WINDOW });
+  assert.equal(top.y + 180, 0, "the drawn card starts at the screen's top");
+  // Saved and loaded again: the same place, still reachable.
+  const saved = { x: top.x, y: top.y, height: WINDOW.height };
+  const loaded = { ...customOrigin(saved, WINDOW), ...WINDOW };
+  assert.deepEqual(loaded, top);
+  assert.equal(isReachable(loaded, [SCALED]), true);
+  // Freely between the edges, the window follows the cursor exactly.
+  assert.deepEqual(dragBounds({ cursor: { x: 1000, y: 500 }, grab, size: WINDOW, contentTop: 180, areas: [SCALED] }), {
+    x: 800,
+    y: 260,
+    ...WINDOW
+  });
+});
+
+test("a dragged card stays on the display under the cursor", () => {
+  const grab = { x: 200, y: 240 };
+  // Past the right and the bottom edge: the whole window stays inside.
+  assert.deepEqual(dragBounds({ cursor: { x: 2040, y: 1110 }, grab, size: WINDOW, contentTop: 180, areas: [SCALED] }), {
+    x: 2048 - 420,
+    y: 1112 - 300,
+    ...WINDOW
+  });
+  // Onto the second monitor (above the first one's top): that monitor's edges count.
+  const areas = [PRIMARY.workArea, SECOND.workArea];
+  const second = dragBounds({ cursor: { x: 3000, y: -190 }, grab, size: WINDOW, contentTop: 180, areas });
+  assert.deepEqual(second, { x: 2800, y: -200 - 180, ...WINDOW });
+  assert.equal(isReachable(second, areas), true);
+  // In the gap between monitors of different heights: the nearest one.
+  const gap = dragBounds({ cursor: { x: 1000, y: -150 }, grab, size: WINDOW, contentTop: 180, areas });
+  assert.equal(gap.y, 0 - 180);
+});
+
+test("drag limits ignore nonsense from the page and keep 48 px of the window", () => {
+  const grab = { x: 0, y: 0 };
+  const area = [SCALED];
+  // No content top (or a negative one): the window's top is the limit, as before.
+  assert.equal(dragBounds({ cursor: { x: 10, y: -50 }, grab, size: WINDOW, contentTop: undefined, areas: area }).y, 0);
+  assert.equal(dragBounds({ cursor: { x: 10, y: -50 }, grab, size: WINDOW, contentTop: -40, areas: area }).y, 0);
+  // A content top past the window: at least 48 px of it stay on the screen.
+  assert.equal(dragBounds({ cursor: { x: 10, y: -999 }, grab, size: WINDOW, contentTop: 1000, areas: area }).y, 48 - 300);
+  // No displays known: the cursor decides alone.
+  assert.deepEqual(dragBounds({ cursor: { x: 5, y: 6 }, grab, size: WINDOW, contentTop: 0, areas: [] }), { x: 5, y: 6, ...WINDOW });
 });

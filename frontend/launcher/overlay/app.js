@@ -128,6 +128,16 @@ const speaker = window.OverlayVoice && window.speechSynthesis
     })
   : null;
 
+// Move mode: the window follows the cursor from the main process (card-drag.js).
+window.OverlayCardDrag?.createCardDrag({
+  root: document.getElementById("overlay-root"),
+  parts: [document.getElementById("overlay-shell"), document.getElementById("info-panel")],
+  api: window.overlayApi,
+  isLocked: () => Boolean(config.locked),
+  viewportHeight: () => window.innerHeight,
+  win: window
+});
+
 init();
 
 async function init() {
