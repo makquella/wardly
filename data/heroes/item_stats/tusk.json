@@ -4,9 +4,9 @@
  "position": "support",
  "lane_role": null,
  "since_patch": "7.41",
- "generated": "2026-12-25",
+ "generated": "2026-12-30",
  "source": "OpenDota Explorer: league games with parsed gold timelines",
- "games": 1471,
+ "games": 1473,
  "win": 49.6,
  "tempo_line": {},
  "tempo_win_target": null,
@@ -79,7 +79,7 @@
  ],
  "tempo_build": [],
  "skills": {
-  "games": 1471,
+  "games": 1473,
   "orders": [
    {
     "order": [
@@ -113,8 +113,8 @@
      "tusk_tag_team",
      "tusk_snowball"
     ],
-    "games": 111,
-    "win": 22.5
+    "games": 112,
+    "win": 22.3
    },
    {
     "order": [
@@ -129,13 +129,13 @@
   "openings": [
    {
     "name": "tusk_tag_team",
-    "games": 764,
-    "win": 50.4
+    "games": 765,
+    "win": 50.3
    },
    {
     "name": "tusk_ice_shards",
-    "games": 627,
-    "win": 48.3
+    "games": 628,
+    "win": 48.2
    },
    {
     "name": "tusk_snowball",
@@ -148,15 +148,15 @@
     {
      "name": "special_bonus_unique_tusk_7",
      "label": "+0.75s Walrus Punch Stun Duration",
-     "picked": 1340,
-     "games": 1429,
-     "win": 51.0
+     "picked": 1342,
+     "games": 1431,
+     "win": 50.9
     },
     {
      "name": "special_bonus_unique_tusk_3",
      "label": "+2s Tag Team Duration",
      "picked": 89,
-     "games": 1429,
+     "games": 1431,
      "win": 50.6
     }
    ],
@@ -227,7 +227,7 @@
     {
      "item": "force_staff",
      "share": 0.176,
-     "elsewhere": 0.133,
+     "elsewhere": 0.132,
      "lift": 1.33,
      "win_with": 45.8,
      "win_without": 47.3
@@ -252,15 +252,15 @@
      "item": "staff_of_wizardry",
      "share": 0.515,
      "elsewhere": 0.479,
-     "lift": 1.07,
+     "lift": 1.08,
      "win_with": 42.9,
      "win_without": 51.5
     },
     {
      "item": "great_famango",
      "share": 0.206,
-     "elsewhere": 0.192,
-     "lift": 1.07,
+     "elsewhere": 0.191,
+     "lift": 1.08,
      "win_with": 57.1,
      "win_without": 44.4
     },
@@ -291,7 +291,7 @@
     {
      "item": "tranquil_boots",
      "share": 0.515,
-     "elsewhere": 0.549,
+     "elsewhere": 0.548,
      "lift": 0.94,
      "win_with": 54.3,
      "win_without": 39.4
@@ -308,7 +308,7 @@
      "item": "cyclone",
      "share": 0.176,
      "elsewhere": 0.209,
-     "lift": 0.84,
+     "lift": 0.85,
      "win_with": 37.5,
      "win_without": 49.1
     }
@@ -322,7 +322,7 @@
      "item": "hand_of_midas",
      "share": 0.1,
      "elsewhere": 0.003,
-     "lift": 36.53,
+     "lift": 36.58,
      "win_with": 100.0,
      "win_without": 66.7
     },
@@ -330,7 +330,7 @@
      "item": "arcane_boots",
      "share": 0.2,
      "elsewhere": 0.066,
-     "lift": 3.04,
+     "lift": 3.05,
      "win_with": 100.0,
      "win_without": 62.5
     },
@@ -385,7 +385,7 @@
     {
      "item": "blade_of_alacrity",
      "share": 0.2,
-     "elsewhere": 0.177,
+     "elsewhere": 0.176,
      "lift": 1.13,
      "win_with": 100.0,
      "win_without": 62.5
@@ -393,7 +393,7 @@
     {
      "item": "tranquil_boots",
      "share": 0.6,
-     "elsewhere": 0.546,
+     "elsewhere": 0.545,
      "lift": 1.1,
      "win_with": 66.7,
      "win_without": 75.0
@@ -401,8 +401,8 @@
     {
      "item": "ghost",
      "share": 0.1,
-     "elsewhere": 0.091,
-     "lift": 1.1,
+     "elsewhere": 0.092,
+     "lift": 1.09,
      "win_with": 100.0,
      "win_without": 66.7
     },
@@ -439,7 +439,7 @@
     {
      "item": "phase_boots",
      "share": 0.242,
-     "elsewhere": 0.214,
+     "elsewhere": 0.213,
      "lift": 1.13,
      "win_with": 35.5,
      "win_without": 40.2
@@ -463,7 +463,7 @@
     {
      "item": "greater_famango",
      "share": 0.117,
-     "elsewhere": 0.121,
+     "elsewhere": 0.12,
      "lift": 0.97,
      "win_with": 53.3,
      "win_without": 37.2
@@ -471,7 +471,7 @@
     {
      "item": "magic_wand",
      "share": 0.68,
-     "elsewhere": 0.713,
+     "elsewhere": 0.714,
      "lift": 0.95,
      "win_with": 39.1,
      "win_without": 39.0
@@ -479,8 +479,8 @@
     {
      "item": "tranquil_boots",
      "share": 0.508,
-     "elsewhere": 0.55,
-     "lift": 0.92,
+     "elsewhere": 0.549,
+     "lift": 0.93,
      "win_with": 41.5,
      "win_without": 36.5
     },
@@ -501,20 +501,20 @@
      "win_without": 35.8
     },
     {
+     "item": "ogre_axe",
+     "share": 0.328,
+     "elsewhere": 0.364,
+     "lift": 0.9,
+     "win_with": 52.4,
+     "win_without": 32.6
+    },
+    {
      "item": "aghanims_shard",
      "share": 0.156,
      "elsewhere": 0.174,
      "lift": 0.9,
      "win_with": 35.0,
      "win_without": 39.8
-    },
-    {
-     "item": "ogre_axe",
-     "share": 0.328,
-     "elsewhere": 0.365,
-     "lift": 0.9,
-     "win_with": 52.4,
-     "win_without": 32.6
     }
    ]
   },
@@ -573,26 +573,34 @@
     {
      "item": "tranquil_boots",
      "share": 0.538,
-     "elsewhere": 0.548,
+     "elsewhere": 0.547,
      "lift": 0.98,
      "win_with": 47.4,
      "win_without": 51.7
     },
     {
+     "item": "point_booster",
+     "share": 0.198,
+     "elsewhere": 0.205,
+     "lift": 0.97,
+     "win_with": 61.9,
+     "win_without": 46.3
+    },
+    {
      "item": "phase_boots",
      "share": 0.211,
-     "elsewhere": 0.218,
+     "elsewhere": 0.217,
      "lift": 0.97,
      "win_with": 58.2,
      "win_without": 47.0
     },
     {
-     "item": "point_booster",
-     "share": 0.198,
-     "elsewhere": 0.206,
+     "item": "ultimate_scepter",
+     "share": 0.157,
+     "elsewhere": 0.164,
      "lift": 0.96,
-     "win_with": 61.9,
-     "win_without": 46.3
+     "win_with": 64.0,
+     "win_without": 46.6
     },
     {
      "item": "greater_famango",
@@ -609,14 +617,6 @@
      "lift": 0.96,
      "win_with": 45.7,
      "win_without": 49.8
-    },
-    {
-     "item": "ultimate_scepter",
-     "share": 0.157,
-     "elsewhere": 0.164,
-     "lift": 0.96,
-     "win_with": 64.0,
-     "win_without": 46.6
     }
    ]
   },
@@ -659,7 +659,7 @@
     {
      "item": "staff_of_wizardry",
      "share": 0.491,
-     "elsewhere": 0.481,
+     "elsewhere": 0.48,
      "lift": 1.02,
      "win_with": 57.9,
      "win_without": 45.9
@@ -683,7 +683,7 @@
     {
      "item": "tranquil_boots",
      "share": 0.532,
-     "elsewhere": 0.548,
+     "elsewhere": 0.547,
      "lift": 0.97,
      "win_with": 60.3,
      "win_without": 42.2
@@ -707,7 +707,7 @@
     {
      "item": "ogre_axe",
      "share": 0.339,
-     "elsewhere": 0.366,
+     "elsewhere": 0.365,
      "lift": 0.93,
      "win_with": 63.5,
      "win_without": 45.8
@@ -723,16 +723,16 @@
    ]
   },
   "escape": {
-   "games": 658,
-   "win": 50.8,
+   "games": 659,
+   "win": 50.7,
    "items": [
     {
      "item": "black_king_bar",
-     "share": 0.166,
+     "share": 0.165,
      "elsewhere": 0.118,
      "lift": 1.4,
      "win_with": 64.2,
-     "win_without": 48.1
+     "win_without": 48.0
     },
     {
      "item": "cyclone",
@@ -740,15 +740,15 @@
      "elsewhere": 0.176,
      "lift": 1.38,
      "win_with": 58.1,
-     "win_without": 48.4
+     "win_without": 48.3
     },
     {
      "item": "mithril_hammer",
      "share": 0.187,
-     "elsewhere": 0.148,
+     "elsewhere": 0.147,
      "lift": 1.27,
      "win_with": 64.2,
-     "win_without": 47.7
+     "win_without": 47.6
     },
     {
      "item": "phase_boots",
@@ -756,7 +756,7 @@
      "elsewhere": 0.194,
      "lift": 1.25,
      "win_with": 52.5,
-     "win_without": 50.2
+     "win_without": 50.1
     },
     {
      "item": "greater_famango",
@@ -768,34 +768,34 @@
     },
     {
      "item": "ogre_axe",
-     "share": 0.38,
-     "elsewhere": 0.347,
+     "share": 0.379,
+     "elsewhere": 0.346,
      "lift": 1.1,
      "win_with": 57.2,
-     "win_without": 46.8
+     "win_without": 46.7
     },
     {
      "item": "staff_of_wizardry",
-     "share": 0.505,
-     "elsewhere": 0.465,
-     "lift": 1.09,
+     "share": 0.504,
+     "elsewhere": 0.464,
+     "lift": 1.08,
      "win_with": 56.9,
-     "win_without": 44.5
+     "win_without": 44.3
     },
     {
      "item": "magic_wand",
-     "share": 0.729,
+     "share": 0.73,
      "elsewhere": 0.695,
      "lift": 1.05,
-     "win_with": 49.6,
+     "win_with": 49.5,
      "win_without": 53.9
     },
     {
      "item": "blink",
-     "share": 0.96,
+     "share": 0.961,
      "elsewhere": 0.943,
      "lift": 1.02,
-     "win_with": 52.7,
+     "win_with": 52.6,
      "win_without": 3.8
     },
     {
@@ -803,16 +803,16 @@
      "share": 0.985,
      "elsewhere": 0.984,
      "lift": 1.0,
-     "win_with": 50.6,
+     "win_with": 50.5,
      "win_without": 60.0
     },
     {
      "item": "tranquil_boots",
-     "share": 0.52,
-     "elsewhere": 0.567,
+     "share": 0.519,
+     "elsewhere": 0.566,
      "lift": 0.92,
      "win_with": 52.0,
-     "win_without": 49.4
+     "win_without": 49.2
     },
     {
      "item": "force_staff",
@@ -820,7 +820,7 @@
      "elsewhere": 0.141,
      "lift": 0.92,
      "win_with": 52.3,
-     "win_without": 50.5
+     "win_without": 50.4
     }
    ]
   },
@@ -831,8 +831,8 @@
     {
      "item": "ghost",
      "share": 0.148,
-     "elsewhere": 0.086,
-     "lift": 1.71,
+     "elsewhere": 0.087,
+     "lift": 1.7,
      "win_with": 58.8,
      "win_without": 52.0
     },
@@ -869,6 +869,14 @@
      "win_without": 48.4
     },
     {
+     "item": "blade_of_alacrity",
+     "share": 0.2,
+     "elsewhere": 0.175,
+     "lift": 1.15,
+     "win_with": 73.9,
+     "win_without": 47.8
+    },
+    {
      "item": "great_famango",
      "share": 0.217,
      "elsewhere": 0.191,
@@ -877,17 +885,9 @@
      "win_without": 54.4
     },
     {
-     "item": "blade_of_alacrity",
-     "share": 0.2,
-     "elsewhere": 0.175,
-     "lift": 1.14,
-     "win_with": 73.9,
-     "win_without": 47.8
-    },
-    {
      "item": "ogre_axe",
      "share": 0.409,
-     "elsewhere": 0.358,
+     "elsewhere": 0.357,
      "lift": 1.14,
      "win_with": 61.7,
      "win_without": 47.1
@@ -903,7 +903,7 @@
     {
      "item": "black_king_bar",
      "share": 0.148,
-     "elsewhere": 0.139,
+     "elsewhere": 0.138,
      "lift": 1.07,
      "win_with": 70.6,
      "win_without": 50.0
@@ -941,7 +941,7 @@
     {
      "item": "tranquil_boots",
      "share": 0.669,
-     "elsewhere": 0.533,
+     "elsewhere": 0.532,
      "lift": 1.26,
      "win_with": 50.5,
      "win_without": 50.0
@@ -949,7 +949,7 @@
     {
      "item": "staff_of_wizardry",
      "share": 0.547,
-     "elsewhere": 0.476,
+     "elsewhere": 0.475,
      "lift": 1.15,
      "win_with": 53.9,
      "win_without": 46.0
@@ -965,7 +965,7 @@
     {
      "item": "ward_dispenser",
      "share": 0.993,
-     "elsewhere": 0.983,
+     "elsewhere": 0.984,
      "lift": 1.01,
      "win_with": 50.0,
      "win_without": 100.0
@@ -979,20 +979,20 @@
      "win_without": 14.3
     },
     {
-     "item": "point_booster",
-     "share": 0.194,
-     "elsewhere": 0.205,
-     "lift": 0.95,
-     "win_with": 59.3,
-     "win_without": 48.2
-    },
-    {
      "item": "magic_wand",
      "share": 0.676,
      "elsewhere": 0.714,
      "lift": 0.95,
      "win_with": 52.1,
      "win_without": 46.7
+    },
+    {
+     "item": "point_booster",
+     "share": 0.194,
+     "elsewhere": 0.205,
+     "lift": 0.95,
+     "win_with": 59.3,
+     "win_without": 48.2
     },
     {
      "item": "phase_boots",
@@ -1021,7 +1021,7 @@
     {
      "item": "ogre_axe",
      "share": 0.273,
-     "elsewhere": 0.371,
+     "elsewhere": 0.37,
      "lift": 0.74,
      "win_with": 63.2,
      "win_without": 45.5
@@ -1036,7 +1036,7 @@
      "item": "cyclone",
      "share": 0.327,
      "elsewhere": 0.197,
-     "lift": 1.65,
+     "lift": 1.66,
      "win_with": 56.2,
      "win_without": 47.0
     },
@@ -1044,15 +1044,15 @@
      "item": "pavise",
      "share": 0.102,
      "elsewhere": 0.076,
-     "lift": 1.33,
+     "lift": 1.34,
      "win_with": 80.0,
      "win_without": 46.6
     },
     {
      "item": "tranquil_boots",
      "share": 0.663,
-     "elsewhere": 0.538,
-     "lift": 1.23,
+     "elsewhere": 0.537,
+     "lift": 1.24,
      "win_with": 49.2,
      "win_without": 51.5
     },
@@ -1075,7 +1075,7 @@
     {
      "item": "blink",
      "share": 0.959,
-     "elsewhere": 0.95,
+     "elsewhere": 0.951,
      "lift": 1.01,
      "win_with": 52.1,
      "win_without": 0.0
@@ -1091,7 +1091,7 @@
     {
      "item": "ring_of_basilius",
      "share": 0.112,
-     "elsewhere": 0.114,
+     "elsewhere": 0.113,
      "lift": 0.99,
      "win_with": 72.7,
      "win_without": 47.1
@@ -1099,7 +1099,7 @@
     {
      "item": "point_booster",
      "share": 0.194,
-     "elsewhere": 0.205,
+     "elsewhere": 0.204,
      "lift": 0.95,
      "win_with": 63.2,
      "win_without": 46.8
@@ -1115,7 +1115,7 @@
     {
      "item": "blade_of_alacrity",
      "share": 0.163,
-     "elsewhere": 0.178,
+     "elsewhere": 0.177,
      "lift": 0.92,
      "win_with": 75.0,
      "win_without": 45.1
@@ -1131,24 +1131,32 @@
    ]
   },
   "illusion_clearers": {
-   "games": 756,
-   "win": 49.2,
+   "games": 757,
+   "win": 49.1,
    "items": [
-    {
-     "item": "aghanims_shard",
-     "share": 0.179,
-     "elsewhere": 0.166,
-     "lift": 1.07,
-     "win_with": 53.3,
-     "win_without": 48.3
-    },
     {
      "item": "tranquil_boots",
      "share": 0.563,
      "elsewhere": 0.527,
      "lift": 1.07,
      "win_with": 50.5,
-     "win_without": 47.6
+     "win_without": 47.4
+    },
+    {
+     "item": "aghanims_shard",
+     "share": 0.178,
+     "elsewhere": 0.166,
+     "lift": 1.07,
+     "win_with": 53.3,
+     "win_without": 48.2
+    },
+    {
+     "item": "blink",
+     "share": 0.956,
+     "elsewhere": 0.946,
+     "lift": 1.01,
+     "win_with": 51.0,
+     "win_without": 9.1
     },
     {
      "item": "point_booster",
@@ -1156,20 +1164,12 @@
      "elsewhere": 0.203,
      "lift": 1.01,
      "win_with": 60.6,
-     "win_without": 46.3
-    },
-    {
-     "item": "blink",
-     "share": 0.956,
-     "elsewhere": 0.945,
-     "lift": 1.01,
-     "win_with": 51.0,
-     "win_without": 9.1
+     "win_without": 46.2
     },
     {
      "item": "force_staff",
-     "share": 0.138,
-     "elsewhere": 0.136,
+     "share": 0.137,
+     "elsewhere": 0.135,
      "lift": 1.01,
      "win_with": 51.0,
      "win_without": 48.9
@@ -1183,36 +1183,36 @@
      "win_without": 41.7
     },
     {
+     "item": "staff_of_wizardry",
+     "share": 0.469,
+     "elsewhere": 0.496,
+     "lift": 0.95,
+     "win_with": 56.6,
+     "win_without": 42.5
+    },
+    {
      "item": "ultimate_scepter",
      "share": 0.159,
      "elsewhere": 0.166,
      "lift": 0.95,
      "win_with": 62.5,
-     "win_without": 46.7
-    },
-    {
-     "item": "staff_of_wizardry",
-     "share": 0.47,
-     "elsewhere": 0.497,
-     "lift": 0.95,
-     "win_with": 56.6,
-     "win_without": 42.6
+     "win_without": 46.6
     },
     {
      "item": "mithril_hammer",
      "share": 0.16,
-     "elsewhere": 0.171,
+     "elsewhere": 0.17,
      "lift": 0.94,
      "win_with": 68.6,
-     "win_without": 45.5
+     "win_without": 45.4
     },
     {
      "item": "blade_of_alacrity",
-     "share": 0.171,
+     "share": 0.17,
      "elsewhere": 0.183,
      "lift": 0.93,
      "win_with": 63.6,
-     "win_without": 46.3
+     "win_without": 46.2
     },
     {
      "item": "ring_of_basilius",
@@ -1220,15 +1220,15 @@
      "elsewhere": 0.117,
      "lift": 0.93,
      "win_with": 61.4,
-     "win_without": 47.7
+     "win_without": 47.6
     },
     {
-     "item": "magic_wand",
-     "share": 0.68,
-     "elsewhere": 0.743,
+     "item": "cyclone",
+     "share": 0.197,
+     "elsewhere": 0.215,
      "lift": 0.92,
-     "win_with": 48.8,
-     "win_without": 50.0
+     "win_with": 59.1,
+     "win_without": 46.7
     }
    ]
   },
@@ -1247,15 +1247,15 @@
     {
      "item": "greater_famango",
      "share": 0.155,
-     "elsewhere": 0.118,
-     "lift": 1.31,
+     "elsewhere": 0.117,
+     "lift": 1.32,
      "win_with": 47.1,
      "win_without": 49.5
     },
     {
      "item": "staff_of_wizardry",
      "share": 0.618,
-     "elsewhere": 0.472,
+     "elsewhere": 0.471,
      "lift": 1.31,
      "win_with": 57.4,
      "win_without": 35.7
@@ -1303,7 +1303,7 @@
     {
      "item": "tranquil_boots",
      "share": 0.573,
-     "elsewhere": 0.544,
+     "elsewhere": 0.543,
      "lift": 1.05,
      "win_with": 46.0,
      "win_without": 53.2
@@ -1311,7 +1311,7 @@
     {
      "item": "ogre_axe",
      "share": 0.373,
-     "elsewhere": 0.361,
+     "elsewhere": 0.36,
      "lift": 1.03,
      "win_with": 43.9,
      "win_without": 52.2
@@ -1342,7 +1342,7 @@
      "item": "ring_of_basilius",
      "share": 0.304,
      "elsewhere": 0.11,
-     "lift": 2.75,
+     "lift": 2.76,
      "win_with": 42.9,
      "win_without": 62.5
     },
@@ -1358,7 +1358,7 @@
      "item": "ghost",
      "share": 0.174,
      "elsewhere": 0.09,
-     "lift": 1.94,
+     "lift": 1.92,
      "win_with": 50.0,
      "win_without": 57.9
     },
@@ -1366,7 +1366,7 @@
      "item": "phase_boots",
      "share": 0.391,
      "elsewhere": 0.213,
-     "lift": 1.83,
+     "lift": 1.84,
      "win_with": 55.6,
      "win_without": 57.1
     },
@@ -1381,7 +1381,7 @@
     {
      "item": "magic_wand",
      "share": 0.783,
-     "elsewhere": 0.709,
+     "elsewhere": 0.71,
      "lift": 1.1,
      "win_with": 55.6,
      "win_without": 60.0
@@ -1422,7 +1422,7 @@
      "item": "blade_of_alacrity",
      "share": 0.174,
      "elsewhere": 0.177,
-     "lift": 0.98,
+     "lift": 0.99,
      "win_with": 75.0,
      "win_without": 52.6
     },

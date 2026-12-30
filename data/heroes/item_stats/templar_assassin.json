@@ -4,7 +4,7 @@
  "position": "mid",
  "lane_role": 2,
  "since_patch": "7.41",
- "generated": "2026-12-25",
+ "generated": "2026-12-30",
  "source": "OpenDota Explorer: league games with parsed gold timelines",
  "games": 100,
  "win": 52.0,
@@ -303,14 +303,6 @@
      "win_without": 60.0
     },
     {
-     "item": "orchid",
-     "share": 0.125,
-     "elsewhere": 0.043,
-     "lift": 2.88,
-     "win_with": 100.0,
-     "win_without": 42.9
-    },
-    {
      "item": "oblivion_staff",
      "share": 0.125,
      "elsewhere": 0.043,
@@ -325,6 +317,14 @@
      "lift": 2.88,
      "win_with": 50.0,
      "win_without": 50.0
+    },
+    {
+     "item": "orchid",
+     "share": 0.125,
+     "elsewhere": 0.043,
+     "lift": 2.88,
+     "win_with": 100.0,
+     "win_without": 42.9
     },
     {
      "item": "hydras_breath",
@@ -397,20 +397,20 @@
      "win_without": 50.0
     },
     {
-     "item": "monkey_king_bar",
-     "share": 0.5,
-     "elsewhere": 0.188,
-     "lift": 2.67,
-     "win_with": 100.0,
-     "win_without": 0.0
-    },
-    {
      "item": "specialists_array",
      "share": 0.25,
      "elsewhere": 0.094,
      "lift": 2.67,
      "win_with": 0.0,
      "win_without": 66.7
+    },
+    {
+     "item": "monkey_king_bar",
+     "share": 0.5,
+     "elsewhere": 0.188,
+     "lift": 2.67,
+     "win_with": 100.0,
+     "win_without": 0.0
     },
     {
      "item": "magic_wand",
@@ -469,7 +469,7 @@
      "win_without": 50.0
     },
     {
-     "item": "hurricane_pike",
+     "item": "force_staff",
      "share": 0.25,
      "elsewhere": 0.354,
      "lift": 0.71,
@@ -477,7 +477,7 @@
      "win_without": 33.3
     },
     {
-     "item": "force_staff",
+     "item": "hurricane_pike",
      "share": 0.25,
      "elsewhere": 0.354,
      "lift": 0.71,
@@ -555,20 +555,20 @@
      "win_without": 0.0
     },
     {
-     "item": "greater_crit",
-     "share": 0.545,
-     "elsewhere": 0.584,
-     "lift": 0.93,
-     "win_with": 100.0,
-     "win_without": 0.0
-    },
-    {
      "item": "magic_wand",
      "share": 0.273,
      "elsewhere": 0.292,
      "lift": 0.93,
      "win_with": 33.3,
      "win_without": 62.5
+    },
+    {
+     "item": "greater_crit",
+     "share": 0.545,
+     "elsewhere": 0.584,
+     "lift": 0.93,
+     "win_with": 100.0,
+     "win_without": 0.0
     },
     {
      "item": "dragon_lance",
@@ -579,7 +579,7 @@
      "win_without": 100.0
     },
     {
-     "item": "hurricane_pike",
+     "item": "force_staff",
      "share": 0.273,
      "elsewhere": 0.36,
      "lift": 0.76,
@@ -617,7 +617,7 @@
      "win_without": 41.2
     },
     {
-     "item": "hurricane_pike",
+     "item": "force_staff",
      "share": 0.435,
      "elsewhere": 0.325,
      "lift": 1.34,
@@ -625,7 +625,7 @@
      "win_without": 53.8
     },
     {
-     "item": "force_staff",
+     "item": "hurricane_pike",
      "share": 0.435,
      "elsewhere": 0.325,
      "lift": 1.34,
@@ -649,6 +649,14 @@
      "win_without": 44.4
     },
     {
+     "item": "magic_wand",
+     "share": 0.304,
+     "elsewhere": 0.286,
+     "lift": 1.07,
+     "win_with": 42.9,
+     "win_without": 50.0
+    },
+    {
      "item": "desolator",
      "share": 0.957,
      "elsewhere": 0.896,
@@ -663,14 +671,6 @@
      "lift": 1.07,
      "win_with": 57.1,
      "win_without": 33.3
-    },
-    {
-     "item": "magic_wand",
-     "share": 0.304,
-     "elsewhere": 0.286,
-     "lift": 1.07,
-     "win_with": 42.9,
-     "win_without": 50.0
     },
     {
      "item": "lesser_crit",
@@ -695,7 +695,7 @@
    "win": 46.7,
    "items": [
     {
-     "item": "orchid",
+     "item": "oblivion_staff",
      "share": 0.133,
      "elsewhere": 0.035,
      "lift": 3.78,
@@ -703,7 +703,7 @@
      "win_without": 46.2
     },
     {
-     "item": "oblivion_staff",
+     "item": "orchid",
      "share": 0.133,
      "elsewhere": 0.035,
      "lift": 3.78,
@@ -767,7 +767,7 @@
      "win_without": null
     },
     {
-     "item": "hurricane_pike",
+     "item": "force_staff",
      "share": 0.333,
      "elsewhere": 0.353,
      "lift": 0.94,
@@ -775,7 +775,7 @@
      "win_without": 50.0
     },
     {
-     "item": "force_staff",
+     "item": "hurricane_pike",
      "share": 0.333,
      "elsewhere": 0.353,
      "lift": 0.94,
@@ -797,7 +797,7 @@
    "win": 57.1,
    "items": [
     {
-     "item": "orchid",
+     "item": "oblivion_staff",
      "share": 0.107,
      "elsewhere": 0.028,
      "lift": 3.86,
@@ -805,7 +805,7 @@
      "win_without": 56.0
     },
     {
-     "item": "oblivion_staff",
+     "item": "orchid",
      "share": 0.107,
      "elsewhere": 0.028,
      "lift": 3.86,
@@ -907,14 +907,6 @@
      "win_without": 75.0
     },
     {
-     "item": "bloodthorn",
-     "share": 0.2,
-     "elsewhere": 0.011,
-     "lift": 19.0,
-     "win_with": 100.0,
-     "win_without": 50.0
-    },
-    {
      "item": "ultimate_scepter",
      "share": 0.2,
      "elsewhere": 0.011,
@@ -923,7 +915,15 @@
      "win_without": 75.0
     },
     {
-     "item": "orchid",
+     "item": "bloodthorn",
+     "share": 0.2,
+     "elsewhere": 0.011,
+     "lift": 19.0,
+     "win_with": 100.0,
+     "win_without": 50.0
+    },
+    {
+     "item": "oblivion_staff",
      "share": 0.2,
      "elsewhere": 0.042,
      "lift": 4.75,
@@ -931,7 +931,7 @@
      "win_without": 50.0
     },
     {
-     "item": "oblivion_staff",
+     "item": "orchid",
      "share": 0.2,
      "elsewhere": 0.042,
      "lift": 4.75,
@@ -947,7 +947,7 @@
      "win_without": 50.0
     },
     {
-     "item": "diffusal_blade",
+     "item": "hydras_breath",
      "share": 0.2,
      "elsewhere": 0.053,
      "lift": 3.8,
@@ -955,7 +955,7 @@
      "win_without": 50.0
     },
     {
-     "item": "hydras_breath",
+     "item": "diffusal_blade",
      "share": 0.2,
      "elsewhere": 0.053,
      "lift": 3.8,
@@ -979,20 +979,20 @@
      "win_without": 66.7
     },
     {
-     "item": "monkey_king_bar",
-     "share": 0.4,
-     "elsewhere": 0.189,
-     "lift": 2.11,
-     "win_with": 50.0,
-     "win_without": 66.7
-    },
-    {
      "item": "specialists_array",
      "share": 0.2,
      "elsewhere": 0.095,
      "lift": 2.11,
      "win_with": 100.0,
      "win_without": 50.0
+    },
+    {
+     "item": "monkey_king_bar",
+     "share": 0.4,
+     "elsewhere": 0.189,
+     "lift": 2.11,
+     "win_with": 50.0,
+     "win_without": 66.7
     }
    ]
   },
@@ -1049,14 +1049,6 @@
      "win_without": 0.0
     },
     {
-     "item": "hurricane_pike",
-     "share": 0.294,
-     "elsewhere": 0.361,
-     "lift": 0.81,
-     "win_with": 20.0,
-     "win_without": 16.7
-    },
-    {
      "item": "wraith_band",
      "share": 0.235,
      "elsewhere": 0.289,
@@ -1073,6 +1065,14 @@
      "win_without": 16.7
     },
     {
+     "item": "hurricane_pike",
+     "share": 0.294,
+     "elsewhere": 0.361,
+     "lift": 0.81,
+     "win_with": 20.0,
+     "win_without": 16.7
+    },
+    {
      "item": "lesser_crit",
      "share": 0.588,
      "elsewhere": 0.723,
@@ -1081,20 +1081,20 @@
      "win_without": 14.3
     },
     {
-     "item": "aghanims_shard",
-     "share": 0.118,
-     "elsewhere": 0.169,
-     "lift": 0.7,
-     "win_with": 50.0,
-     "win_without": 13.3
-    },
-    {
      "item": "ward_dispenser",
      "share": 0.118,
      "elsewhere": 0.169,
      "lift": 0.7,
      "win_with": 0.0,
      "win_without": 20.0
+    },
+    {
+     "item": "aghanims_shard",
+     "share": 0.118,
+     "elsewhere": 0.169,
+     "lift": 0.7,
+     "win_with": 50.0,
+     "win_without": 13.3
     }
    ]
   },
@@ -1143,6 +1143,14 @@
      "win_without": 0.0
     },
     {
+     "item": "force_staff",
+     "share": 0.333,
+     "elsewhere": 0.353,
+     "lift": 0.94,
+     "win_with": 20.0,
+     "win_without": 20.0
+    },
+    {
      "item": "hurricane_pike",
      "share": 0.333,
      "elsewhere": 0.353,
@@ -1157,14 +1165,6 @@
      "lift": 0.94,
      "win_with": 0.0,
      "win_without": 27.3
-    },
-    {
-     "item": "force_staff",
-     "share": 0.333,
-     "elsewhere": 0.353,
-     "lift": 0.94,
-     "win_with": 20.0,
-     "win_without": 20.0
     },
     {
      "item": "lesser_crit",
@@ -1221,20 +1221,20 @@
      "win_without": 62.8
     },
     {
-     "item": "hurricane_pike",
-     "share": 0.396,
-     "elsewhere": 0.298,
-     "lift": 1.33,
-     "win_with": 66.7,
-     "win_without": 53.1
-    },
-    {
      "item": "specialists_array",
      "share": 0.113,
      "elsewhere": 0.085,
      "lift": 1.33,
      "win_with": 50.0,
      "win_without": 59.6
+    },
+    {
+     "item": "hurricane_pike",
+     "share": 0.396,
+     "elsewhere": 0.298,
+     "lift": 1.33,
+     "win_with": 66.7,
+     "win_without": 53.1
     },
     {
      "item": "lesser_crit",
@@ -1293,12 +1293,12 @@
      "win_without": 25.0
     },
     {
-     "item": "power_treads",
-     "share": 1.0,
-     "elsewhere": 0.979,
+     "item": "wraith_band",
+     "share": 0.283,
+     "elsewhere": 0.277,
      "lift": 1.02,
-     "win_with": 58.5,
-     "win_without": null
+     "win_with": 60.0,
+     "win_without": 57.9
     }
    ]
   },
@@ -1307,7 +1307,7 @@
    "win": 56.2,
    "items": [
     {
-     "item": "orchid",
+     "item": "oblivion_staff",
      "share": 0.125,
      "elsewhere": 0.036,
      "lift": 3.5,
@@ -1315,7 +1315,7 @@
      "win_without": 64.3
     },
     {
-     "item": "oblivion_staff",
+     "item": "orchid",
      "share": 0.125,
      "elsewhere": 0.036,
      "lift": 3.5,
@@ -1347,14 +1347,6 @@
      "win_without": 50.0
     },
     {
-     "item": "hurricane_pike",
-     "share": 0.438,
-     "elsewhere": 0.333,
-     "lift": 1.31,
-     "win_with": 71.4,
-     "win_without": 44.4
-    },
-    {
      "item": "force_staff",
      "share": 0.438,
      "elsewhere": 0.333,
@@ -1369,6 +1361,14 @@
      "lift": 1.31,
      "win_with": 50.0,
      "win_without": 57.1
+    },
+    {
+     "item": "hurricane_pike",
+     "share": 0.438,
+     "elsewhere": 0.333,
+     "lift": 1.31,
+     "win_with": 71.4,
+     "win_without": 44.4
     },
     {
      "item": "aghanims_shard",
@@ -1481,7 +1481,7 @@
      "win_without": 0.0
     },
     {
-     "item": "hurricane_pike",
+     "item": "force_staff",
      "share": 0.3,
      "elsewhere": 0.356,
      "lift": 0.84,
@@ -1489,7 +1489,7 @@
      "win_without": 57.1
     },
     {
-     "item": "force_staff",
+     "item": "hurricane_pike",
      "share": 0.3,
      "elsewhere": 0.356,
      "lift": 0.84,

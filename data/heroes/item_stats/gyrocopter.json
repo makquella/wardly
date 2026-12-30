@@ -4,7 +4,7 @@
  "position": "carry",
  "lane_role": 1,
  "since_patch": "7.41",
- "generated": "2026-12-25",
+ "generated": "2026-12-30",
  "source": "OpenDota Explorer: league games with parsed gold timelines",
  "games": 343,
  "win": 46.6,
@@ -564,20 +564,20 @@
      "win_without": 55.6
     },
     {
-     "item": "monkey_king_bar",
-     "share": 0.1,
-     "elsewhere": 0.068,
-     "lift": 1.47,
-     "win_with": 100.0,
-     "win_without": 50.0
-    },
-    {
      "item": "rapier",
      "share": 0.15,
      "elsewhere": 0.102,
      "lift": 1.47,
      "win_with": 66.7,
      "win_without": 52.9
+    },
+    {
+     "item": "monkey_king_bar",
+     "share": 0.1,
+     "elsewhere": 0.068,
+     "lift": 1.47,
+     "win_with": 100.0,
+     "win_without": 50.0
     },
     {
      "item": "aghanims_shard",
@@ -752,20 +752,20 @@
      "win_without": 45.8
     },
     {
-     "item": "satanic",
-     "share": 0.447,
-     "elsewhere": 0.419,
-     "lift": 1.07,
-     "win_with": 81.0,
-     "win_without": 15.4
-    },
-    {
      "item": "falcon_blade",
      "share": 0.872,
      "elsewhere": 0.818,
      "lift": 1.07,
      "win_with": 48.8,
      "win_without": 16.7
+    },
+    {
+     "item": "satanic",
+     "share": 0.447,
+     "elsewhere": 0.419,
+     "lift": 1.07,
+     "win_with": 81.0,
+     "win_without": 15.4
     },
     {
      "item": "magic_wand",
@@ -1058,20 +1058,20 @@
      "win_without": 42.9
     },
     {
-     "item": "aghanims_shard",
-     "share": 0.118,
-     "elsewhere": 0.113,
-     "lift": 1.04,
-     "win_with": 75.0,
-     "win_without": 36.7
-    },
-    {
      "item": "ward_dispenser",
      "share": 0.118,
      "elsewhere": 0.113,
      "lift": 1.04,
      "win_with": 100.0,
      "win_without": 33.3
+    },
+    {
+     "item": "aghanims_shard",
+     "share": 0.118,
+     "elsewhere": 0.113,
+     "lift": 1.04,
+     "win_with": 75.0,
+     "win_without": 36.7
     },
     {
      "item": "magic_wand",
@@ -1222,6 +1222,14 @@
      "win_without": 41.4
     },
     {
+     "item": "ultimate_scepter",
+     "share": 0.646,
+     "elsewhere": 0.63,
+     "lift": 1.02,
+     "win_with": 45.1,
+     "win_without": 38.8
+    },
+    {
      "item": "falcon_blade",
      "share": 0.831,
      "elsewhere": 0.818,
@@ -1236,14 +1244,6 @@
      "lift": 1.02,
      "win_with": 42.1,
      "win_without": 54.5
-    },
-    {
-     "item": "ultimate_scepter",
-     "share": 0.646,
-     "elsewhere": 0.63,
-     "lift": 1.02,
-     "win_with": 45.1,
-     "win_without": 38.8
     },
     {
      "item": "magic_wand",
@@ -1372,7 +1372,7 @@
      "win_without": 0.0
     },
     {
-     "item": "aghanims_shard",
+     "item": "ward_dispenser",
      "share": 0.115,
      "elsewhere": 0.114,
      "lift": 1.02,
@@ -1380,7 +1380,7 @@
      "win_without": 47.8
     },
     {
-     "item": "ward_dispenser",
+     "item": "aghanims_shard",
      "share": 0.115,
      "elsewhere": 0.114,
      "lift": 1.02,

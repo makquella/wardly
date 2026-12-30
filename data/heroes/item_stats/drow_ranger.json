@@ -4,7 +4,7 @@
  "position": "carry",
  "lane_role": 1,
  "since_patch": "7.41",
- "generated": "2026-12-25",
+ "generated": "2026-12-30",
  "source": "OpenDota Explorer: league games with parsed gold timelines",
  "games": 679,
  "win": 49.0,
@@ -374,20 +374,20 @@
      "win_without": 45.3
     },
     {
-     "item": "pers",
-     "share": 0.118,
-     "elsewhere": 0.111,
-     "lift": 1.06,
-     "win_with": 60.0,
-     "win_without": 45.3
-    },
-    {
      "item": "yasha",
      "share": 0.906,
      "elsewhere": 0.855,
      "lift": 1.06,
      "win_with": 49.4,
      "win_without": 25.0
+    },
+    {
+     "item": "pers",
+     "share": 0.118,
+     "elsewhere": 0.111,
+     "lift": 1.06,
+     "win_with": 60.0,
+     "win_without": 45.3
     },
     {
      "item": "force_staff",
@@ -398,20 +398,20 @@
      "win_without": 31.2
     },
     {
-     "item": "hurricane_pike",
-     "share": 0.8,
-     "elsewhere": 0.774,
-     "lift": 1.03,
-     "win_with": 51.5,
-     "win_without": 29.4
-    },
-    {
      "item": "magic_wand",
      "share": 0.882,
      "elsewhere": 0.854,
      "lift": 1.03,
      "win_with": 49.3,
      "win_without": 30.0
+    },
+    {
+     "item": "hurricane_pike",
+     "share": 0.8,
+     "elsewhere": 0.774,
+     "lift": 1.03,
+     "win_with": 51.5,
+     "win_without": 29.4
     },
     {
      "item": "lesser_crit",
@@ -430,20 +430,20 @@
      "win_without": 0.0
     },
     {
-     "item": "satanic",
-     "share": 0.141,
-     "elsewhere": 0.141,
-     "lift": 1.0,
-     "win_with": 75.0,
-     "win_without": 42.5
-    },
-    {
      "item": "power_treads",
      "share": 1.0,
      "elsewhere": 1.0,
      "lift": 1.0,
      "win_with": 47.1,
      "win_without": null
+    },
+    {
+     "item": "satanic",
+     "share": 0.141,
+     "elsewhere": 0.141,
+     "lift": 1.0,
+     "win_with": 75.0,
+     "win_without": 42.5
     }
    ]
   },
@@ -610,14 +610,6 @@
      "win_without": 57.9
     },
     {
-     "item": "satanic",
-     "share": 0.143,
-     "elsewhere": 0.141,
-     "lift": 1.01,
-     "win_with": 88.9,
-     "win_without": 44.4
-    },
-    {
      "item": "butterfly",
      "share": 0.365,
      "elsewhere": 0.362,
@@ -626,12 +618,12 @@
      "win_without": 37.5
     },
     {
-     "item": "power_treads",
-     "share": 1.0,
-     "elsewhere": 1.0,
-     "lift": 1.0,
-     "win_with": 50.8,
-     "win_without": null
+     "item": "satanic",
+     "share": 0.143,
+     "elsewhere": 0.141,
+     "lift": 1.01,
+     "win_with": 88.9,
+     "win_without": 44.4
     },
     {
      "item": "dragon_lance",
@@ -640,6 +632,14 @@
      "lift": 1.0,
      "win_with": 50.8,
      "win_without": 50.0
+    },
+    {
+     "item": "power_treads",
+     "share": 1.0,
+     "elsewhere": 1.0,
+     "lift": 1.0,
+     "win_with": 50.8,
+     "win_without": null
     },
     {
      "item": "pers",
@@ -656,20 +656,20 @@
    "win": 51.4,
    "items": [
     {
-     "item": "invis_sword",
-     "share": 0.362,
-     "elsewhere": 0.338,
-     "lift": 1.07,
-     "win_with": 44.7,
-     "win_without": 55.2
-    },
-    {
      "item": "magic_wand",
      "share": 0.905,
      "elsewhere": 0.848,
      "lift": 1.07,
      "win_with": 53.7,
      "win_without": 30.0
+    },
+    {
+     "item": "invis_sword",
+     "share": 0.362,
+     "elsewhere": 0.338,
+     "lift": 1.07,
+     "win_with": 44.7,
+     "win_without": 55.2
     },
     {
      "item": "wraith_band",
@@ -696,6 +696,14 @@
      "win_without": 50.0
     },
     {
+     "item": "dragon_lance",
+     "share": 0.962,
+     "elsewhere": 0.965,
+     "lift": 1.0,
+     "win_with": 52.5,
+     "win_without": 25.0
+    },
+    {
      "item": "falcon_blade",
      "share": 0.81,
      "elsewhere": 0.807,
@@ -712,12 +720,12 @@
      "win_without": null
     },
     {
-     "item": "dragon_lance",
-     "share": 0.962,
-     "elsewhere": 0.965,
-     "lift": 1.0,
-     "win_with": 52.5,
-     "win_without": 25.0
+     "item": "butterfly",
+     "share": 0.352,
+     "elsewhere": 0.364,
+     "lift": 0.97,
+     "win_with": 59.5,
+     "win_without": 47.1
     },
     {
      "item": "aghanims_shard",
@@ -728,25 +736,17 @@
      "win_without": 47.5
     },
     {
-     "item": "butterfly",
-     "share": 0.352,
-     "elsewhere": 0.364,
-     "lift": 0.97,
-     "win_with": 59.5,
-     "win_without": 47.1
-    },
-    {
-     "item": "hurricane_pike",
+     "item": "force_staff",
      "share": 0.752,
-     "elsewhere": 0.782,
+     "elsewhere": 0.787,
      "lift": 0.96,
      "win_with": 54.4,
      "win_without": 42.3
     },
     {
-     "item": "force_staff",
+     "item": "hurricane_pike",
      "share": 0.752,
-     "elsewhere": 0.787,
+     "elsewhere": 0.782,
      "lift": 0.96,
      "win_with": 54.4,
      "win_without": 42.3
@@ -830,20 +830,20 @@
      "win_without": 46.0
     },
     {
-     "item": "yasha",
-     "share": 0.867,
-     "elsewhere": 0.86,
-     "lift": 1.01,
-     "win_with": 48.0,
-     "win_without": 46.7
-    },
-    {
      "item": "magic_wand",
      "share": 0.867,
      "elsewhere": 0.855,
      "lift": 1.01,
      "win_with": 50.0,
      "win_without": 33.3
+    },
+    {
+     "item": "yasha",
+     "share": 0.867,
+     "elsewhere": 0.86,
+     "lift": 1.01,
+     "win_with": 48.0,
+     "win_without": 46.7
     },
     {
      "item": "power_treads",
@@ -924,14 +924,6 @@
      "win_without": 45.2
     },
     {
-     "item": "invis_sword",
-     "share": 0.348,
-     "elsewhere": 0.337,
-     "lift": 1.03,
-     "win_with": 48.9,
-     "win_without": 47.7
-    },
-    {
      "item": "silver_edge",
      "share": 0.284,
      "elsewhere": 0.275,
@@ -946,6 +938,14 @@
      "lift": 1.03,
      "win_with": 50.2,
      "win_without": 38.3
+    },
+    {
+     "item": "invis_sword",
+     "share": 0.348,
+     "elsewhere": 0.337,
+     "lift": 1.03,
+     "win_with": 48.9,
+     "win_without": 47.7
     },
     {
      "item": "ultimate_scepter",
@@ -1034,17 +1034,17 @@
      "win_without": 50.0
     },
     {
-     "item": "hurricane_pike",
+     "item": "force_staff",
      "share": 0.7,
-     "elsewhere": 0.785,
+     "elsewhere": 0.79,
      "lift": 0.89,
      "win_with": 66.7,
      "win_without": 44.4
     },
     {
-     "item": "force_staff",
+     "item": "hurricane_pike",
      "share": 0.7,
-     "elsewhere": 0.79,
+     "elsewhere": 0.785,
      "lift": 0.89,
      "win_with": 66.7,
      "win_without": 44.4
@@ -1136,20 +1136,20 @@
      "win_without": 60.0
     },
     {
-     "item": "power_treads",
-     "share": 1.0,
-     "elsewhere": 1.0,
-     "lift": 1.0,
-     "win_with": 63.6,
-     "win_without": null
-    },
-    {
      "item": "dragon_lance",
      "share": 0.964,
      "elsewhere": 0.965,
      "lift": 1.0,
      "win_with": 66.0,
      "win_without": 0.0
+    },
+    {
+     "item": "power_treads",
+     "share": 1.0,
+     "elsewhere": 1.0,
+     "lift": 1.0,
+     "win_with": 63.6,
+     "win_without": null
     },
     {
      "item": "manta",
@@ -1190,20 +1190,20 @@
      "win_without": 58.6
     },
     {
-     "item": "greater_crit",
-     "share": 0.211,
-     "elsewhere": 0.192,
-     "lift": 1.1,
-     "win_with": 75.0,
-     "win_without": 63.3
-    },
-    {
      "item": "wraith_band",
      "share": 0.289,
      "elsewhere": 0.264,
      "lift": 1.1,
      "win_with": 63.6,
      "win_without": 66.7
+    },
+    {
+     "item": "greater_crit",
+     "share": 0.211,
+     "elsewhere": 0.192,
+     "lift": 1.1,
+     "win_with": 75.0,
+     "win_without": 63.3
     },
     {
      "item": "ultimate_scepter_2",
@@ -1230,20 +1230,20 @@
      "win_without": 37.5
     },
     {
-     "item": "invis_sword",
-     "share": 0.342,
-     "elsewhere": 0.342,
-     "lift": 1.0,
-     "win_with": 69.2,
-     "win_without": 64.0
-    },
-    {
      "item": "power_treads",
      "share": 1.0,
      "elsewhere": 1.0,
      "lift": 1.0,
      "win_with": 65.8,
      "win_without": null
+    },
+    {
+     "item": "invis_sword",
+     "share": 0.342,
+     "elsewhere": 0.342,
+     "lift": 1.0,
+     "win_with": 69.2,
+     "win_without": 64.0
     },
     {
      "item": "lesser_crit",
@@ -1254,12 +1254,12 @@
      "win_without": 66.7
     },
     {
-     "item": "falcon_blade",
-     "share": 0.789,
-     "elsewhere": 0.808,
+     "item": "dragon_lance",
+     "share": 0.947,
+     "elsewhere": 0.966,
      "lift": 0.98,
-     "win_with": 66.7,
-     "win_without": 62.5
+     "win_with": 69.4,
+     "win_without": 0.0
     }
    ]
   },
@@ -1324,6 +1324,14 @@
      "win_without": 40.0
     },
     {
+     "item": "butterfly",
+     "share": 0.362,
+     "elsewhere": 0.362,
+     "lift": 1.0,
+     "win_with": 61.2,
+     "win_without": 44.1
+    },
+    {
      "item": "falcon_blade",
      "share": 0.806,
      "elsewhere": 0.808,
@@ -1338,14 +1346,6 @@
      "lift": 1.0,
      "win_with": 50.3,
      "win_without": null
-    },
-    {
-     "item": "butterfly",
-     "share": 0.362,
-     "elsewhere": 0.362,
-     "lift": 1.0,
-     "win_with": 61.2,
-     "win_without": 44.1
     },
     {
      "item": "manta",

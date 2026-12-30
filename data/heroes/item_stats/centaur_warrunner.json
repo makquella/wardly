@@ -4,7 +4,7 @@
  "position": "offlane",
  "lane_role": 3,
  "since_patch": "7.41",
- "generated": "2026-12-25",
+ "generated": "2026-12-30",
  "source": "OpenDota Explorer: league games with parsed gold timelines",
  "games": 907,
  "win": 49.7,
@@ -608,20 +608,20 @@
      "win_without": 34.3
     },
     {
-     "item": "aghanims_shard",
-     "share": 0.55,
-     "elsewhere": 0.496,
-     "lift": 1.11,
-     "win_with": 57.6,
-     "win_without": 35.2
-    },
-    {
      "item": "crimson_guard",
      "share": 0.254,
      "elsewhere": 0.229,
      "lift": 1.11,
      "win_with": 41.0,
      "win_without": 49.7
+    },
+    {
+     "item": "aghanims_shard",
+     "share": 0.55,
+     "elsewhere": 0.496,
+     "lift": 1.11,
+     "win_with": 57.6,
+     "win_without": 35.2
     },
     {
      "item": "helm_of_the_dominator",
@@ -750,20 +750,20 @@
      "win_without": 49.6
     },
     {
-     "item": "aghanims_shard",
-     "share": 0.484,
-     "elsewhere": 0.517,
-     "lift": 0.93,
-     "win_with": 62.5,
-     "win_without": 38.3
-    },
-    {
      "item": "magic_wand",
      "share": 0.522,
      "elsewhere": 0.563,
      "lift": 0.93,
      "win_with": 56.8,
      "win_without": 42.5
+    },
+    {
+     "item": "aghanims_shard",
+     "share": 0.484,
+     "elsewhere": 0.517,
+     "lift": 0.93,
+     "win_with": 62.5,
+     "win_without": 38.3
     },
     {
      "item": "bracer",
@@ -828,6 +828,14 @@
      "win_without": 40.3
     },
     {
+     "item": "magic_wand",
+     "share": 0.595,
+     "elsewhere": 0.53,
+     "lift": 1.12,
+     "win_with": 52.2,
+     "win_without": 48.2
+    },
+    {
      "item": "heart",
      "share": 0.578,
      "elsewhere": 0.515,
@@ -842,14 +850,6 @@
      "lift": 1.12,
      "win_with": 61.6,
      "win_without": 37.3
-    },
-    {
-     "item": "magic_wand",
-     "share": 0.595,
-     "elsewhere": 0.53,
-     "lift": 1.12,
-     "win_with": 52.2,
-     "win_without": 48.2
     },
     {
      "item": "shivas_guard",
@@ -1330,20 +1330,20 @@
      "win_without": 50.0
     },
     {
-     "item": "soul_ring",
-     "share": 0.234,
-     "elsewhere": 0.22,
-     "lift": 1.06,
-     "win_with": 38.9,
-     "win_without": 45.8
-    },
-    {
      "item": "lotus_orb",
      "share": 0.39,
      "elsewhere": 0.366,
      "lift": 1.06,
      "win_with": 43.3,
      "win_without": 44.7
+    },
+    {
+     "item": "soul_ring",
+     "share": 0.234,
+     "elsewhere": 0.22,
+     "lift": 1.06,
+     "win_with": 38.9,
+     "win_without": 45.8
     },
     {
      "item": "pers",
