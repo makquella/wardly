@@ -4,7 +4,7 @@
  "position": "support",
  "lane_role": null,
  "since_patch": "7.41",
- "generated": "2026-12-25",
+ "generated": "2026-12-30",
  "source": "OpenDota Explorer: league games with parsed gold timelines",
  "games": 744,
  "win": 47.0,
@@ -686,20 +686,20 @@
      "win_without": 36.5
     },
     {
-     "item": "magic_wand",
-     "share": 0.595,
-     "elsewhere": 0.556,
-     "lift": 1.07,
-     "win_with": 47.8,
-     "win_without": 36.2
-    },
-    {
      "item": "blitz_knuckles",
      "share": 0.569,
      "elsewhere": 0.53,
      "lift": 1.07,
      "win_with": 47.0,
      "win_without": 38.0
+    },
+    {
+     "item": "magic_wand",
+     "share": 0.595,
+     "elsewhere": 0.556,
+     "lift": 1.07,
+     "win_with": 47.8,
+     "win_without": 36.2
     },
     {
      "item": "blade_of_alacrity",
@@ -748,20 +748,20 @@
      "win_without": 46.7
     },
     {
-     "item": "aghanims_shard",
-     "share": 0.167,
-     "elsewhere": 0.145,
-     "lift": 1.15,
-     "win_with": 46.8,
-     "win_without": 52.3
-    },
-    {
      "item": "yasha",
      "share": 0.11,
      "elsewhere": 0.095,
      "lift": 1.15,
      "win_with": 61.3,
      "win_without": 50.2
+    },
+    {
+     "item": "aghanims_shard",
+     "share": 0.167,
+     "elsewhere": 0.145,
+     "lift": 1.15,
+     "win_with": 46.8,
+     "win_without": 52.3
     },
     {
      "item": "claymore",
@@ -772,20 +772,20 @@
      "win_without": 47.6
     },
     {
-     "item": "great_famango",
-     "share": 0.227,
-     "elsewhere": 0.206,
-     "lift": 1.1,
-     "win_with": 57.8,
-     "win_without": 49.5
-    },
-    {
      "item": "blitz_knuckles",
      "share": 0.567,
      "elsewhere": 0.517,
      "lift": 1.1,
      "win_with": 54.4,
      "win_without": 47.5
+    },
+    {
+     "item": "great_famango",
+     "share": 0.227,
+     "elsewhere": 0.206,
+     "lift": 1.1,
+     "win_with": 57.8,
+     "win_without": 49.5
     },
     {
      "item": "phase_boots",
@@ -936,20 +936,20 @@
      "win_without": 51.9
     },
     {
-     "item": "claymore",
-     "share": 0.688,
-     "elsewhere": 0.504,
-     "lift": 1.36,
-     "win_with": 63.6,
-     "win_without": 40.0
-    },
-    {
      "item": "blitz_knuckles",
      "share": 0.719,
      "elsewhere": 0.528,
      "lift": 1.36,
      "win_with": 60.9,
      "win_without": 44.4
+    },
+    {
+     "item": "claymore",
+     "share": 0.688,
+     "elsewhere": 0.504,
+     "lift": 1.36,
+     "win_with": 63.6,
+     "win_without": 40.0
     },
     {
      "item": "mithril_hammer",
@@ -1180,14 +1180,6 @@
      "win_without": 44.0
     },
     {
-     "item": "point_booster",
-     "share": 0.152,
-     "elsewhere": 0.14,
-     "lift": 1.09,
-     "win_with": 59.7,
-     "win_without": 43.4
-    },
-    {
      "item": "diadem",
      "share": 0.1,
      "elsewhere": 0.092,
@@ -1196,12 +1188,12 @@
      "win_without": 45.5
     },
     {
-     "item": "claymore",
-     "share": 0.51,
-     "elsewhere": 0.515,
-     "lift": 0.99,
-     "win_with": 49.0,
-     "win_without": 42.5
+     "item": "point_booster",
+     "share": 0.152,
+     "elsewhere": 0.14,
+     "lift": 1.09,
+     "win_with": 59.7,
+     "win_without": 43.4
     },
     {
      "item": "blitz_knuckles",
@@ -1210,6 +1202,14 @@
      "lift": 0.99,
      "win_with": 47.7,
      "win_without": 43.7
+    },
+    {
+     "item": "claymore",
+     "share": 0.51,
+     "elsewhere": 0.515,
+     "lift": 0.99,
+     "win_with": 49.0,
+     "win_without": 42.5
     },
     {
      "item": "phase_boots",
@@ -1242,20 +1242,20 @@
      "win_without": 47.4
     },
     {
-     "item": "invis_sword",
-     "share": 0.5,
-     "elsewhere": 0.457,
-     "lift": 1.09,
-     "win_with": 48.9,
-     "win_without": 46.8
-    },
-    {
      "item": "claymore",
      "share": 0.553,
      "elsewhere": 0.506,
      "lift": 1.09,
      "win_with": 44.2,
      "win_without": 52.4
+    },
+    {
+     "item": "invis_sword",
+     "share": 0.5,
+     "elsewhere": 0.457,
+     "lift": 1.09,
+     "win_with": 48.9,
+     "win_without": 46.8
     },
     {
      "item": "blade_of_alacrity",
@@ -1274,20 +1274,20 @@
      "win_without": 47.6
     },
     {
-     "item": "headdress",
-     "share": 0.521,
-     "elsewhere": 0.497,
-     "lift": 1.05,
-     "win_with": 44.9,
-     "win_without": 51.1
-    },
-    {
      "item": "black_king_bar",
      "share": 0.106,
      "elsewhere": 0.102,
      "lift": 1.05,
      "win_with": 80.0,
      "win_without": 44.0
+    },
+    {
+     "item": "headdress",
+     "share": 0.521,
+     "elsewhere": 0.497,
+     "lift": 1.05,
+     "win_with": 44.9,
+     "win_without": 51.1
     },
     {
      "item": "ancient_janggo",
@@ -1314,12 +1314,12 @@
      "win_without": 43.8
     },
     {
-     "item": "ogre_axe",
-     "share": 0.287,
-     "elsewhere": 0.282,
+     "item": "phase_boots",
+     "share": 0.957,
+     "elsewhere": 0.943,
      "lift": 1.02,
-     "win_with": 63.0,
-     "win_without": 41.8
+     "win_with": 46.7,
+     "win_without": 75.0
     }
    ]
   },

@@ -4,10 +4,10 @@
  "position": "mid",
  "lane_role": 2,
  "since_patch": "7.41",
- "generated": "2026-12-25",
+ "generated": "2026-12-30",
  "source": "OpenDota Explorer: league games with parsed gold timelines",
- "games": 291,
- "win": 47.1,
+ "games": 292,
+ "win": 47.3,
  "tempo_line": {
   "25": {
    "gold": 15000,
@@ -26,87 +26,87 @@
  "usual_build": [
   {
    "item": "null_talisman",
-   "share": 0.781,
+   "share": 0.783,
    "minute": 1.8
   },
   {
    "item": "magic_wand",
-   "share": 0.664,
-   "minute": 4.2
+   "share": 0.667,
+   "minute": 4.4
   },
   {
    "item": "ward_dispenser",
-   "share": 0.409,
+   "share": 0.406,
    "minute": 5.1
   },
   {
    "item": "power_treads",
    "share": 0.993,
-   "minute": 7.1
+   "minute": 7.0
   },
   {
    "item": "meteor_hammer",
-   "share": 0.248,
+   "share": 0.246,
    "minute": 9.8
   },
   {
    "item": "oblivion_staff",
-   "share": 0.701,
+   "share": 0.703,
    "minute": 11.5
   },
   {
    "item": "kaya",
-   "share": 0.482,
+   "share": 0.478,
    "minute": 12.4
   },
   {
    "item": "witch_blade",
-   "share": 0.701,
+   "share": 0.703,
    "minute": 13.8
   },
   {
    "item": "yasha",
-   "share": 0.234,
+   "share": 0.232,
    "minute": 14.1
   },
   {
    "item": "yasha_and_kaya",
-   "share": 0.234,
+   "share": 0.232,
    "minute": 16.5
   },
   {
    "item": "force_staff",
-   "share": 0.818,
+   "share": 0.819,
    "minute": 21.5
   },
   {
    "item": "dragon_lance",
-   "share": 0.781,
+   "share": 0.783,
    "minute": 23.2
   },
   {
    "item": "hurricane_pike",
-   "share": 0.759,
+   "share": 0.761,
    "minute": 25.3
   },
   {
    "item": "ultimate_scepter",
-   "share": 0.35,
+   "share": 0.355,
    "minute": 30.1
   },
   {
    "item": "black_king_bar",
-   "share": 0.328,
+   "share": 0.326,
    "minute": 30.4
   },
   {
    "item": "devastator",
-   "share": 0.35,
-   "minute": 34.6
+   "share": 0.355,
+   "minute": 34.9
   },
   {
    "item": "sheepstick",
-   "share": 0.54,
+   "share": 0.536,
    "minute": 35.3
   }
  ],
@@ -193,7 +193,7 @@
   }
  ],
  "skills": {
-  "games": 291,
+  "games": 292,
   "orders": [
    {
     "order": [
@@ -210,8 +210,8 @@
      "obsidian_destroyer_astral_imprisonment",
      "obsidian_destroyer_objurgation"
     ],
-    "games": 84,
-    "win": 42.9
+    "games": 85,
+    "win": 43.5
    },
    {
     "order": [
@@ -242,8 +242,8 @@
   "openings": [
    {
     "name": "obsidian_destroyer_astral_imprisonment",
-    "games": 251,
-    "win": 45.8
+    "games": 252,
+    "win": 46.0
    },
    {
     "name": "obsidian_destroyer_arcane_orb",
@@ -262,30 +262,30 @@
      "name": "special_bonus_mp_200",
      "label": "+200 Mana",
      "picked": 165,
-     "games": 288,
+     "games": 289,
      "win": 44.8
     },
     {
      "name": "special_bonus_unique_outworld_devourer_astral_castrange",
      "label": "+100 Astral Imprisonment Cast Range",
-     "picked": 123,
-     "games": 288,
-     "win": 51.2
+     "picked": 124,
+     "games": 289,
+     "win": 51.6
     }
    ],
    "15": [
     {
      "name": "special_bonus_unique_outworld_devourer_3",
      "label": "+0.8% of Current Mana as Movement Speed",
-     "picked": 208,
-     "games": 264,
-     "win": 51.4
+     "picked": 209,
+     "games": 265,
+     "win": 51.7
     },
     {
      "name": "special_bonus_unique_outworld_devourer_flux_restore",
      "label": "+5% Essence Flux Mana Restored",
      "picked": 56,
-     "games": 264,
+     "games": 265,
      "win": 48.2
     }
    ],
@@ -293,15 +293,15 @@
     {
      "name": "special_bonus_unique_outworld_devourer_barrier",
      "label": "-7s Objurgation Cooldown",
-     "picked": 104,
-     "games": 196,
-     "win": 61.5
+     "picked": 105,
+     "games": 197,
+     "win": 61.9
     },
     {
      "name": "special_bonus_unique_outworld_devourer_4",
      "label": "+12% Astral Imprisonment Mana Capacity Steal",
      "picked": 92,
-     "games": 196,
+     "games": 197,
      "win": 59.8
     }
    ],
@@ -332,8 +332,8 @@
     {
      "item": "sphere",
      "share": 0.105,
-     "elsewhere": 0.032,
-     "lift": 3.33,
+     "elsewhere": 0.031,
+     "lift": 3.34,
      "win_with": 25.0,
      "win_without": 41.2
     },
@@ -341,38 +341,38 @@
      "item": "hand_of_midas",
      "share": 0.158,
      "elsewhere": 0.055,
-     "lift": 2.85,
+     "lift": 2.86,
      "win_with": 16.7,
      "win_without": 43.8
     },
     {
      "item": "pers",
      "share": 0.105,
-     "elsewhere": 0.04,
-     "lift": 2.66,
+     "elsewhere": 0.039,
+     "lift": 2.67,
      "win_with": 25.0,
      "win_without": 41.2
     },
     {
      "item": "yasha_and_kaya",
      "share": 0.368,
-     "elsewhere": 0.198,
-     "lift": 1.86,
+     "elsewhere": 0.197,
+     "lift": 1.87,
      "win_with": 35.7,
      "win_without": 41.7
     },
     {
      "item": "yasha",
      "share": 0.368,
-     "elsewhere": 0.206,
-     "lift": 1.79,
+     "elsewhere": 0.205,
+     "lift": 1.8,
      "win_with": 35.7,
      "win_without": 41.7
     },
     {
      "item": "aghanims_shard",
      "share": 0.158,
-     "elsewhere": 0.099,
+     "elsewhere": 0.098,
      "lift": 1.6,
      "win_with": 50.0,
      "win_without": 37.5
@@ -388,15 +388,15 @@
     {
      "item": "sheepstick",
      "share": 0.5,
-     "elsewhere": 0.352,
-     "lift": 1.42,
+     "elsewhere": 0.35,
+     "lift": 1.43,
      "win_with": 57.9,
      "win_without": 21.1
     },
     {
      "item": "kaya",
      "share": 0.632,
-     "elsewhere": 0.455,
+     "elsewhere": 0.453,
      "lift": 1.39,
      "win_with": 29.2,
      "win_without": 57.1
@@ -404,7 +404,7 @@
     {
      "item": "magic_wand",
      "share": 0.789,
-     "elsewhere": 0.613,
+     "elsewhere": 0.614,
      "lift": 1.29,
      "win_with": 36.7,
      "win_without": 50.0
@@ -412,7 +412,7 @@
     {
      "item": "meteor_hammer",
      "share": 0.263,
-     "elsewhere": 0.253,
+     "elsewhere": 0.252,
      "lift": 1.04,
      "win_with": 20.0,
      "win_without": 46.4
@@ -435,46 +435,46 @@
      "item": "aghanims_shard",
      "share": 0.333,
      "elsewhere": 0.104,
-     "lift": 3.2,
+     "lift": 3.21,
      "win_with": 100.0,
      "win_without": 100.0
     },
     {
      "item": "witch_blade",
      "share": 1.0,
-     "elsewhere": 0.639,
-     "lift": 1.57,
+     "elsewhere": 0.64,
+     "lift": 1.56,
      "win_with": 100.0,
      "win_without": null
     },
     {
      "item": "ward_dispenser",
      "share": 0.667,
-     "elsewhere": 0.431,
+     "elsewhere": 0.429,
      "lift": 1.55,
+     "win_with": 100.0,
+     "win_without": 100.0
+    },
+    {
+     "item": "yasha_and_kaya",
+     "share": 0.333,
+     "elsewhere": 0.218,
+     "lift": 1.53,
      "win_with": 100.0,
      "win_without": 100.0
     },
     {
      "item": "oblivion_staff",
      "share": 1.0,
-     "elsewhere": 0.656,
+     "elsewhere": 0.657,
      "lift": 1.52,
      "win_with": 100.0,
      "win_without": null
     },
     {
-     "item": "yasha_and_kaya",
-     "share": 0.333,
-     "elsewhere": 0.219,
-     "lift": 1.52,
-     "win_with": 100.0,
-     "win_without": 100.0
-    },
-    {
      "item": "yasha",
      "share": 0.333,
-     "elsewhere": 0.226,
+     "elsewhere": 0.225,
      "lift": 1.48,
      "win_with": 100.0,
      "win_without": 100.0
@@ -482,7 +482,7 @@
     {
      "item": "dragon_lance",
      "share": 1.0,
-     "elsewhere": 0.694,
+     "elsewhere": 0.696,
      "lift": 1.44,
      "win_with": 100.0,
      "win_without": null
@@ -490,7 +490,7 @@
     {
      "item": "null_talisman",
      "share": 1.0,
-     "elsewhere": 0.788,
+     "elsewhere": 0.789,
      "lift": 1.27,
      "win_with": 100.0,
      "win_without": null
@@ -498,7 +498,7 @@
     {
      "item": "hurricane_pike",
      "share": 0.667,
-     "elsewhere": 0.642,
+     "elsewhere": 0.644,
      "lift": 1.04,
      "win_with": 100.0,
      "win_without": 100.0
@@ -514,7 +514,7 @@
     {
      "item": "force_staff",
      "share": 0.667,
-     "elsewhere": 0.722,
+     "elsewhere": 0.723,
      "lift": 0.92,
      "win_with": 100.0,
      "win_without": 100.0
@@ -522,7 +522,7 @@
     {
      "item": "kaya",
      "share": 0.333,
-     "elsewhere": 0.479,
+     "elsewhere": 0.478,
      "lift": 0.7,
      "win_with": 100.0,
      "win_without": 100.0
@@ -536,31 +536,31 @@
     {
      "item": "meteor_hammer",
      "share": 0.324,
-     "elsewhere": 0.245,
+     "elsewhere": 0.244,
      "lift": 1.32,
      "win_with": 45.5,
      "win_without": 30.4
     },
     {
+     "item": "yasha",
+     "share": 0.265,
+     "elsewhere": 0.221,
+     "lift": 1.2,
+     "win_with": 33.3,
+     "win_without": 36.0
+    },
+    {
      "item": "kaya",
      "share": 0.559,
-     "elsewhere": 0.467,
+     "elsewhere": 0.465,
      "lift": 1.2,
      "win_with": 42.1,
      "win_without": 26.7
     },
     {
-     "item": "yasha",
-     "share": 0.265,
-     "elsewhere": 0.222,
-     "lift": 1.19,
-     "win_with": 33.3,
-     "win_without": 36.0
-    },
-    {
      "item": "ward_dispenser",
      "share": 0.471,
-     "elsewhere": 0.428,
+     "elsewhere": 0.426,
      "lift": 1.1,
      "win_with": 37.5,
      "win_without": 33.3
@@ -568,7 +568,7 @@
     {
      "item": "yasha_and_kaya",
      "share": 0.235,
-     "elsewhere": 0.218,
+     "elsewhere": 0.217,
      "lift": 1.08,
      "win_with": 37.5,
      "win_without": 34.6
@@ -576,10 +576,18 @@
     {
      "item": "sheepstick",
      "share": 0.382,
-     "elsewhere": 0.37,
-     "lift": 1.03,
+     "elsewhere": 0.368,
+     "lift": 1.04,
      "win_with": 53.8,
      "win_without": 23.8
+    },
+    {
+     "item": "magic_wand",
+     "share": 0.647,
+     "elsewhere": 0.636,
+     "lift": 1.02,
+     "win_with": 40.9,
+     "win_without": 25.0
     },
     {
      "item": "power_treads",
@@ -590,33 +598,25 @@
      "win_without": null
     },
     {
-     "item": "magic_wand",
-     "share": 0.647,
-     "elsewhere": 0.634,
-     "lift": 1.02,
-     "win_with": 40.9,
-     "win_without": 25.0
-    },
-    {
-     "item": "witch_blade",
-     "share": 0.618,
-     "elsewhere": 0.646,
-     "lift": 0.96,
-     "win_with": 38.1,
-     "win_without": 30.8
-    },
-    {
      "item": "null_talisman",
      "share": 0.765,
-     "elsewhere": 0.794,
+     "elsewhere": 0.795,
      "lift": 0.96,
      "win_with": 38.5,
      "win_without": 25.0
     },
     {
+     "item": "witch_blade",
+     "share": 0.618,
+     "elsewhere": 0.647,
+     "lift": 0.95,
+     "win_with": 38.1,
+     "win_without": 30.8
+    },
+    {
      "item": "oblivion_staff",
      "share": 0.618,
-     "elsewhere": 0.665,
+     "elsewhere": 0.667,
      "lift": 0.93,
      "win_with": 38.1,
      "win_without": 30.8
@@ -624,7 +624,7 @@
     {
      "item": "force_staff",
      "share": 0.647,
-     "elsewhere": 0.732,
+     "elsewhere": 0.733,
      "lift": 0.88,
      "win_with": 50.0,
      "win_without": 8.3
@@ -632,103 +632,103 @@
    ]
   },
   "invisibility": {
-   "games": 74,
-   "win": 40.5,
+   "games": 75,
+   "win": 41.3,
    "items": [
     {
      "item": "aghanims_shard",
-     "share": 0.135,
+     "share": 0.133,
      "elsewhere": 0.097,
-     "lift": 1.4,
+     "lift": 1.38,
      "win_with": 60.0,
-     "win_without": 37.5
-    },
-    {
-     "item": "yasha_and_kaya",
-     "share": 0.27,
-     "elsewhere": 0.203,
-     "lift": 1.33,
-     "win_with": 40.0,
-     "win_without": 40.7
-    },
-    {
-     "item": "kaya",
-     "share": 0.581,
-     "elsewhere": 0.442,
-     "lift": 1.31,
-     "win_with": 44.2,
-     "win_without": 35.5
-    },
-    {
-     "item": "yasha",
-     "share": 0.27,
-     "elsewhere": 0.212,
-     "lift": 1.27,
-     "win_with": 40.0,
-     "win_without": 40.7
-    },
-    {
-     "item": "meteor_hammer",
-     "share": 0.297,
-     "elsewhere": 0.24,
-     "lift": 1.24,
-     "win_with": 45.5,
      "win_without": 38.5
     },
     {
+     "item": "yasha_and_kaya",
+     "share": 0.267,
+     "elsewhere": 0.203,
+     "lift": 1.32,
+     "win_with": 40.0,
+     "win_without": 41.8
+    },
+    {
+     "item": "kaya",
+     "share": 0.573,
+     "elsewhere": 0.442,
+     "lift": 1.3,
+     "win_with": 44.2,
+     "win_without": 37.5
+    },
+    {
+     "item": "yasha",
+     "share": 0.267,
+     "elsewhere": 0.212,
+     "lift": 1.26,
+     "win_with": 40.0,
+     "win_without": 41.8
+    },
+    {
+     "item": "meteor_hammer",
+     "share": 0.293,
+     "elsewhere": 0.24,
+     "lift": 1.22,
+     "win_with": 45.5,
+     "win_without": 39.6
+    },
+    {
      "item": "magic_wand",
-     "share": 0.73,
+     "share": 0.733,
      "elsewhere": 0.604,
      "lift": 1.21,
-     "win_with": 40.7,
+     "win_with": 41.8,
      "win_without": 40.0
     },
     {
      "item": "devastator",
-     "share": 0.27,
+     "share": 0.28,
      "elsewhere": 0.24,
-     "lift": 1.13,
-     "win_with": 65.0,
+     "lift": 1.17,
+     "win_with": 66.7,
      "win_without": 31.5
     },
     {
      "item": "ward_dispenser",
-     "share": 0.473,
+     "share": 0.467,
      "elsewhere": 0.419,
-     "lift": 1.13,
+     "lift": 1.11,
      "win_with": 34.3,
-     "win_without": 46.2
+     "win_without": 47.5
     },
     {
      "item": "black_king_bar",
-     "share": 0.365,
+     "share": 0.36,
      "elsewhere": 0.332,
-     "lift": 1.1,
+     "lift": 1.08,
      "win_with": 33.3,
-     "win_without": 44.7
+     "win_without": 45.8
     },
     {
      "item": "force_staff",
-     "share": 0.73,
+     "share": 0.733,
      "elsewhere": 0.719,
      "lift": 1.02,
-     "win_with": 46.3,
+     "win_with": 47.3,
      "win_without": 25.0
     },
     {
      "item": "null_talisman",
-     "share": 0.784,
+     "share": 0.787,
      "elsewhere": 0.793,
      "lift": 0.99,
-     "win_with": 41.4,
+     "win_with": 42.4,
      "win_without": 37.5
     },
     {
      "item": "power_treads",
-     "share": 0.959,
+     "share": 0.96,
      "elsewhere": 0.995,
      "lift": 0.96,
-     "win_with": 42.3,
+     "win_with": 43.1,
      "win_without": 0.0
     }
    ]
@@ -740,7 +740,7 @@
     {
      "item": "ward_dispenser",
      "share": 0.532,
-     "elsewhere": 0.414,
+     "elsewhere": 0.412,
      "lift": 1.29,
      "win_with": 52.0,
      "win_without": 54.5
@@ -748,15 +748,15 @@
     {
      "item": "black_king_bar",
      "share": 0.383,
-     "elsewhere": 0.332,
-     "lift": 1.15,
+     "elsewhere": 0.331,
+     "lift": 1.16,
      "win_with": 61.1,
      "win_without": 48.3
     },
     {
      "item": "oblivion_staff",
      "share": 0.702,
-     "elsewhere": 0.652,
+     "elsewhere": 0.653,
      "lift": 1.08,
      "win_with": 57.6,
      "win_without": 42.9
@@ -764,7 +764,7 @@
     {
      "item": "sheepstick",
      "share": 0.383,
-     "elsewhere": 0.369,
+     "elsewhere": 0.367,
      "lift": 1.04,
      "win_with": 88.9,
      "win_without": 31.0
@@ -772,7 +772,7 @@
     {
      "item": "witch_blade",
      "share": 0.66,
-     "elsewhere": 0.639,
+     "elsewhere": 0.641,
      "lift": 1.03,
      "win_with": 61.3,
      "win_without": 37.5
@@ -786,41 +786,33 @@
      "win_without": null
     },
     {
-     "item": "null_talisman",
-     "share": 0.787,
-     "elsewhere": 0.791,
-     "lift": 1.0,
-     "win_with": 48.6,
-     "win_without": 70.0
-    },
-    {
      "item": "aghanims_shard",
      "share": 0.106,
-     "elsewhere": 0.107,
+     "elsewhere": 0.106,
      "lift": 1.0,
      "win_with": 60.0,
      "win_without": 52.4
     },
     {
+     "item": "null_talisman",
+     "share": 0.787,
+     "elsewhere": 0.792,
+     "lift": 0.99,
+     "win_with": 48.6,
+     "win_without": 70.0
+    },
+    {
      "item": "yasha_and_kaya",
      "share": 0.213,
-     "elsewhere": 0.221,
-     "lift": 0.96,
+     "elsewhere": 0.22,
+     "lift": 0.97,
      "win_with": 40.0,
      "win_without": 56.8
     },
     {
-     "item": "devastator",
-     "share": 0.234,
-     "elsewhere": 0.25,
-     "lift": 0.94,
-     "win_with": 90.9,
-     "win_without": 41.7
-    },
-    {
      "item": "yasha",
      "share": 0.213,
-     "elsewhere": 0.23,
+     "elsewhere": 0.229,
      "lift": 0.93,
      "win_with": 40.0,
      "win_without": 56.8
@@ -828,95 +820,103 @@
     {
      "item": "magic_wand",
      "share": 0.596,
-     "elsewhere": 0.643,
-     "lift": 0.93,
+     "elsewhere": 0.645,
+     "lift": 0.92,
      "win_with": 53.6,
      "win_without": 52.6
+    },
+    {
+     "item": "devastator",
+     "share": 0.234,
+     "elsewhere": 0.253,
+     "lift": 0.92,
+     "win_with": 90.9,
+     "win_without": 41.7
     }
    ]
   },
   "escape": {
-   "games": 79,
-   "win": 51.9,
+   "games": 80,
+   "win": 52.5,
    "items": [
     {
      "item": "ultimate_scepter",
-     "share": 0.316,
+     "share": 0.325,
      "elsewhere": 0.212,
-     "lift": 1.49,
-     "win_with": 72.0,
+     "lift": 1.53,
+     "win_with": 73.1,
      "win_without": 42.6
     },
     {
      "item": "devastator",
-     "share": 0.316,
+     "share": 0.325,
      "elsewhere": 0.222,
-     "lift": 1.43,
-     "win_with": 72.0,
+     "lift": 1.47,
+     "win_with": 73.1,
      "win_without": 42.6
     },
     {
      "item": "aghanims_shard",
-     "share": 0.127,
+     "share": 0.125,
      "elsewhere": 0.099,
-     "lift": 1.28,
+     "lift": 1.26,
      "win_with": 60.0,
-     "win_without": 50.7
+     "win_without": 51.4
     },
     {
      "item": "oblivion_staff",
-     "share": 0.722,
+     "share": 0.725,
      "elsewhere": 0.637,
-     "lift": 1.13,
-     "win_with": 56.1,
+     "lift": 1.14,
+     "win_with": 56.9,
      "win_without": 40.9
     },
     {
      "item": "witch_blade",
-     "share": 0.696,
+     "share": 0.7,
      "elsewhere": 0.623,
      "lift": 1.12,
-     "win_with": 58.2,
+     "win_with": 58.9,
      "win_without": 37.5
     },
     {
      "item": "magic_wand",
-     "share": 0.671,
+     "share": 0.675,
      "elsewhere": 0.623,
      "lift": 1.08,
-     "win_with": 52.8,
+     "win_with": 53.7,
      "win_without": 50.0
     },
     {
-     "item": "ward_dispenser",
-     "share": 0.443,
-     "elsewhere": 0.429,
-     "lift": 1.03,
-     "win_with": 51.4,
-     "win_without": 52.3
-    },
-    {
      "item": "force_staff",
-     "share": 0.734,
+     "share": 0.738,
      "elsewhere": 0.717,
-     "lift": 1.02,
-     "win_with": 56.9,
+     "lift": 1.03,
+     "win_with": 57.6,
      "win_without": 38.1
     },
     {
+     "item": "ward_dispenser",
+     "share": 0.438,
+     "elsewhere": 0.429,
+     "lift": 1.02,
+     "win_with": 51.4,
+     "win_without": 53.3
+    },
+    {
      "item": "yasha",
-     "share": 0.228,
+     "share": 0.225,
      "elsewhere": 0.226,
-     "lift": 1.01,
+     "lift": 0.99,
      "win_with": 50.0,
-     "win_without": 52.5
+     "win_without": 53.2
     },
     {
      "item": "null_talisman",
-     "share": 0.785,
+     "share": 0.787,
      "elsewhere": 0.792,
      "lift": 0.99,
-     "win_with": 54.8,
+     "win_with": 55.6,
      "win_without": 41.2
     },
     {
@@ -924,16 +924,16 @@
      "share": 0.975,
      "elsewhere": 0.991,
      "lift": 0.98,
-     "win_with": 51.9,
+     "win_with": 52.6,
      "win_without": 50.0
     },
     {
      "item": "yasha_and_kaya",
-     "share": 0.215,
+     "share": 0.212,
      "elsewhere": 0.222,
-     "lift": 0.97,
+     "lift": 0.96,
      "win_with": 52.9,
-     "win_without": 51.6
+     "win_without": 52.4
     }
    ]
   },
@@ -945,7 +945,7 @@
      "item": "great_famango",
      "share": 0.133,
      "elsewhere": 0.036,
-     "lift": 3.68,
+     "lift": 3.69,
      "win_with": 100.0,
      "win_without": 53.8
     },
@@ -960,7 +960,7 @@
     {
      "item": "witch_blade",
      "share": 0.8,
-     "elsewhere": 0.634,
+     "elsewhere": 0.635,
      "lift": 1.26,
      "win_with": 66.7,
      "win_without": 33.3
@@ -968,8 +968,8 @@
     {
      "item": "oblivion_staff",
      "share": 0.8,
-     "elsewhere": 0.652,
-     "lift": 1.23,
+     "elsewhere": 0.653,
+     "lift": 1.22,
      "win_with": 66.7,
      "win_without": 33.3
     },
@@ -984,7 +984,7 @@
     {
      "item": "null_talisman",
      "share": 0.733,
-     "elsewhere": 0.793,
+     "elsewhere": 0.794,
      "lift": 0.92,
      "win_with": 45.5,
      "win_without": 100.0
@@ -992,7 +992,7 @@
     {
      "item": "force_staff",
      "share": 0.6,
-     "elsewhere": 0.728,
+     "elsewhere": 0.729,
      "lift": 0.82,
      "win_with": 55.6,
      "win_without": 66.7
@@ -1000,23 +1000,23 @@
     {
      "item": "devastator",
      "share": 0.2,
-     "elsewhere": 0.25,
-     "lift": 0.8,
+     "elsewhere": 0.253,
+     "lift": 0.79,
      "win_with": 100.0,
      "win_without": 50.0
     },
     {
      "item": "black_king_bar",
      "share": 0.267,
-     "elsewhere": 0.344,
-     "lift": 0.77,
+     "elsewhere": 0.343,
+     "lift": 0.78,
      "win_with": 50.0,
      "win_without": 63.6
     },
     {
      "item": "ward_dispenser",
      "share": 0.333,
-     "elsewhere": 0.438,
+     "elsewhere": 0.437,
      "lift": 0.76,
      "win_with": 60.0,
      "win_without": 60.0
@@ -1024,18 +1024,18 @@
     {
      "item": "dragon_lance",
      "share": 0.533,
-     "elsewhere": 0.707,
+     "elsewhere": 0.708,
      "lift": 0.75,
      "win_with": 75.0,
      "win_without": 42.9
     },
     {
-     "item": "hurricane_pike",
-     "share": 0.467,
-     "elsewhere": 0.652,
-     "lift": 0.72,
-     "win_with": 71.4,
-     "win_without": 50.0
+     "item": "sheepstick",
+     "share": 0.267,
+     "elsewhere": 0.375,
+     "lift": 0.71,
+     "win_with": 100.0,
+     "win_without": 45.5
     }
    ]
   },
@@ -1047,14 +1047,14 @@
      "item": "hand_of_midas",
      "share": 0.118,
      "elsewhere": 0.062,
-     "lift": 1.89,
+     "lift": 1.9,
      "win_with": 50.0,
      "win_without": 60.0
     },
     {
      "item": "hurricane_pike",
      "share": 0.765,
-     "elsewhere": 0.626,
+     "elsewhere": 0.628,
      "lift": 1.22,
      "win_with": 61.5,
      "win_without": 50.0
@@ -1062,7 +1062,7 @@
     {
      "item": "force_staff",
      "share": 0.853,
-     "elsewhere": 0.704,
+     "elsewhere": 0.705,
      "lift": 1.21,
      "win_with": 62.1,
      "win_without": 40.0
@@ -1070,7 +1070,7 @@
     {
      "item": "dragon_lance",
      "share": 0.794,
-     "elsewhere": 0.685,
+     "elsewhere": 0.686,
      "lift": 1.16,
      "win_with": 63.0,
      "win_without": 42.9
@@ -1078,7 +1078,7 @@
     {
      "item": "ward_dispenser",
      "share": 0.471,
-     "elsewhere": 0.428,
+     "elsewhere": 0.426,
      "lift": 1.1,
      "win_with": 62.5,
      "win_without": 55.6
@@ -1086,7 +1086,7 @@
     {
      "item": "null_talisman",
      "share": 0.853,
-     "elsewhere": 0.782,
+     "elsewhere": 0.783,
      "lift": 1.09,
      "win_with": 58.6,
      "win_without": 60.0
@@ -1094,7 +1094,7 @@
     {
      "item": "meteor_hammer",
      "share": 0.265,
-     "elsewhere": 0.253,
+     "elsewhere": 0.252,
      "lift": 1.05,
      "win_with": 66.7,
      "win_without": 56.0
@@ -1110,31 +1110,31 @@
     {
      "item": "ultimate_scepter",
      "share": 0.235,
-     "elsewhere": 0.241,
-     "lift": 0.98,
+     "elsewhere": 0.244,
+     "lift": 0.96,
      "win_with": 75.0,
      "win_without": 53.8
     },
     {
      "item": "sheepstick",
      "share": 0.353,
-     "elsewhere": 0.374,
-     "lift": 0.94,
+     "elsewhere": 0.372,
+     "lift": 0.95,
      "win_with": 58.3,
      "win_without": 59.1
     },
     {
      "item": "witch_blade",
      "share": 0.588,
-     "elsewhere": 0.65,
-     "lift": 0.91,
+     "elsewhere": 0.651,
+     "lift": 0.9,
      "win_with": 70.0,
      "win_without": 42.9
     },
     {
      "item": "oblivion_staff",
      "share": 0.588,
-     "elsewhere": 0.669,
+     "elsewhere": 0.671,
      "lift": 0.88,
      "win_with": 70.0,
      "win_without": 42.9
@@ -1148,7 +1148,7 @@
     {
      "item": "hurricane_pike",
      "share": 0.773,
-     "elsewhere": 0.632,
+     "elsewhere": 0.633,
      "lift": 1.22,
      "win_with": 58.8,
      "win_without": 40.0
@@ -1156,47 +1156,47 @@
     {
      "item": "dragon_lance",
      "share": 0.818,
-     "elsewhere": 0.688,
+     "elsewhere": 0.689,
      "lift": 1.19,
+     "win_with": 61.1,
+     "win_without": 25.0
+    },
+    {
+     "item": "force_staff",
+     "share": 0.818,
+     "elsewhere": 0.715,
+     "lift": 1.14,
      "win_with": 61.1,
      "win_without": 25.0
     },
     {
      "item": "ultimate_scepter",
      "share": 0.273,
-     "elsewhere": 0.238,
-     "lift": 1.15,
+     "elsewhere": 0.241,
+     "lift": 1.13,
      "win_with": 66.7,
      "win_without": 50.0
     },
     {
-     "item": "force_staff",
-     "share": 0.818,
-     "elsewhere": 0.714,
-     "lift": 1.15,
-     "win_with": 61.1,
-     "win_without": 25.0
-    },
-    {
      "item": "witch_blade",
      "share": 0.682,
-     "elsewhere": 0.639,
-     "lift": 1.07,
+     "elsewhere": 0.641,
+     "lift": 1.06,
      "win_with": 66.7,
      "win_without": 28.6
     },
     {
      "item": "ward_dispenser",
      "share": 0.455,
-     "elsewhere": 0.431,
-     "lift": 1.05,
+     "elsewhere": 0.43,
+     "lift": 1.06,
      "win_with": 70.0,
      "win_without": 41.7
     },
     {
      "item": "null_talisman",
      "share": 0.818,
-     "elsewhere": 0.788,
+     "elsewhere": 0.789,
      "lift": 1.04,
      "win_with": 55.6,
      "win_without": 50.0
@@ -1204,16 +1204,16 @@
     {
      "item": "oblivion_staff",
      "share": 0.682,
-     "elsewhere": 0.658,
-     "lift": 1.04,
+     "elsewhere": 0.659,
+     "lift": 1.03,
      "win_with": 66.7,
      "win_without": 28.6
     },
     {
      "item": "yasha",
      "share": 0.227,
-     "elsewhere": 0.227,
-     "lift": 1.0,
+     "elsewhere": 0.226,
+     "lift": 1.01,
      "win_with": 40.0,
      "win_without": 58.8
     },
@@ -1228,7 +1228,7 @@
     {
      "item": "meteor_hammer",
      "share": 0.227,
-     "elsewhere": 0.257,
+     "elsewhere": 0.256,
      "lift": 0.89,
      "win_with": 60.0,
      "win_without": 52.9
@@ -1236,7 +1236,7 @@
     {
      "item": "yasha_and_kaya",
      "share": 0.182,
-     "elsewhere": 0.223,
+     "elsewhere": 0.222,
      "lift": 0.82,
      "win_with": 50.0,
      "win_without": 55.6
@@ -1244,63 +1244,63 @@
    ]
   },
   "illusion_clearers": {
-   "games": 139,
-   "win": 50.4,
+   "games": 140,
+   "win": 50.7,
    "items": [
     {
      "item": "black_king_bar",
-     "share": 0.388,
+     "share": 0.386,
      "elsewhere": 0.296,
-     "lift": 1.31,
+     "lift": 1.3,
      "win_with": 50.0,
-     "win_without": 50.6
+     "win_without": 51.2
     },
     {
      "item": "null_talisman",
-     "share": 0.835,
+     "share": 0.836,
      "elsewhere": 0.75,
      "lift": 1.11,
-     "win_with": 50.0,
+     "win_with": 50.4,
      "win_without": 52.2
     },
     {
      "item": "ward_dispenser",
-     "share": 0.453,
+     "share": 0.45,
      "elsewhere": 0.414,
      "lift": 1.09,
      "win_with": 57.1,
-     "win_without": 44.7
+     "win_without": 45.5
     },
     {
      "item": "devastator",
-     "share": 0.252,
+     "share": 0.257,
      "elsewhere": 0.243,
-     "lift": 1.03,
-     "win_with": 68.6,
+     "lift": 1.06,
+     "win_with": 69.4,
      "win_without": 44.2
     },
     {
-     "item": "sheepstick",
-     "share": 0.374,
-     "elsewhere": 0.368,
-     "lift": 1.02,
-     "win_with": 73.1,
-     "win_without": 36.8
-    },
-    {
      "item": "witch_blade",
-     "share": 0.647,
+     "share": 0.65,
      "elsewhere": 0.638,
-     "lift": 1.01,
-     "win_with": 52.2,
+     "lift": 1.02,
+     "win_with": 52.7,
      "win_without": 46.9
     },
     {
+     "item": "sheepstick",
+     "share": 0.371,
+     "elsewhere": 0.368,
+     "lift": 1.01,
+     "win_with": 73.1,
+     "win_without": 37.5
+    },
+    {
      "item": "oblivion_staff",
-     "share": 0.662,
+     "share": 0.664,
      "elsewhere": 0.658,
      "lift": 1.01,
-     "win_with": 51.1,
+     "win_with": 51.6,
      "win_without": 48.9
     },
     {
@@ -1308,195 +1308,211 @@
      "share": 0.986,
      "elsewhere": 0.987,
      "lift": 1.0,
-     "win_with": 50.4,
+     "win_with": 50.7,
      "win_without": 50.0
     },
     {
      "item": "force_staff",
-     "share": 0.712,
+     "share": 0.714,
      "elsewhere": 0.73,
      "lift": 0.98,
-     "win_with": 54.5,
+     "win_with": 55.0,
      "win_without": 40.0
     },
     {
      "item": "dragon_lance",
-     "share": 0.669,
+     "share": 0.671,
      "elsewhere": 0.724,
-     "lift": 0.92,
-     "win_with": 53.8,
+     "lift": 0.93,
+     "win_with": 54.3,
      "win_without": 43.5
     },
     {
      "item": "magic_wand",
-     "share": 0.604,
+     "share": 0.607,
      "elsewhere": 0.664,
      "lift": 0.91,
-     "win_with": 54.8,
+     "win_with": 55.3,
      "win_without": 43.6
     },
     {
      "item": "hurricane_pike",
-     "share": 0.604,
+     "share": 0.607,
      "elsewhere": 0.678,
-     "lift": 0.89,
-     "win_with": 57.1,
+     "lift": 0.9,
+     "win_with": 57.6,
      "win_without": 40.0
     }
    ]
   },
   "magic_lineup": {
-   "games": 22,
-   "win": 54.5,
+   "games": 23,
+   "win": 56.5,
    "items": [
     {
      "item": "aghanims_shard",
-     "share": 0.182,
+     "share": 0.174,
      "elsewhere": 0.1,
-     "lift": 1.81,
+     "lift": 1.73,
      "win_with": 100.0,
-     "win_without": 44.4
-    },
-    {
-     "item": "sheepstick",
-     "share": 0.545,
-     "elsewhere": 0.357,
-     "lift": 1.53,
-     "win_with": 75.0,
-     "win_without": 30.0
-    },
-    {
-     "item": "yasha",
-     "share": 0.318,
-     "elsewhere": 0.219,
-     "lift": 1.45,
-     "win_with": 42.9,
-     "win_without": 60.0
+     "win_without": 47.4
     },
     {
      "item": "ultimate_scepter",
-     "share": 0.318,
+     "share": 0.348,
      "elsewhere": 0.234,
-     "lift": 1.36,
-     "win_with": 71.4,
+     "lift": 1.49,
+     "win_with": 75.0,
      "win_without": 46.7
     },
     {
+     "item": "sheepstick",
+     "share": 0.522,
+     "elsewhere": 0.357,
+     "lift": 1.46,
+     "win_with": 75.0,
+     "win_without": 36.4
+    },
+    {
      "item": "devastator",
-     "share": 0.318,
+     "share": 0.348,
      "elsewhere": 0.242,
-     "lift": 1.32,
-     "win_with": 57.1,
+     "lift": 1.44,
+     "win_with": 62.5,
      "win_without": 53.3
     },
     {
+     "item": "yasha",
+     "share": 0.304,
+     "elsewhere": 0.219,
+     "lift": 1.39,
+     "win_with": 42.9,
+     "win_without": 62.5
+    },
+    {
      "item": "hurricane_pike",
-     "share": 0.818,
+     "share": 0.826,
      "elsewhere": 0.628,
-     "lift": 1.3,
-     "win_with": 55.6,
+     "lift": 1.31,
+     "win_with": 57.9,
      "win_without": 50.0
     },
     {
-     "item": "yasha_and_kaya",
-     "share": 0.273,
-     "elsewhere": 0.216,
-     "lift": 1.26,
-     "win_with": 50.0,
-     "win_without": 56.2
-    },
-    {
      "item": "magic_wand",
-     "share": 0.773,
+     "share": 0.783,
      "elsewhere": 0.625,
-     "lift": 1.24,
-     "win_with": 58.8,
+     "lift": 1.25,
+     "win_with": 61.1,
      "win_without": 40.0
     },
     {
+     "item": "yasha_and_kaya",
+     "share": 0.261,
+     "elsewhere": 0.216,
+     "lift": 1.21,
+     "win_with": 50.0,
+     "win_without": 58.8
+    },
+    {
      "item": "dragon_lance",
-     "share": 0.818,
+     "share": 0.826,
      "elsewhere": 0.688,
-     "lift": 1.19,
-     "win_with": 55.6,
+     "lift": 1.2,
+     "win_with": 57.9,
+     "win_without": 50.0
+    },
+    {
+     "item": "force_staff",
+     "share": 0.826,
+     "elsewhere": 0.714,
+     "lift": 1.16,
+     "win_with": 57.9,
      "win_without": 50.0
     },
     {
      "item": "ward_dispenser",
-     "share": 0.5,
+     "share": 0.478,
      "elsewhere": 0.428,
-     "lift": 1.17,
+     "lift": 1.12,
      "win_with": 54.5,
-     "win_without": 54.5
+     "win_without": 58.3
     },
     {
-     "item": "force_staff",
-     "share": 0.818,
-     "elsewhere": 0.714,
-     "lift": 1.15,
-     "win_with": 55.6,
-     "win_without": 50.0
-    },
-    {
-     "item": "black_king_bar",
-     "share": 0.364,
-     "elsewhere": 0.338,
-     "lift": 1.07,
-     "win_with": 50.0,
-     "win_without": 57.1
+     "item": "witch_blade",
+     "share": 0.696,
+     "elsewhere": 0.639,
+     "lift": 1.09,
+     "win_with": 62.5,
+     "win_without": 42.9
     }
    ]
   },
   "physical_lineup": {
-   "games": 7,
-   "win": 57.1,
+   "games": 8,
+   "win": 62.5,
    "items": [
     {
      "item": "sange",
-     "share": 0.143,
+     "share": 0.125,
      "elsewhere": 0.0,
      "lift": null,
      "win_with": 0.0,
-     "win_without": 66.7
+     "win_without": 71.4
     },
     {
      "item": "kaya_and_sange",
-     "share": 0.143,
+     "share": 0.125,
      "elsewhere": 0.0,
      "lift": null,
      "win_with": 0.0,
-     "win_without": 66.7
+     "win_without": 71.4
+    },
+    {
+     "item": "wraith_band",
+     "share": 0.125,
+     "elsewhere": 0.014,
+     "lift": 8.88,
+     "win_with": 100.0,
+     "win_without": 57.1
     },
     {
      "item": "moon_shard",
-     "share": 0.429,
+     "share": 0.375,
      "elsewhere": 0.088,
-     "lift": 4.87,
+     "lift": 4.26,
      "win_with": 33.3,
-     "win_without": 75.0
+     "win_without": 80.0
     },
     {
-     "item": "aghanims_shard",
-     "share": 0.143,
-     "elsewhere": 0.106,
-     "lift": 1.35,
-     "win_with": 0.0,
-     "win_without": 66.7
+     "item": "ultimate_scepter",
+     "share": 0.375,
+     "elsewhere": 0.239,
+     "lift": 1.57,
+     "win_with": 66.7,
+     "win_without": 60.0
+    },
+    {
+     "item": "devastator",
+     "share": 0.375,
+     "elsewhere": 0.246,
+     "lift": 1.52,
+     "win_with": 33.3,
+     "win_without": 80.0
     },
     {
      "item": "witch_blade",
-     "share": 0.857,
+     "share": 0.875,
      "elsewhere": 0.637,
-     "lift": 1.34,
-     "win_with": 50.0,
+     "lift": 1.37,
+     "win_with": 57.1,
      "win_without": 100.0
     },
     {
      "item": "oblivion_staff",
-     "share": 0.857,
+     "share": 0.875,
      "elsewhere": 0.655,
-     "lift": 1.31,
-     "win_with": 50.0,
+     "lift": 1.34,
+     "win_with": 57.1,
      "win_without": 100.0
     },
     {
@@ -1504,47 +1520,31 @@
      "share": 1.0,
      "elsewhere": 0.785,
      "lift": 1.27,
-     "win_with": 57.1,
+     "win_with": 62.5,
      "win_without": null
     },
     {
-     "item": "ultimate_scepter",
-     "share": 0.286,
-     "elsewhere": 0.239,
-     "lift": 1.19,
-     "win_with": 50.0,
-     "win_without": 60.0
-    },
-    {
-     "item": "devastator",
-     "share": 0.286,
-     "elsewhere": 0.246,
-     "lift": 1.16,
+     "item": "aghanims_shard",
+     "share": 0.125,
+     "elsewhere": 0.106,
+     "lift": 1.18,
      "win_with": 0.0,
-     "win_without": 80.0
+     "win_without": 71.4
     },
     {
      "item": "power_treads",
      "share": 1.0,
      "elsewhere": 0.986,
      "lift": 1.01,
-     "win_with": 57.1,
+     "win_with": 62.5,
      "win_without": null
     },
     {
-     "item": "kaya",
-     "share": 0.429,
-     "elsewhere": 0.479,
-     "lift": 0.89,
-     "win_with": 66.7,
-     "win_without": 50.0
-    },
-    {
      "item": "dragon_lance",
-     "share": 0.571,
+     "share": 0.625,
      "elsewhere": 0.701,
-     "lift": 0.82,
-     "win_with": 50.0,
+     "lift": 0.89,
+     "win_with": 60.0,
      "win_without": 66.7
     }
    ]
@@ -1557,7 +1557,7 @@
    "item": "hand_of_midas",
    "share": 0.158,
    "elsewhere": 0.055,
-   "lift": 2.85,
+   "lift": 2.86,
    "win_with": 16.7,
    "win_without": 43.8
   }

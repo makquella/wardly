@@ -4,7 +4,7 @@
  "position": "carry",
  "lane_role": 1,
  "since_patch": "7.41",
- "generated": "2026-12-25",
+ "generated": "2026-12-30",
  "source": "OpenDota Explorer: league games with parsed gold timelines",
  "games": 151,
  "win": 58.9,
@@ -229,11 +229,12 @@
    },
    {
     "order": [
-     "sniper_headshot",
-     "sniper_take_aim"
+     "sniper_shrapnel",
+     "sniper_take_aim",
+     "sniper_headshot"
     ],
     "games": 6,
-    "win": 16.7
+    "win": 83.3
    }
   ],
   "openings": [
@@ -383,14 +384,6 @@
      "win_without": null
     },
     {
-     "item": "mjollnir",
-     "share": 0.727,
-     "elsewhere": 0.721,
-     "lift": 1.01,
-     "win_with": 50.0,
-     "win_without": 33.3
-    },
-    {
      "item": "magic_wand",
      "share": 0.455,
      "elsewhere": 0.45,
@@ -405,6 +398,14 @@
      "lift": 1.01,
      "win_with": 40.0,
      "win_without": 100.0
+    },
+    {
+     "item": "mjollnir",
+     "share": 0.727,
+     "elsewhere": 0.721,
+     "lift": 1.01,
+     "win_with": 50.0,
+     "win_without": 33.3
     },
     {
      "item": "force_staff",
@@ -1003,20 +1004,20 @@
      "win_without": 37.5
     },
     {
-     "item": "power_treads",
-     "share": 1.0,
-     "elsewhere": 0.978,
-     "lift": 1.02,
-     "win_with": 42.9,
-     "win_without": null
-    },
-    {
      "item": "hydras_breath",
      "share": 0.357,
      "elsewhere": 0.35,
      "lift": 1.02,
      "win_with": 60.0,
      "win_without": 33.3
+    },
+    {
+     "item": "power_treads",
+     "share": 1.0,
+     "elsewhere": 0.978,
+     "lift": 1.02,
+     "win_with": 42.9,
+     "win_without": null
     },
     {
      "item": "dragon_lance",
@@ -1199,20 +1200,20 @@
      "win_without": 100.0
     },
     {
-     "item": "invis_sword",
-     "share": 0.125,
-     "elsewhere": 0.126,
-     "lift": 0.99,
-     "win_with": 50.0,
-     "win_without": 64.3
-    },
-    {
      "item": "maelstrom",
      "share": 0.812,
      "elsewhere": 0.822,
      "lift": 0.99,
      "win_with": 61.5,
      "win_without": 66.7
+    },
+    {
+     "item": "invis_sword",
+     "share": 0.125,
+     "elsewhere": 0.126,
+     "lift": 0.99,
+     "win_with": 50.0,
+     "win_without": 64.3
     },
     {
      "item": "power_treads",
@@ -1481,14 +1482,6 @@
      "win_without": 77.8
     },
     {
-     "item": "hurricane_pike",
-     "share": 0.35,
-     "elsewhere": 0.351,
-     "lift": 1.0,
-     "win_with": 85.7,
-     "win_without": 76.9
-    },
-    {
      "item": "magic_wand",
      "share": 0.45,
      "elsewhere": 0.45,
@@ -1503,6 +1496,14 @@
      "lift": 1.0,
      "win_with": 77.8,
      "win_without": 100.0
+    },
+    {
+     "item": "hurricane_pike",
+     "share": 0.35,
+     "elsewhere": 0.351,
+     "lift": 1.0,
+     "win_with": 85.7,
+     "win_without": 76.9
     },
     {
      "item": "greater_crit",

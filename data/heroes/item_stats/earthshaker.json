@@ -4,7 +4,7 @@
  "position": "support",
  "lane_role": null,
  "since_patch": "7.41",
- "generated": "2026-12-25",
+ "generated": "2026-12-30",
  "source": "OpenDota Explorer: league games with parsed gold timelines",
  "games": 40,
  "win": 40.0,
@@ -116,8 +116,8 @@
    },
    {
     "order": [
-     "earthshaker_enchant_totem",
-     "earthshaker_aftershock"
+     "earthshaker_aftershock",
+     "earthshaker_fissure"
     ],
     "games": 1,
     "win": 0.0
@@ -234,20 +234,20 @@
      "win_without": 0.0
     },
     {
-     "item": "arcane_boots",
-     "share": 0.75,
-     "elsewhere": 0.667,
-     "lift": 1.12,
-     "win_with": 0.0,
-     "win_without": 0.0
-    },
-    {
      "item": "blink",
      "share": 1.0,
      "elsewhere": 0.889,
      "lift": 1.12,
      "win_with": 0.0,
      "win_without": null
+    },
+    {
+     "item": "arcane_boots",
+     "share": 0.75,
+     "elsewhere": 0.667,
+     "lift": 1.12,
+     "win_with": 0.0,
+     "win_without": 0.0
     },
     {
      "item": "ward_dispenser",
@@ -304,7 +304,7 @@
      "win_without": null
     },
     {
-     "item": "blink",
+     "item": "ward_dispenser",
      "share": 1.0,
      "elsewhere": 0.897,
      "lift": 1.11,
@@ -312,7 +312,7 @@
      "win_without": null
     },
     {
-     "item": "ward_dispenser",
+     "item": "blink",
      "share": 1.0,
      "elsewhere": 0.897,
      "lift": 1.11,
@@ -326,14 +326,6 @@
    "win": 50.0,
    "items": [
     {
-     "item": "greater_famango",
-     "share": 0.25,
-     "elsewhere": 0.0,
-     "lift": null,
-     "win_with": 100.0,
-     "win_without": 33.3
-    },
-    {
      "item": "solar_crest",
      "share": 0.25,
      "elsewhere": 0.0,
@@ -342,7 +334,7 @@
      "win_without": 33.3
     },
     {
-     "item": "pavise",
+     "item": "greater_famango",
      "share": 0.25,
      "elsewhere": 0.0,
      "lift": null,
@@ -356,6 +348,14 @@
      "lift": null,
      "win_with": 0.0,
      "win_without": 66.7
+    },
+    {
+     "item": "pavise",
+     "share": 0.25,
+     "elsewhere": 0.0,
+     "lift": null,
+     "win_with": 100.0,
+     "win_without": 33.3
     },
     {
      "item": "travel_boots",
@@ -374,7 +374,7 @@
      "win_without": 50.0
     },
     {
-     "item": "refresher",
+     "item": "lotus_orb",
      "share": 0.25,
      "elsewhere": 0.028,
      "lift": 9.0,
@@ -382,7 +382,7 @@
      "win_without": 33.3
     },
     {
-     "item": "lotus_orb",
+     "item": "refresher",
      "share": 0.25,
      "elsewhere": 0.028,
      "lift": 9.0,
@@ -398,12 +398,12 @@
      "win_without": 33.3
     },
     {
-     "item": "cyclone",
-     "share": 0.5,
-     "elsewhere": 0.111,
+     "item": "yasha_and_kaya",
+     "share": 0.25,
+     "elsewhere": 0.056,
      "lift": 4.5,
-     "win_with": 50.0,
-     "win_without": 50.0
+     "win_with": 100.0,
+     "win_without": 33.3
     },
     {
      "item": "great_famango",
@@ -414,12 +414,12 @@
      "win_without": 33.3
     },
     {
-     "item": "yasha_and_kaya",
-     "share": 0.25,
-     "elsewhere": 0.056,
+     "item": "cyclone",
+     "share": 0.5,
+     "elsewhere": 0.111,
      "lift": 4.5,
-     "win_with": 100.0,
-     "win_without": 33.3
+     "win_with": 50.0,
+     "win_without": 50.0
     }
    ]
   },
@@ -428,7 +428,7 @@
    "win": 44.4,
    "items": [
     {
-     "item": "greater_famango",
+     "item": "solar_crest",
      "share": 0.111,
      "elsewhere": 0.0,
      "lift": null,
@@ -436,7 +436,7 @@
      "win_without": 37.5
     },
     {
-     "item": "solar_crest",
+     "item": "greater_famango",
      "share": 0.111,
      "elsewhere": 0.0,
      "lift": null,
@@ -452,15 +452,23 @@
      "win_without": 37.5
     },
     {
-     "item": "cyclone",
-     "share": 0.333,
-     "elsewhere": 0.097,
+     "item": "lotus_orb",
+     "share": 0.111,
+     "elsewhere": 0.032,
      "lift": 3.44,
-     "win_with": 66.7,
-     "win_without": 33.3
+     "win_with": 100.0,
+     "win_without": 37.5
     },
     {
      "item": "refresher",
+     "share": 0.111,
+     "elsewhere": 0.032,
+     "lift": 3.44,
+     "win_with": 100.0,
+     "win_without": 37.5
+    },
+    {
+     "item": "pers",
      "share": 0.111,
      "elsewhere": 0.032,
      "lift": 3.44,
@@ -484,23 +492,15 @@
      "win_without": 37.5
     },
     {
-     "item": "lotus_orb",
-     "share": 0.111,
-     "elsewhere": 0.032,
+     "item": "cyclone",
+     "share": 0.333,
+     "elsewhere": 0.097,
      "lift": 3.44,
-     "win_with": 100.0,
-     "win_without": 37.5
+     "win_with": 66.7,
+     "win_without": 33.3
     },
     {
-     "item": "pers",
-     "share": 0.111,
-     "elsewhere": 0.032,
-     "lift": 3.44,
-     "win_with": 100.0,
-     "win_without": 37.5
-    },
-    {
-     "item": "soul_ring",
+     "item": "bracer",
      "share": 0.111,
      "elsewhere": 0.065,
      "lift": 1.72,
@@ -516,12 +516,12 @@
      "win_without": 37.5
     },
     {
-     "item": "platemail",
+     "item": "soul_ring",
      "share": 0.111,
      "elsewhere": 0.065,
      "lift": 1.72,
-     "win_with": 100.0,
-     "win_without": 37.5
+     "win_with": 0.0,
+     "win_without": 50.0
     }
    ]
   },
@@ -648,7 +648,7 @@
      "win_without": 33.3
     },
     {
-     "item": "point_booster",
+     "item": "vitality_booster",
      "share": 0.143,
      "elsewhere": 0.038,
      "lift": 3.71,
@@ -656,7 +656,7 @@
      "win_without": 33.3
     },
     {
-     "item": "vitality_booster",
+     "item": "point_booster",
      "share": 0.143,
      "elsewhere": 0.038,
      "lift": 3.71,
@@ -688,20 +688,20 @@
      "win_without": 28.6
     },
     {
-     "item": "kaya",
-     "share": 0.286,
-     "elsewhere": 0.154,
-     "lift": 1.86,
-     "win_with": 50.0,
-     "win_without": 30.0
-    },
-    {
      "item": "tiara_of_selemene",
      "share": 0.143,
      "elsewhere": 0.077,
      "lift": 1.86,
      "win_with": 100.0,
      "win_without": 25.0
+    },
+    {
+     "item": "kaya",
+     "share": 0.286,
+     "elsewhere": 0.154,
+     "lift": 1.86,
+     "win_with": 50.0,
+     "win_without": 30.0
     },
     {
      "item": "glimmer_cape",
@@ -734,7 +734,7 @@
    "win": 40.0,
    "items": [
     {
-     "item": "buckler",
+     "item": "vladmir",
      "share": 0.2,
      "elsewhere": 0.0,
      "lift": null,
@@ -742,7 +742,7 @@
      "win_without": 25.0
     },
     {
-     "item": "vladmir",
+     "item": "buckler",
      "share": 0.2,
      "elsewhere": 0.0,
      "lift": null,
@@ -766,14 +766,6 @@
      "win_without": 0.0
     },
     {
-     "item": "wind_waker",
-     "share": 0.2,
-     "elsewhere": 0.029,
-     "lift": 7.0,
-     "win_with": 0.0,
-     "win_without": 50.0
-    },
-    {
      "item": "mystic_staff",
      "share": 0.2,
      "elsewhere": 0.029,
@@ -782,12 +774,12 @@
      "win_without": 50.0
     },
     {
-     "item": "great_famango",
+     "item": "wind_waker",
      "share": 0.2,
-     "elsewhere": 0.057,
-     "lift": 3.5,
-     "win_with": 100.0,
-     "win_without": 25.0
+     "elsewhere": 0.029,
+     "lift": 7.0,
+     "win_with": 0.0,
+     "win_without": 50.0
     },
     {
      "item": "cyclone",
@@ -796,6 +788,14 @@
      "lift": 3.5,
      "win_with": 50.0,
      "win_without": 33.3
+    },
+    {
+     "item": "great_famango",
+     "share": 0.2,
+     "elsewhere": 0.057,
+     "lift": 3.5,
+     "win_with": 100.0,
+     "win_without": 25.0
     },
     {
      "item": "force_staff",
@@ -976,7 +976,7 @@
    "win": 31.6,
    "items": [
     {
-     "item": "soul_booster",
+     "item": "lotus_orb",
      "share": 0.105,
      "elsewhere": 0.0,
      "lift": null,
@@ -992,23 +992,7 @@
      "win_without": 31.2
     },
     {
-     "item": "platemail",
-     "share": 0.158,
-     "elsewhere": 0.0,
-     "lift": null,
-     "win_with": 33.3,
-     "win_without": 31.2
-    },
-    {
-     "item": "ghost",
-     "share": 0.158,
-     "elsewhere": 0.0,
-     "lift": null,
-     "win_with": 33.3,
-     "win_without": 31.2
-    },
-    {
-     "item": "lotus_orb",
+     "item": "pers",
      "share": 0.105,
      "elsewhere": 0.0,
      "lift": null,
@@ -1024,12 +1008,28 @@
      "win_without": 37.5
     },
     {
-     "item": "pers",
+     "item": "ghost",
+     "share": 0.158,
+     "elsewhere": 0.0,
+     "lift": null,
+     "win_with": 33.3,
+     "win_without": 31.2
+    },
+    {
+     "item": "soul_booster",
      "share": 0.105,
      "elsewhere": 0.0,
      "lift": null,
      "win_with": 50.0,
      "win_without": 29.4
+    },
+    {
+     "item": "platemail",
+     "share": 0.158,
+     "elsewhere": 0.0,
+     "lift": null,
+     "win_with": 33.3,
+     "win_without": 31.2
     },
     {
      "item": "point_booster",
@@ -1048,7 +1048,7 @@
      "win_without": 23.5
     },
     {
-     "item": "blade_of_alacrity",
+     "item": "yasha",
      "share": 0.158,
      "elsewhere": 0.095,
      "lift": 1.66,
@@ -1056,7 +1056,7 @@
      "win_without": 25.0
     },
     {
-     "item": "yasha",
+     "item": "blade_of_alacrity",
      "share": 0.158,
      "elsewhere": 0.095,
      "lift": 1.66,
@@ -1094,14 +1094,6 @@
      "win_without": 0.0
     },
     {
-     "item": "ogre_axe",
-     "share": 0.5,
-     "elsewhere": 0.026,
-     "lift": 19.0,
-     "win_with": 0.0,
-     "win_without": 0.0
-    },
-    {
      "item": "soul_booster",
      "share": 0.5,
      "elsewhere": 0.026,
@@ -1110,7 +1102,15 @@
      "win_without": 0.0
     },
     {
-     "item": "point_booster",
+     "item": "ogre_axe",
+     "share": 0.5,
+     "elsewhere": 0.026,
+     "lift": 19.0,
+     "win_with": 0.0,
+     "win_without": 0.0
+    },
+    {
+     "item": "ghost",
      "share": 0.5,
      "elsewhere": 0.053,
      "lift": 9.5,
@@ -1118,7 +1118,7 @@
      "win_without": 0.0
     },
     {
-     "item": "vitality_booster",
+     "item": "point_booster",
      "share": 0.5,
      "elsewhere": 0.053,
      "lift": 9.5,
@@ -1134,7 +1134,7 @@
      "win_without": 0.0
     },
     {
-     "item": "ghost",
+     "item": "bracer",
      "share": 0.5,
      "elsewhere": 0.053,
      "lift": 9.5,
@@ -1142,7 +1142,7 @@
      "win_without": 0.0
     },
     {
-     "item": "bracer",
+     "item": "vitality_booster",
      "share": 0.5,
      "elsewhere": 0.053,
      "lift": 9.5,
