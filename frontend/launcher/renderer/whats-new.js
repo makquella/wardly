@@ -9,6 +9,9 @@
 
   const TEXT = {
     en: {
+      "0.69.1": [
+        "A card you place by hand can now go right up to the top of the screen, under Dota's top bar. In Settings → Advice card → Move (or Ctrl+Alt+L) the card follows the cursor and stays where you let it go. Before, Windows put it back lower on release. This fix comes from a player's problem report: thank you!"
+      ],
       "0.69.0": [
         "A new app window. The match review, Home, Matches, Progress, Profile and Settings are redrawn in one style. Long pages are split into tabs, so what you need is there without scrolling.",
         "The review says what decided the match. One sentence at the top names the main reason of the win or the loss, and the chart marks that minute. Pick any moment and the map shows where you were. What to fix, the build, the comparison and the teams have their own tabs. Saved reviews are recalculated by themselves.",
@@ -640,6 +643,9 @@
       ]
     },
     uk: {
+      "0.69.1": [
+        "Картку, яку ви ставите вручну, тепер можна підняти до самого верху екрана, під верхню панель Доти. У «Налаштування → Картка з підказками → Перемістити» (або Ctrl+Alt+L) картка йде за курсором і лишається там, де ви її відпустили. Раніше Windows після відпускання ставила її нижче. Це виправлення — зі звіту гравця про проблему: дякуємо!"
+      ],
       "0.69.0": [
         "Нове вікно застосунку. Розбір матчу, «Головна», «Матчі», «Прогрес», «Профіль» і «Налаштування» намальовано заново в одному стилі. Довгі сторінки поділено на вкладки, тому потрібне видно без прокручування.",
         "Розбір каже, що вирішило матч. Угорі одне речення про головну причину перемоги чи поразки, а на графіку позначено цю хвилину. Виберіть будь-який момент, і мапа покаже, де ви були. Окремі вкладки: що виправити, збірка, порівняння, склади. Збережені розбори перерахуються самі.",

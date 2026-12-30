@@ -3959,6 +3959,12 @@ function registerIpc() {
     return publicStatus();
   });
   handleOverlay("overlay:fetch-recommendation", () => fetchOverlayRecommendation());
+  // Move mode (Ctrl+Alt+L): the card is dragged by the main process, see
+  // overlay-window.js startDrag. Only numbers are taken from the page.
+  handleOverlay("overlay:drag-start", (_event, payload) =>
+    overlay.startDrag({ contentTop: Number(payload?.contentTop), viewportHeight: Number(payload?.viewportHeight) })
+  );
+  handleOverlay("overlay:drag-end", () => overlay.stopDrag());
   // What the system voice did (overlay/voice.js): each change once, a few per
   // session at most, so a report says why a player hears nothing.
   let voiceLines = 0;
