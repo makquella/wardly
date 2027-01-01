@@ -30,7 +30,7 @@ jobs:
     permissions:
       checks: write
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v9
         env:
           SOURCE_SHA: ${{ inputs.source_sha }}
           VALIDATION_RESULT: ${{ needs.validate.result }}
