@@ -99,7 +99,7 @@ jobs:
           ffmpeg_exe="$(python -c 'from scripts.promo import render; print(render.ffmpeg())')"
           ffmpeg_version="$("$ffmpeg_exe" -version)"
           echo "${ffmpeg_version%%$'\n'*}"
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         if: inputs.beta_campaign == 'audit' || inputs.beta_campaign == 'outreach' || inputs.beta_campaign == 'film'
         with:
           node-version-file: .node-version
